@@ -59,3 +59,8 @@ erforderlich; die Urheber sind unten trotzdem vollstaendig aufgefuehrt.
 | Glass Break | unfa | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/unfa/sounds/221528/ | impact/glass_break_1.ogg |
 | Slowly Raining Loop | unfa | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/unfa/sounds/177479/ | ambience/amb_rain.ogg |
 | Tire noise on the highway / Bruit des pneus sur l'autoroute | ViveleVent | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/ViveleVent/sounds/817389/ | car/roll_asphalt_loop.ogg |
+
+## damage/ (Unfallfolgen)
+
+`scrape_loop.wav`, `hiss_loop.wav`, `fire_loop.wav`, `flat_loop.wav`, `rattle_loop.wav`, `exhaust_loop.wav` und `gear_loop.wav` sind mit
+tools/damage/sounds.py aus Rauschen und gedämpften Schwingern gerechnet, ohne fremde Aufnahmen.

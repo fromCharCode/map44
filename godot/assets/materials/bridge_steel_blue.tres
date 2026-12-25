@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/bridge_steel.gdshader" id="1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/paint = Color(0.60, 0.685, 0.68, 1)
+shader_parameter/zone = Vector4(5603.19, -235.63, 0.8585, -0.5128)
+shader_parameter/zone_half = 36.7
+shader_parameter/zone_paint = Color(0.435, 0.655, 0.80, 1)

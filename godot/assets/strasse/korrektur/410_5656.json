@@ -1,0 +1,8 @@
+{"v": 1, "wege": [
+{"id": 1165773249, "von": [-206.4, 167.1], "bis": [-223.7, 187.9], "versatz": 2.5, "auslauf": [16, 14], "grund": "Luftbild der Landesvermessung (20 cm), Parkreihe gemessen, die andere Kante liegt im Schatten und ist aus der Fahrgasse geschlossen: die Fahrbahn lief dicht an der Hauswand"},
+{"id": 1165662183, "von": [-188.4, 200.0], "bis": [-156.6, 159.3], "versatz": 0.0, "auslauf": [0, 0], "breite": 8.4, "grund": "Luftbild der Landesvermessung (20 cm), Kanten quer zur Achse gemessen: 12 m waren der Abstand von Haus zu Grünfläche"},
+{"id": 312932619, "von": [468.9, 166.5], "bis": [466.1, 187.1], "versatz": 1.0, "auslauf": [12, 12], "grund": "Luftbild der Landesvermessung (20 cm), Kanten quer zur Achse gemessen: die Fahrbahn lag 1 m unter den Markisen des Hauses"},
+{"id": 25398721, "von": [369.6, -1500.3], "bis": [404.8, -1438.6], "versatz": 1.85, "auslauf": [14, 14], "breite": 11.3, "grund": "Luftbild der Landesvermessung (20 cm), Kanten quer zur Achse gemessen: Querparker stehen bis 7,5 m rechts der Achse"},
+{"id": 25398719, "von": [312.7, -1409.3], "bis": [283.4, -1469.3], "versatz": -1.0, "auslauf": [10, 10], "breite": 10.0, "grund": "Luftbild der Landesvermessung (20 cm), Kanten quer zur Achse gemessen: Querparker bis 6 m links, Bord 4 m rechts der Achse"},
+{"id": 391946832, "von": [-281.9, -596.3], "bis": [-230.8, -539.1], "versatz": 0.75, "auslauf": [9, 9], "breite": 13.5, "grund": "Luftbild der Landesvermessung (20 cm), Kanten quer zur Achse gemessen: Querparker stehen bis 7,5 m rechts der Achse"}
+]}

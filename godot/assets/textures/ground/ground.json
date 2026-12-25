@@ -1,0 +1,62 @@
+{
+ "asphalt_a": {
+  "tile_size_m": 2.2,
+  "source": "Asphalt031"
+ },
+ "asphalt_b": {
+  "tile_size_m": 1.6,
+  "source": "Asphalt023S"
+ },
+ "setts_large": {
+  "tile_size_m": 1.75,
+  "source": "PavingStones070"
+ },
+ "setts_fan": {
+  "tile_size_m": 5.4,
+  "source": "PavingStones151"
+ },
+ "gravel": {
+  "tile_size_m": 1.9,
+  "source": "Gravel035"
+ },
+ "grass": {
+  "tile_size_m": 2.0,
+  "source": "Grass008"
+ },
+ "grass_wild": {
+  "tile_size_m": 1.7,
+  "source": "Grass004"
+ },
+ "forest_floor": {
+  "tile_size_m": 1.7,
+  "source": "ScatteredLeaves009"
+ },
+ "mud_bank": {
+  "tile_size_m": 2.0,
+  "source": "Ground091"
+ },
+ "slabs_concrete": {
+  "tile_size_m": 2.0,
+  "source": "PavingStones112"
+ },
+ "sandstone": {
+  "tile_size_m": 2.5,
+  "source": "Bricks084"
+ },
+ "mosaic": {
+  "tile_size_m": 3.4,
+  "source": "PavingStones147"
+ },
+ "slabs_granite": {
+  "tile_size_m": 4.0,
+  "source": "rechnerisch"
+ },
+ "damage": {
+  "tile_size_m": 8.0,
+  "source": "rechnerisch"
+ },
+ "granite": {
+  "tile_size_m": 1.0,
+  "source": "rechnerisch"
+ }
+}

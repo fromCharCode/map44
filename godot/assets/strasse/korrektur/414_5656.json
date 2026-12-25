@@ -1,0 +1,4 @@
+{"v": 1, "wege": [
+{"id": 24260867, "von": [3840.5, -671.7], "bis": [3841.7, -712.2], "versatz": 2.1, "auslauf": [15, 15], "breite": 11.8, "pr": 4.7, "grund": "Luftbild der Landesvermessung (20 cm), Kanten quer zur Achse gemessen: Querparker stehen bis 8 m rechts der Achse"},
+{"id": 27058049, "von": [3092.2, -1047.5], "bis": [3095.5, -1014.6], "versatz": -1.7, "auslauf": [13, 13], "breite": 11.8, "pr": 2.0, "grund": "Luftbild der Landesvermessung (20 cm), Kanten quer zur Achse gemessen: links Querparker bis 7,6 m, rechts Längsparker bis 4,2 m"}
+], "entfallen": [955654813], "gesperrt": [[955654815, 3393.17, -751.53]]}

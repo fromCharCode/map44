@@ -133,5 +133,601 @@
     "source_url": "https://ambientcg.com/view?id=Metal038",
     "license": "CC0",
     "tile_size_m": 1
+  },
+  {
+    "name": "facade/walls",
+    "source_id": [
+      "bitumen",
+      "concrete_wall_008",
+      "gravel_concrete",
+      "gravel_embedded_concrete",
+      "grey_roof_01",
+      "large_sandstone_blocks_01",
+      "plastered_wall",
+      "plastered_wall_03",
+      "red_brick",
+      "roof_09",
+      "roof_tiles",
+      "sandstone_blocks_04",
+      "tarred_gravel"
+    ],
+    "source_url": "https://polyhaven.com/textures",
+    "license": "CC0",
+    "tile_size_m": [
+      2.0,
+      4.0,
+      3.0,
+      3.0,
+      1.4,
+      2.71,
+      2.0,
+      2.12
+    ],
+    "builder": "tools/blender/facade_textures.py",
+    "notes": "Texturfeld 4x2: Rauputz, Glattputz, Sandsteinquader, Quader verwittert, Klinker, Sichtbeton, Waschbeton, feiner Sandstein; nrh = Normale XY + Rauheit"
+  },
+  {
+    "name": "facade/roofs",
+    "source_id": [
+      "bitumen",
+      "concrete_wall_008",
+      "gravel_concrete",
+      "gravel_embedded_concrete",
+      "grey_roof_01",
+      "large_sandstone_blocks_01",
+      "plastered_wall",
+      "plastered_wall_03",
+      "red_brick",
+      "roof_09",
+      "roof_tiles",
+      "sandstone_blocks_04",
+      "tarred_gravel"
+    ],
+    "source_url": "https://polyhaven.com/textures",
+    "license": "CC0",
+    "tile_size_m": [
+      2.88,
+      2.0,
+      8.0,
+      4.0,
+      2.0,
+      20.0,
+      2.2,
+      1.0
+    ],
+    "builder": "tools/blender/facade_textures.py",
+    "notes": "Texturfeld 4x2: Biberschwanz, Falzziegel, Schiefer, Hohlpfanne, Kies, Bitumenbahn, besandete Bahn, Blech"
+  },
+  {
+    "name": "facade/rooms",
+    "source_id": [
+      "ArmChair_01",
+      "CashRegister_01",
+      "Chandelier_01",
+      "Chandelier_03",
+      "ClassicNightstand_01",
+      "GothicBed_01",
+      "GreenChair_01",
+      "Ottoman_01",
+      "SchoolChair_01",
+      "Shelf_01",
+      "Sofa_01",
+      "WoodenTable_01",
+      "bar_chair_round_01",
+      "book_encyclopedia_set_01",
+      "brass_vase_01",
+      "cardboard_box_01",
+      "carrot_cake",
+      "ceramic_vase_01",
+      "ceramic_vase_02",
+      "ceramic_vase_03",
+      "classic_laptop",
+      "coffee_table_round_01",
+      "croissant",
+      "desk_lamp_arm_01",
+      "dining_chair_02",
+      "dining_table",
+      "drawer_cabinet",
+      "electric_stove",
+      "fancy_picture_frame_01",
+      "fancy_picture_frame_02",
+      "gallinera_chair",
+      "hanging_picture_frame_01",
+      "hanging_picture_frame_02",
+      "horse_statue_01",
+      "mantel_clock_01",
+      "marble_bust_01",
+      "metal_office_desk",
+      "mid_century_lounge_chair",
+      "modern_arm_chair_01",
+      "modern_coffee_table_01",
+      "modern_coffee_table_02",
+      "modern_wooden_cabinet",
+      "ornate_mirror_01",
+      "painted_wooden_cabinet",
+      "painted_wooden_chair_01",
+      "painted_wooden_sofa",
+      "potted_plant_01",
+      "potted_plant_02",
+      "potted_plant_04",
+      "round_wooden_table_01",
+      "round_wooden_table_02",
+      "side_table_01",
+      "side_table_tall_01",
+      "sofa_02",
+      "sofa_03",
+      "steel_frame_shelves_03",
+      "strawberry_chocolate_cake",
+      "tea_set_01",
+      "throw_pillows_01",
+      "vintage_cabinet_01",
+      "vintage_day_bed",
+      "vintage_grandfather_clock_01",
+      "wall_clock",
+      "wicker_basket_01",
+      "wooden_bookshelf_worn",
+      "wooden_display_shelves_01"
+    ],
+    "source_url": "https://polyhaven.com/models",
+    "license": "CC0",
+    "tile_size_m": [
+      5.4,
+      3.5
+    ],
+    "builder": "tools/blender/facade_rooms.py",
+    "notes": "24 Innenräume 6x4, Raumtiefe 5 m, Kamera eine Raumtiefe vor der Fensterebene"
+  },
+  {
+    "name": "stone_face",
+    "source_id": "sandstone_cracks",
+    "source_url": "https://polyhaven.com/a/sandstone_cracks",
+    "license": "CC0",
+    "tile_size_m": 2.0
+  },
+  {
+    "name": "concrete_boards",
+    "source_id": "concrete_layers_02",
+    "source_url": "https://polyhaven.com/a/concrete_layers_02",
+    "license": "CC0",
+    "tile_size_m": 2.0
+  },
+  {
+    "name": "river_rocks",
+    "source_id": "river_small_rocks",
+    "source_url": "https://polyhaven.com/a/river_small_rocks",
+    "license": "CC0",
+    "tile_size_m": 2.9
+  },
+  {
+    "name": "rock_cliff",
+    "source_id": "marble_cliff_03",
+    "source_url": "https://polyhaven.com/a/marble_cliff_03",
+    "license": "CC0",
+    "tile_size_m": 5.75
+  },
+  {
+    "name": "ground/asphalt_a",
+    "source_id": "Asphalt031",
+    "source_url": "https://ambientcg.com/view?id=Asphalt031",
+    "license": "CC0",
+    "tile_size_m": 2.2,
+    "edited": "tools/make_ground_textures.py"
+  },
+  {
+    "name": "ground/asphalt_b",
+    "source_id": "Asphalt023S",
+    "source_url": "https://ambientcg.com/view?id=Asphalt023S",
+    "license": "CC0",
+    "tile_size_m": 1.6,
+    "edited": "tools/make_ground_textures.py"
+  },
+  {
+    "name": "ground/setts_large",
+    "source_id": "PavingStones070",
+    "source_url": "https://ambientcg.com/view?id=PavingStones070",
+    "license": "CC0",
+    "tile_size_m": 1.75,
+    "edited": "tools/make_ground_textures.py"
+  },
+  {
+    "name": "ground/setts_fan",
+    "source_id": "PavingStones151",
+    "source_url": "https://ambientcg.com/view?id=PavingStones151",
+    "license": "CC0",
+    "tile_size_m": 5.4,
+    "edited": "tools/make_ground_textures.py"
+  },
+  {
+    "name": "ground/gravel",
+    "source_id": "Gravel035",
+    "source_url": "https://ambientcg.com/view?id=Gravel035",
+    "license": "CC0",
+    "tile_size_m": 1.9,
+    "edited": "tools/make_ground_textures.py"
+  },
+  {
+    "name": "ground/grass",
+    "source_id": "Grass008",
+    "source_url": "https://ambientcg.com/view?id=Grass008",
+    "license": "CC0",
+    "tile_size_m": 2.0,
+    "edited": "tools/make_ground_textures.py"
+  },
+  {
+    "name": "ground/grass_wild",
+    "source_id": "Grass004",
+    "source_url": "https://ambientcg.com/view?id=Grass004",
+    "license": "CC0",
+    "tile_size_m": 1.7,
+    "edited": "tools/make_ground_textures.py"
+  },
+  {
+    "name": "ground/forest_floor",
+    "source_id": "ScatteredLeaves009",
+    "source_url": "https://ambientcg.com/view?id=ScatteredLeaves009",
+    "license": "CC0",
+    "tile_size_m": 1.7,
+    "edited": "tools/make_ground_textures.py"
+  },
+  {
+    "name": "ground/mud_bank",
+    "source_id": "Ground091",
+    "source_url": "https://ambientcg.com/view?id=Ground091",
+    "license": "CC0",
+    "tile_size_m": 2.0,
+    "edited": "tools/make_ground_textures.py"
+  },
+  {
+    "name": "ground/slabs_concrete",
+    "source_id": "PavingStones112",
+    "source_url": "https://ambientcg.com/view?id=PavingStones112",
+    "license": "CC0",
+    "tile_size_m": 2.0,
+    "edited": "tools/make_ground_textures.py"
+  },
+  {
+    "name": "ground/sandstone",
+    "source_id": "Bricks084",
+    "source_url": "https://ambientcg.com/view?id=Bricks084",
+    "license": "CC0",
+    "tile_size_m": 2.5,
+    "edited": "tools/make_ground_textures.py"
+  },
+  {
+    "name": "ground/mosaic",
+    "source_id": "PavingStones147",
+    "source_url": "https://ambientcg.com/view?id=PavingStones147",
+    "license": "CC0",
+    "tile_size_m": 3.4,
+    "edited": "tools/make_ground_textures.py"
+  },
+  {
+    "name": "veg_leaf_col:LeafSet004",
+    "source_id": "LeafSet004",
+    "source_url": "https://ambientcg.com/view?id=LeafSet004",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_leaf_col:LeafSet010",
+    "source_id": "LeafSet010",
+    "source_url": "https://ambientcg.com/view?id=LeafSet010",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_leaf_col:LeafSet014",
+    "source_id": "LeafSet014",
+    "source_url": "https://ambientcg.com/view?id=LeafSet014",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_leaf_col:LeafSet016",
+    "source_id": "LeafSet016",
+    "source_url": "https://ambientcg.com/view?id=LeafSet016",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_leaf_col:LeafSet019",
+    "source_id": "LeafSet019",
+    "source_url": "https://ambientcg.com/view?id=LeafSet019",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_leaf_col:LeafSet023",
+    "source_id": "LeafSet023",
+    "source_url": "https://ambientcg.com/view?id=LeafSet023",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_leaf_col:LeafSet024",
+    "source_id": "LeafSet024",
+    "source_url": "https://ambientcg.com/view?id=LeafSet024",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_bark_col:Bark001",
+    "source_id": "Bark001",
+    "source_url": "https://ambientcg.com/view?id=Bark001",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_bark_col:Bark003",
+    "source_id": "Bark003",
+    "source_url": "https://ambientcg.com/view?id=Bark003",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_bark_col:Bark004",
+    "source_id": "Bark004",
+    "source_url": "https://ambientcg.com/view?id=Bark004",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_bark_col:Bark007",
+    "source_id": "Bark007",
+    "source_url": "https://ambientcg.com/view?id=Bark007",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_bark_col:Bark009",
+    "source_id": "Bark009",
+    "source_url": "https://ambientcg.com/view?id=Bark009",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_bark_col:Bark012",
+    "source_id": "Bark012",
+    "source_url": "https://ambientcg.com/view?id=Bark012",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_bark_col:Bark014",
+    "source_id": "Bark014",
+    "source_url": "https://ambientcg.com/view?id=Bark014",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_grass_col:Foliage001",
+    "source_id": "Foliage001",
+    "source_url": "https://ambientcg.com/view?id=Foliage001",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_grass_col:Foliage002",
+    "source_id": "Foliage002",
+    "source_url": "https://ambientcg.com/view?id=Foliage002",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_grass_col:Foliage003",
+    "source_id": "Foliage003",
+    "source_url": "https://ambientcg.com/view?id=Foliage003",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_grass_col:Foliage004",
+    "source_id": "Foliage004",
+    "source_url": "https://ambientcg.com/view?id=Foliage004",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_grass_col:Foliage006",
+    "source_id": "Foliage006",
+    "source_url": "https://ambientcg.com/view?id=Foliage006",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_leaf_col:pine_tree_01",
+    "source_id": "pine_tree_01",
+    "source_url": "https://polyhaven.com/a/pine_tree_01",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_grass_col:nettle_plant",
+    "source_id": "nettle_plant",
+    "source_url": "https://polyhaven.com/a/nettle_plant",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_grass_col:weed_plant_02",
+    "source_id": "weed_plant_02",
+    "source_url": "https://polyhaven.com/a/weed_plant_02",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_grass_col:dandelion_01",
+    "source_id": "dandelion_01",
+    "source_url": "https://polyhaven.com/a/dandelion_01",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "landmarks:schloss_sgraffito",
+    "source_id": "eigene Zeichnung",
+    "source_url": "tools/blender/landmarks/schloss_bilder.py",
+    "license": "eigene Arbeit",
+    "tile_size_m": 16
+  },
+  {
+    "name": "landmarks:schloss_schrift",
+    "source_id": "eigene Zeichnung",
+    "source_url": "tools/blender/landmarks/schloss_bilder.py",
+    "license": "eigene Arbeit",
+    "tile_size_m": 40
+  },
+  {
+    "name": "landmarks:schloss_relief",
+    "source_id": "eigene Zeichnung",
+    "source_url": "tools/blender/landmarks/schloss_bilder.py",
+    "license": "eigene Arbeit",
+    "tile_size_m": 8
+  },
+  {
+    "name": "landmarks:schloss_fresko",
+    "source_id": "eigene Zeichnung",
+    "source_url": "tools/blender/landmarks/schloss_bilder.py",
+    "license": "eigene Arbeit",
+    "tile_size_m": 16
+  },
+  {
+    "name": "veg_boden_col:LeafSet017",
+    "source_id": "LeafSet017",
+    "source_url": "https://ambientcg.com/view?id=LeafSet017",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_boden_col:LeafSet029",
+    "source_id": "LeafSet029",
+    "source_url": "https://ambientcg.com/view?id=LeafSet029",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_boden_col:nettle_plant",
+    "source_id": "nettle_plant",
+    "source_url": "https://polyhaven.com/a/nettle_plant",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "veg_boden_col:weed_plant_02",
+    "source_id": "weed_plant_02",
+    "source_url": "https://polyhaven.com/a/weed_plant_02",
+    "license": "CC0",
+    "tile_size_m": 1
+  },
+  {
+    "name": "neustadt:majolika",
+    "source_id": "eigene Nachzeichnung (Entwurf Anton Dietrich, gemeinfrei)",
+    "source_url": "tools/blender/neustadt/majolika.py",
+    "license": "eigene Arbeit",
+    "tile_size_m": 20
+  },
+  {
+    "name": "peds/ped_frau1.glb, ped_mann1.glb",
+    "source_id": "hm08 (base.obj, targets)",
+    "source_url": "https://github.com/makehumancommunity/mpfb2/tree/30c159e4632ce72a6c0c6ec9650987cf432608cc/src/mpfb/data",
+    "license": "CC0",
+    "author": "Data Collection AB, Joel Palmius, Jonas Hauquier"
+  },
+  {
+    "name": "peds/ped_frau1.glb, ped_cloth_male_casualsuit05.png",
+    "source_id": "clothes/male_casualsuit05",
+    "source_url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "license": "CC0",
+    "author": "makehuman_system (Data Collection AB, Joel Palmius, Jonas Hauquier)"
+  },
+  {
+    "name": "peds/ped_mann1.glb, ped_cloth_male_casualsuit01.png",
+    "source_id": "clothes/male_casualsuit01",
+    "source_url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "license": "CC0",
+    "author": "makehuman_system (Data Collection AB, Joel Palmius, Jonas Hauquier)"
+  },
+  {
+    "name": "peds/ped_frau1, ped_mann1 (glb, skin.png)",
+    "source_id": "clothes/shoes01",
+    "source_url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "license": "CC0",
+    "author": "makehuman_system (Data Collection AB, Joel Palmius, Jonas Hauquier)"
+  },
+  {
+    "name": "peds/ped_frau1.glb, ped_hair_ponytail01.png",
+    "source_id": "hair/ponytail01",
+    "source_url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "license": "CC0",
+    "author": "makehuman_system (Data Collection AB, Joel Palmius, Jonas Hauquier)"
+  },
+  {
+    "name": "peds/ped_mann1.glb, ped_hair_short02.png",
+    "source_id": "hair/short02",
+    "source_url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "license": "CC0",
+    "author": "makehuman_system (Data Collection AB, Joel Palmius, Jonas Hauquier)"
+  },
+  {
+    "name": "peds/ped_frau1_skin.png",
+    "source_id": "eyebrows/eyebrow002",
+    "source_url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "license": "CC0",
+    "author": "makehuman_system (Data Collection AB, Joel Palmius, Jonas Hauquier)"
+  },
+  {
+    "name": "peds/ped_mann1_skin.png",
+    "source_id": "eyebrows/eyebrow001",
+    "source_url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "license": "CC0",
+    "author": "makehuman_system (Data Collection AB, Joel Palmius, Jonas Hauquier)"
+  },
+  {
+    "name": "peds/ped_hair_*.png",
+    "source_id": "eyelashes/eyelashes01",
+    "source_url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "license": "CC0",
+    "author": "makehuman_system (Data Collection AB, Joel Palmius, Jonas Hauquier)"
+  },
+  {
+    "name": "peds/ped_frau1_skin.png",
+    "source_id": "eyes/low-poly, eyes/materials/brown_eye",
+    "source_url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "license": "CC0",
+    "author": "makehuman_system (Data Collection AB, Joel Palmius, Jonas Hauquier)"
+  },
+  {
+    "name": "peds/ped_mann1_skin.png",
+    "source_id": "eyes/low-poly, eyes/materials/green_eye",
+    "source_url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "license": "CC0",
+    "author": "makehuman_system (Data Collection AB, Joel Palmius, Jonas Hauquier)"
+  },
+  {
+    "name": "peds/ped_frau1_skin.png",
+    "source_id": "skins/young_caucasian_female2, skins/middleage_caucasian_female",
+    "source_url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "license": "CC0",
+    "author": "makehuman_system (Data Collection AB, Joel Palmius, Jonas Hauquier)"
+  },
+  {
+    "name": "peds/ped_mann1_skin.png",
+    "source_id": "skins/middleage_caucasian_male, skins/young_caucasian_male2",
+    "source_url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "license": "CC0",
+    "author": "makehuman_system (Data Collection AB, Joel Palmius, Jonas Hauquier)"
+  },
+  {
+    "name": "pillnitz:chinoiserie",
+    "source_id": "eigene Zeichnung",
+    "source_url": "tools/blender/pillnitz/malerei.py",
+    "license": "eigene Arbeit",
+    "tile_size_m": 16
+  },
+  {
+    "name": "pillnitz:gitter",
+    "source_id": "eigene Zeichnung",
+    "source_url": "tools/blender/pillnitz/malerei.py",
+    "license": "eigene Arbeit",
+    "tile_size_m": 2
   }
 ]

@@ -1,0 +1,5 @@
+{"v": 1, "wege": [
+{"id": 4539662, "von": [1880.5, -353.4], "bis": [1816.4, -450.2], "versatz": 1.15, "auslauf": [11, 11], "breite": 13.7, "grund": "Luftbild der Landesvermessung (20 cm), Kanten quer zur Achse gemessen: Querparker stehen bis 8 m rechts der Achse"},
+{"id": 8921195, "von": [1831.4, -1502.2], "bis": [1935.2, -1461.7], "versatz": 2.5, "auslauf": [16, 16], "breite": 9.0, "grund": "Luftbild der Landesvermessung (20 cm), Parkreihe gemessen, die andere Kante liegt im Schatten und ist aus der Fahrgasse geschlossen: Schrägparker bis 7 m rechts der Achse"},
+{"id": 9097446, "von": [1947.2, -1498.8], "bis": [1847.0, -1539.7], "versatz": 2.35, "auslauf": [16, 16], "breite": 8.7, "grund": "Luftbild der Landesvermessung (20 cm), Parkreihe gemessen, die andere Kante liegt im Schatten und ist aus der Fahrgasse geschlossen: Schrägparker bis 6,7 m rechts der Achse"}
+]}
