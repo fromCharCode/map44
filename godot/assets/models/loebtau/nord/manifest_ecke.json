@@ -1,0 +1,70 @@
+[
+ {
+  "file": "haus_G4oi.glb",
+  "bau": "Burgkstraße 23, Südwestecke der Kreuzung mit der Grumbacher Straße (1904): roter Klinker mit Sandstein, abgeschrägte Ecke mit Ladentür und Eisenbalkon. Foto von 2013 zeigt Ecke und Nordseite",
+  "tris": {
+   "nah": 10781,
+   "mittel": 6819,
+   "fern": 2141,
+   "kollision": 65
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzdunkel",
+   "Holzrot",
+   "KlinkerDunkel",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schildcreme",
+   "Schildschwarz",
+   "Sockelstein",
+   "Stufe",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/nr20.py",
+  "quellen": "Grundriss und Dachform: LoD2 © GeoSN, dl-de/by-2-0, Höhen am DOM1 © GeoSN geprüft. Schieferdach und Schornstein: Orthophotos © Landeshauptstadt Dresden und © GeoSN, nur ausgemessen. Ecke und Nordseite: ein Foto bei Wikimedia Commons (2013), nur angesehen. Keine Bilder enthalten",
+  "annahme": "Ostseite zur Burgkstraße nach der Nordseite ergänzt, Lage der Haustür, Hofseite"
+ },
+ {
+  "file": "haus_Hse4.glb",
+  "bau": "Grumbacher Straße 20, Ecke Burgkstraße: gelb verputztes Mietshaus um 1900 mit hell abgesetzter Ecke, Eckerker mit Austritt, Zeltdach über der Ecke und Schieferdach",
+  "tris": {
+   "nah": 13341,
+   "mittel": 7133,
+   "fern": 2841,
+   "kollision": 100
+  },
+  "materials": [
+   "Blech",
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzdunkel",
+   "Holztuer",
+   "Putz",
+   "PutzHell",
+   "PutzSonne",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Schildschwarz",
+   "Sockelstein",
+   "Stufe"
+  ],
+  "script": "tools/loebtau/nord/nr20.py",
+  "quellen": "Grundriss: LoD2 © GeoSN, dl-de/by-2-0. Traufe, Dachneigung, First, Eckdach: DOM1 © GeoSN, dl-de/by-2-0. Gliederung, Fensterachsen Süd und Eckfeld, Farben, Traufblech, Eckdach mit Gauben, Dachfenster, Schornsteine, Balkonturm: Orthophotos © Landeshauptstadt Dresden und © GeoSN, 2003 bis 2026, nur ausgemessen. Schieferdach, gelbe Westwand mit einer Fensterachse, helle Hofwand, schlankes Gesims, Höhe der Eckgauben: zwei Fotos von der Gohliser Straße (2015 bei Wikimedia Commons, 2019), nur ausgemessen. Keine Bilder enthalten",
+  "annahme": "Fensterachsen zur Burgkstraße (nach dem Achsabstand der Südfront), Fensterteilung, Gewände, Sockel, Haustür in der Schräge unter dem Erker, Bauart der Brüstung auf dem Erker, Fenster West unterhalb des obersten Geschosses, Hofseite"
+ }
+]

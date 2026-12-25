@@ -200,5 +200,775 @@
     ],
     "notes": "Baumstumpf Ø~0.6 m mit Wurzelanläufen, schräger Sägeschnitt mit Jahresringen. COLOR_0=AO, UV2=(Windgewicht, Phase).",
     "size_bytes": 870280
+  },
+  {
+    "file": "linde_a.glb",
+    "height": 19.079,
+    "bbox_min": [
+      -6.322,
+      -0.159,
+      -6.497
+    ],
+    "bbox_max": [
+      6.088,
+      19.079,
+      6.189
+    ],
+    "tris": [
+      12718,
+      3208,
+      1126
+    ],
+    "materials": [],
+    "notes": "Winter-/Sommerlinde. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 1188432
+  },
+  {
+    "file": "linde_b.glb",
+    "height": 9.87,
+    "bbox_min": [
+      -3.345,
+      -0.153,
+      -3.621
+    ],
+    "bbox_max": [
+      3.732,
+      9.87,
+      3.542
+    ],
+    "tris": [
+      9204,
+      2112,
+      916
+    ],
+    "materials": [],
+    "notes": "Winter-/Sommerlinde. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 918280
+  },
+  {
+    "file": "ahorn_a.glb",
+    "height": 17.027,
+    "bbox_min": [
+      -6.915,
+      -0.156,
+      -6.754
+    ],
+    "bbox_max": [
+      6.448,
+      17.027,
+      6.75
+    ],
+    "tris": [
+      13992,
+      3346,
+      1244
+    ],
+    "materials": [],
+    "notes": "Spitzahorn. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 1312564
+  },
+  {
+    "file": "ahorn_b.glb",
+    "height": 9.621,
+    "bbox_min": [
+      -3.53,
+      -0.153,
+      -3.524
+    ],
+    "bbox_max": [
+      3.695,
+      9.621,
+      4.039
+    ],
+    "tris": [
+      8536,
+      1974,
+      844
+    ],
+    "materials": [],
+    "notes": "Spitzahorn. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 846672
+  },
+  {
+    "file": "platane_a.glb",
+    "height": 21.151,
+    "bbox_min": [
+      -8.922,
+      -0.156,
+      -8.145
+    ],
+    "bbox_max": [
+      8.408,
+      21.151,
+      9.088
+    ],
+    "tris": [
+      17828,
+      4508,
+      1592
+    ],
+    "materials": [],
+    "notes": "Platane. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 1641256
+  },
+  {
+    "file": "kastanie_a.glb",
+    "height": 16.065,
+    "bbox_min": [
+      -7.156,
+      -0.154,
+      -7.24
+    ],
+    "bbox_max": [
+      6.756,
+      16.065,
+      7.072
+    ],
+    "tris": [
+      14252,
+      3496,
+      1272
+    ],
+    "materials": [],
+    "notes": "Rosskastanie. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 1344980
+  },
+  {
+    "file": "eiche_a.glb",
+    "height": 19.692,
+    "bbox_min": [
+      -7.756,
+      -0.164,
+      -8.073
+    ],
+    "bbox_max": [
+      8.661,
+      19.692,
+      8.438
+    ],
+    "tris": [
+      19692,
+      4780,
+      1564
+    ],
+    "materials": [],
+    "notes": "Stieleiche. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 1732188
+  },
+  {
+    "file": "birke_a.glb",
+    "height": 16.152,
+    "bbox_min": [
+      -4.175,
+      -0.153,
+      -4.799
+    ],
+    "bbox_max": [
+      4.594,
+      16.152,
+      3.917
+    ],
+    "tris": [
+      7886,
+      1380,
+      570
+    ],
+    "materials": [],
+    "notes": "Hängebirke. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 640956
+  },
+  {
+    "file": "pappel_a.glb",
+    "height": 25.471,
+    "bbox_min": [
+      -7.48,
+      -0.157,
+      -7.696
+    ],
+    "bbox_max": [
+      8.123,
+      25.471,
+      7.798
+    ],
+    "tris": [
+      18512,
+      4732,
+      1684
+    ],
+    "materials": [],
+    "notes": "Schwarzpappel. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 1772892
+  },
+  {
+    "file": "kiefer_a.glb",
+    "height": 20.83,
+    "bbox_min": [
+      -4.89,
+      -0.159,
+      -4.853
+    ],
+    "bbox_max": [
+      4.795,
+      20.83,
+      4.72
+    ],
+    "tris": [
+      11890,
+      2784,
+      1070
+    ],
+    "materials": [],
+    "notes": "Waldkiefer. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 1095908
+  },
+  {
+    "file": "fichte_a.glb",
+    "height": 16.749,
+    "bbox_min": [
+      -3.781,
+      -0.448,
+      -3.673
+    ],
+    "bbox_max": [
+      4.044,
+      16.749,
+      3.997
+    ],
+    "tris": [
+      11032,
+      3444,
+      1730
+    ],
+    "materials": [],
+    "notes": "Fichte. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 1342268
+  },
+  {
+    "file": "obst_a.glb",
+    "height": 5.681,
+    "bbox_min": [
+      -2.803,
+      -0.153,
+      -2.753
+    ],
+    "bbox_max": [
+      2.8,
+      5.681,
+      3.025
+    ],
+    "tris": [
+      4870,
+      1230,
+      440
+    ],
+    "materials": [],
+    "notes": "Obst- und Zierbaum. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 474808
+  },
+  {
+    "file": "obst_b.glb",
+    "height": 4.665,
+    "bbox_min": [
+      -1.944,
+      -0.151,
+      -1.79
+    ],
+    "bbox_max": [
+      2.092,
+      4.665,
+      2.165
+    ],
+    "tris": [
+      3618,
+      930,
+      318
+    ],
+    "materials": [],
+    "notes": "Obst- und Zierbaum. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 359944
+  },
+  {
+    "file": "buche_a.glb",
+    "height": 26.388,
+    "bbox_min": [
+      -5.636,
+      -0.152,
+      -5.341
+    ],
+    "bbox_max": [
+      5.954,
+      26.388,
+      5.398
+    ],
+    "tris": [
+      14050,
+      3414,
+      1406
+    ],
+    "materials": [],
+    "notes": "Rotbuche im Bestand. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 1381144
+  },
+  {
+    "file": "eiche_park.glb",
+    "height": 19.672,
+    "bbox_min": [
+      -7.952,
+      -0.168,
+      -8.115
+    ],
+    "bbox_max": [
+      8.417,
+      19.672,
+      8.419
+    ],
+    "tris": [
+      21096,
+      5172,
+      1732
+    ],
+    "materials": [],
+    "notes": "Parkform, Äste bis fast zum Boden. Stieleiche. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 1897228
+  },
+  {
+    "file": "kastanie_park.glb",
+    "height": 16.314,
+    "bbox_min": [
+      -7.643,
+      -0.158,
+      -7.666
+    ],
+    "bbox_max": [
+      7.473,
+      16.314,
+      6.649
+    ],
+    "tris": [
+      14874,
+      3686,
+      1358
+    ],
+    "materials": [],
+    "notes": "Parkform, Äste bis fast zum Boden. Rosskastanie. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 1426340
+  },
+  {
+    "file": "linde_park.glb",
+    "height": 18.916,
+    "bbox_min": [
+      -6.04,
+      -0.154,
+      -6.154
+    ],
+    "bbox_max": [
+      6.432,
+      18.916,
+      6.616
+    ],
+    "tris": [
+      16268,
+      3930,
+      1512
+    ],
+    "materials": [],
+    "notes": "Parkform, Äste bis fast zum Boden. Winter-/Sommerlinde. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 1571040
+  },
+  {
+    "file": "strauch_a.glb",
+    "height": 3.032,
+    "bbox_min": [
+      -1.952,
+      -0.225,
+      -1.803
+    ],
+    "bbox_max": [
+      1.932,
+      3.032,
+      1.945
+    ],
+    "tris": [
+      3322,
+      564,
+      186
+    ],
+    "materials": [],
+    "notes": "Strauch. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 272936
+  },
+  {
+    "file": "strauch_b.glb",
+    "height": 1.826,
+    "bbox_min": [
+      -1.317,
+      -0.193,
+      -1.265
+    ],
+    "bbox_max": [
+      1.362,
+      1.826,
+      1.372
+    ],
+    "tris": [
+      2142,
+      354,
+      124
+    ],
+    "materials": [],
+    "notes": "Strauch. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 181100
+  },
+  {
+    "file": "strauch_c.glb",
+    "height": 4.274,
+    "bbox_min": [
+      -2.233,
+      -0.292,
+      -2.209
+    ],
+    "bbox_max": [
+      2.319,
+      4.274,
+      2.366
+    ],
+    "tris": [
+      4172,
+      804,
+      292
+    ],
+    "materials": [],
+    "notes": "Strauch. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 351356
+  },
+  {
+    "file": "hecke_a.glb",
+    "height": 1.213,
+    "bbox_min": [
+      -0.768,
+      -0.206,
+      -0.547
+    ],
+    "bbox_max": [
+      0.775,
+      1.213,
+      0.577
+    ],
+    "tris": [
+      2236,
+      580,
+      230
+    ],
+    "materials": [],
+    "notes": "Schnitthecke, Stück von 1 m. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 259612
+  },
+  {
+    "file": "buchs_a.glb",
+    "height": 1.058,
+    "bbox_min": [
+      -0.592,
+      -0.03,
+      -0.605
+    ],
+    "bbox_max": [
+      0.573,
+      1.058,
+      0.615
+    ],
+    "tris": [
+      1096,
+      552,
+      240
+    ],
+    "materials": [],
+    "notes": "Rund geschnittenes Formgehölz. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 192388
+  },
+  {
+    "file": "kamelie_a.glb",
+    "height": 9.256,
+    "bbox_min": [
+      -5.687,
+      -0.212,
+      -5.512
+    ],
+    "bbox_max": [
+      5.517,
+      9.256,
+      5.396
+    ],
+    "tris": [
+      22970,
+      5162,
+      2112
+    ],
+    "materials": [],
+    "notes": "Pillnitzer Kamelie, 8,9 m hoch. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 2232420
+  },
+  {
+    "file": "polster_rot.glb",
+    "height": 0.647,
+    "bbox_min": [
+      -0.52,
+      -0.03,
+      -0.484
+    ],
+    "bbox_max": [
+      0.514,
+      0.647,
+      0.517
+    ],
+    "tris": [
+      596,
+      302,
+      130
+    ],
+    "materials": [],
+    "notes": "Purpurnes Laub für Zierbeete. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 106376
+  },
+  {
+    "file": "polster_grau.glb",
+    "height": 0.632,
+    "bbox_min": [
+      -0.513,
+      -0.03,
+      -0.487
+    ],
+    "bbox_max": [
+      0.485,
+      0.632,
+      0.508
+    ],
+    "tris": [
+      596,
+      302,
+      130
+    ],
+    "materials": [],
+    "notes": "Graues Polster für Zierbeete. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 106384
+  },
+  {
+    "file": "heilig_a.glb",
+    "height": 0.439,
+    "bbox_min": [
+      -0.351,
+      -0.03,
+      -0.303
+    ],
+    "bbox_max": [
+      0.361,
+      0.439,
+      0.297
+    ],
+    "tris": [
+      530,
+      260,
+      112
+    ],
+    "materials": [],
+    "notes": "Band aus Heiligenkraut, Stück von 0,5 m. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 93776
+  },
+  {
+    "file": "schnitt_tief.glb",
+    "height": 1.35,
+    "bbox_min": [
+      -0.659,
+      -0.03,
+      -0.488
+    ],
+    "bbox_max": [
+      0.654,
+      1.35,
+      0.493
+    ],
+    "tris": [
+      690,
+      258,
+      46
+    ],
+    "materials": [],
+    "notes": "Geschnittene Hecke mit ebenen Flächen, Stück von 1 m, 1,3 m hoch. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 102972
+  },
+  {
+    "file": "schnitt_hoch.glb",
+    "height": 2.85,
+    "bbox_min": [
+      -0.696,
+      -0.03,
+      -0.759
+    ],
+    "bbox_max": [
+      0.699,
+      2.85,
+      0.748
+    ],
+    "tris": [
+      1170,
+      428,
+      90
+    ],
+    "materials": [],
+    "notes": "Geschnittene Hecke mit ebenen Flächen, Stück von 1 m, 2,8 m hoch. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 172400
+  },
+  {
+    "file": "beetkante_a.glb",
+    "height": 0.399,
+    "bbox_min": [
+      -0.34,
+      -0.03,
+      -0.24
+    ],
+    "bbox_max": [
+      0.365,
+      0.399,
+      0.239
+    ],
+    "tris": [
+      502,
+      246,
+      106
+    ],
+    "materials": [],
+    "notes": "Geschnittene Beetkante, Stück von 0,5 m, einzelne Triebe stehen über. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 88980
+  },
+  {
+    "file": "weide_a.glb",
+    "height": 5.349,
+    "bbox_min": [
+      -3.232,
+      -0.129,
+      -2.957
+    ],
+    "bbox_max": [
+      2.955,
+      5.349,
+      3.012
+    ],
+    "tris": [
+      7140,
+      1146,
+      386
+    ],
+    "materials": [],
+    "notes": "Weidengebüsch am Ufer. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 545060
+  },
+  {
+    "file": "farn_a.glb",
+    "height": 0.663,
+    "bbox_min": [
+      -1.228,
+      -0.222,
+      -1.606
+    ],
+    "bbox_max": [
+      1.662,
+      0.663,
+      1.088
+    ],
+    "tris": [
+      720,
+      180,
+      32
+    ],
+    "materials": [],
+    "notes": "Wurmfarn. Knoten L0, L1, L2 = Detailstufen; Material setzt tree_models.gd (tree_near.gdshader). COLOR = Himmelssicht, Zufall je Karte, Phase, Biegsamkeit; UV2 = (Schicht, relative Höhe). Erzeugt mit tools/blender/veg_trees.py.",
+    "size_bytes": 47848
+  },
+  {
+    "file": "nessel_a.glb",
+    "height": 0.848,
+    "bbox_min": [
+      -0.375,
+      0.0,
+      -0.481
+    ],
+    "bbox_max": [
+      0.44,
+      0.848,
+      0.46
+    ],
+    "tris": [
+      784,
+      280,
+      72
+    ],
+    "materials": [],
+    "notes": "Brennnessel. Knoten L0, L1, L2 = Detailstufen, jedes Blatt ein eigenes Netz; Material setzt tree_models.gd (bodenpflanze.gdshader, veg_boden_col.png, veg_boden_nrm.png). COLOR = Himmelssicht, Zufall je Blatt, Phase, Biegsamkeit. Erzeugt mit tools/blender/veg_boden.py.",
+    "size_bytes": 77864
+  },
+  {
+    "file": "ampfer_a.glb",
+    "height": 1.017,
+    "bbox_min": [
+      -0.5,
+      0.0,
+      -0.547
+    ],
+    "bbox_max": [
+      0.603,
+      1.017,
+      0.439
+    ],
+    "tris": [
+      404,
+      116,
+      38
+    ],
+    "materials": [],
+    "notes": "Ampferstaude. Knoten L0, L1, L2 = Detailstufen, jedes Blatt ein eigenes Netz; Material setzt tree_models.gd (bodenpflanze.gdshader, veg_boden_col.png, veg_boden_nrm.png). COLOR = Himmelssicht, Zufall je Blatt, Phase, Biegsamkeit. Erzeugt mit tools/blender/veg_boden.py.",
+    "size_bytes": 38220
+  },
+  {
+    "file": "efeu_a.glb",
+    "height": 0.131,
+    "bbox_min": [
+      -0.68,
+      -0.033,
+      -0.808
+    ],
+    "bbox_max": [
+      0.634,
+      0.131,
+      0.632
+    ],
+    "tris": [
+      600,
+      104,
+      30
+    ],
+    "materials": [],
+    "notes": "Efeu am Boden, Stück von etwa 1,3 m. Knoten L0, L1, L2 = Detailstufen, jedes Blatt ein eigenes Netz; Material setzt tree_models.gd (bodenpflanze.gdshader, veg_boden_col.png, veg_boden_nrm.png). COLOR = Himmelssicht, Zufall je Blatt, Phase, Biegsamkeit. Erzeugt mit tools/blender/veg_boden.py.",
+    "size_bytes": 63744
+  },
+  {
+    "file": "efeu_stamm.glb",
+    "height": 2.858,
+    "bbox_min": [
+      -0.593,
+      -0.249,
+      -0.637
+    ],
+    "bbox_max": [
+      0.586,
+      2.858,
+      0.587
+    ],
+    "tris": [
+      832,
+      160,
+      64
+    ],
+    "materials": [],
+    "notes": "Efeu am Baumstamm, Nennhalbmesser des Stamms 0,30 m. Knoten L0, L1, L2 = Detailstufen, jedes Blatt ein eigenes Netz; Material setzt tree_models.gd (bodenpflanze.gdshader, veg_boden_col.png, veg_boden_nrm.png). COLOR = Himmelssicht, Zufall je Blatt, Phase, Biegsamkeit. Erzeugt mit tools/blender/veg_boden.py.",
+    "size_bytes": 88752
   }
 ]

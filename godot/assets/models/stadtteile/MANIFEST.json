@@ -1,0 +1,171 @@
+[
+ {
+  "file": "ballhaus_watzke.glb",
+  "bau": "Ballhaus Watzke, Kötzschenbroder Straße 1",
+  "tris": {
+   "nah": 31782,
+   "mittel": 16766,
+   "fern": 1912,
+   "kollision": 46
+  },
+  "materials": [
+   "Fensterrot",
+   "GlasHaus",
+   "Gold",
+   "Gusseisen",
+   "Holzrot",
+   "Holztuer",
+   "Klinker",
+   "Klinkerocker",
+   "Kollision",
+   "Laternenglas",
+   "Putzgelb",
+   "Rinne",
+   "Sandsteingrau",
+   "Schiefergrat",
+   "Schieferschuppen",
+   "Schildcreme",
+   "Schildschwarz",
+   "Sockelstein",
+   "Stufe",
+   "Turmblech"
+  ],
+  "script": "tools/blender/stadtteile/ballhaus_watzke.py",
+  "quellen": "Grundriss LoD2 und Höhen DOM1: © GeoSN, dl-de/by-2-0; Gestaltung nach frei lizenzierten Fotos nachgebaut, keine Fotos enthalten"
+ },
+ {
+  "file": "dresdner_muehle.glb",
+  "bau": "Dresdner Mühle, Hamburger Straße",
+  "tris": {
+   "nah": 62795,
+   "mittel": 12987,
+   "fern": 4230,
+   "kollision": 160
+  },
+  "materials": [
+   "Beton",
+   "Biberschwanz",
+   "Blech",
+   "Eisengrau",
+   "GlasHaus",
+   "Kollision",
+   "Lichtplatte",
+   "PutzHell",
+   "Putzweiss",
+   "Reklameweiss",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Siloblech",
+   "Trapezblech",
+   "Turmblech"
+  ],
+  "script": "tools/blender/stadtteile/dresdner_muehle.py",
+  "quellen": "Grundriss LoD2 und Höhen DOM1: © GeoSN, dl-de/by-2-0; Gestaltung nach frei lizenzierten Fotos nachgebaut, keine Fotos enthalten"
+ },
+ {
+  "file": "laubegaster_werft.glb",
+  "bau": "Laubegaster Werft, Österreicher Straße 95",
+  "tris": {
+   "nah": 28674,
+   "mittel": 16324,
+   "fern": 3096,
+   "kollision": 296
+  },
+  "materials": [
+   "Beton",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzdunkel",
+   "Holzrot",
+   "Klinkergelb",
+   "Klinkerrot",
+   "Kollision",
+   "Lichtplatte",
+   "Putz",
+   "Putzweiss",
+   "Rinne",
+   "Rosteisen",
+   "Sandstein",
+   "Slipbeton",
+   "Werftgruen",
+   "Ziegelbraun"
+  ],
+  "script": "tools/blender/stadtteile/laubegaster_werft.py",
+  "quellen": "Grundriss LoD2 und Höhen DOM1: © GeoSN, dl-de/by-2-0; Gestaltung nach frei lizenzierten Fotos nachgebaut, keine Fotos enthalten"
+ },
+ {
+  "file": "pfunds_molkerei.glb",
+  "bau": "Pfunds Molkerei, Bautzner Straße 79",
+  "tris": {
+   "nah": 35855,
+   "mittel": 9327,
+   "fern": 906,
+   "kollision": 24
+  },
+  "materials": [
+   "Blech",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerlachs",
+   "Kollision",
+   "Markise",
+   "Putz",
+   "Quaderstein",
+   "Reklameweiss",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schildcreme",
+   "Stufe"
+  ],
+  "script": "tools/blender/stadtteile/pfunds_molkerei.py",
+  "quellen": "Grundriss LoD2 und Höhen DOM1: © GeoSN, dl-de/by-2-0; Gestaltung nach frei lizenzierten Fotos nachgebaut, keine Fotos enthalten"
+ },
+ {
+  "file": "technische_sammlungen.glb",
+  "bau": "Technische Sammlungen (früher Kamerawerk), Junghansstraße 1",
+  "tris": {
+   "nah": 86733,
+   "mittel": 36597,
+   "fern": 5035,
+   "kollision": 180
+  },
+  "materials": [
+   "Beton",
+   "Blech",
+   "Brueckenputz",
+   "Eisengrau",
+   "Fensterweiss",
+   "Firmenname",
+   "Fluegelputz",
+   "Gelaenderglas",
+   "Giebelputz",
+   "GlasHaus",
+   "Hofbeton",
+   "Hofziegel",
+   "Holztuer",
+   "Kollision",
+   "Kuppelblech",
+   "Laternenglas",
+   "Pfeilerputz",
+   "PutzHell",
+   "Reklamebraun",
+   "Reklamehell",
+   "Reklamerot",
+   "Reklameweiss",
+   "Rinne",
+   "Schildschwarz",
+   "Steinputz",
+   "Stufe",
+   "Ziegeldach"
+  ],
+  "script": "tools/blender/stadtteile/technische_sammlungen.py",
+  "quellen": "Grundriss LoD2 und Höhen DOM1: © GeoSN, dl-de/by-2-0; Gestaltung nach frei lizenzierten Fotos nachgebaut, keine Fotos enthalten"
+ }
+]

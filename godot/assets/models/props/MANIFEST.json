@@ -111,7 +111,7 @@
     "file": "streetlamp.glb",
     "height": 7.93,
     "radius_or_width": 3.13,
-    "tris": 1328,
+    "tris": 584,
     "bbox_min": [
       -0.19,
       0.0,
@@ -123,13 +123,13 @@
       0.19
     ],
     "notes": "Peitschenleuchte; Ausleger zeigt nach +Y(Blender)=-Z(Godot); Material LampEmit = Leuchtplatte unter dem Kopf (Emission 0).",
-    "size_bytes": 36948
+    "size_bytes": 20580
   },
   {
     "file": "streetlamp_old.glb",
     "height": 4.21,
     "radius_or_width": 0.84,
-    "tris": 1116,
+    "tris": 596,
     "bbox_min": [
       -0.42,
       0.0,
@@ -140,8 +140,26 @@
       4.21,
       0.22
     ],
-    "notes": "Gaslaternen-Optik fuer Altstadt; LampEmit = Glasscheiben der Laterne (Emission 0).",
-    "size_bytes": 34884
+    "notes": "Gaslaternen-Optik fuer Altstadt; LampEmit = Glasscheiben der Laterne (Emission 0). Grundmodell; Fuß und Schaft liegen innerhalb der Nahhülle (tools/laternenfuss.py).",
+    "size_bytes": 22260
+  },
+  {
+    "file": "streetlamp_old_nah.glb",
+    "height": 4.21,
+    "radius_or_width": 0.84,
+    "tris": 4224,
+    "bbox_min": [
+      -0.42,
+      0.0,
+      -0.22
+    ],
+    "bbox_max": [
+      0.42,
+      4.21,
+      0.22
+    ],
+    "notes": "Nahhülle zu streetlamp_old.glb, nur für Laternen bis etwa 45 m (scripts/lamp_near.gd). Nie allein verwenden.",
+    "size_bytes": 115716
   },
   {
     "file": "traffic_light.glb",

@@ -1,0 +1,635 @@
+{
+"_": "Ablesungen an echten Fassaden (Mapillary-Fotos, nur angesehen): Wandfarbe, Vollgeschosse, bei Bedarf Bauart und Epoche; je Gebäude-Kennung. Gelesen von BuildingFix.survey()",
+"DESNATGMqo0000pg": {
+"wall": "efe2ba"
+},
+"DESNATP15e00026A": {
+"wall": "eec79c",
+"st": 2
+},
+"DESNATP1Ak0000Jx": {
+"wall": "e6e6e4",
+"style": 0,
+"era": 12
+},
+"DESNATP1Ak0000KN": {
+"wall": "a89f84"
+},
+"DESNATP1Ak0000Oq": {
+"wall": "e2ddd0",
+"st": 4
+},
+"DESNATP1Ak0000UU": {
+"wall": "c2ac80",
+"style": 1,
+"era": 18
+},
+"DESNATP1CX0001iT": {
+"wall": "cdc4ae",
+"st": 4,
+"style": 0,
+"era": 11
+},
+"DESNATP1Xl0008ak": {
+"wall": "e6e8ec",
+"st": 2
+},
+"DESNATP1Xl0008bQ": {
+"wall": "d8e0e0",
+"st": 2,
+"style": 0,
+"era": 8
+},
+"DESNATPU1000B6Jc": {
+"wall": "cf6650",
+"st": 4
+},
+"DESNATPU1000BFfp": {
+"wall": "e8bd92",
+"st": 5
+},
+"DESNATPU1000BFhq": {
+"wall": "cf9a45",
+"style": 6,
+"st": 5
+},
+"DESNATPU1000BLpV": {
+"wall": "dcd6ae",
+"st": 5
+},
+"DESNATPU1000BMXV": {
+"wall": "a9503f",
+"style": 6,
+"st": 4
+},
+"DESNATPU1000BTB9": {
+"wall": "c9cf86",
+"st": 3
+},
+"DESNATPU1000BUkT": {
+"wall": "cfc6b0",
+"style": 2,
+"era": 11
+},
+"DESNATPU1000BW8j": {
+"wall": "f0eadb",
+"st": 4
+},
+"DESNATPU1000BgoM": {
+"wall": "ecdca8",
+"st": 3
+},
+"DESNATPU1000BhZF": {
+"wall": "d3b08a",
+"st": 4,
+"style": 0,
+"era": 9
+},
+"DESNATPU1000Bi4D": {
+"wall": "dcb5a8"
+},
+"DESNATPU1000BjZT": {
+"wall": "e9d2a6",
+"st": 4
+},
+"DESNATPU1000BkN6": {
+"wall": "d9a877",
+"st": 4
+},
+"DESNATPU1000BryY": {
+"wall": "b9a98a",
+"st": 4
+},
+"DESNATPU1000C4kR": {
+"wall": "e4dcc4",
+"st": 4
+},
+"DESNATPU1000C5v7": {
+"wall": "f0da8c",
+"st": 2,
+"style": 0,
+"era": 4
+},
+"DESNATPU1000C92Q": {
+"wall": "e6d8b8",
+"st": 5
+},
+"DESNATPU1000CAiA": {
+"wall": "e9e6df",
+"st": 4
+},
+"DESNATPU1000CFA5": {
+"wall": "e6d67c",
+"st": 2,
+"style": 0,
+"era": 4
+},
+"DESNATPU1000CHvr": {
+"wall": "ead6cc"
+},
+"DESNATPU1000CMvF": {
+"wall": "d99a55",
+"style": 6
+},
+"DESNATPU1000CWRj": {
+"wall": "d6cf8c",
+"st": 4
+},
+"DESNATPU1000CWtH": {
+"wall": "dc9c62",
+"st": 4
+},
+"DESNATPU1000CXsB": {
+"wall": "dfe3e2",
+"st": 4
+},
+"DESNATPU1000CgSm": {
+"wall": "dfb584",
+"st": 3
+},
+"DESNATPU1000Cjmb": {
+"wall": "eee2c4",
+"st": 2
+},
+"DESNATPU1000CohD": {
+"wall": "e2c3a4",
+"st": 4
+},
+"DESNATPU1000CvCv": {
+"wall": "c3ccd6",
+"st": 5,
+"style": 0,
+"era": 11
+},
+"DESNATPU1000CzrN": {
+"wall": "e0dcb4",
+"st": 5
+},
+"DESNATPU1000D0Xc": {
+"wall": "cfd3b4",
+"st": 5
+},
+"DESNATPU1000DCMe": {
+"wall": "e8d8ac",
+"st": 3
+},
+"DESNATPU1000DDeO": {
+"wall": "dcdec8",
+"st": 4,
+"style": 0,
+"era": 2
+},
+"DESNATPU1000DIxv": {
+"wall": "f0f0ea",
+"st": 4,
+"style": 0,
+"era": 4
+},
+"DESNATPU1000DNH7": {
+"wall": "e0b496",
+"st": 4
+},
+"DESNATPU1000DPDu": {
+"wall": "e6e6e6"
+},
+"DESNATPU1000DPfG": {
+"wall": "e2d3d0"
+},
+"DESNATPU1000DRBr": {
+"wall": "eee6d4"
+},
+"DESNATPU1000DV0S": {
+"wall": "cfdab8",
+"st": 5
+},
+"DESNATPU1000DaYc": {
+"wall": "c2d8b8",
+"st": 4
+},
+"DESNATPU1000DcfT": {
+"wall": "d3b08a",
+"st": 4,
+"style": 0,
+"era": 9
+},
+"DESNATPU1000DfyR": {
+"wall": "e6b968",
+"st": 2
+},
+"DESNATPU1000DmST": {
+"wall": "a5523f",
+"style": 6,
+"st": 4
+},
+"DESNATPU1000Dmfd": {
+"wall": "dfe6de",
+"st": 3
+},
+"DESNATPU1000DpcA": {
+"wall": "e8cf8a",
+"st": 4
+},
+"DESNATPU1000Dxvn": {
+"wall": "cf8a48",
+"style": 6
+},
+"DESNATPU1000E2Sp": {
+"wall": "cdc2b2",
+"st": 3,
+"style": 0,
+"era": 4
+},
+"DESNATPU1000E5c9": {
+"wall": "ecd9a0",
+"st": 4,
+"style": 0,
+"era": 4
+},
+"DESNATPU1000E6EU": {
+"wall": "dfe8ea",
+"st": 2
+},
+"DESNATPU1000EBxs": {
+"wall": "eccfa4",
+"st": 4
+},
+"DESNATPU1000ESJN": {
+"wall": "ecd8c4",
+"st": 4
+},
+"DESNATPU1000EV9w": {
+"wall": "eeeadb",
+"st": 5,
+"style": 0,
+"era": 11
+},
+"DESNATPU1000EZIM": {
+"wall": "efbb66"
+},
+"DESNATPU1000EatX": {
+"wall": "cf9a45",
+"style": 6,
+"st": 5
+},
+"DESNATPU1000EdTi": {
+"wall": "ecd695",
+"st": 4
+},
+"DESNATPU1000Eum0": {
+"wall": "a8614f",
+"style": 6,
+"st": 4
+},
+"DESNATPU1000F0EF": {
+"wall": "cc8478",
+"st": 4
+},
+"DESNATPU1000F12k": {
+"wall": "dfe0de",
+"st": 3
+},
+"DESNATPU1000F2hd": {
+"wall": "ddd6b4",
+"st": 2
+},
+"DESNATPU1000FGQw": {
+"wall": "d8c3a0",
+"style": 0,
+"era": 12
+},
+"DESNATPU1000FIxX": {
+"wall": "cfc09a"
+},
+"DESNATPU1000FJW7": {
+"wall": "ecd3a4",
+"st": 4
+},
+"DESNATPU1000FKi3": {
+"wall": "d39a68",
+"style": 0,
+"era": 12
+},
+"DESNATPU1000FOr1": {
+"wall": "e6dcb6",
+"st": 3
+},
+"DESNATPU1000FPBh": {
+"wall": "d2d6c0",
+"st": 5
+},
+"DESNATPU1000FTQe": {
+"wall": "f0dca4",
+"st": 5
+},
+"DESNATPU1000FWf3": {
+"wall": "e8c89c",
+"st": 3
+},
+"DESNATPU1000Fank": {
+"wall": "ead9a6",
+"st": 3
+},
+"DESNATPU1000FfuD": {
+"wall": "e5a877",
+"st": 4
+},
+"DESNATPU1000FgTT": {
+"wall": "c0b8b8",
+"st": 5
+},
+"DESNATPU1000Finm": {
+"wall": "eceae6",
+"st": 3
+},
+"DESNATPU1000FscE": {
+"wall": "d9cdc0",
+"st": 4
+},
+"DESNATPU1000Fszi": {
+"wall": "dfe0c4",
+"st": 4
+},
+"DESNATPU1000G0BZ": {
+"wall": "cdb58e",
+"style": 2,
+"era": 11
+},
+"DESNATPU1000G1nd": {
+"wall": "8a5a48",
+"style": 0,
+"st": 4,
+"era": 4
+},
+"DESNATPU1000G1rN": {
+"wall": "e9e2dc",
+"st": 3
+},
+"DESNATPU1000G7tn": {
+"wall": "efe3bc",
+"st": 4
+},
+"DESNATPU1000G8yz": {
+"wall": "a9a07c",
+"st": 4,
+"style": 0,
+"era": 4
+},
+"DESNATPU1000GAWh": {
+"wall": "eeeadb",
+"st": 5,
+"style": 0,
+"era": 11
+},
+"DESNATPU1000GF3L": {
+"wall": "c3c5c4",
+"st": 4
+},
+"DESNATPU1000GL0r": {
+"wall": "f2efe4",
+"st": 4
+},
+"DESNATPU1000GM1L": {
+"wall": "e6c09a",
+"st": 5,
+"style": 0,
+"era": 7
+},
+"DESNATPU1000GSe2": {
+"wall": "dcdcda",
+"st": 4,
+"style": 0,
+"era": 11
+},
+"DESNATPU1000GVbn": {
+"wall": "c9d8b0",
+"st": 3
+},
+"DESNATPU1000GaBC": {
+"wall": "efd3c0"
+},
+"DESNATPU1000Gdqc": {
+"wall": "f3efdc",
+"st": 4
+},
+"DESNATPU1000Gi4S": {
+"wall": "e3bb84",
+"st": 4
+},
+"DESNATPU1000Gj6r": {
+"wall": "dcc3a6",
+"st": 4
+},
+"DESNATPU1000GkeQ": {
+"wall": "c9b888",
+"st": 4
+},
+"DESNATPU1000GouS": {
+"wall": "dcb878",
+"st": 4
+},
+"DESNATPU1000Gw9e": {
+"wall": "a9604c",
+"style": 6,
+"st": 3
+},
+"DESNATPU1000GymT": {
+"wall": "f0e3b4",
+"st": 4,
+"style": 0,
+"era": 4
+},
+"DESNATPU1000H0xl": {
+"wall": "b5604a",
+"style": 6
+},
+"DESNATPU1000H6rv": {
+"wall": "eadfc0",
+"st": 4
+},
+"DESNATPU1000H8ye": {
+"wall": "cfa65e",
+"style": 2,
+"era": 11
+},
+"DESNATPU1000HAMU": {
+"wall": "e0e0bc",
+"st": 3
+},
+"DESNATPU1000HHbW": {
+"wall": "c9bba6",
+"st": 4,
+"style": 0,
+"era": 4
+},
+"DESNATPU1000HM6N": {
+"wall": "f0ece2"
+},
+"DESNATPU1000HP5c": {
+"wall": "dcb28a",
+"style": 0,
+"era": 12
+},
+"DESNATPU1000HPIN": {
+"wall": "dcae55",
+"style": 6
+},
+"DESNATPU1000HR77": {
+"wall": "dfe2e4",
+"st": 3
+},
+"DESNATPU1000HSDi": {
+"wall": "d9b35c",
+"style": 6
+},
+"DESNATPU1000HXlI": {
+"wall": "dc9a68"
+},
+"DESNATPU1000HbHF": {
+"wall": "e2d3a0",
+"st": 4
+},
+"DESNATPU1000Hbzx": {
+"wall": "f0eadf",
+"st": 2,
+"style": 0,
+"era": 8
+},
+"DESNATPU1000HdWm": {
+"wall": "ece2b4",
+"st": 2
+},
+"DESNATPU1000HlPq": {
+"wall": "ead2c2"
+},
+"DESNATPU1000HlQG": {
+"wall": "c98258",
+"style": 0,
+"era": 11
+},
+"DESNATPU1000HpIP": {
+"wall": "cfa65e",
+"style": 2,
+"era": 11
+},
+"DESNATPU1000HpM2": {
+"wall": "c47a52",
+"style": 6,
+"st": 4
+},
+"DESNATPU1000Hqhl": {
+"wall": "dcab62",
+"st": 4
+},
+"DESNATPU1000HxWN": {
+"wall": "dc9b6c",
+"st": 4
+},
+"DESNATPU1000Hyjb": {
+"wall": "dccf92",
+"st": 3
+},
+"DESNATPU1000HzdT": {
+"wall": "e2cf98",
+"st": 4
+},
+"DESNATPU1000I5uR": {
+"wall": "dcaa68",
+"st": 3
+},
+"DESNATPU1000I9wP": {
+"wall": "dcb26c",
+"st": 4
+},
+"DESNATPU1000IFaw": {
+"wall": "b5a49c",
+"st": 5
+},
+"DESNATPU1000IFfH": {
+"wall": "dcc592",
+"st": 2,
+"style": 0,
+"era": 3
+},
+"DESNATPU1000IFsM": {
+"wall": "ead77e",
+"st": 3
+},
+"DESNATPU1000IKyn": {
+"wall": "d8694a",
+"st": 4,
+"style": 0,
+"era": 12
+},
+"DESNATPU1000IPZb": {
+"wall": "d3a066",
+"st": 4
+},
+"DESNATPU1000IZ2B": {
+"wall": "9c8672",
+"st": 3
+},
+"DESNATPU1000Ic2k": {
+"wall": "cf9a45",
+"style": 6,
+"st": 5
+},
+"DESNATPU1000IfBY": {
+"wall": "a86a58",
+"style": 6,
+"st": 3
+},
+"DESNATPU1000IfOX": {
+"wall": "e2dcb0",
+"st": 5
+},
+"DESNATPU1000IjOD": {
+"wall": "a08d70",
+"style": 1,
+"era": 18
+},
+"DESNATPU1000IsRq": {
+"wall": "e6e6cc",
+"st": 4
+},
+"DESNATPU1000Itr2": {
+"wall": "e9bc84",
+"st": 2
+},
+"DESNATPU1000Iw3A": {
+"wall": "d98f55",
+"style": 6
+},
+"DESNATPU1000J1Ew": {
+"wall": "d3d3cc",
+"st": 4
+},
+"DESNATPU1000J33F": {
+"wall": "f2d43c",
+"st": 4
+},
+"DESNATPU1000J3nk": {
+"wall": "c25a4e",
+"st": 2,
+"style": 0,
+"era": 12
+},
+"DESNATPU1000JA0M": {
+"wall": "cf9a45",
+"style": 6,
+"st": 5
+},
+"DESNATPU1000JN9F": {
+"wall": "9fac98",
+"st": 3,
+"style": 0,
+"era": 2
+},
+"DESNATPU1000JPpI": {
+"wall": "d0dabc",
+"st": 5
+},
+"DESNATPU1000JeDv": {
+"wall": "eab78c",
+"st": 3
+}
+}

@@ -948,45 +948,45 @@
   },
   {
     "file": "mon_reiter.glb",
-    "height": 9.0,
+    "height": 11.017,
     "bbox_min": [
-      -1.718,
-      0.0,
-      -2.618
+      -4.653,
+      -0.3,
+      -5.3
     ],
     "bbox_max": [
-      1.718,
-      9.0,
-      2.618
+      4.653,
+      11.017,
+      4.888
     ],
-    "tris": 5524,
+    "tris": 110486,
     "materials": [
       "Bronze",
-      "Sandstein"
+      "Granit"
     ],
-    "notes": "Reiterstandbild (Vorbild König Johann): schreitendes Pferd mit Reiter in Bronze, Mantel und Zepter, hoher Sandsteinsockel mit Bronzefries. Pferdekopf zeigt nach +Y.",
-    "size_bytes": 197012
+    "notes": "König-Johann-Denkmal (Theaterplatz): Reiter im Krönungsmantel, Bronzetrommel mit vier Flammenschalen, Granitstufen. tools/blender/landmarks/reiter.py.",
+    "size_bytes": 3467512
   },
   {
     "file": "mon_reiter_gold.glb",
-    "height": 8.5,
+    "height": 8.736,
     "bbox_min": [
-      -1.65,
-      0.0,
-      -2.35
+      -3.59,
+      -0.3,
+      -4.59
     ],
     "bbox_max": [
-      1.65,
-      8.5,
-      2.35
+      3.59,
+      8.736,
+      4.59
     ],
-    "tris": 5472,
+    "tris": 69548,
     "materials": [
       "Gold",
       "Sandstein"
     ],
-    "notes": "Goldener Reiter (Vorbild August der Starke): steigendes Pferd, Reiter mit Umhang und ausgestrecktem Feldherrnstab, vergoldet, Sandsteinsockel 5 m mit goldenen Inschrifttafeln. Pferdekopf zeigt nach +Y.",
-    "size_bytes": 197156
+    "notes": "Goldener Reiter, August der Starke (Neustädter Markt): Levade, Schuppenpanzer, Postament mit Inschrift. Nach Fotos vermessen, tools/blender/landmarks/reiter.py.",
+    "size_bytes": 2645756
   },
   {
     "file": "mon_rietschel.glb",

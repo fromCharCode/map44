@@ -1,128 +1,323 @@
 [
   {
-    "file": "frauenkirche.glb",
-    "width_x": 53.8,
-    "depth_z": 53.8,
-    "height": 91.1,
-    "tris": 40470,
-    "notes": "Frauenkirche Dresden: Zentralbau 4 Treppentuerme, Steinerne Glocke mit Rippen/Laterne, Fleckenmuster als Vertexfarben. Hauptfront -Z; Hoehe inkl. Kreuz 91 m.",
-    "bbox_min": [
-      -26.9,
-      0.0,
-      -26.9
-    ],
-    "bbox_max": [
-      26.9,
-      91.1,
-      26.9
-    ]
-  },
-  {
-    "file": "hofkirche.glb",
-    "width_x": 54.4,
-    "depth_z": 88.59,
-    "height": 85.2,
-    "tris": 28400,
-    "notes": "Katholische Hofkirche: Basilika 50x86 m, Turm mit Haube, Balustrade mit ~60 Statuen. Hauptfront (Turm) -Z; Hoehe inkl. Kreuz ~85 m.",
-    "bbox_min": [
-      -27.2,
-      0.0,
-      -44.25
-    ],
-    "bbox_max": [
-      27.2,
-      85.2,
-      44.34
-    ]
-  },
-  {
-    "file": "semperoper.glb",
-    "width_x": 102.4,
-    "depth_z": 84.64,
-    "height": 50.3,
-    "tris": 34280,
-    "notes": "Semperoper: Exedra (9 Facetten, Arkaden), Seitenfluegel, Zuschauerhaus-Trommel mit Kupferkuppel, Buehnenhaus, Quadriga. Hauptfront -Z.",
-    "bbox_min": [
-      -51.2,
-      0.0,
-      -42.34
-    ],
-    "bbox_max": [
-      51.2,
-      50.3,
-      42.3
-    ]
-  },
-  {
-    "file": "zwinger_kronentor.glb",
-    "width_x": 73.0,
-    "depth_z": 14.6,
-    "height": 42.2,
-    "tris": 18512,
-    "notes": "Zwinger: Kronentor mit Laterne/Haube/Krone, 2 Galeriebogen, 2 Pavillons mit Kupferhaube. Hauptfront -Z. Breite ~70 m.",
-    "bbox_min": [
-      -36.5,
-      0.0,
-      -7.3
-    ],
-    "bbox_max": [
-      36.5,
-      42.2,
-      7.3
-    ]
-  },
-  {
-    "file": "hausmannsturm.glb",
-    "width_x": 56.32,
-    "depth_z": 18.2,
-    "height": 100.8,
-    "tris": 17613,
-    "notes": "Hausmannsturm (Residenzschloss) ~100 m mit Galerie, Oktogon, Haube; Schlossfluegel 40 m, 4 Geschosse. Hauptfront -Z; Turm links (-X).",
-    "bbox_min": [
-      -28.22,
-      0.0,
-      -9.1
-    ],
-    "bbox_max": [
-      28.1,
-      100.8,
-      9.1
-    ]
-  },
-  {
     "file": "rathausturm.glb",
-    "width_x": 79.2,
-    "depth_z": 22.0,
-    "height": 100.3,
-    "tris": 25518,
-    "notes": "Neues Rathaus Dresden: Turm ~100 m mit Uhr, Oktogon, Kupferhaube und goldenem Rathausmann; Fluegel 60 m, 6 Geschosse (Sockel+4+Mansard). Hauptfront -Z; Turm links (-X). Wandmaterial Sandstone (helle Tint-Variante).",
-    "bbox_min": [
-      -39.7,
-      0.0,
-      -11.0
-    ],
-    "bbox_max": [
-      39.5,
-      100.3,
-      11.0
-    ]
+    "width_x": 23.37,
+    "depth_z": 23.37,
+    "height": 99.9,
+    "tris": 132565,
+    "figures": 20,
+    "tris_far": 26748,
+    "tris_weit": 6960,
+    "source": "tools/blender/landmarks/rathausturm.py",
+    "notes": "Rathausturm: Radien nach LoD2, Höhen nach Befliegung und Foto; mit Goldenem Mann."
+  },
+  {
+    "file": "zwinger_graben.glb",
+    "width_x": 42.68,
+    "depth_z": 188.57,
+    "height": 5.5,
+    "tris": 14935,
+    "figures": 0,
+    "tris_far": 5592,
+    "tris_weit": 3576,
+    "source": "tools/blender/landmarks/zwinger_graben.py",
+    "notes": "Zwingergraben: Quadermauer, Absatz und Kronentorbrücke nach Luftbild und Fotos, Holzbau auf zwei Bockpfeilern. Terrasse und Mauer nördlich der Galerie nach dem Höhenmodell. GESCHÄTZT: Teilung der Eisenstäbe."
+  },
+  {
+    "file": "luther.glb",
+    "width_x": 7.8,
+    "depth_z": 7.8,
+    "height": 7.0,
+    "tris": 111429,
+    "figures": 0,
+    "tris_far": 7569,
+    "tris_weit": 1295,
+    "source": "tools/blender/landmarks/luther.py",
+    "notes": "Martin-Luther-Denkmal: Bronzefigur im Talar mit Bibel, Syenitsockel mit vergoldeter Inschrift und Bronzekranz, Stufen aus Granit."
+  },
+  {
+    "file": "reiter_johann.glb",
+    "width_x": 10.5,
+    "depth_z": 11.54,
+    "height": 11.9,
+    "tris": 146407,
+    "figures": 76,
+    "tris_far": 11933,
+    "tris_weit": 2685,
+    "source": "tools/blender/landmarks/reiter_johann.py",
+    "notes": "König-Johann-Denkmal: Reiter nach Seitenfoto vermessen, Unterbau nach Fotos aller Seiten; Maßstab aus dem Semperbau im Hintergrund und den sitzenden Personen."
+  },
+  {
+    "file": "yenidze.glb",
+    "width_x": 79.9,
+    "depth_z": 29.72,
+    "height": 62.6,
+    "tris": 204860,
+    "figures": 0,
+    "tris_far": 94415,
+    "tris_weit": 20703,
+    "source": "tools/blender/landmarks/yenidze.py",
+    "notes": "Yenidze: Grundriss und Höhen nach LoD2, Fassaden nach Fotos; Kuppel mit eigener Zeichnung (bilder.py)."
+  },
+  {
+    "file": "nymphenbad.glb",
+    "width_x": 45.11,
+    "depth_z": 40.5,
+    "height": 12.7,
+    "tris": 277694,
+    "figures": 121,
+    "tris_far": 47448,
+    "tris_weit": 10280,
+    "source": "tools/blender/landmarks/nymphenbad.py",
+    "notes": "Nymphenbad: Hof mit Nischenfiguren, Schweifbecken, Kaskade, Bogentreppen, Terrassenflügel zur Gemäldegalerie."
+  },
+  {
+    "file": "frauenkirche.glb",
+    "width_x": 53.31,
+    "depth_z": 46.56,
+    "height": 90.2,
+    "tris": 251716,
+    "figures": 8,
+    "tris_far": 57994,
+    "tris_weit": 7487,
+    "source": "tools/blender/landmarks/frauenkirche.py",
+    "notes": "Frauenkirche: Grundriss LoD2, Höhen und Gliederung nach fünf eingemessenen Fotos des Wiederaufbaus und der Befliegung."
+  },
+  {
+    "file": "schloss_hof.glb",
+    "width_x": 84.06,
+    "depth_z": 65.7,
+    "height": 38.4,
+    "tris": 186690,
+    "figures": 7,
+    "tris_far": 46476,
+    "tris_weit": 13205,
+    "source": "tools/blender/landmarks/schloss_hof.py",
+    "notes": "Residenzschloss: Großer Schlosshof mit Sgraffito, Treppentürmen, Loggia."
+  },
+  {
+    "file": "schloss_west.glb",
+    "width_x": 117.83,
+    "depth_z": 96.21,
+    "height": 46.6,
+    "tris": 184941,
+    "figures": 10,
+    "tris_far": 61309,
+    "tris_weit": 10554,
+    "source": "tools/blender/landmarks/schloss_west.py",
+    "notes": "Residenzschloss: West- und Nordflügel, Ecktürme, Bärengartenflügel, Grünes Tor, Übergang zur Hofkirche."
+  },
+  {
+    "file": "schloss_ost.glb",
+    "width_x": 71.9,
+    "depth_z": 118.11,
+    "height": 44.6,
+    "tris": 247036,
+    "figures": 9,
+    "tris_far": 70373,
+    "tris_weit": 10786,
+    "source": "tools/blender/landmarks/schloss_ost.py",
+    "notes": "Residenzschloss: Ostflügel an der Schloßstraße, Torbau, Taschenbergfront, runde Ecktürme."
+  },
+  {
+    "file": "schloss_kleinhof.glb",
+    "width_x": 46.17,
+    "depth_z": 41.56,
+    "height": 35.9,
+    "tris": 27933,
+    "figures": 0,
+    "tris_far": 16166,
+    "tris_weit": 2487,
+    "source": "tools/blender/landmarks/schloss_kleinhof.py",
+    "notes": "Residenzschloss: Kleiner Schlosshof mit Membrandach."
+  },
+  {
+    "file": "semperbau.glb",
+    "width_x": 129.32,
+    "depth_z": 28.9,
+    "height": 36.2,
+    "tris": 342021,
+    "figures": 36,
+    "tris_far": 57276,
+    "tris_weit": 12068,
+    "source": "tools/blender/landmarks/semperbau.py",
+    "notes": "Semperbau (Gemäldegalerie): Aufriss nach Bauten von Dresden 1878, Lage LoD2, Durchgang begehbar."
+  },
+  {
+    "file": "zwinger.glb",
+    "width_x": 11.81,
+    "depth_z": 14.52,
+    "height": 28.1,
+    "tris": 64868,
+    "figures": 141,
+    "tris_far": 7935,
+    "tris_weit": 4011,
+    "source": "tools/blender/landmarks/zwinger.py",
+    "notes": "Zwinger: Kronentor. Pavillons und Galerien in zwinger_*.glb."
+  },
+  {
+    "file": "zwinger_pavillons.glb",
+    "width_x": 51.3,
+    "depth_z": 218.92,
+    "height": 23.6,
+    "tris": 137321,
+    "figures": 284,
+    "tris_far": 26496,
+    "tris_weit": 12603,
+    "source": "tools/blender/landmarks/zwinger_pavillons.py",
+    "notes": "Zwinger: Wallpavillon und Glockenspielpavillon mit Podesten, Freitreppen und Rampe."
+  },
+  {
+    "file": "zwinger_deutsch.glb",
+    "width_x": 56.9,
+    "depth_z": 68.65,
+    "height": 22.4,
+    "tris": 211736,
+    "figures": 103,
+    "tris_far": 47108,
+    "tris_weit": 14760,
+    "source": "tools/blender/landmarks/zwinger_deutsch.py",
+    "notes": "Zwinger: Deutscher Pavillon mit Bogengalerie."
+  },
+  {
+    "file": "zwinger_franz.glb",
+    "width_x": 60.86,
+    "depth_z": 66.21,
+    "height": 22.2,
+    "tris": 188801,
+    "figures": 111,
+    "tris_far": 41402,
+    "tris_weit": 13927,
+    "source": "tools/blender/landmarks/zwinger_franz.py",
+    "notes": "Zwinger: Französischer Pavillon mit Bogengalerie."
+  },
+  {
+    "file": "zwinger_salon.glb",
+    "width_x": 55.8,
+    "depth_z": 104.56,
+    "height": 22.1,
+    "tris": 314094,
+    "figures": 177,
+    "tris_far": 65533,
+    "tris_weit": 21223,
+    "source": "tools/blender/landmarks/zwinger_salon.py",
+    "notes": "Zwinger: Mathematisch-Physikalischer Salon, Bogengalerie am Wallpavillon, nordwestliche Langgalerie mit Wandbrunnen."
+  },
+  {
+    "file": "zwinger_porzellan.glb",
+    "width_x": 59.05,
+    "depth_z": 101.26,
+    "height": 22.1,
+    "tris": 328976,
+    "figures": 160,
+    "tris_far": 70486,
+    "tris_weit": 22272,
+    "source": "tools/blender/landmarks/zwinger_porzellan.py",
+    "notes": "Zwinger: Porzellanpavillon, Bogengalerie am Glockenspielpavillon, südöstliche Langgalerie mit Wandbrunnen."
   },
   {
     "file": "kreuzkirche.glb",
-    "width_x": 40.0,
-    "depth_z": 91.16,
-    "height": 93.9,
-    "tris": 16496,
-    "notes": "Kreuzkirche: Turm ~94 m (Oktogon, Haube, Kreuz), Langhaus 60 m mit Satteldach und Gauben, Apsis. Hauptfront (Turm) -Z.",
-    "bbox_min": [
-      -20.0,
-      0.0,
-      -45.6
-    ],
-    "bbox_max": [
-      20.0,
-      93.9,
-      45.56
-    ]
+    "width_x": 49.56,
+    "depth_z": 67.08,
+    "height": 90.0,
+    "tris": 142043,
+    "figures": 1,
+    "tris_far": 31189,
+    "tris_weit": 10411,
+    "source": "tools/blender/landmarks/kreuzkirche.py",
+    "notes": "Kreuzkirche: Grundriss LoD2, Höhen nach Oberflächenmodell und Fotos, Kreuzspitze 90 m über dem Pflaster."
+  },
+  {
+    "file": "reiter_gold.glb",
+    "width_x": 9.78,
+    "depth_z": 10.3,
+    "height": 8.8,
+    "tris": 188002,
+    "figures": 5,
+    "tris_far": 9722,
+    "tris_weit": 3007,
+    "source": "tools/blender/landmarks/reiter_gold.py",
+    "notes": "Goldener Reiter: Haltung und Postament nach Fotos vermessen (84 Bildpunkte je Meter), Inschriften beider Langseiten."
+  },
+  {
+    "file": "zwingerhof.glb",
+    "width_x": 127.2,
+    "depth_z": 194.5,
+    "height": 4.9,
+    "tris": 46567,
+    "figures": 0,
+    "tris_far": 8960,
+    "tris_weit": 3976,
+    "source": "tools/blender/landmarks/zwingerhof.py",
+    "notes": "Zwingerhof: Splittflächen, Wegekreuz, Rasenfelder mit Ornamentlinien, vier Brunnenbecken mit Fontänen."
+  },
+  {
+    "file": "semperoper_haus.glb",
+    "width_x": 85.68,
+    "depth_z": 61.9,
+    "height": 42.9,
+    "tris": 224396,
+    "source": "tools/blender/landmarks/semperoper.py",
+    "notes": "zweiter Teil zu semperoper.glb, gleicher Ursprung"
+  },
+  {
+    "file": "semperoper.glb",
+    "width_x": 85.68,
+    "depth_z": 91.3,
+    "height": 42.9,
+    "tris": 470066,
+    "figures": 42,
+    "tris_far": 80883,
+    "tris_weit": 23877,
+    "source": "tools/blender/landmarks/semperoper.py",
+    "notes": "Semperoper nach Aufriss 1878: Bogenfront mit Exedra und Pantherquadriga, Unterfahrten, Zuschauerhaus, Bühnenhaus mit Giebeln. Front -z."
+  },
+  {
+    "file": "semper_exedra.glb",
+    "width_x": 48.23,
+    "depth_z": 16.0,
+    "height": 29.9,
+    "tris": 176608,
+    "figures": 0,
+    "tris_far": 13408,
+    "tris_weit": 3233,
+    "source": "tools/blender/landmarks/semper_exedra.py",
+    "notes": "Bildhauerarbeiten der Exedra an der Semperoper (Pantherquadriga, Tambour, Sphingen, Kartusche, Girlanden): Haltung und Größe nach Fotos, Ursprung wie semperoper.glb."
+  },
+  {
+    "file": "georgenbau.glb",
+    "width_x": 42.83,
+    "depth_z": 48.03,
+    "height": 59.3,
+    "tris": 130379,
+    "figures": 41,
+    "tris_far": 41773,
+    "tris_weit": 12575,
+    "source": "tools/blender/landmarks/georgenbau.py",
+    "notes": "Georgenbau: Georgentor mit Kriegerfiguren, Reiterrelief Herzog Georgs, Rundoriels, Stadtseite, Durchfahrt, Jagdtorflügel."
+  },
+  {
+    "file": "hausmannsturm.glb",
+    "width_x": 17.42,
+    "depth_z": 17.17,
+    "height": 103.0,
+    "tris": 74292,
+    "figures": 8,
+    "tris_far": 16220,
+    "tris_weit": 5984,
+    "source": "tools/blender/landmarks/hausmannsturm.py",
+    "notes": "Hausmannsturm nach Fotos und LoD2: Achteckschaft mit Uhr, Wehrgang, Haube mit Okuli, Laterne, Zwiebel, Spitze 100 m."
+  },
+  {
+    "file": "hofkirche.glb",
+    "width_x": 55.98,
+    "depth_z": 100.65,
+    "height": 84.6,
+    "tris": 384413,
+    "figures": 85,
+    "tris_far": 68615,
+    "tris_weit": 20920,
+    "source": "tools/blender/landmarks/hofkirche.py",
+    "notes": "Hofkirche nach Aufmaß Stoeckhardt: Basilika mit durchbrochenem Turm (86 m), Heiligenfiguren auf den Balustraden. Front -z."
   }
 ]

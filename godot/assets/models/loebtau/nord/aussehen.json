@@ -1,0 +1,1153 @@
+{
+ "DESNATP16f00004C": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 12,
+  "wall": "5a4640",
+  "trim": "e4e2df",
+  "st": 5,
+  "gauben": 0
+ },
+ "DESNATPU1000JPnR": {
+  "style": 0,
+  "era": 12,
+  "wall": "d6d6d4",
+  "trim": "d6d6d4",
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0
+ },
+ "DESNATPU1000J5TR": {
+  "style": 0,
+  "era": 12,
+  "wall": "e9e2cd",
+  "trim": "efece4",
+  "balkon": [
+   [
+    180,
+    0,
+    0,
+    3,
+    3
+   ],
+   [
+    180,
+    2,
+    0,
+    3,
+    3
+   ],
+   [
+    180,
+    4,
+    0,
+    3,
+    3
+   ]
+  ],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "st": 4,
+  "gauben": 0,
+  "achsen": [
+   [
+    180,
+    5
+   ]
+  ]
+ },
+ "DESNATPU1000CALR": {
+  "style": 0,
+  "era": 4,
+  "wall": "d9b9a9",
+  "trim": "d8c8b8",
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "achsen": [
+   [
+    180,
+    3
+   ]
+  ]
+ },
+ "DESNATPU1000CFX8": {
+  "style": 0,
+  "era": 4,
+  "wall": "e3dcbd",
+  "trim": "e6e0cc",
+  "balkon": [
+   [
+    180,
+    0,
+    1,
+    3,
+    3
+   ]
+  ],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "achsen": [
+   [
+    180,
+    4
+   ]
+  ],
+  "gauben": 2
+ },
+ "DESNATPU1000HF8j": {
+  "style": 0,
+  "era": 7,
+  "wall": "e3c79f",
+  "trim": "efe6d2",
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "eg": {
+   "wall": "e2d8be"
+  },
+  "st": 4,
+  "achsen": [
+   [
+    180,
+    3
+   ]
+  ],
+  "gauben": 0
+ },
+ "DESNATPU1000GWUU": {
+  "style": 0,
+  "era": 4,
+  "wall": "efece4",
+  "trim": "e0d8c8",
+  "balkon": [
+   [
+    90,
+    2,
+    0,
+    3,
+    3
+   ],
+   [
+    180,
+    2,
+    0,
+    3,
+    3
+   ]
+  ],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "st": 4,
+  "gauben": 0,
+  "achsen": [
+   [
+    90,
+    5
+   ],
+   [
+    180,
+    5
+   ],
+   [
+    270,
+    5
+   ]
+  ]
+ },
+ "DESNATPU1000Bgzj": {
+  "style": 0,
+  "era": 7,
+  "wall": "e9cb8c",
+  "trim": "efe6d0",
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "eg": {
+   "wall": "d8ceb6"
+  },
+  "st": 4,
+  "achsen": [
+   [
+    180,
+    7
+   ]
+  ],
+  "gauben": 0
+ },
+ "DESNATPU1000H6Zs": {
+  "style": 0,
+  "era": 7,
+  "wall": "d8cfbb",
+  "trim": "bfae8a",
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0
+ },
+ "DESNATPU1000Iezh": {
+  "style": 0,
+  "era": 6,
+  "wall": "e6e0d2",
+  "trim": "cfc4ae",
+  "balkon": [
+   [
+    180,
+    4,
+    0,
+    2,
+    4
+   ]
+  ],
+  "erker": [],
+  "zwerch": [
+   [
+    0,
+    1
+   ]
+  ],
+  "turm": false,
+  "laeden": 0,
+  "st": 3,
+  "gauben": 1,
+  "achsen": [
+   [
+    0,
+    4
+   ],
+   [
+    180,
+    5
+   ]
+  ]
+ },
+ "DESNATP1cN0000gG": {
+  "style": 0,
+  "era": 12,
+  "wall": "ecebe7",
+  "trim": "ecebe7",
+  "st": 5,
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0
+ },
+ "DESNATPU1000He02": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 6,
+  "wall": "a9926d",
+  "trim": "b09c7a",
+  "eg": {
+   "wall": "ddd0b6"
+  },
+  "st": 5,
+  "achsen": [
+   [
+    180,
+    5
+   ]
+  ]
+ },
+ "DESNATP1cN0000gq": {
+  "style": 0,
+  "laeden": 0,
+  "erker": [],
+  "turm": false,
+  "era": 12,
+  "wall": "eeedeb",
+  "trim": "eeedeb",
+  "st": 6,
+  "gauben": 0,
+  "balkon": [],
+  "zwerch": []
+ },
+ "DESNATPU1000HluA": {
+  "style": 0,
+  "laeden": 0,
+  "erker": [],
+  "turm": false,
+  "wall": "e2d2c0",
+  "trim": "ece4d6",
+  "st": 3,
+  "achsen": [
+   [
+    180,
+    8
+   ]
+  ],
+  "gauben": 0,
+  "balkon": [],
+  "zwerch": []
+ },
+ "DESNATPU1000DsRL": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 6,
+  "wall": "ecdca8",
+  "trim": "efe8d8",
+  "eg": {
+   "wall": "4a4644"
+  },
+  "st": 4,
+  "achsen": [
+   [
+    180,
+    5
+   ]
+  ]
+ },
+ "DESNATPU1000E84c": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 6,
+  "wall": "dcc0a4",
+  "trim": "e4d2ba",
+  "eg": {
+   "wall": "d6bca2",
+   "rust": true
+  },
+  "st": 5,
+  "achsen": [
+   [
+    180,
+    5
+   ]
+  ]
+ },
+ "DESNATPU1000Ghvn": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [
+   [
+    180,
+    1
+   ],
+   [
+    180,
+    4
+   ]
+  ],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "wall": "ddd4c2",
+  "trim": "e6dfd0",
+  "st": 4,
+  "achsen": [
+   [
+    180,
+    6
+   ]
+  ]
+ },
+ "DESNATPU1000E22J": {
+  "style": 0,
+  "laeden": 0,
+  "erker": [],
+  "turm": false,
+  "wall": "ebe3cf",
+  "trim": "efe9da",
+  "achsen": [
+   [
+    180,
+    5
+   ]
+  ],
+  "zwerch": [
+   [
+    180,
+    2
+   ]
+  ],
+  "balkon": [
+   [
+    180,
+    2,
+    1,
+    2,
+    1
+   ]
+  ]
+ },
+ "DESNATPU1000FWk8": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 6,
+  "era": 6,
+  "wall": "c09a62",
+  "eg": {
+   "wall": "b8a37c"
+  },
+  "st": 4,
+  "achsen": [
+   [
+    180,
+    8
+   ]
+  ],
+  "gauben": 2
+ },
+ "DESNATPU1000JZXX": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 6,
+  "era": 6,
+  "wall": "c09a62",
+  "eg": {
+   "wall": "b8a37c"
+  },
+  "st": 4,
+  "achsen": [
+   [
+    180,
+    9
+   ]
+  ],
+  "gauben": 2
+ },
+ "DESNATPU1000CW8K": {
+  "style": 0,
+  "laeden": 0,
+  "erker": [],
+  "turm": false,
+  "wall": "e6d8a4",
+  "trim": "ece4cc",
+  "achsen": [
+   [
+    180,
+    7
+   ]
+  ],
+  "balkon": []
+ },
+ "DESNATPU1000HfWO": {
+  "style": 0,
+  "laeden": 0,
+  "erker": [],
+  "turm": false,
+  "wall": "e6ceac",
+  "trim": "ddd2b8",
+  "balkon": []
+ },
+ "DESNATPU1000EK97": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 7,
+  "wall": "bba06c",
+  "trim": "cbb68c",
+  "eg": {
+   "wall": "d6d0c0"
+  },
+  "st": 4,
+  "achsen": [
+   [
+    180,
+    5
+   ]
+  ]
+ },
+ "DESNATPU1000H90G": {
+  "style": 0,
+  "laeden": 0,
+  "erker": [],
+  "turm": false,
+  "era": 7,
+  "wall": "e8dba8",
+  "trim": "ece4cc",
+  "achsen": [
+   [
+    180,
+    5
+   ]
+  ],
+  "zwerch": [
+   [
+    180,
+    2
+   ]
+  ],
+  "balkon": []
+ },
+ "DESNATPU1000CUZP": {
+  "style": 0,
+  "laeden": 0,
+  "erker": [],
+  "turm": false,
+  "wall": "ebe5d2",
+  "trim": "efebe0",
+  "balkon": []
+ },
+ "DESNATPU1000FpWj": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 7,
+  "wall": "e8dcb8",
+  "trim": "d9bd66",
+  "achsen": [
+   [
+    180,
+    6
+   ]
+  ],
+  "st": 3
+ },
+ "DESNATPU1000Fxju": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 5,
+  "wall": "a85c44",
+  "trim": "d8c6a8",
+  "eg": {
+   "wall": "c9a98c"
+  },
+  "st": 3,
+  "achsen": [
+   [
+    180,
+    4
+   ]
+  ]
+ },
+ "DESNATPU1000Fgqw": {
+  "style": 3,
+  "laeden": 0,
+  "erker": [],
+  "turm": false,
+  "wall": "efeeea",
+  "eg": {
+   "wall": "86a5c2"
+  },
+  "balkon": [],
+  "zwerch": []
+ },
+ "DESNATPU1000F9pD": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 7,
+  "wall": "d9bda6",
+  "trim": "e2cdb8",
+  "st": 4,
+  "gauben": 1
+ },
+ "DESNATPU1000ItPO": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 7,
+  "wall": "dfe0cc",
+  "trim": "e6e4d2",
+  "st": 4
+ },
+ "DESNATPU1000G2CQ": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 7,
+  "wall": "dfe0cc",
+  "trim": "e6e4d2",
+  "st": 4
+ },
+ "DESNATPU1000FiPR": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 6,
+  "wall": "d8c4a0",
+  "trim": "d2bf9c",
+  "st": 5,
+  "achsen": [
+   [
+    0,
+    6
+   ]
+  ]
+ },
+ "DESNATPU1000CQ6K": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 6,
+  "era": 6,
+  "wall": "c0a066",
+  "st": 4,
+  "gauben": 1
+ },
+ "DESNATPU1000I61r": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 6,
+  "era": 6,
+  "wall": "bd8c42",
+  "eg": {
+   "wall": "c9b490"
+  },
+  "st": 4,
+  "gauben": 1
+ },
+ "DESNATPU1000EeJ9": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 6,
+  "era": 6,
+  "wall": "bd8c42",
+  "eg": {
+   "wall": "c9b490"
+  },
+  "st": 4,
+  "gauben": 1
+ },
+ "DESNATPU1000ITVj": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 7,
+  "wall": "d8aea0",
+  "trim": "e4d2c2",
+  "st": 4,
+  "gauben": 1
+ },
+ "DESNATPU1000HZ47": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 6,
+  "era": 6,
+  "wall": "c3a064",
+  "st": 3
+ },
+ "DESNATPU1000CLkb": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 6,
+  "era": 6,
+  "wall": "84443a",
+  "eg": {
+   "wall": "bfae8a"
+  },
+  "st": 4
+ },
+ "DESNATPU1000GSmp": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 6,
+  "wall": "dcdbd6",
+  "trim": "c0ae88",
+  "st": 4
+ },
+ "DESNATPU1000HOd0": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 6,
+  "wall": "cbc4aa",
+  "trim": "c9c6be",
+  "st": 4
+ },
+ "DESNATPU1000DlUw": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 6,
+  "wall": "a5b48e",
+  "trim": "c0ae88",
+  "st": 4
+ },
+ "DESNATPU1000ErAv": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 6,
+  "wall": "c9966c",
+  "trim": "c0ae88",
+  "st": 4
+ },
+ "DESNATP16f00004G": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 12,
+  "wall": "ecebe7",
+  "trim": "ecebe7",
+  "st": 5,
+  "gauben": 0
+ },
+ "DESNATPU1000DAcj": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "wall": "8fbcb4",
+  "st": 4
+ },
+ "DESNATPU1000DJ5Z": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 7,
+  "wall": "e6d0bc",
+  "trim": "e8e0d0",
+  "st": 4
+ },
+ "DESNATPU1000EHDS": {
+  "balkon": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 6,
+  "era": 6,
+  "wall": "a9764c",
+  "trim": "c8b48c",
+  "st": 4
+ },
+ "DESNATPU1000EtbL": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 6,
+  "era": 6,
+  "wall": "a5603a",
+  "trim": "cdbb93",
+  "st": 4,
+  "achsen": [
+   [
+    180,
+    6
+   ]
+  ],
+  "eingang": [
+   180,
+   0
+  ],
+  "verdachung": 1,
+  "gauben": 0
+ },
+ "DESNATPU1000CiZZ": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 6,
+  "era": 6,
+  "wall": "c8953f",
+  "trim": "cdbb93",
+  "st": 4,
+  "verdachung": 1,
+  "gauben": 0
+ },
+ "DESNATPU1000ICjS": {
+  "turm": false,
+  "laeden": 0,
+  "style": 6,
+  "era": 7,
+  "wall": "80402f",
+  "trim": "b7a47c",
+  "eg": {
+   "wall": "a8956f",
+   "rust": 1
+  },
+  "st": 4,
+  "zwerch": 1
+ },
+ "DESNATP1cN0000h9": {
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 12,
+  "wall": "dacfc3",
+  "trim": "8a8a8a",
+  "eg": {
+   "wall": "b3a393"
+  },
+  "st": 5,
+  "gauben": 0
+ },
+ "DESNATPU1000Cjyi": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 2,
+  "wall": "8f897b",
+  "trim": "8f897b",
+  "st": 2,
+  "gauben": 0
+ },
+ "DESNATPU1000EEsX": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 2,
+  "wall": "d9d0ae",
+  "trim": "c0ac84",
+  "st": 2,
+  "gauben": 0
+ },
+ "DESNATP1cN0000hO": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 2,
+  "wall": "d9d0ae",
+  "trim": "c0ac84",
+  "st": 2,
+  "gauben": 0
+ },
+ "DESNATPU1000Dtgb": {
+  "balkon": [
+   [
+    90,
+    1,
+    1,
+    1,
+    4
+   ]
+  ],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 12,
+  "wall": "bd8b80",
+  "trim": "e8e2d8",
+  "st": 2,
+  "gauben": 0
+ },
+ "DESNATPU1000FlWG": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 12,
+  "wall": "9f9cb8",
+  "trim": "e8e2d8",
+  "eg": {
+   "wall": "d2b08c"
+  },
+  "st": 2,
+  "gauben": 0
+ },
+ "DESNATP16f00003y": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 12,
+  "wall": "9f9cb8",
+  "trim": "e8e2d8",
+  "eg": {
+   "wall": "d2b08c"
+  },
+  "st": 2,
+  "gauben": 0
+ },
+ "DESNATPU1000CkWk": {
+  "erker": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 12,
+  "wall": "efeeea",
+  "trim": "f4f3f0",
+  "st": 2,
+  "zwerch": 1
+ },
+ "DESNATPU1000F9Kv": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 2,
+  "wall": "efeee8",
+  "trim": "c9cdd0",
+  "st": 2,
+  "gauben": 0
+ },
+ "DESNATPU1000IOGb": {
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 12,
+  "wall": "dfb088",
+  "trim": "e8dcc8",
+  "gauben": 0
+ },
+ "DESNATPU1000BIL1": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 2,
+  "wall": "ebe9e4",
+  "trim": "c9b896",
+  "st": 2,
+  "gauben": 0
+ },
+ "DESNATPU1000FBhJ": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 2,
+  "wall": "c9bda6",
+  "trim": "b9a57f",
+  "st": 2,
+  "achsen": [
+   [
+    0,
+    8
+   ]
+  ],
+  "gauben": 0
+ },
+ "DESNATPU1000E1sQ": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 2,
+  "wall": "ded9cd",
+  "trim": "cfc4ac",
+  "st": 2,
+  "gauben": 0
+ },
+ "DESNATPU1000G2A3": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 2,
+  "wall": "efede7",
+  "trim": "d8cdb6",
+  "st": 2
+ },
+ "DESNATPU1000FRjk": {
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 6,
+  "wall": "e6e2d8",
+  "trim": "cdbf9f",
+  "st": 4,
+  "zwerch": 1
+ },
+ "DESNATPU1000AySN": {
+  "turm": false,
+  "laeden": 0,
+  "style": 6,
+  "era": 6,
+  "wall": "7e4a38",
+  "trim": "cdbb93",
+  "st": 4
+ },
+ "DESNATPU1000DNtT": {
+  "turm": false,
+  "laeden": 0,
+  "style": 6,
+  "era": 6,
+  "wall": "b0683f",
+  "trim": "cdbb93",
+  "eg": {
+   "wall": "bfae88"
+  },
+  "st": 4,
+  "zwerch": 1
+ },
+ "DESNATPU1000GZmo": {
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 7,
+  "wall": "e2cbb8",
+  "trim": "cdbf9f",
+  "eg": {
+   "wall": "bfae88"
+  },
+  "st": 4
+ },
+ "DESNATPU1000BtQh": {
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 7,
+  "wall": "e6dcc2",
+  "trim": "cdbf9f",
+  "st": 4
+ },
+ "DESNATPU1000HLmv": {
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 7,
+  "wall": "e6dcc2",
+  "trim": "cdbf9f",
+  "st": 4
+ },
+ "DESNATPU1000JTsT": {
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 7,
+  "wall": "d9cbae",
+  "trim": "d8cdb6",
+  "eg": {
+   "wall": "c4b48f",
+   "rust": 1
+  }
+ },
+ "DESNATPU1000GtI7": {
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 7,
+  "wall": "e8e6e0",
+  "trim": "d8d2c6"
+ },
+ "DESNATPU1000FKuZ": {
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 6,
+  "wall": "dcbb6a",
+  "trim": "d8cdb6",
+  "zwerch": 1
+ },
+ "DESNATPU1000IiFr": {
+  "turm": false,
+  "laeden": 0,
+  "style": 6,
+  "era": 6,
+  "wall": "80402f",
+  "trim": "cdbb93",
+  "st": 4
+ }
+}

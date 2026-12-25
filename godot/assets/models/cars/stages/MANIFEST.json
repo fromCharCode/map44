@@ -1,0 +1,51 @@
+{
+ "quelle": "Knoten Far der Pkw, gerechnet mit tools/cars/stages.py",
+ "modelle": [
+  "kompakt_modern",
+  "kleinwagen_modern",
+  "suv_kompakt",
+  "kombi_nord",
+  "limousine_ober",
+  "suv_gross",
+  "elektro_limo",
+  "transporter_modern",
+  "taxi_limousine"
+ ],
+ "dreiecke": {
+  "Mid_kompakt_modern": 4400,
+  "Hull_kompakt_modern": 270,
+  "Shade_kompakt_modern": 84,
+  "Mid_kleinwagen_modern": 4400,
+  "Hull_kleinwagen_modern": 270,
+  "Shade_kleinwagen_modern": 84,
+  "Mid_suv_kompakt": 4399,
+  "Hull_suv_kompakt": 270,
+  "Shade_suv_kompakt": 84,
+  "Mid_kombi_nord": 4400,
+  "Hull_kombi_nord": 270,
+  "Shade_kombi_nord": 84,
+  "Mid_limousine_ober": 4400,
+  "Hull_limousine_ober": 270,
+  "Shade_limousine_ober": 84,
+  "Mid_suv_gross": 4400,
+  "Hull_suv_gross": 270,
+  "Shade_suv_gross": 84,
+  "Mid_elektro_limo": 4400,
+  "Hull_elektro_limo": 270,
+  "Shade_elektro_limo": 84,
+  "Mid_transporter_modern": 4400,
+  "Hull_transporter_modern": 270,
+  "Shade_transporter_modern": 84,
+  "Mid_taxi_limousine": 4400,
+  "Hull_taxi_limousine": 270,
+  "Shade_taxi_limousine": 84
+ },
+ "atlas": {
+  "punkte_je_meter": 48,
+  "feld": [
+   256,
+   288
+  ],
+  "spalten": 4
+ }
+}

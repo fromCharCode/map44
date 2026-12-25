@@ -1,0 +1,706 @@
+[
+ {
+  "file": "sb_strecke.glb",
+  "bbox_min": [
+   -38.529,
+   11.506,
+   -56.594
+  ],
+  "bbox_max": [
+   171.313,
+   89.004,
+   20.675
+  ],
+  "tris": {
+   "strecke1_nah": 18194,
+   "strecke1_mittel": 5248,
+   "strecke1_fern": 816,
+   "strecke1_weit": 554,
+   "strecke1_kollision": 696,
+   "strecke2_nah": 19482,
+   "strecke2_mittel": 5298,
+   "strecke2_fern": 782,
+   "strecke2_weit": 540,
+   "strecke2_kollision": 662,
+   "strecke3_nah": 18052,
+   "strecke3_mittel": 5132,
+   "strecke3_fern": 752,
+   "strecke3_weit": 504,
+   "strecke3_kollision": 632,
+   "strecke4_nah": 13040,
+   "strecke4_mittel": 4072,
+   "strecke4_fern": 508,
+   "strecke4_weit": 328,
+   "strecke4_kollision": 420
+  },
+  "materials": [
+   "Beton",
+   "Fensterweiss",
+   "Markise",
+   "Quader",
+   "Schiene",
+   "Schwarz",
+   "Seil",
+   "Stahl",
+   "StahlFern",
+   "StahlWeit",
+   "Werkstein",
+   "Zink"
+  ],
+  "source": "tools/blender/loschwitz/sb_strecke.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Schwebebahn Loschwitz: Stützen, Träger, Seil und Sockel in drei Abschnitten, Stufen nah, mittel, fern und weit, dazu Kollision.",
+  "size_bytes": 5529636
+ },
+ {
+  "file": "sb_tal.glb",
+  "bbox_min": [
+   -67.054,
+   1.8,
+   13.234
+  ],
+  "bbox_max": [
+   -33.186,
+   22.058,
+   52.209
+  ],
+  "tris": {
+   "tal_nah": 22385,
+   "tal_mittel": 10541,
+   "tal_fern": 1369,
+   "tal_kollision": 842
+  },
+  "materials": [
+   "Beton",
+   "Blende",
+   "Dunkel",
+   "Eisen",
+   "Eisengrau",
+   "GlasFern",
+   "GlasGardine",
+   "GlasHaus",
+   "Gold",
+   "Granit",
+   "Kabine",
+   "Kassengelb",
+   "Kruste",
+   "Leuchte",
+   "Putz",
+   "PutzHell",
+   "Quader",
+   "Rotholz",
+   "Schiene",
+   "Schwarz",
+   "Seil",
+   "StahlHalle",
+   "StahlHalle_d",
+   "Strassenlampe",
+   "Tuer",
+   "Wellblech",
+   "Werkstein",
+   "WerksteinAlt",
+   "Ziegel",
+   "Zifferblatt",
+   "Zink"
+  ],
+  "source": "tools/blender/loschwitz/sb_tal.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Talstation der Schwebebahn an der Pillnitzer Landstraße mit Flügelmauern, Vorhalle und Bahnsteighalle.",
+  "size_bytes": 1890988
+ },
+ {
+  "file": "sb_berg.glb",
+  "bbox_min": [
+   167.443,
+   76.5,
+   -69.373
+  ],
+  "bbox_max": [
+   207.811,
+   113.25,
+   -43.62
+  ],
+  "tris": {
+   "berg_nah": 24464,
+   "berg_mittel": 10620,
+   "berg_fern": 1556,
+   "berg_kollision": 1556
+  },
+  "materials": [
+   "Beton",
+   "Blende",
+   "Braunholz",
+   "Bruchstein",
+   "Eisen",
+   "Eisengrau",
+   "GlasHaus",
+   "GlasKlar",
+   "Granit",
+   "Kabine",
+   "Leuchte",
+   "PutzHell",
+   "Quader",
+   "Schiene",
+   "Schwarz",
+   "Seil",
+   "StahlHalle",
+   "StahlHalle_d",
+   "Tuer",
+   "Wellblech",
+   "Werkstein",
+   "Ziegel",
+   "Zifferblatt",
+   "Zink"
+  ],
+  "source": "tools/blender/loschwitz/sb_berg.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Bergstation Oberloschwitz mit Maschinenhaus, Bahnsteighalle und Aussichtsplattform.",
+  "size_bytes": 2083512
+ },
+ {
+  "file": "sb_wagen.glb",
+  "bbox_min": [
+   -1.09,
+   -6.288,
+   -5.34
+  ],
+  "bbox_max": [
+   1.09,
+   1.824,
+   5.34
+  ],
+  "tris": {
+   "links_nah": 6452,
+   "links_mittel": 932,
+   "links_fern": 164,
+   "rechts_nah": 6416,
+   "rechts_mittel": 932,
+   "rechts_fern": 164
+  },
+  "materials": [
+   "Bodenbelag",
+   "Creme",
+   "Decke",
+   "Fuge",
+   "Gelb",
+   "Glas",
+   "GlasFern",
+   "Gold",
+   "Grau",
+   "Gummi",
+   "Holz",
+   "Lampe",
+   "Laufsteg",
+   "Polster",
+   "Rad",
+   "Rotbraun",
+   "Schwarz",
+   "Unterboden",
+   "Zink"
+  ],
+  "source": "tools/blender/loschwitz/sb_wagen.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Wagen der Schwebebahn mit Gehänge und Laufwerk. Das Wappen ist nur vereinfacht angedeutet.",
+  "size_bytes": 808232
+ },
+ {
+  "file": "ss_strecke.glb",
+  "bbox_min": [
+   -147.226,
+   6.657,
+   -228.943
+  ],
+  "bbox_max": [
+   127.813,
+   102.59,
+   230.165
+  ],
+  "tris": {
+   "sstal_nah": 800,
+   "sstal_mittel": 222,
+   "sstal_fern": 36,
+   "sstal_kollision": 4,
+   "sstunnel1_nah": 4710,
+   "sstunnel1_mittel": 1522,
+   "sstunnel1_fern": 234,
+   "sstunnel1_kollision": 58,
+   "sshang1_nah": 3876,
+   "sshang1_mittel": 2020,
+   "sshang1_fern": 198,
+   "sshang1_kollision": 118,
+   "sshang2_nah": 4394,
+   "sshang2_mittel": 2352,
+   "sshang2_fern": 216,
+   "sshang2_kollision": 120,
+   "ssviadukt1_nah": 10464,
+   "ssviadukt1_mittel": 4532,
+   "ssviadukt1_fern": 1006,
+   "ssviadukt1_kollision": 840,
+   "ssviadukt2_nah": 10570,
+   "ssviadukt2_mittel": 4464,
+   "ssviadukt2_fern": 966,
+   "ssviadukt2_kollision": 784,
+   "sshang3_nah": 4806,
+   "sshang3_mittel": 2380,
+   "sshang3_fern": 204,
+   "sshang3_kollision": 92,
+   "sshang4_nah": 3910,
+   "sshang4_mittel": 1664,
+   "sshang4_fern": 234,
+   "sshang4_kollision": 122,
+   "sstunnel2_nah": 3156,
+   "sstunnel2_mittel": 1252,
+   "sstunnel2_fern": 164,
+   "sstunnel2_kollision": 58,
+   "ssberg_nah": 1458,
+   "ssberg_mittel": 532,
+   "ssberg_fern": 84,
+   "ssberg_kollision": 36
+  },
+  "materials": [
+   "Beton",
+   "Bettung",
+   "Bruchstein",
+   "Dunkel",
+   "Erde",
+   "Klinker",
+   "Rost",
+   "S_Leuchte",
+   "Schiene",
+   "Schwelle",
+   "Seil",
+   "StahlViadukt",
+   "StahlViadukt_d",
+   "T_Leuchte",
+   "Werkstein",
+   "Zink"
+  ],
+  "source": "tools/blender/loschwitz/ss_strecke.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Standseilbahn Körnerplatz–Weißer Hirsch: Gleis mit Abtscher Ausweiche, Viadukt mit elf Stahljochen, Brücke über den Rietschelweg, Mauern und beide Tunnel.",
+  "size_bytes": 3822376
+ },
+ {
+  "file": "ss_tal.glb",
+  "bbox_min": [
+   -154.485,
+   5.408,
+   211.14
+  ],
+  "bbox_max": [
+   -130.536,
+   16.6,
+   234.557
+  ],
+  "tris": {
+   "sshalle_tal_nah": 5940,
+   "sshalle_tal_mittel": 2932,
+   "sshalle_tal_fern": 318,
+   "sshalle_tal_kollision": 318
+  },
+  "materials": [
+   "Bahnsteig",
+   "Beton",
+   "Bruchstein",
+   "Dunkel",
+   "Eisengrau",
+   "GlasFern",
+   "GlasHaus",
+   "Granit",
+   "Kabine",
+   "Kassengelb",
+   "Leuchte",
+   "PutzHell",
+   "Schwarz",
+   "Schwelle",
+   "StahlDunkel",
+   "StahlDunkel_d",
+   "Wellblech",
+   "Werkstein"
+  ],
+  "source": "tools/blender/loschwitz/ss_tal.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Talstation der Standseilbahn: Halle mit gewölbtem Wellblechdach, Bahnsteig und Kassenhaus.",
+  "size_bytes": 548900
+ },
+ {
+  "file": "ss_berg.glb",
+  "bbox_min": [
+   103.255,
+   95.04,
+   -238.936
+  ],
+  "bbox_max": [
+   125.695,
+   115.9,
+   -210.884
+  ],
+  "tris": {
+   "sshaus_berg_nah": 10033,
+   "sshalle_berg_nah": 2688,
+   "sshaus_berg_mittel": 4615,
+   "sshalle_berg_mittel": 1736,
+   "sshaus_berg_fern": 447,
+   "sshalle_berg_fern": 426,
+   "sshaus_berg_kollision": 447,
+   "sshalle_berg_kollision": 426
+  },
+  "materials": [
+   "Bahnsteig",
+   "Beton",
+   "Braunholz",
+   "Braunrot",
+   "Bretter",
+   "Bruchstein",
+   "Eisen",
+   "Fensterbraun",
+   "GlasGardine",
+   "GlasHaus",
+   "Granit",
+   "Gruen_d",
+   "Klinker",
+   "Leuchte",
+   "PutzGelb",
+   "PutzHell",
+   "Rahmengelb",
+   "Rotbraunholz",
+   "Schiefer",
+   "Schwarz",
+   "StahlDunkel",
+   "Wellblech",
+   "Werkstein",
+   "Zink",
+   "ZinkDach"
+  ],
+  "source": "tools/blender/loschwitz/ss_berg.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Bergstation Weißer Hirsch: Empfangshaus aus Klinker mit Fachwerkgiebeln und Dachreiter, dahinter die Bahnsteighalle.",
+  "size_bytes": 1285128
+ },
+ {
+  "file": "ss_wagen.glb",
+  "bbox_min": [
+   -1.191,
+   -0.776,
+   -5.45
+  ],
+  "bbox_max": [
+   1.191,
+   4.049,
+   5.45
+  ],
+  "tris": {
+   "links_nah": 8132,
+   "links_mittel": 1862,
+   "links_fern": 242,
+   "rechts_nah": 8204,
+   "rechts_mittel": 1862,
+   "rechts_fern": 242
+  },
+  "materials": [
+   "Bodenbelag",
+   "Decke",
+   "Eisen",
+   "Eisengrau",
+   "Glas",
+   "GlasFern",
+   "Gold",
+   "Gummi",
+   "HolzHell",
+   "Lampe",
+   "PolsterRot",
+   "Rad",
+   "Ruecklicht",
+   "Schwarz",
+   "Tuer",
+   "Unterboden",
+   "WagenDach",
+   "WagenGelb",
+   "WagenWeiss",
+   "Zink"
+  ],
+  "source": "tools/blender/loschwitz/ss_wagen.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Wagen der Standseilbahn. Das Wappen ist nur vereinfacht angedeutet.",
+  "size_bytes": 1006220
+ },
+ {
+  "file": "pl_marie.glb",
+  "bbox_min": [
+   -22.94,
+   -4.5,
+   -55.986
+  ],
+  "bbox_max": [
+   6.142,
+   17.2,
+   -29.363
+  ],
+  "tris": {
+   "marie_nah": 11508,
+   "marie_mittel": 7336,
+   "marie_fern": 828,
+   "marie_kollision": 828
+  },
+  "materials": [
+   "Braunholz",
+   "Bretter",
+   "Bruchstein",
+   "Dunkel",
+   "GlasGardine",
+   "GlasHaus",
+   "Granit",
+   "PutzVilla",
+   "Schiefer",
+   "Schwarz",
+   "Wellblech",
+   "Werkstein",
+   "Ziegel",
+   "Zink"
+  ],
+  "source": "tools/blender/loschwitz/pl_marie.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Villa Marie am Blauen Wunder mit Turm, Loggia und Pergola über dem Elbufer.",
+  "size_bytes": 1229312
+ },
+ {
+  "file": "pl_schiller.glb",
+  "bbox_min": [
+   -17.977,
+   -4.2,
+   0.719
+  ],
+  "bbox_max": [
+   41.083,
+   14.4,
+   38.106
+  ],
+  "tris": {
+   "schiller_nah": 22029,
+   "schiller_mittel": 12999,
+   "schiller_fern": 1815,
+   "schiller_kollision": 100
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blende",
+   "Braunholz",
+   "Braunrot",
+   "Bretter",
+   "Bruchstein",
+   "Fensterbraun",
+   "Fensterweiss",
+   "GlasGardine",
+   "GlasGast",
+   "GlasHaus",
+   "Granit",
+   "HolzHell",
+   "Kassengelb",
+   "Kies",
+   "Kollision",
+   "Leuchte",
+   "Markise",
+   "PutzCreme",
+   "Rotbraunholz",
+   "Schiefer",
+   "Schwarz",
+   "Stahl",
+   "StahlDunkel",
+   "StahlHolz",
+   "Werkstein",
+   "Zink",
+   "ZinkDach"
+  ],
+  "source": "tools/blender/loschwitz/pl_schiller.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Schillergarten in Blasewitz: Gasthaus mit Fachwerkgiebeln, verglaste Veranda, Biergarten und Pavillon.",
+  "size_bytes": 2087908
+ },
+ {
+  "file": "pl_koerner.glb",
+  "bbox_min": [
+   -14.2,
+   3.0,
+   -14.253
+  ],
+  "bbox_max": [
+   10.521,
+   24.35,
+   10.761
+  ],
+  "tris": {
+   "koerner_nah": 12860,
+   "koerner_mittel": 6776,
+   "koerner_fern": 1455,
+   "koerner_kollision": 30
+  },
+  "materials": [
+   "Braunholz",
+   "Braunrot",
+   "Bretter",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasGardine",
+   "GlasGast",
+   "GlasHaus",
+   "Granit",
+   "Kassengelb",
+   "Klinker",
+   "KlinkerLachs",
+   "Kollision",
+   "Laub",
+   "Putz",
+   "Quader",
+   "Schiefer",
+   "Schwarz",
+   "StahlDunkel_d",
+   "Werkstein",
+   "Zink"
+  ],
+  "source": "tools/blender/loschwitz/pl_koerner.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Eckhaus am Körnerplatz: Klinker und Sandstein, Mittelrisalit mit Loggien, Uhrgiebel und zwei Seitengiebel.",
+  "size_bytes": 1224188
+ },
+ {
+  "file": "pl_luisenhof.glb",
+  "bbox_min": [
+   -22.163,
+   93.0,
+   -23.425
+  ],
+  "bbox_max": [
+   27.771,
+   125.4,
+   25.375
+  ],
+  "tris": {
+   "luisenhof_nah": 28445,
+   "luisenhof_mittel": 13862,
+   "luisenhof_fern": 1674,
+   "luisenhof_kollision": 140
+  },
+  "materials": [
+   "Braunholz",
+   "Bretter",
+   "Bruchstein",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasGardine",
+   "GlasGast",
+   "GlasHaus",
+   "Granit",
+   "KlinkerGelb",
+   "Kollision",
+   "Markise",
+   "Putz",
+   "PutzHell",
+   "Schiefer",
+   "StahlDunkel",
+   "StahlDunkel_d",
+   "Werkstein",
+   "Ziegel",
+   "Zink",
+   "ZinkDach"
+  ],
+  "source": "tools/blender/loschwitz/pl_luisenhof.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Luisenhof am Weißen Hirsch: Zinnenturm, Altbau, Glasgiebel, Balkonbänder und Aussichtsterrasse.",
+  "size_bytes": 2454216
+ },
+ {
+  "file": "pl_sanremo.glb",
+  "bbox_min": [
+   -5.846,
+   87.0,
+   -7.578
+  ],
+  "bbox_max": [
+   15.211,
+   120.35,
+   13.661
+  ],
+  "tris": {
+   "sanremo_nah": 25647,
+   "sanremo_mittel": 12251,
+   "sanremo_fern": 3518,
+   "sanremo_kollision": 80
+  },
+  "materials": [
+   "Braunholz",
+   "Bretter",
+   "Bruchstein",
+   "Dunkel",
+   "Fensterbraun",
+   "Fensterweiss",
+   "GlasGardine",
+   "GlasHaus",
+   "Granit",
+   "Gruen",
+   "Helm",
+   "KlinkerHell",
+   "Kollision",
+   "Kupfer",
+   "Leuchte",
+   "Putz",
+   "Quader",
+   "Schiefer",
+   "WerksteinAlt",
+   "Ziegel",
+   "Zink",
+   "ZinkDach"
+  ],
+  "source": "tools/blender/loschwitz/pl_sanremo.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Villa San Remo am Weißen Hirsch mit Turm und Volutengiebeln.",
+  "size_bytes": 2263940
+ },
+ {
+  "file": "pl_saloppe.glb",
+  "bbox_min": [
+   -45.99,
+   -5.0,
+   -27.369
+  ],
+  "bbox_max": [
+   49.364,
+   30.35,
+   23.384
+  ],
+  "tris": {
+   "saloppe_nah": 41622,
+   "saloppe_mittel": 19010,
+   "saloppe_fern": 3016,
+   "saloppe_kollision": 124
+  },
+  "materials": [
+   "Braunholz",
+   "Bretter",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasGardine",
+   "GlasHaus",
+   "GlasLicht",
+   "Granit",
+   "Grau",
+   "Gruen",
+   "Klinker",
+   "KlinkerOcker",
+   "Kollision",
+   "Lochblech",
+   "Quader",
+   "SandsteinNeu",
+   "Schiefer",
+   "StahlDunkel",
+   "StahlDunkel_d",
+   "WerksteinAlt",
+   "Zink",
+   "ZinkDach"
+  ],
+  "source": "tools/blender/loschwitz/pl_saloppe.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Wasserwerk Saloppe an der Elbe: Maschinenhalle mit Lichtband, drei Türme und Freitreppe.",
+  "size_bytes": 3522588
+ }
+]

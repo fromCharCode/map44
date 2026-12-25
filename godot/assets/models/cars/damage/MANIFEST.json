@@ -1,0 +1,101 @@
+{
+ "elektro_limo.glb": {
+  "file": "elektro_limo.glb",
+  "from": "elektro_limo.glb",
+  "source_sha1": "b60665dab93dea04f41b9ab45666b42e94cc87a8",
+  "tris_without_loose_parts": 298220,
+  "parts": 24,
+  "mb": 20.5,
+  "tool": "tools/damage/build.py",
+  "license": "eigenes Modell, gerechnet aus dem heilen Wagen, ohne fremde Vorlage"
+ },
+ "kleinwagen_modern.glb": {
+  "file": "kleinwagen_modern.glb",
+  "from": "kleinwagen_modern.glb",
+  "source_sha1": "805d9425360dee563aa58a593ad025498adbcc83",
+  "tris_without_loose_parts": 271978,
+  "parts": 26,
+  "mb": 19.0,
+  "tool": "tools/damage/build.py",
+  "license": "eigenes Modell, gerechnet aus dem heilen Wagen, ohne fremde Vorlage"
+ },
+ "kombi_nord.glb": {
+  "file": "kombi_nord.glb",
+  "from": "kombi_nord.glb",
+  "source_sha1": "6df8e55dd27252aab93467d27babbd229219e115",
+  "tris_without_loose_parts": 324317,
+  "parts": 28,
+  "mb": 22.1,
+  "tool": "tools/damage/build.py",
+  "license": "eigenes Modell, gerechnet aus dem heilen Wagen, ohne fremde Vorlage"
+ },
+ "kompakt_modern.glb": {
+  "file": "kompakt_modern.glb",
+  "from": "kompakt_modern.glb",
+  "source_sha1": "1525017f89d832e78249873e6c5416e1ca07e219",
+  "tris_without_loose_parts": 286608,
+  "parts": 28,
+  "mb": 19.9,
+  "tool": "tools/damage/build.py",
+  "license": "eigenes Modell, gerechnet aus dem heilen Wagen, ohne fremde Vorlage"
+ },
+ "limousine_ober.glb": {
+  "file": "limousine_ober.glb",
+  "from": "limousine_ober.glb",
+  "source_sha1": "41f5071459920954c1af0ca9c9956e14b414f028",
+  "tris_without_loose_parts": 326375,
+  "parts": 28,
+  "mb": 22.3,
+  "tool": "tools/damage/build.py",
+  "license": "eigenes Modell, gerechnet aus dem heilen Wagen, ohne fremde Vorlage"
+ },
+ "suv_gross.glb": {
+  "file": "suv_gross.glb",
+  "from": "suv_gross.glb",
+  "source_sha1": "54dd22527d2d286e8f1297965c6fd491eced9f24",
+  "tris_without_loose_parts": 344095,
+  "parts": 27,
+  "mb": 23.6,
+  "tool": "tools/damage/build.py",
+  "license": "eigenes Modell, gerechnet aus dem heilen Wagen, ohne fremde Vorlage"
+ },
+ "suv_kompakt.glb": {
+  "file": "suv_kompakt.glb",
+  "from": "suv_kompakt.glb",
+  "source_sha1": "560cd9ab9e87429108d840234877d3e4cbfa8b52",
+  "tris_without_loose_parts": 317489,
+  "parts": 26,
+  "mb": 22.1,
+  "tool": "tools/damage/build.py",
+  "license": "eigenes Modell, gerechnet aus dem heilen Wagen, ohne fremde Vorlage"
+ },
+ "taxi_limousine.glb": {
+  "file": "taxi_limousine.glb",
+  "from": "taxi_limousine.glb",
+  "source_sha1": "73ceb7e3dd381955d550fb47f110f956871f1942",
+  "tris_without_loose_parts": 325629,
+  "parts": 29,
+  "mb": 22.3,
+  "tool": "tools/damage/build.py",
+  "license": "eigenes Modell, gerechnet aus dem heilen Wagen, ohne fremde Vorlage"
+ },
+ "transporter_modern.glb": {
+  "file": "transporter_modern.glb",
+  "from": "transporter_modern.glb",
+  "source_sha1": "ec1df501204f623125c261add76dfb3e68209600",
+  "tris_without_loose_parts": 314506,
+  "parts": 24,
+  "mb": 19.3,
+  "tool": "tools/damage/build.py",
+  "license": "eigenes Modell, gerechnet aus dem heilen Wagen, ohne fremde Vorlage"
+ },
+ "glass_bus.json": {
+  "file": "glass_bus.json",
+  "tool": "tools/damage/bus_glass.py",
+  "license": "eigene Daten, Scheiben der Busse, Bahnen und Lkw aus deren Modellen"
+ },
+ "fine": {
+  "file": "fine/",
+  "license": "eigene Daten, feinere Netze für Busse und Bahnen aus deren Modellen"
+ }
+}

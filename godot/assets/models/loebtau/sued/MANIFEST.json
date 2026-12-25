@@ -1,0 +1,3273 @@
+[
+  {
+    "file": "408_5652.json, 408_5654.json",
+    "content": "Neubauten, abgerissene und umgebaute Häuser in Löbtau Süd",
+    "tool": "tools/loebtau/sued/neubau.py",
+    "source": "Umrisse, Geschosszahlen und Hausnummern: OpenStreetMap. Höhen und Dachformen: GeoSN, Oberflächenmodell DOM1 (30.11.2024). Dachfarben nach dem Luftbild DOP20 der GeoSN (Flug 19.03. und 07.04.2024), Töne selbst gewählt",
+    "license": "OpenStreetMap: ODbL 1.0. GeoSN: Datenlizenz Deutschland Namensnennung 2.0",
+    "assumption": "Wandfarben und Fassadengliederung der Neubauten sind angenommen, Fotos lagen nicht vor"
+  },
+  {
+    "file": "attika_36.glb",
+    "height": 3.9,
+    "bbox_min": [
+      -3.29,
+      0.0,
+      -0.3
+    ],
+    "bbox_max": [
+      3.29,
+      3.9,
+      2.4
+    ],
+    "tris": 400,
+    "materials": [
+      "Fensterweiss",
+      "Putzweiss",
+      "Sandstein",
+      "Scheibe",
+      "SuedPutzbeige"
+    ],
+    "notes": "Tharandter Straße 36, Südseite: Attikageschoss über dem Risalit mit drei Fenstern, Eckpfeilern und Aufsätzen; Höhe über der Traufe 3.9 m",
+    "size_bytes": 32496
+  },
+  {
+    "file": "baeume_408_5654.json",
+    "content": "23 Straßen- und Parkbäume, die in den Kartendaten fehlen",
+    "source": "Lage: OpenStreetMap (ODbL 1.0). Höhen: GeoSN, DOM1 (dl-de/by-2-0)",
+    "tool": "tools/loebtau/sued/baeume.py",
+    "assumption": "Wo das DOM1 am Ort des Baums nichts zeigt, sind 4,5 m Höhe angenommen"
+  },
+  {
+    "file": "balkon_12.glb",
+    "height": 1.0,
+    "bbox_min": [
+      -2.56,
+      -1.12,
+      -1.21
+    ],
+    "bbox_max": [
+      2.56,
+      1.0,
+      0.05
+    ],
+    "tris": 1182,
+    "materials": [
+      "Fensterweiss",
+      "Sandstein",
+      "Scheibe"
+    ],
+    "notes": "Tharandter Straße 12: breiter Sandsteinbalkon vor der zweiten und dritten Achse, erstes und zweites Obergeschoss; Höhe über der Traufe 0.92 m",
+    "size_bytes": 64212
+  },
+  {
+    "file": "balkon_12e.glb",
+    "height": 1.0,
+    "bbox_min": [
+      -1.36,
+      -1.12,
+      -1.16
+    ],
+    "bbox_max": [
+      1.36,
+      1.0,
+      0.05
+    ],
+    "tris": 828,
+    "materials": [
+      "Fensterweiss",
+      "Sandstein",
+      "Scheibe"
+    ],
+    "notes": "Tharandter Straße 12: derselbe Balkon vor der abgeschrägten Ecke, die Breite ist angenommen; Höhe über der Traufe 0.92 m",
+    "size_bytes": 46220
+  },
+  {
+    "file": "bau_anbau12.glb",
+    "height": 5.07,
+    "bbox_min": [
+      -10.822,
+      -4.2,
+      -14.462
+    ],
+    "bbox_max": [
+      9.712,
+      5.07,
+      14.792
+    ],
+    "tris": 2300,
+    "materials": [
+      "GlasHaus",
+      "SuedAnthrazit",
+      "SuedDunkel",
+      "SuedFuge",
+      "SuedGrausockel",
+      "SuedKies",
+      "SuedRahmenweiss",
+      "SuedTafelrot",
+      "SuedWeiss"
+    ],
+    "notes": "Anbau der 35. Grundschule von 2021: geschlossenes Obergeschoss aus dunkelroten Tafeln, weiße Felder mit Fenstern, unten Putz und eine Glasecke",
+    "size_bytes": 157464
+  },
+  {
+    "file": "bau_gartenmauer.glb",
+    "height": -4.19,
+    "bbox_min": [
+      -13.569,
+      -9.04,
+      -26.665
+    ],
+    "bbox_max": [
+      12.7,
+      -4.19,
+      29.02
+    ],
+    "tris": 18852,
+    "materials": [
+      "Gusseisen",
+      "SuedMauerhell",
+      "SuedMauerputz",
+      "SuedRasen"
+    ],
+    "notes": "Gartenmauer Anton-Weck-Straße 2 am Gehweg der Tharandter Straße, mit Pfeilern und Eisenzaun",
+    "size_bytes": 1236612
+  },
+  {
+    "file": "bau_gartenterrasse.glb",
+    "height": -4.1,
+    "bbox_min": [
+      -7.099,
+      -9.6,
+      -11.145
+    ],
+    "bbox_max": [
+      5.632,
+      -4.1,
+      17.051
+    ],
+    "tris": 344,
+    "materials": [
+      "SuedLaub",
+      "SuedMauerhell",
+      "SuedMauerputz",
+      "SuedRasen",
+      "SuedWeiss"
+    ],
+    "notes": "Erhöhter Garten einer Wohnanlage zwischen Tharandter und Reisewitzer Straße",
+    "size_bytes": 22068
+  },
+  {
+    "file": "bau_hofmauer.glb",
+    "height": -5.7,
+    "bbox_min": [
+      -22.008,
+      -10.2,
+      -19.181
+    ],
+    "bbox_max": [
+      11.487,
+      -5.7,
+      17.976
+    ],
+    "tris": 904,
+    "materials": [
+      "SuedMauerhell",
+      "SuedMauerputz",
+      "SuedSchotter",
+      "SuedWildgras"
+    ],
+    "notes": "Grundstück südlich der Seitenstraße: Straßenmauer, Südgrenze und Terrassenmauer",
+    "size_bytes": 49488
+  },
+  {
+    "file": "bau_kaiserhof.glb",
+    "height": 22.6,
+    "bbox_min": [
+      -31.66,
+      -13.8,
+      -23.716
+    ],
+    "bbox_max": [
+      29.996,
+      22.6,
+      21.314
+    ],
+    "tris": 21089,
+    "materials": [
+      "GlasHaus",
+      "Rinne",
+      "SuedAnthrazit",
+      "SuedBlech",
+      "SuedDunkel",
+      "SuedGrauputz",
+      "SuedGrausockel",
+      "SuedGruendach",
+      "SuedKies",
+      "SuedPutzhell",
+      "SuedRahmen",
+      "SuedSchildblau",
+      "SuedStahlmantel",
+      "SuedTuerkis"
+    ],
+    "notes": "Bürohaus an der Ecke Kesselsdorfer und Freiberger Straße: graue und türkise Putzfront, verglaster Rundvorbau über dem Eingang, Dachgeschoss mit Sonnendach",
+    "size_bytes": 1392968
+  },
+  {
+    "file": "bau_kes8.glb",
+    "height": 14.7,
+    "bbox_min": [
+      -32.791,
+      -12.5,
+      -17.01
+    ],
+    "bbox_max": [
+      33.0,
+      14.7,
+      15.973
+    ],
+    "tris": 22581,
+    "materials": [
+      "Fensterweiss",
+      "GlasHaus",
+      "Rinne",
+      "SuedAnthrazit",
+      "SuedBlech",
+      "SuedDunkel",
+      "SuedGruendach",
+      "SuedKies",
+      "SuedLaden",
+      "SuedPutzhell",
+      "SuedSockelbraun",
+      "SuedWeiss"
+    ],
+    "notes": "Wohn- und Geschäftshaus Kesselsdorfer Straße 8, Ecke Gröbelstraße: graubrauner Sockel, weißer Putz mit Schiebeläden, Dachgeschoss mit Sonnendach",
+    "size_bytes": 1500152
+  },
+  {
+    "file": "bau_loebtauer.glb",
+    "height": 10.3,
+    "bbox_min": [
+      -44.1,
+      -15.0,
+      -42.039
+    ],
+    "bbox_max": [
+      36.947,
+      10.3,
+      41.2
+    ],
+    "tris": 24775,
+    "materials": [
+      "Beton",
+      "GlasHaus",
+      "Rinne",
+      "SuedAnthrazit",
+      "SuedBacksteinbraun",
+      "SuedBacksteingrau",
+      "SuedBalkonbeige",
+      "SuedBalkonblau",
+      "SuedBalkonbraun",
+      "SuedBlech",
+      "SuedBlechdach",
+      "SuedBronze",
+      "SuedBronzedunkel",
+      "SuedCreme",
+      "SuedCremedunkel",
+      "SuedDachstein",
+      "SuedDunkel",
+      "SuedHellblau",
+      "SuedKies",
+      "SuedLilagrau",
+      "SuedPutzhell",
+      "SuedStahlmantel",
+      "SuedTaupe"
+    ],
+    "notes": "Wohnblock an der Löbtauer Straße: Ecke hellblau über zwei Klinkergeschossen, Mitte cremefarben mit Staffelgeschoss, im Nordosten graue Putzfront mit Kopfbau",
+    "size_bytes": 1646276
+  },
+  {
+    "file": "bau_passage.glb",
+    "height": 9.49,
+    "bbox_min": [
+      -54.43,
+      -10.2,
+      -45.13
+    ],
+    "bbox_max": [
+      54.315,
+      9.49,
+      47.682
+    ],
+    "tris": 15467,
+    "materials": [
+      "Beton",
+      "GlasHaus",
+      "Rinne",
+      "SuedAnthrazit",
+      "SuedBlech",
+      "SuedDeck",
+      "SuedDunkel",
+      "SuedFuge",
+      "SuedGruendach",
+      "SuedKies",
+      "SuedKuppel",
+      "SuedLamelle",
+      "SuedMarke",
+      "SuedPfosten",
+      "SuedPortal",
+      "SuedPutzhell",
+      "SuedPutzmatt",
+      "SuedSchild",
+      "SuedSchildblau",
+      "SuedSchildrot",
+      "SuedStahlmantel",
+      "SuedStein"
+    ],
+    "notes": "Einkaufszentrum am Beginn der Kesselsdorfer Straße: Steintafeln, hohe Lamellenfelder, grüngrauer Eingang an der Ecke, Parkdeck in 21,2 m",
+    "size_bytes": 1039660
+  },
+  {
+    "file": "bau_rampe_mohorner.glb",
+    "height": -1.05,
+    "bbox_min": [
+      -6.796,
+      -5.05,
+      -15.292
+    ],
+    "bbox_max": [
+      5.802,
+      -1.05,
+      12.516
+    ],
+    "tris": 554,
+    "materials": [
+      "SuedMauerhell",
+      "SuedMauerputz",
+      "SuedRasen",
+      "SuedTor"
+    ],
+    "notes": "Tiefgaragenrampe an der Seniorenresidenz Mohorner Straße 12",
+    "size_bytes": 32736
+  },
+  {
+    "file": "bau_rampe_parkhof.glb",
+    "height": -5.4,
+    "bbox_min": [
+      -9.674,
+      -9.4,
+      -12.029
+    ],
+    "bbox_max": [
+      9.75,
+      -5.4,
+      14.093
+    ],
+    "tris": 576,
+    "materials": [
+      "SuedMauerhell",
+      "SuedMauerputz",
+      "SuedTor",
+      "SuedWildgras"
+    ],
+    "notes": "Tiefgaragenrampe am Parkhof nördlich der Kesselsdorfer Straße",
+    "size_bytes": 36436
+  },
+  {
+    "file": "bau_rathauskeller.glb",
+    "height": -6.65,
+    "bbox_min": [
+      -21.758,
+      -11.18,
+      -14.109
+    ],
+    "bbox_max": [
+      22.491,
+      -6.65,
+      31.977
+    ],
+    "tris": 1504,
+    "materials": [
+      "SuedBacksteinbraun",
+      "SuedDeck",
+      "SuedDunkel",
+      "SuedKellerputz",
+      "SuedLaub",
+      "SuedWinkelbeton"
+    ],
+    "notes": "Alte Kellerwände des Löbtauer Rathauses um den Bolzplatz im Rathauspark, im Nordosten Winkelelemente von 2020",
+    "size_bytes": 89968
+  },
+  {
+    "file": "bau_rw5.glb",
+    "height": 13.88,
+    "bbox_min": [
+      -14.485,
+      -6.6,
+      -17.792
+    ],
+    "bbox_max": [
+      17.591,
+      13.88,
+      18.582
+    ],
+    "tris": 16362,
+    "materials": [
+      "GlasHaus",
+      "SuedAnthrazit",
+      "SuedDunkel",
+      "SuedEgtaupe",
+      "SuedKies",
+      "SuedPutzhell",
+      "SuedPutzwarm",
+      "SuedWeiss",
+      "SuedZink"
+    ],
+    "notes": "Reisewitzer Straße 5: weißer Neubau, dreigeschossiger Vorbau im Norden mit Dachterrasse, darüber zwei Geschosse und Staffelgeschoss, zwei Balkonreihen zur Straße",
+    "size_bytes": 1113912
+  },
+  {
+    "file": "bau_rw68.glb",
+    "height": 9.0,
+    "bbox_min": [
+      -6.475,
+      -5.4,
+      -8.275
+    ],
+    "bbox_max": [
+      6.943,
+      9.0,
+      8.264
+    ],
+    "tris": 7104,
+    "materials": [
+      "Beton",
+      "GlasHaus",
+      "SuedAnthrazit",
+      "SuedDachstein",
+      "SuedDunkel",
+      "SuedGruenputz",
+      "SuedHolzgruen",
+      "SuedHolzhell",
+      "SuedKies",
+      "SuedKlinkerhell",
+      "SuedPutzgruen",
+      "SuedRahmenweiss",
+      "SuedTuergruen"
+    ],
+    "notes": "Reisewitzer Straße 68: Wohnhaus der neunziger Jahre, blassgrüner Putz, verglastes Treppenhaus in der Mitte, grünes Dachgeschoss mit Holzgliederung",
+    "size_bytes": 471384
+  },
+  {
+    "file": "bau_rw72.glb",
+    "height": 13.9,
+    "bbox_min": [
+      -7.82,
+      -5.1,
+      -7.11
+    ],
+    "bbox_max": [
+      6.74,
+      13.9,
+      7.67
+    ],
+    "tris": 10284,
+    "materials": [
+      "Biberschwanz",
+      "GlasHaus",
+      "SuedBacksteinbraun",
+      "SuedCremeputz",
+      "SuedDunkel",
+      "SuedGelbputz",
+      "SuedKies",
+      "SuedKupferbraun",
+      "SuedOckersockel",
+      "SuedRahmenweiss",
+      "SuedSandstein"
+    ],
+    "notes": "Reisewitzer Straße 72: gelber Jugendstilbau, Mittelrisalit mit geschweiftem Giebel, Zwillingsfenster mit Steinrahmen, Mansarde mit roten Ziegeln",
+    "size_bytes": 649208
+  },
+  {
+    "file": "bau_rw78.glb",
+    "height": 11.6,
+    "bbox_min": [
+      -15.305,
+      -4.7,
+      -12.067
+    ],
+    "bbox_max": [
+      12.51,
+      11.6,
+      11.89
+    ],
+    "tris": 5904,
+    "materials": [
+      "GlasHaus",
+      "SuedAnthrazit",
+      "SuedBruestglas",
+      "SuedDunkel",
+      "SuedGrausockel",
+      "SuedKies",
+      "SuedKlinkerhell",
+      "SuedLamelle",
+      "SuedPutzhell",
+      "SuedRahmen"
+    ],
+    "notes": "Reisewitzer Straße 78: heller Klinker, sechs Achsen Loggien zur Mohorner Straße, dunkles Staffelgeschoss unter weit ausladendem Flachdach, zurückgesetztes Erdgeschoss",
+    "size_bytes": 400944
+  },
+  {
+    "file": "bau_rw80.glb",
+    "height": 17.66,
+    "bbox_min": [
+      -55.45,
+      -4.8,
+      -14.439
+    ],
+    "bbox_max": [
+      30.603,
+      17.66,
+      15.903
+    ],
+    "tris": 9898,
+    "materials": [
+      "GlasHaus",
+      "SuedAnthrazit",
+      "SuedBetonband",
+      "SuedBlech",
+      "SuedBlechdach",
+      "SuedCremedunkel",
+      "SuedDunkel",
+      "SuedFeldgrau",
+      "SuedGrauputz",
+      "SuedGrausockel",
+      "SuedKies",
+      "SuedLamelle",
+      "SuedOrange",
+      "SuedProfilfuge",
+      "SuedProfilglas",
+      "SuedRahmen",
+      "SuedSchild",
+      "SuedWeiss"
+    ],
+    "notes": "Reisewitzer Straße 80: Bürohaus mit fünf Geschossen und Technikaufbau, orange Lisenen vor hellgrauen Feldern, daneben flacher Imbiss und die Halle mit Glasfront",
+    "size_bytes": 655628
+  },
+  {
+    "file": "bau_schule12.glb",
+    "height": 19.75,
+    "bbox_min": [
+      -11.904,
+      -3.8,
+      -20.018
+    ],
+    "bbox_max": [
+      12.24,
+      19.75,
+      22.769
+    ],
+    "tris": 15800,
+    "materials": [
+      "GlasHaus",
+      "Sandsteingrau",
+      "Sockelstein",
+      "SuedAnthrazit",
+      "SuedBlech",
+      "SuedBronze",
+      "SuedDunkel",
+      "SuedFensterrot",
+      "SuedFuge",
+      "SuedGrausockel",
+      "SuedKachelblau",
+      "SuedKies",
+      "SuedOcker",
+      "SuedPutzhell",
+      "SuedRahmen",
+      "SuedSandstein",
+      "SuedSchiefer",
+      "SuedSchulputz",
+      "SuedTafelrot",
+      "SuedZifferblatt",
+      "SuedZink"
+    ],
+    "notes": "35. Grundschule, Bünaustraße 12: Putzbau mit Sandsteinsockel, blauem Kachelband, zwei Portalrisaliten und Schieferwalm, dazu der dunkelrote Aufzugsturm mit Glasübergang",
+    "size_bytes": 1065036
+  },
+  {
+    "file": "bau_schuppenmauer.glb",
+    "height": -5.4,
+    "bbox_min": [
+      -2.5,
+      -10.01,
+      -17.4
+    ],
+    "bbox_max": [
+      0.08,
+      -5.4,
+      18.0
+    ],
+    "tris": 308,
+    "materials": [
+      "SuedLaub",
+      "SuedMauerhell",
+      "SuedMauerputz"
+    ],
+    "notes": "Stützmauer hinter der Schuppenreihe an der Tharandter Straße",
+    "size_bytes": 17972
+  },
+  {
+    "file": "bau_speicher.glb",
+    "height": 7.905,
+    "bbox_min": [
+      -1.25,
+      -0.5,
+      -1.25
+    ],
+    "bbox_max": [
+      1.25,
+      7.905,
+      1.25
+    ],
+    "tris": 2150,
+    "materials": [
+      "Beton",
+      "SuedStahlmantel"
+    ],
+    "notes": "Stehender Behälter neben dem Technikgebäude der 35. Oberschule: Edelstahlmantel, 2,0 m Durchmesser, 7,9 m hoch (Höhe aus dem Schatten im\nOrthophoto vom 13.03.2026). Schornsteinbündel und blauer Tank auf dem Foto von 2022 sind darauf nicht mehr vorhanden",
+    "size_bytes": 86544
+  },
+  {
+    "file": "bau_sporthalle.glb",
+    "height": 7.75,
+    "bbox_min": [
+      -14.34,
+      -0.9,
+      -11.91
+    ],
+    "bbox_max": [
+      15.86,
+      7.75,
+      11.905
+    ],
+    "tris": 1818,
+    "materials": [
+      "GlasHaus",
+      "Rinne",
+      "SuedAnthrazit",
+      "SuedFlachdach",
+      "SuedFuge",
+      "SuedKuppel",
+      "SuedTafel",
+      "SuedTafelgrau"
+    ],
+    "notes": "Sporthalle der 35. Oberschule, 28,6 x 23,75 m: Flachbau aus hellen Fassadentafeln mit hoch liegenden Fensterbändern und Vordach.\nMaße aus DOM1 und Hausumring, Teilung der Ost- und Südseite aus dem Foto des Stadtarchivs 17.6.2.40-040076 entzerrt (Rest unter 0,1 m).\nANNAHME: Nord- und Westseite ohne Fenster, Lage der Eingangstür unter dem Vordach. +X in Blender ist Süden, +Y Osten",
+    "size_bytes": 124712
+  },
+  {
+    "file": "bau_terrassenmauer.glb",
+    "height": -8.1,
+    "bbox_min": [
+      -20.082,
+      -11.52,
+      -24.914
+    ],
+    "bbox_max": [
+      10.634,
+      -8.1,
+      29.305
+    ],
+    "tris": 688,
+    "materials": [
+      "SuedDunkel",
+      "SuedRasen",
+      "SuedWinkelbeton"
+    ],
+    "notes": "Stützmauer der Rasenterrasse vor den Stadtvillen über der Weißeritz, Tharandter Straße",
+    "size_bytes": 38252
+  },
+  {
+    "file": "bau_th13.glb",
+    "height": 10.55,
+    "bbox_min": [
+      -23.958,
+      -11.0,
+      -26.305
+    ],
+    "bbox_max": [
+      18.094,
+      10.55,
+      25.31
+    ],
+    "tris": 19373,
+    "materials": [
+      "GlasHaus",
+      "SuedBlau",
+      "SuedBlaupaneel",
+      "SuedDunkel",
+      "SuedGranit",
+      "SuedJalousie",
+      "SuedKies",
+      "SuedLila",
+      "SuedPutzhell",
+      "SuedWeiss",
+      "SuedZinkblech"
+    ],
+    "notes": "Tharandter Straße 13: weißes Bürohaus mit runder Südecke, blauem Glas, Zinkkranz am Dachgeschoss, blauen Ladenfronten und umlaufendem Vordach",
+    "size_bytes": 1278304
+  },
+  {
+    "file": "bau_th74.glb",
+    "height": 16.55,
+    "bbox_min": [
+      -10.413,
+      -2.4,
+      -21.82
+    ],
+    "bbox_max": [
+      9.561,
+      16.55,
+      22.845
+    ],
+    "tris": 16140,
+    "materials": [
+      "Beton",
+      "GlasHaus",
+      "SuedAnthrazit",
+      "SuedBlech",
+      "SuedBronzedunkel",
+      "SuedDunkel",
+      "SuedEgtaupe",
+      "SuedKies",
+      "SuedKlinkerocker",
+      "SuedLamelle",
+      "SuedPutzwarm"
+    ],
+    "notes": "Tharandter Straße 74: fünf Obergeschosse mit hellen Bändern und Klinkerfeldern, offene Ecke mit Loggien, zurückgesetzte Läden, Nischen mit schmalen Balkonen, Staffelgeschoss",
+    "size_bytes": 1080324
+  },
+  {
+    "file": "bau_tiefhof.glb",
+    "height": -3.05,
+    "bbox_min": [
+      -11.194,
+      -7.98,
+      -10.02
+    ],
+    "bbox_max": [
+      12.0,
+      -3.05,
+      12.5
+    ],
+    "tris": 380,
+    "materials": [
+      "SuedMauerhell",
+      "SuedMauerputz",
+      "SuedRasen"
+    ],
+    "notes": "Stützmauern um den tiefliegenden Hof hinter der Tharandter Straße 12",
+    "size_bytes": 22696
+  },
+  {
+    "file": "bau_turnhalle.glb",
+    "height": 13.5,
+    "bbox_min": [
+      -11.03,
+      -0.4,
+      -7.07
+    ],
+    "bbox_max": [
+      16.202,
+      13.5,
+      12.03
+    ],
+    "tris": 3987,
+    "materials": [
+      "GlasHaus",
+      "PutzHell",
+      "Putzweiss",
+      "Rinne",
+      "Sandstein",
+      "Schildschwarz",
+      "Sockelstein",
+      "SuedFlachdach",
+      "SuedOcker",
+      "SuedPetrol",
+      "Ziegeldach"
+    ],
+    "notes": "Turnhalle Bünaustraße 30a von 1906: Putzbau mit Krüppelwalmdach, Bogenfenstern, Sandsteinsockel und Dachreiter",
+    "size_bytes": 262112
+  },
+  {
+    "file": "bau_villenmauer.glb",
+    "height": -4.9,
+    "bbox_min": [
+      -24.1,
+      -10.54,
+      -15.009
+    ],
+    "bbox_max": [
+      21.704,
+      -4.9,
+      15.005
+    ],
+    "tris": 664,
+    "materials": [
+      "SuedMauerhell",
+      "SuedMauerputz",
+      "SuedRasen"
+    ],
+    "notes": "Stützmauern an der Garagenrampe und am Gewerbehof hinter zwei Würfelhäusern",
+    "size_bytes": 36360
+  },
+  {
+    "file": "bau_zufahrtsmauer.glb",
+    "height": 5.05,
+    "bbox_min": [
+      -5.915,
+      -0.86,
+      -17.971
+    ],
+    "bbox_max": [
+      2.888,
+      5.05,
+      19.972
+    ],
+    "tris": 348,
+    "materials": [
+      "SuedMauerhell",
+      "SuedMauerputz",
+      "SuedRasen",
+      "SuedWeiss"
+    ],
+    "notes": "Stützmauer eines Gartens über der Hofzufahrt",
+    "size_bytes": 21668
+  },
+  {
+    "file": "dach_post34.glb",
+    "height": 2.2,
+    "bbox_min": [
+      -4.808,
+      -1.2,
+      -3.158
+    ],
+    "bbox_max": [
+      4.808,
+      2.2,
+      4.808
+    ],
+    "tris": 217,
+    "materials": [
+      "Klinkerrot",
+      "Scheibe",
+      "Turmblech"
+    ],
+    "notes": "Poststraße 34: zurückgesetztes Glasgeschoss über der Ecke des Klinkerneubaus, weit überstehendes Flachdach; Höhe über der Traufe 2.2 m",
+    "size_bytes": 18084
+  },
+  {
+    "file": "eck_12.glb",
+    "height": 3.73,
+    "bbox_min": [
+      -5.482,
+      -0.1,
+      -1.222
+    ],
+    "bbox_max": [
+      2.57,
+      3.73,
+      5.65
+    ],
+    "tris": 428,
+    "materials": [
+      "Fensterweiss",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "SuedKlinker12"
+    ],
+    "notes": "Tharandter Straße 12: oberstes Klinkergeschoss über dem rechten Risalit und der abgeschrägten Ecke, je Straße 4 m breit, darüber die geschweifte\nSchieferhaube, auf der helm_offen sitzt. Grundriss in Lage und Richtung der Karte (y = Norden), Ursprung (-1911.15, 932.85) auf dem Hauptgesims; Höhe über der Traufe 3.7299999999999995 m",
+    "size_bytes": 32920
+  },
+  {
+    "file": "eck_44.glb",
+    "height": 4.98,
+    "bbox_min": [
+      -3.2,
+      -9.29,
+      -1.06
+    ],
+    "bbox_max": [
+      3.2,
+      4.98,
+      1.54
+    ],
+    "tris": 944,
+    "materials": [
+      "Fensterrot",
+      "Fensterweiss",
+      "Sandstein",
+      "Scheibe",
+      "Schiefergrat"
+    ],
+    "notes": "Tharandter Straße 44: Mittelachse des Risalits. Erker auf Konsolen, darüber Balkon, in der Attika drei Fenster, auf dem Gesims der Aufsatz mit Dach.\nUrsprung Wandmitte (-1802.35, 1451.05) in Höhe der Haustraufe (12,6 m), Vorderseite +Y; Höhe über der Traufe 4.98 m",
+    "size_bytes": 66136
+  },
+  {
+    "file": "eck_45.glb",
+    "height": 6.75,
+    "bbox_min": [
+      -3.975,
+      -0.2,
+      -0.27
+    ],
+    "bbox_max": [
+      3.975,
+      6.75,
+      4.596
+    ],
+    "tris": 926,
+    "materials": [
+      "Fensterweiss",
+      "Klinkergelb",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Bünaustraße 35 und 45: Klinkerturm mit Bogenfenster über der gekappten Ecke, geschweifte Schieferhaube, links und rechts je ein Schweifgiebel; Höhe über der Traufe 6.75 m",
+    "size_bytes": 53100
+  },
+  {
+    "file": "eck_66.glb",
+    "height": 3.05,
+    "bbox_min": [
+      -4.403,
+      0.0,
+      -0.3
+    ],
+    "bbox_max": [
+      4.403,
+      3.05,
+      7.132
+    ],
+    "tris": 284,
+    "materials": [
+      "Fensterrot",
+      "Klinkergelb",
+      "Klinkerrot",
+      "Sandstein",
+      "Scheibe"
+    ],
+    "notes": "Reisewitzer Straße 66: oberstes Geschoss des Eckrisalits in gelbem Klinker mit roten Ecklisenen, darüber sitzt helm_walm; Höhe über der Traufe 3.05 m",
+    "size_bytes": 24516
+  },
+  {
+    "file": "eck_67.glb",
+    "height": 3.17,
+    "bbox_min": [
+      -2.025,
+      -12.98,
+      -2.734
+    ],
+    "bbox_max": [
+      4.876,
+      3.17,
+      4.133
+    ],
+    "tris": 1056,
+    "materials": [
+      "Fensterrot",
+      "Fensterweiss",
+      "Sandstein",
+      "Scheibe",
+      "SuedPutz67",
+      "Ziegeldach"
+    ],
+    "notes": "Tharandter Straße 67: Sandsteinerker vor der Ecke vom ersten Obergeschoss bis ins Attikageschoss, niedrige Fenster der Attika, Gesims darunter, Ladentür.\nUrsprung (-2002.92, 1968.56) in Höhe der Haustraufe (12,78 m), Grundriss in Lage der Karte; Höhe über der Traufe 3.2 m",
+    "size_bytes": 78488
+  },
+  {
+    "file": "eck_77.glb",
+    "height": 15.63,
+    "bbox_min": [
+      -1.96,
+      -0.25,
+      -1.072
+    ],
+    "bbox_max": [
+      7.794,
+      15.63,
+      4.705
+    ],
+    "tris": 828,
+    "materials": [
+      "Fensterweiss",
+      "Gusseisen",
+      "Sandstein",
+      "Scheibe",
+      "SuedFenstergruen"
+    ],
+    "notes": "Tharandter Straße 77: Fensterachse und Ladentür in der gerundeten Ecke, Brüstung der Terrasse über der Straße Altplauen.\nUrsprung (-2021.32, 2096.27) in Höhe des Bezugs (17,65 m), Grundriss in Lage der Karte; Höhe über der Traufe 14.870000000000001 m",
+    "size_bytes": 62780
+  },
+  {
+    "file": "eck_bp16.glb",
+    "height": 14.4,
+    "bbox_min": [
+      -19.094,
+      4.63,
+      -15.842
+    ],
+    "bbox_max": [
+      1.061,
+      14.4,
+      2.173
+    ],
+    "tris": 420,
+    "materials": [
+      "Sandstein",
+      "SuedKlinker16"
+    ],
+    "notes": "Bonhoefferplatz 16: rote Klinkerstreifen der drei Eckfelder und die beiden roten Risalite. Ursprung (-2115.15, 1318.78) in Höhe des Bezugs (18,96 m); Höhe über der Traufe 14.45 m",
+    "size_bytes": 31132
+  },
+  {
+    "file": "eck_bp21.glb",
+    "height": 14.4,
+    "bbox_min": [
+      -18.932,
+      4.63,
+      -1.071
+    ],
+    "bbox_max": [
+      1.643,
+      14.4,
+      15.604
+    ],
+    "tris": 420,
+    "materials": [
+      "Sandstein",
+      "SuedKlinker21"
+    ],
+    "notes": "Bonhoefferplatz 21: wie Nr. 16 mit dunkelroten Klinkern. Ursprung (-2121.98, 1226.37) in Höhe des Bezugs (18,89 m); Höhe über der Traufe 14.45 m",
+    "size_bytes": 31132
+  },
+  {
+    "file": "eck_cz15.glb",
+    "height": 8.95,
+    "bbox_min": [
+      -4.649,
+      0.0,
+      -0.3
+    ],
+    "bbox_max": [
+      4.649,
+      8.95,
+      7.448
+    ],
+    "tris": 938,
+    "materials": [
+      "Fensterweiss",
+      "Klinkerrot",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Clara-Zetkin-Straße 15: oberstes Geschoss der Ecke in rotem Klinker, achteckige Schieferhaube mit Fensterkranz; Höhe über der Traufe 8.95 m",
+    "size_bytes": 64172
+  },
+  {
+    "file": "eck_eb10.glb",
+    "height": 5.05,
+    "bbox_min": [
+      -2.491,
+      -10.09,
+      -11.841
+    ],
+    "bbox_max": [
+      2.411,
+      5.05,
+      11.871
+    ],
+    "tris": 1452,
+    "materials": [
+      "SuedBandrot"
+    ],
+    "notes": "Ebertplatz 10: durchlaufende rotbraune Bänder über und unter den Fenstern aller fünf Geschosse, nur Straßenseite.\nUrsprung (-1778.5, 889.6), Höhe 20,0 m über Null (Bezug des Hauses 7,97 m). Geschosse laut Vorgabe: Fußboden 1,2 m, Höhe 3,14 m, Fenster 0,9 bis 2,28 m; Höhe über der Traufe 5.05 m",
+    "size_bytes": 102864
+  },
+  {
+    "file": "gaube_36.glb",
+    "height": 2.5,
+    "bbox_min": [
+      -0.8,
+      0.0,
+      -0.12
+    ],
+    "bbox_max": [
+      0.8,
+      2.5,
+      1.9
+    ],
+    "tris": 120,
+    "materials": [
+      "Fensterweiss",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer"
+    ],
+    "notes": "Tharandter Straße 36: Gaube mit Sandsteinrahmen und flachem Schieferdach über einer Achse; Höhe über der Traufe 2.5 m",
+    "size_bytes": 12220
+  },
+  {
+    "file": "gaube_44.glb",
+    "height": 4.6,
+    "bbox_min": [
+      -0.86,
+      0.0,
+      -0.24
+    ],
+    "bbox_max": [
+      0.86,
+      4.6,
+      1.48
+    ],
+    "tris": 192,
+    "materials": [
+      "Fensterrot",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Tharandter Straße 44: Gaube über den Seitenachsen, Sandsteinfront und geschweiftes Zeltdach mit Spitze. Fuß auf der Traufe, Vorderseite 0,1 m davor zurück; Höhe über der Traufe 4.6 m",
+    "size_bytes": 16408
+  },
+  {
+    "file": "gaube_44d.glb",
+    "height": 2.26,
+    "bbox_min": [
+      -1.28,
+      0.0,
+      -0.06
+    ],
+    "bbox_max": [
+      1.28,
+      2.26,
+      1.8
+    ],
+    "tris": 144,
+    "materials": [
+      "Fensterrot",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer"
+    ],
+    "notes": "Tharandter Straße 44: breite Gaube mit zwei Fenstern über der Mittelachse der Südseite; Höhe über der Traufe 2.26 m",
+    "size_bytes": 13924
+  },
+  {
+    "file": "giebel_36.glb",
+    "height": 5.83,
+    "bbox_min": [
+      -3.4,
+      0.0,
+      -0.3
+    ],
+    "bbox_max": [
+      3.4,
+      5.83,
+      6.2
+    ],
+    "tris": 426,
+    "materials": [
+      "Fensterweiss",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "SuedPutzbeige"
+    ],
+    "notes": "Tharandter Straße 36: geputztes Risalitgeschoss mit zwei Fenstern, Dreiecksgiebel und Aufsätzen; Höhe über der Traufe 5.83 m",
+    "size_bytes": 34424
+  },
+  {
+    "file": "giebel_56.glb",
+    "height": 7.46,
+    "bbox_min": [
+      -3.85,
+      0.0,
+      -0.18
+    ],
+    "bbox_max": [
+      3.85,
+      7.46,
+      5.6
+    ],
+    "tris": 900,
+    "materials": [
+      "Fensterrot",
+      "Klinkerrot",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer"
+    ],
+    "notes": "Tharandter Straße 56: roter Klinkergiebel über vier Achsen, geschwungene Schultern mit Obelisken, runder Abschluss; Höhe über der Traufe 7.46 m",
+    "size_bytes": 62220
+  },
+  {
+    "file": "giebel_bue13.glb",
+    "height": 7.293,
+    "bbox_min": [
+      -4.793,
+      0.0,
+      -0.12
+    ],
+    "bbox_max": [
+      4.793,
+      7.293,
+      6.6
+    ],
+    "tris": 968,
+    "materials": [
+      "Fensterweiss",
+      "Klinkerlachs",
+      "Klinkerrot",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer"
+    ],
+    "notes": "Bünaustraße 13: steiler Giebel über vier Achsen, zwei Paar Bogenfenster, runder Abschluss mit Rundfenster; Höhe über der Traufe 7.15 m",
+    "size_bytes": 51948
+  },
+  {
+    "file": "giebel_bue17.glb",
+    "height": 7.335,
+    "bbox_min": [
+      -4.063,
+      0.0,
+      -0.15
+    ],
+    "bbox_max": [
+      4.063,
+      7.335,
+      6.6
+    ],
+    "tris": 950,
+    "materials": [
+      "Fensterrot",
+      "Klinkergelb",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer"
+    ],
+    "notes": "Bünaustraße 15 und 17: geschweifter Giebel über vier Achsen, vier Bogenfenster unter einem Steinbogen, gestufte Spitze; Höhe über der Traufe 7.2 m",
+    "size_bytes": 50504
+  },
+  {
+    "file": "giebel_bue19.glb",
+    "height": 10.3,
+    "bbox_min": [
+      -4.793,
+      0.0,
+      -0.438
+    ],
+    "bbox_max": [
+      4.793,
+      10.3,
+      6.6
+    ],
+    "tris": 554,
+    "materials": [
+      "Fensterrot",
+      "Gusseisen",
+      "Klinkerlachs",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Turmblech"
+    ],
+    "notes": "Bünaustraße 19: steiler Giebel über vier Achsen, zwei Rechteckfenster, auf der Spitze Kugel, Nadel und Kreuz; Höhe über der Traufe 10.3 m",
+    "size_bytes": 37136
+  },
+  {
+    "file": "giebel_cz12.glb",
+    "height": 7.25,
+    "bbox_min": [
+      -6.94,
+      0.0,
+      -0.3
+    ],
+    "bbox_max": [
+      6.94,
+      7.25,
+      5.5
+    ],
+    "tris": 822,
+    "materials": [
+      "Fensterrot",
+      "Klinkerlachs",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer"
+    ],
+    "notes": "Clara-Zetkin-Straße 12: Klinkergeschoss des Mittelrisalits mit fünf Fenstern, Attika und Ziergiebel mit Ochsenauge; Höhe über der Traufe 7.25 m",
+    "size_bytes": 57740
+  },
+  {
+    "file": "giebel_cz14.glb",
+    "height": 4.804,
+    "bbox_min": [
+      -3.017,
+      0.0,
+      -0.12
+    ],
+    "bbox_max": [
+      3.017,
+      4.804,
+      6.0
+    ],
+    "tris": 646,
+    "materials": [
+      "Fensterweiss",
+      "Putzgelb",
+      "Putzweiss",
+      "Scheibe",
+      "Schiefer"
+    ],
+    "notes": "Clara-Zetkin-Straße 14: geputzter Schweifgiebel mit zwei Fenstern und Kartusche im runden Abschluss; Höhe über der Traufe 4.65 m",
+    "size_bytes": 37540
+  },
+  {
+    "file": "giebel_hb10.glb",
+    "height": 3.6,
+    "bbox_min": [
+      -2.34,
+      0.0,
+      -0.12
+    ],
+    "bbox_max": [
+      2.34,
+      3.6,
+      5.0
+    ],
+    "tris": 264,
+    "materials": [
+      "Klinkergelb",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer"
+    ],
+    "notes": "Hainsberger Straße 10b: Dreiecksgiebel aus gelbem Klinker neben der gekappten Ecke, Rundfenster und gestutzte Spitze; Höhe über der Traufe 3.6 m",
+    "size_bytes": 18088
+  },
+  {
+    "file": "giebel_loggia.glb",
+    "height": 1.85,
+    "bbox_min": [
+      -1.55,
+      0.0,
+      -0.44
+    ],
+    "bbox_max": [
+      1.55,
+      1.85,
+      3.0
+    ],
+    "tris": 150,
+    "materials": [
+      "Sandstein",
+      "Schiefer"
+    ],
+    "notes": "Bonhoefferplatz 16 und 21, roter Seitenrisalit: Dreiecksgiebel aus Sandstein auf der Traufe mit Kugel; Höhe über der Traufe 1.85 m",
+    "size_bytes": 11508
+  },
+  {
+    "file": "giebel_sch17.glb",
+    "height": 4.15,
+    "bbox_min": [
+      -2.25,
+      0.0,
+      -0.12
+    ],
+    "bbox_max": [
+      2.25,
+      4.15,
+      5.8
+    ],
+    "tris": 268,
+    "materials": [
+      "Fensterweiss",
+      "Klinkergelb",
+      "Klinkerrot",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer"
+    ],
+    "notes": "Schillingplatz 17 und 19: steiler Klinkergiebel über der Loggienachse, Zwillingsfenster, rote Bänder und Aufsatz; Höhe über der Traufe 4.15 m",
+    "size_bytes": 23924
+  },
+  {
+    "file": "giebel_schule.glb",
+    "height": 11.2,
+    "bbox_min": [
+      -3.9,
+      -1.2,
+      -0.2
+    ],
+    "bbox_max": [
+      3.9,
+      11.2,
+      5.2
+    ],
+    "tris": 1010,
+    "materials": [
+      "Fensterrot",
+      "Fensterweiss",
+      "Klinkerrot",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Schildschwarz"
+    ],
+    "notes": "Clara-Zetkin-Straße 20: Klinkergiebel des Mittelrisalits mit Uhr, Glockennische, Sandsteinbändern und Eckaufsätzen; Höhe über der Traufe 11.2 m",
+    "size_bytes": 66016
+  },
+  {
+    "file": "giebel_schweif.glb",
+    "height": 5.35,
+    "bbox_min": [
+      -2.75,
+      -1.2,
+      -0.12
+    ],
+    "bbox_max": [
+      2.75,
+      5.35,
+      5.0
+    ],
+    "tris": 372,
+    "materials": [
+      "Fensterweiss",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat",
+      "SuedPutzrosa"
+    ],
+    "notes": "Tharandter Straße 77: geputzter Schweifgiebel neben dem Eckturm, ein Fenster, kleine Verdachung auf der Spitze; Höhe über der Traufe 5.35 m",
+    "size_bytes": 25056
+  },
+  {
+    "file": "giebel_trapez.glb",
+    "height": 3.95,
+    "bbox_min": [
+      -2.217,
+      -1.2,
+      -0.18
+    ],
+    "bbox_max": [
+      2.217,
+      3.95,
+      5.0
+    ],
+    "tris": 236,
+    "materials": [
+      "Klinkergelb",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer"
+    ],
+    "notes": "Reisewitzer Straße 63: geputzter Klinkergiebel mit gekappter Spitze und Rundfenster, Dach dahinter; Höhe über der Traufe 3.95 m",
+    "size_bytes": 16080
+  },
+  {
+    "file": "giebel_zier.glb",
+    "height": 3.95,
+    "bbox_min": [
+      -1.66,
+      -1.2,
+      -0.16
+    ],
+    "bbox_max": [
+      1.66,
+      3.95,
+      3.2
+    ],
+    "tris": 298,
+    "materials": [
+      "Fensterrot",
+      "Klinkerrot",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer"
+    ],
+    "notes": "Bonhoefferplatz 8: Neurenaissancegiebel mit Voluten über dem Eckrisalit; Höhe über der Traufe 3.95 m",
+    "size_bytes": 23732
+  },
+  {
+    "file": "helm_36.glb",
+    "height": 3.8,
+    "bbox_min": [
+      -0.865,
+      -1.2,
+      -0.865
+    ],
+    "bbox_max": [
+      0.865,
+      3.8,
+      0.865
+    ],
+    "tris": 494,
+    "materials": [
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Tharandter Straße 36: kleiner geschweifter Spitzhelm hinter der Mansarde, Kugel und Stange. Maße aus dem Foto, Lage aus DOM1; Höhe über der Traufe 3.8 m",
+    "size_bytes": 26376
+  },
+  {
+    "file": "helm_achteck.glb",
+    "height": 7.2,
+    "bbox_min": [
+      -3.52,
+      -0.25,
+      -3.52
+    ],
+    "bbox_max": [
+      3.52,
+      7.2,
+      3.52
+    ],
+    "tris": 702,
+    "materials": [
+      "Gusseisen",
+      "Klinkerlachs",
+      "Klinkerrot",
+      "Sandstein",
+      "Scheibe",
+      "Schiefergrat",
+      "Turmblech"
+    ],
+    "notes": "Bonhoefferplatz 21: achteckiges Dachgeschoss aus lachsfarbenem Klinker über der gekappten Ecke, Zeltdach mit offener Laterne; Höhe über der Traufe 7.2 m",
+    "size_bytes": 50592
+  },
+  {
+    "file": "helm_bue11.glb",
+    "height": 6.05,
+    "bbox_min": [
+      -2.0,
+      -0.25,
+      -2.0
+    ],
+    "bbox_max": [
+      2.0,
+      6.05,
+      2.0
+    ],
+    "tris": 782,
+    "materials": [
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Bünaustraße 11: achteckige Glockenhaube aus Schiefer über der gekappten Ecke, lange Spitze; Höhe über der Traufe 6.05 m",
+    "size_bytes": 41540
+  },
+  {
+    "file": "helm_bue9.glb",
+    "height": 8.25,
+    "bbox_min": [
+      -2.35,
+      -1.2,
+      -2.35
+    ],
+    "bbox_max": [
+      2.35,
+      8.25,
+      2.35
+    ],
+    "tris": 450,
+    "materials": [
+      "Fensterweiss",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Bünaustraße 9: verglaster Aussichtsturm über der gekappten Ecke, weit ausladendes Dach mit steiler, geschweifter Spitze; Höhe über der Traufe 8.25 m",
+    "size_bytes": 32504
+  },
+  {
+    "file": "helm_glocke.glb",
+    "height": 11.8,
+    "bbox_min": [
+      -2.447,
+      -0.25,
+      -2.447
+    ],
+    "bbox_max": [
+      2.447,
+      11.8,
+      2.447
+    ],
+    "tris": 1434,
+    "materials": [
+      "Fensterweiss",
+      "Putzweiss",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Tharandter Straße 77, Ecke Altplauen: Schieferturm mit Fensterkranz, Glockendach, Laterne und heller Zwiebel; Höhe über der Traufe 11.8 m",
+    "size_bytes": 76884
+  },
+  {
+    "file": "helm_glocke_schlank.glb",
+    "height": 11.15,
+    "bbox_min": [
+      -2.3,
+      -1.2,
+      -2.3
+    ],
+    "bbox_max": [
+      2.3,
+      11.15,
+      2.3
+    ],
+    "tris": 964,
+    "materials": [
+      "Schiefer",
+      "Schiefergrat",
+      "Schildschwarz",
+      "Turmblech"
+    ],
+    "notes": "Haus neben Tharandter Straße 79: schlanker Schieferturm mit eingezogenem Hals, Glockendach, Laterne und Zwiebel; Höhe über der Traufe 11.1 m",
+    "size_bytes": 50944
+  },
+  {
+    "file": "helm_glockenstuhl.glb",
+    "height": 7.75,
+    "bbox_min": [
+      -1.975,
+      -0.25,
+      -1.975
+    ],
+    "bbox_max": [
+      1.975,
+      7.75,
+      1.975
+    ],
+    "tris": 380,
+    "materials": [
+      "Sandstein",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Bonhoefferplatz 24: hoher Schieferstumpf mit kleinem Glockenstuhl über der Eckachse, Fuß auf der Traufe des vierten Geschosses; Höhe über der Traufe 7.7 m",
+    "size_bytes": 23672
+  },
+  {
+    "file": "helm_haube.glb",
+    "height": 4.6,
+    "bbox_min": [
+      -1.889,
+      -0.25,
+      -1.889
+    ],
+    "bbox_max": [
+      1.889,
+      4.6,
+      1.889
+    ],
+    "tris": 614,
+    "materials": [
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Bonhoefferplatz 13 und 15; Höhe über der Traufe 4.6 m",
+    "size_bytes": 33360
+  },
+  {
+    "file": "helm_kegel.glb",
+    "height": 5.9,
+    "bbox_min": [
+      -2.568,
+      -0.25,
+      -0.18
+    ],
+    "bbox_max": [
+      2.568,
+      5.9,
+      5.168
+    ],
+    "tris": 364,
+    "materials": [
+      "Fensterweiss",
+      "Klinkerlachs",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer"
+    ],
+    "notes": "Eckhaus neben Tharandter Straße 84: Kegeldach über der runden Ecke, davor ein Klinkerzwerchgiebel mit Bogenfenster; Höhe über der Traufe 5.9 m",
+    "size_bytes": 20624
+  },
+  {
+    "file": "helm_laterne.glb",
+    "height": 6.7,
+    "bbox_min": [
+      -2.335,
+      -0.25,
+      -2.335
+    ],
+    "bbox_max": [
+      2.335,
+      6.7,
+      2.335
+    ],
+    "tris": 722,
+    "materials": [
+      "Sandstein",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Bonhoefferplatz 18 und 19: geschweifte Haube, darauf offene Laterne mit Obelisk; Höhe über der Traufe 6.7 m",
+    "size_bytes": 42632
+  },
+  {
+    "file": "helm_mansard.glb",
+    "height": 4.9,
+    "bbox_min": [
+      -2.485,
+      -1.2,
+      -2.55
+    ],
+    "bbox_max": [
+      2.55,
+      4.9,
+      2.485
+    ],
+    "tris": 492,
+    "materials": [
+      "Fensterrot",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Reisewitzer Straße 49, Ecke Bonhoefferplatz: steiler Stumpf mit Gauben nach zwei Seiten (vorn und rechts); Höhe über der Traufe 4.9 m",
+    "size_bytes": 35960
+  },
+  {
+    "file": "helm_offen.glb",
+    "height": 5.7,
+    "bbox_min": [
+      -1.815,
+      -1.2,
+      -1.815
+    ],
+    "bbox_max": [
+      1.815,
+      5.7,
+      1.815
+    ],
+    "tris": 760,
+    "materials": [
+      "Schiefer",
+      "Schiefergrat",
+      "Turmblech"
+    ],
+    "notes": "Tharandter Straße 12: geschweifte Schieferkappe über der Eckachse, darauf offene Laterne mit Rundkuppel; Höhe über der Traufe 5.7 m",
+    "size_bytes": 37800
+  },
+  {
+    "file": "helm_spitz.glb",
+    "height": 5.75,
+    "bbox_min": [
+      -1.632,
+      -0.25,
+      -1.632
+    ],
+    "bbox_max": [
+      1.632,
+      5.75,
+      1.632
+    ],
+    "tris": 162,
+    "materials": [
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Bonhoefferplatz 11 und 12; Höhe über der Traufe 5.75 m",
+    "size_bytes": 11224
+  },
+  {
+    "file": "helm_stumpf.glb",
+    "height": 6.1,
+    "bbox_min": [
+      -1.725,
+      -1.2,
+      -1.525
+    ],
+    "bbox_max": [
+      1.725,
+      6.1,
+      1.525
+    ],
+    "tris": 220,
+    "materials": [
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Bonhoefferplatz 20: steiler Dachstumpf über dem Seitenrisalit, Attika mit Gebälk, Plattform und Spitze; Höhe über der Traufe 6.1 m",
+    "size_bytes": 14320
+  },
+  {
+    "file": "helm_tempel.glb",
+    "height": 10.4,
+    "bbox_min": [
+      -2.229,
+      -1.2,
+      -2.229
+    ],
+    "bbox_max": [
+      2.229,
+      10.4,
+      2.229
+    ],
+    "tris": 1876,
+    "materials": [
+      "Scheibe",
+      "Schiefergrat",
+      "Turmblech"
+    ],
+    "notes": "Bünaustraße 2: achteckiger Aufsatz aus Zinkblech mit Pilastern und Bogenfenstern, geschweifte Haube, lange Spitze; Höhe über der Traufe 10.4 m",
+    "size_bytes": 91756
+  },
+  {
+    "file": "helm_walm.glb",
+    "height": 7.3,
+    "bbox_min": [
+      -4.723,
+      -1.2,
+      -3.307
+    ],
+    "bbox_max": [
+      4.723,
+      7.3,
+      4.723
+    ],
+    "tris": 436,
+    "materials": [
+      "Klinkergelb",
+      "Klinkerrot",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Reisewitzer Straße 66, Ecke Frankenbergstraße: steiles Walmdach über der gekappten Ecke, gelber Klinkergiebel mit gestutzter Spitze; Höhe über der Traufe 5.55 m",
+    "size_bytes": 29076
+  },
+  {
+    "file": "helm_walm_rot.glb",
+    "height": 3.856,
+    "bbox_min": [
+      -4.29,
+      -0.25,
+      -2.7
+    ],
+    "bbox_max": [
+      4.29,
+      3.856,
+      2.52
+    ],
+    "tris": 536,
+    "materials": [
+      "Klinkerrot",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Reisewitzer Straße 65, Ecke Frankenbergstraße: Walmdach mit First längs der gekappten Ecke, roter Klinkergiebel mit rundem Abschluss; Höhe über der Traufe 3.8 m",
+    "size_bytes": 32396
+  },
+  {
+    "file": "helm_zwiebel.glb",
+    "height": 5.8,
+    "bbox_min": [
+      -1.875,
+      -0.25,
+      -1.875
+    ],
+    "bbox_max": [
+      1.875,
+      5.8,
+      1.875
+    ],
+    "tris": 912,
+    "materials": [
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Bonhoefferplatz 16; Höhe über der Traufe 5.8 m",
+    "size_bytes": 47836
+  },
+  {
+    "file": "knoten.json",
+    "content": "Kollisionskörper der Geschäftshäuser Kesselsdorfer Straße 1, 2 bis 6 und 8 und des Wohnblocks an der Löbtauer Straße (Prismen über dem Grundriss, Brüstungen des Parkdecks)",
+    "tool": "tools/loebtau/sued/knoten.py koerper",
+    "source": "Umrisse und Höhen: GeoSN, LoD2 und DOM1 (dl-de/by-2-0)",
+    "license": "dl-de/by-2-0"
+  },
+  {
+    "file": "loggia_11.glb",
+    "height": 14.55,
+    "bbox_min": [
+      -1.62,
+      2.51,
+      -1.16
+    ],
+    "bbox_max": [
+      1.62,
+      14.55,
+      3.0
+    ],
+    "tris": 1048,
+    "materials": [
+      "Fensterrot",
+      "Gusseisen",
+      "Sandstein",
+      "Schiefer"
+    ],
+    "notes": "Bonhoefferplatz 11: Mittelachse mit drei offenen Loggien zwischen Sandsteinpfeilern auf Konsolen, Dreiecksgiebel über der Traufe.\nUrsprung Wandmitte in Höhe des Bezugs (15,77 m), Geschosse des Spiels bei Traufe 14,15 m; Höhe über der Traufe 14.549999999999999 m",
+    "size_bytes": 75524
+  },
+  {
+    "file": "look_408_5652.json, look_408_5654.json",
+    "content": "Wandfarben, Baustil, Fassadengliederung (Achsen, Balkone, Erker, Eingänge, Erdgeschoss, Mansarden) und Turmaufsätze, vor allem am Bonhoefferplatz, an der Reisewitzer, Tharandter und Clara-Zetkin-Straße, dazu der Standort der Turnhalle Bünaustraße",
+    "tool": "tools/loebtau/sued/aussehen.py, luftfarben.py, mansarden.py, traufen.py",
+    "source": "Farben und Formen nach Fotos bei Wikimedia Commons und nach Orthophotos der Landeshauptstadt Dresden (2003 bis 2025/2026), nur angesehen, kein Bildinhalt übernommen; Hausnummern: OpenStreetMap; Höhen: GeoSN, LoD2 und DOM1",
+    "license": "OpenStreetMap: ODbL 1.0. GeoSN: Datenlizenz Deutschland Namensnennung 2.0",
+    "assumption": "Farbwerte aus Luftbildern sind geschätzt, das Baualter einiger Würfelhäuser ist nach Dachform und Geschosshöhe angenommen. Höhe und Rücksprung der Mansarden sind aus Traufhöhe und Geschosszahl geschätzt, Seiten ohne Foto bleiben dem Baukasten überlassen"
+  },
+  {
+    "file": "mauern.json",
+    "content": "Kollisionskörper der Stützmauern am Rathauspark und an der Anton-Weck-Straße, dazu die Geländehöhen vor den Mauern",
+    "tool": "tools/loebtau/sued/mauern.py",
+    "source": "Umrisse und Höhen: GeoSN, LoD2 und DOM1 (dl-de/by-2-0)",
+    "license": "dl-de/by-2-0"
+  },
+  {
+    "file": "parks_408_5652.json, parks_408_5654.json",
+    "content": "Spielgeräte, Tischtennisplatten, Hecken und Einzelstücke in Parks und Straßenraum, Haltestellendächer, Schornsteine, Haltepunkt Plauen (Stützmauer, Bahnsteig, Dach)",
+    "tool": "tools/loebtau/sued/parks.py",
+    "source": "Lage und Art: OpenStreetMap. Ausrichtung nach dem Luftbild DOP20 der GeoSN, Höhen nach dem DOM1",
+    "license": "OpenStreetMap: ODbL 1.0. GeoSN: Datenlizenz Deutschland Namensnennung 2.0",
+    "assumption": "Gestalt und Farben der Spielgeräte sind angenommen, ebenso Bauart der Paketstationen, Schornsteine und kleinen Schutzdächer"
+  },
+  {
+    "file": "pk_bahnsteigdach.glb",
+    "height": 4.5,
+    "bbox_min": [
+      -3.35,
+      -0.05,
+      -17.5
+    ],
+    "bbox_max": [
+      3.35,
+      4.5,
+      17.5
+    ],
+    "tris": 852,
+    "materials": [
+      "Dachblech",
+      "Leuchtband",
+      "Tafel",
+      "Verzinkt"
+    ],
+    "notes": "Haltepunkt Plauen: flaches Schmetterlingsdach über dem Mittelbahnsteig, 35 x 6,7 m, Stützen in der Mitte, Leuchtbänder, Fahrplankästen",
+    "size_bytes": 50288
+  },
+  {
+    "file": "pk_bank_blau.glb",
+    "height": 0.46,
+    "bbox_min": [
+      -1.6,
+      -0.3,
+      -0.206
+    ],
+    "bbox_max": [
+      1.6,
+      0.46,
+      0.21
+    ],
+    "tris": 84,
+    "materials": [
+      "BankBlau",
+      "Beton"
+    ],
+    "notes": "Bank am Spielplatz Tharandter/Oederaner Straße: 3,2 m lange blaue Sitzfläche ohne Lehne auf drei Betonfüßen. ANNAHME: Sitzhöhe 0,46 m, Form der Füße",
+    "size_bytes": 7992
+  },
+  {
+    "file": "pk_beet.glb",
+    "height": 0.83,
+    "bbox_min": [
+      -1.5,
+      -0.3,
+      -1.2
+    ],
+    "bbox_max": [
+      1.5,
+      0.83,
+      1.2
+    ],
+    "tris": 96,
+    "materials": [
+      "Beton",
+      "Erde",
+      "Holz"
+    ],
+    "notes": "Pflanzbeet der Weißeritz-Terrasse, 3 x 2,4 m, Betonwände, an der Flussseite (+Y) mit Holzauflage zum Sitzen",
+    "size_bytes": 9672
+  },
+  {
+    "file": "pk_buecherzelle.glb",
+    "height": 2.8,
+    "bbox_min": [
+      -0.5,
+      -0.1,
+      -0.46
+    ],
+    "bbox_max": [
+      0.5,
+      2.8,
+      0.46
+    ],
+    "tris": 336,
+    "materials": [
+      "Findling",
+      "Scheibe",
+      "Solar",
+      "Verzinkt",
+      "ZelleOrange",
+      "ZellePink",
+      "ZelleViolett"
+    ],
+    "notes": "Bücherzelle auf dem Schillingplatz: frühere Telefonzelle, bunt besprüht, mit Solarplatte",
+    "size_bytes": 25284
+  },
+  {
+    "file": "pk_calisthenics.glb",
+    "height": 2.8,
+    "bbox_min": [
+      -2.75,
+      -0.2,
+      -1.85
+    ],
+    "bbox_max": [
+      2.75,
+      2.8,
+      1.85
+    ],
+    "tris": 394,
+    "materials": [
+      "Edelstahl",
+      "Verzinkt"
+    ],
+    "notes": "Klimmzugstangen im Rathauspark: verzinkte Vierkantpfosten mit Querstangen, 5,4 x 3,6 m",
+    "size_bytes": 29712
+  },
+  {
+    "file": "pk_carport.glb",
+    "height": 3.0,
+    "bbox_min": [
+      -4.45,
+      -0.1,
+      -4.15
+    ],
+    "bbox_max": [
+      4.45,
+      3.0,
+      4.15
+    ],
+    "tris": 192,
+    "materials": [
+      "Holz",
+      "Trapezblech"
+    ],
+    "notes": "Carport, 8,9 x 8,3 m, flaches Blechdach auf Holzstützen, 3 m hoch",
+    "size_bytes": 15556
+  },
+  {
+    "file": "pk_findling.glb",
+    "height": 0.48,
+    "bbox_min": [
+      -0.444,
+      -0.15,
+      -0.305
+    ],
+    "bbox_max": [
+      0.465,
+      0.48,
+      0.294
+    ],
+    "tris": 88,
+    "materials": [
+      "Findling"
+    ],
+    "notes": "Sitzstein: rundlicher Block, 0,85 x 0,6 x 0,48 m",
+    "size_bytes": 4440
+  },
+  {
+    "file": "pk_fitness.glb",
+    "height": 1.322,
+    "bbox_min": [
+      -0.26,
+      -0.05,
+      -0.95
+    ],
+    "bbox_max": [
+      0.26,
+      1.322,
+      0.82
+    ],
+    "tris": 156,
+    "materials": [
+      "GeraetBlau",
+      "Verzinkt"
+    ],
+    "notes": "Fitnessgerät im Volksbadgarten: blaue Fußplatte, graue Rohre, blaue Polster",
+    "size_bytes": 12276
+  },
+  {
+    "file": "pk_grill.glb",
+    "height": 0.95,
+    "bbox_min": [
+      -0.5,
+      -0.3,
+      -0.5
+    ],
+    "bbox_max": [
+      0.585,
+      0.95,
+      0.5
+    ],
+    "tris": 514,
+    "materials": [
+      "Beton",
+      "Rost",
+      "Schlotblech"
+    ],
+    "notes": "Grillstelle in der Freizeitaue: Betonring mit Feuerschale und Rost auf einem Stahlrohr. ANNAHME: Bauart, das Luftbild von 2018 zeigt nur einen dunklen Körper von rund 1 m",
+    "size_bytes": 29828
+  },
+  {
+    "file": "pk_haltedach.glb",
+    "height": 4.04,
+    "bbox_min": [
+      -25.7,
+      -0.5,
+      -1.75
+    ],
+    "bbox_max": [
+      25.7,
+      4.04,
+      1.75
+    ],
+    "tris": 2560,
+    "materials": [
+      "Automatengelb",
+      "Dachblech",
+      "Eisen",
+      "Glaswand",
+      "Leuchtband",
+      "Tafelbild",
+      "Verzinkt"
+    ],
+    "notes": "Haltestelle Tharandter Straße: Glasdach 51,4 x 3,5 m an einem Mittelrohr mit Kragarmen, Glaswände mit Bänken, Lichtband an der Gleisseite (+Y).\n    Ursprung in der Mitte auf dem Gehweg, Dachrand 3,95 m darüber; das Dach liegt waagerecht, der Boden fällt um 0,4 m, daher reichen Stützen tiefer",
+    "size_bytes": 174216
+  },
+  {
+    "file": "pk_kicker.glb",
+    "height": 0.92,
+    "bbox_min": [
+      -0.75,
+      -0.3,
+      -0.68
+    ],
+    "bbox_max": [
+      0.75,
+      0.92,
+      0.68
+    ],
+    "tris": 656,
+    "materials": [
+      "Beton",
+      "Edelstahl",
+      "GeraetBlau",
+      "Koralle",
+      "Schlotblech",
+      "Weiss"
+    ],
+    "notes": "Tischfußball für draußen auf dem Bonhoefferplatz: Betonwanne auf zwei Füßen, acht Stangen. ANNAHME: Bauart",
+    "size_bytes": 47704
+  },
+  {
+    "file": "pk_kletterfels.glb",
+    "height": 2.7,
+    "bbox_min": [
+      -1.033,
+      -0.15,
+      -0.72
+    ],
+    "bbox_max": [
+      1.09,
+      2.7,
+      0.707
+    ],
+    "tris": 376,
+    "materials": [
+      "FelsBlau",
+      "FelsHell",
+      "Griff"
+    ],
+    "notes": "Künstlicher Kletterfelsen, 2,7 m hoch, hellblau, oben schmal und zur Seite geneigt",
+    "size_bytes": 23964
+  },
+  {
+    "file": "pk_kuh.glb",
+    "height": 1.52,
+    "bbox_min": [
+      -1.15,
+      -0.1,
+      -0.015
+    ],
+    "bbox_max": [
+      1.22,
+      1.52,
+      0.015
+    ],
+    "tris": 120,
+    "materials": [
+      "Rost"
+    ],
+    "notes": "Kuh aus Cortenstahl an der Weißeritz-Terrasse, ausgeschnittene Platte, 2,3 m lang",
+    "size_bytes": 7012
+  },
+  {
+    "file": "pk_ladesaeule.glb",
+    "height": 1.58,
+    "bbox_min": [
+      -0.3,
+      -0.3,
+      -0.24
+    ],
+    "bbox_max": [
+      0.3,
+      1.58,
+      0.24
+    ],
+    "tris": 80,
+    "materials": [
+      "Beton",
+      "Scheibe",
+      "Schlotblech",
+      "Weiss"
+    ],
+    "notes": "Ladesäule für zwei Fahrzeuge am Straßenrand. ANNAHME: Bauart und Farbe, OpenStreetMap nennt nur Ort und Zahl der Anschlüsse",
+    "size_bytes": 9080
+  },
+  {
+    "file": "pk_maschine_hoch.glb",
+    "height": 2.52,
+    "bbox_min": [
+      -0.95,
+      -0.1,
+      -0.55
+    ],
+    "bbox_max": [
+      1.05,
+      2.52,
+      0.55
+    ],
+    "tris": 264,
+    "materials": [
+      "Maschinengelb"
+    ],
+    "notes": "Ständerbohrmaschine der früheren Maschinenfabrik, gelb lackiert, 2,5 m hoch",
+    "size_bytes": 16124
+  },
+  {
+    "file": "pk_maschine_lang.glb",
+    "height": 1.5,
+    "bbox_min": [
+      -1.65,
+      -0.1,
+      -0.49
+    ],
+    "bbox_max": [
+      1.63,
+      1.5,
+      0.4
+    ],
+    "tris": 288,
+    "materials": [
+      "Maschinengelb"
+    ],
+    "notes": "Waagerechte Werkzeugmaschine der früheren Maschinenfabrik, gelb lackiert, 3,3 m lang",
+    "size_bytes": 17792
+  },
+  {
+    "file": "pk_mobistele.glb",
+    "height": 2.5,
+    "bbox_min": [
+      -0.34,
+      -0.3,
+      -0.2
+    ],
+    "bbox_max": [
+      3.84,
+      2.5,
+      0.32
+    ],
+    "tris": 168,
+    "materials": [
+      "Automatengelb",
+      "Beton",
+      "Schlotblech",
+      "Tafel",
+      "Tafelbild",
+      "Verzinkt"
+    ],
+    "notes": "Stele eines Mobilitätspunkts mit fünf Radständern. ANNAHME: Form und Farbe der Stele (gelb, ohne Schrift und Zeichen), Bauart der Ständer; belegt sind Ort und Zahl der Räder",
+    "size_bytes": 16412
+  },
+  {
+    "file": "pk_muehlrad.glb",
+    "height": 1.75,
+    "bbox_min": [
+      -2.47,
+      -2.1,
+      -0.89
+    ],
+    "bbox_max": [
+      2.47,
+      1.75,
+      0.89
+    ],
+    "tris": 1032,
+    "materials": [
+      "Eisen",
+      "Rost",
+      "Sandstein"
+    ],
+    "notes": "Nachgebautes eisernes Mühlrad, 3,5 m Durchmesser in der Ebene X-Z, mit rostigen Speichen auf Stahlträgern und Sandsteinpfeilern",
+    "size_bytes": 60672
+  },
+  {
+    "file": "pk_muehlstein.glb",
+    "height": 1.012,
+    "bbox_min": [
+      -0.591,
+      -0.181,
+      -0.376
+    ],
+    "bbox_max": [
+      0.591,
+      1.012,
+      0.389
+    ],
+    "tris": 176,
+    "materials": [
+      "Sandstein"
+    ],
+    "notes": "Schräg stehender Mühlstein, 1,2 m Durchmesser",
+    "size_bytes": 8276
+  },
+  {
+    "file": "pk_nadel.glb",
+    "height": 11.0,
+    "bbox_min": [
+      -0.42,
+      -0.2,
+      -0.42
+    ],
+    "bbox_max": [
+      0.42,
+      11.0,
+      0.42
+    ],
+    "tris": 22,
+    "materials": [
+      "Sandstein",
+      "Weiss"
+    ],
+    "notes": "Kunstwerk im Rathauspark: weiße Nadel, 11 m hoch, in Verlängerung der Kanten eines alten Sandsteinsockels",
+    "size_bytes": 3620
+  },
+  {
+    "file": "pk_packstation.glb",
+    "height": 2.2,
+    "bbox_min": [
+      -1.8,
+      0.0,
+      -0.95
+    ],
+    "bbox_max": [
+      1.8,
+      2.2,
+      0.42
+    ],
+    "tris": 468,
+    "materials": [
+      "Automatengelb",
+      "Tafelbild",
+      "Weiss"
+    ],
+    "notes": "Paketstation ohne Schriftzug: Fächerwand 3,5 x 0,75 x 2,1 m mit Vordach und Bedienfeld",
+    "size_bytes": 35740
+  },
+  {
+    "file": "pk_pumpe.glb",
+    "height": 1.15,
+    "bbox_min": [
+      -0.3,
+      -0.2,
+      -0.7
+    ],
+    "bbox_max": [
+      0.3,
+      1.15,
+      0.555
+    ],
+    "tris": 112,
+    "materials": [
+      "Edelstahl",
+      "Findling"
+    ],
+    "notes": "Handschwengelpumpe: schlanke Edelstahlsäule mit Auslauf und seitlichem Schwengel",
+    "size_bytes": 9216
+  },
+  {
+    "file": "pk_schlot_bund.glb",
+    "height": 24.6,
+    "bbox_min": [
+      -0.968,
+      0.0,
+      -0.968
+    ],
+    "bbox_max": [
+      0.968,
+      24.6,
+      0.968
+    ],
+    "tris": 636,
+    "materials": [
+      "Schlotblech",
+      "Verzinkt"
+    ],
+    "notes": "Drei dunkle Blechrohre mit Haltering, 24,6 m über dem Boden",
+    "size_bytes": 28988
+  },
+  {
+    "file": "pk_schlot_rund.glb",
+    "height": 22.0,
+    "bbox_min": [
+      -1.259,
+      0.0,
+      -1.259
+    ],
+    "bbox_max": [
+      1.259,
+      22.0,
+      1.259
+    ],
+    "tris": 572,
+    "materials": [
+      "Schlotblech",
+      "Verzinkt"
+    ],
+    "notes": "Dunkler Blechschornstein, 2,4 m dick, 22 m über dem Boden",
+    "size_bytes": 25256
+  },
+  {
+    "file": "pk_schlot_ziegel.glb",
+    "height": 10.2,
+    "bbox_min": [
+      -0.68,
+      -0.2,
+      -0.68
+    ],
+    "bbox_max": [
+      0.68,
+      10.2,
+      0.68
+    ],
+    "tris": 48,
+    "materials": [
+      "Beton",
+      "Schlotblech",
+      "Schlotziegel"
+    ],
+    "notes": "Gemauerter Schornstein einer Werkstatt, 1,1 m im Quadrat, 10,2 m hoch, mit auskragendem Kopf",
+    "size_bytes": 6200
+  },
+  {
+    "file": "pk_stele.glb",
+    "height": 1.62,
+    "bbox_min": [
+      -0.8,
+      -0.3,
+      -0.85
+    ],
+    "bbox_max": [
+      0.8,
+      1.62,
+      0.75
+    ],
+    "tris": 876,
+    "materials": [
+      "Beton",
+      "Eisen",
+      "Findling"
+    ],
+    "notes": "Hans-Erlwein-Stele an der Bünaustraße 6: schlanker Block aus hellem Stein mit bronzenen Schriftzeilen (nur angedeutet), Feld aus Kleinpflaster",
+    "size_bytes": 64148
+  },
+  {
+    "file": "pk_stufen.glb",
+    "height": 1.32,
+    "bbox_min": [
+      -14.177,
+      -0.4,
+      -32.1
+    ],
+    "bbox_max": [
+      10.604,
+      1.32,
+      31.4
+    ],
+    "tris": 1288,
+    "materials": [
+      "Beton"
+    ],
+    "notes": "Gebogene Sitzstufen am Ebertplatz, drei Reihen aus hellem Beton",
+    "size_bytes": 53888
+  },
+  {
+    "file": "pk_tafel.glb",
+    "height": 1.304,
+    "bbox_min": [
+      -0.6,
+      -0.3,
+      -0.298
+    ],
+    "bbox_max": [
+      0.6,
+      1.304,
+      0.27
+    ],
+    "tris": 72,
+    "materials": [
+      "Tafel",
+      "Tafelbild",
+      "Verzinkt"
+    ],
+    "notes": "Schautafel zur Ortsgeschichte: Pultplatte auf zwei Stahlstützen, ohne lesbaren Text",
+    "size_bytes": 8028
+  },
+  {
+    "file": "pk_trampolin.glb",
+    "height": 0.055,
+    "bbox_min": [
+      -1.8,
+      -0.1,
+      -1.0
+    ],
+    "bbox_max": [
+      1.8,
+      0.055,
+      1.0
+    ],
+    "tris": 60,
+    "materials": [
+      "Sprungtuch"
+    ],
+    "notes": "Bodentrampolin, 3,6 x 2 m, bündig im Fallschutzbelag",
+    "size_bytes": 5404
+  },
+  {
+    "file": "pk_uhr.glb",
+    "height": 1.726,
+    "bbox_min": [
+      -1.035,
+      -0.105,
+      -0.564
+    ],
+    "bbox_max": [
+      1.035,
+      1.726,
+      0.67
+    ],
+    "tris": 1784,
+    "materials": [
+      "Aqua",
+      "Eisen",
+      "Koralle"
+    ],
+    "notes": "Kunstwerk im Rathauspark: verfremdete Großuhr, schräg stehende Scheibe von 2 m Durchmesser",
+    "size_bytes": 100404
+  },
+  {
+    "file": "pk_umlauf.glb",
+    "height": 1.03,
+    "bbox_min": [
+      -1.38,
+      -0.3,
+      -0.78
+    ],
+    "bbox_max": [
+      1.38,
+      1.03,
+      0.78
+    ],
+    "tris": 224,
+    "materials": [
+      "Verzinkt"
+    ],
+    "notes": "Umlaufsperre aus zwei versetzten Stahlbügeln quer zum Weg. ANNAHME: Maße",
+    "size_bytes": 14088
+  },
+  {
+    "file": "pk_unterstand.glb",
+    "height": 2.83,
+    "bbox_min": [
+      -3.05,
+      -0.3,
+      -1.62
+    ],
+    "bbox_max": [
+      3.05,
+      2.83,
+      1.62
+    ],
+    "tris": 180,
+    "materials": [
+      "Holz",
+      "Trapezblech",
+      "Verzinkt"
+    ],
+    "notes": "Schutzdach am Spielplatz Tharandter/Oederaner Straße: 6 x 3,2 m Trapezblech auf sechs Stützen, Sitzbank an der Rückseite. ANNAHME: Höhe und Bauart, das Luftbild zeigt nur das Dach",
+    "size_bytes": 15592
+  },
+  {
+    "file": "pk_wagendach.glb",
+    "height": 3.7,
+    "bbox_min": [
+      -3.65,
+      -0.05,
+      -1.5
+    ],
+    "bbox_max": [
+      3.65,
+      3.7,
+      1.5
+    ],
+    "tris": 240,
+    "materials": [
+      "Dachblech",
+      "Verzinkt"
+    ],
+    "notes": "Unterstand für Einkaufswagen, 7,3 x 3 m, helles Flachdach in 3,7 m Höhe, dahinter zwei Reihen Bügel",
+    "size_bytes": 16964
+  },
+  {
+    "file": "pk_zeltdach.glb",
+    "height": 3.05,
+    "bbox_min": [
+      -2.6,
+      -0.05,
+      -2.6
+    ],
+    "bbox_max": [
+      2.6,
+      3.05,
+      2.6
+    ],
+    "tris": 124,
+    "materials": [
+      "Weiss",
+      "Zeltplane"
+    ],
+    "notes": "Gartenzelt, 5,2 x 5,2 m, helle Plane auf vier Stangen, Spitze 3 m",
+    "size_bytes": 9896
+  },
+  {
+    "file": "sp_balken.glb",
+    "height": 0.46,
+    "bbox_min": [
+      -0.1,
+      -0.3,
+      -1.6
+    ],
+    "bbox_max": [
+      0.1,
+      0.46,
+      1.6
+    ],
+    "tris": 156,
+    "materials": [
+      "Robinie"
+    ],
+    "notes": "Balancierbalken, 3,2 m lang",
+    "size_bytes": 10096
+  },
+  {
+    "file": "sp_feder.glb",
+    "height": 1.05,
+    "bbox_min": [
+      -0.29,
+      -0.3,
+      -0.53
+    ],
+    "bbox_max": [
+      0.29,
+      1.05,
+      0.46
+    ],
+    "tris": 684,
+    "materials": [
+      "PlatteGelb",
+      "PlatteRot",
+      "Verzinkt"
+    ],
+    "notes": "Federtier, zwei Seitenplatten auf einer Stahlfeder",
+    "size_bytes": 39800
+  },
+  {
+    "file": "sp_karussell.glb",
+    "height": 0.83,
+    "bbox_min": [
+      -0.945,
+      -0.3,
+      -0.945
+    ],
+    "bbox_max": [
+      0.945,
+      0.83,
+      0.945
+    ],
+    "tris": 760,
+    "materials": [
+      "Edelstahl",
+      "Gummi",
+      "PlatteRot",
+      "Verzinkt"
+    ],
+    "notes": "Drehscheibe mit vier Haltebügeln, Durchmesser 1,9 m",
+    "size_bytes": 36712
+  },
+  {
+    "file": "sp_klettern.glb",
+    "height": 2.55,
+    "bbox_min": [
+      -1.576,
+      -0.3,
+      -1.18
+    ],
+    "bbox_max": [
+      1.576,
+      2.55,
+      1.18
+    ],
+    "tris": 876,
+    "materials": [
+      "Robinie",
+      "Seil",
+      "Verzinkt"
+    ],
+    "notes": "Klettergerüst aus vier Rundhölzern mit Seilnetz und Sprossen",
+    "size_bytes": 56392
+  },
+  {
+    "file": "sp_rutsche.glb",
+    "height": 2.35,
+    "bbox_min": [
+      -0.617,
+      -0.313,
+      -1.95
+    ],
+    "bbox_max": [
+      0.617,
+      2.35,
+      2.582
+    ],
+    "tris": 874,
+    "materials": [
+      "Edelstahl",
+      "HolzGrau",
+      "Robinie",
+      "Verzinkt"
+    ],
+    "notes": "Rutsche mit Podest in 1,5 m Höhe und Leiter",
+    "size_bytes": 56820
+  },
+  {
+    "file": "sp_sandkasten.glb",
+    "height": 0.32,
+    "bbox_min": [
+      -2.514,
+      -0.3,
+      -2.198
+    ],
+    "bbox_max": [
+      2.514,
+      0.32,
+      2.198
+    ],
+    "tris": 436,
+    "materials": [
+      "Robinie",
+      "Sand"
+    ],
+    "notes": "Sandkasten, sechseckig aus Rundholz, 4,8 m",
+    "size_bytes": 27976
+  },
+  {
+    "file": "sp_schaukel.glb",
+    "height": 2.487,
+    "bbox_min": [
+      -2.05,
+      -0.318,
+      -1.007
+    ],
+    "bbox_max": [
+      2.05,
+      2.487,
+      1.007
+    ],
+    "tris": 460,
+    "materials": [
+      "Gummi",
+      "Robinie",
+      "Verzinkt"
+    ],
+    "notes": "Doppelschaukel aus Rundholz, Balken 2,4 m, zwei Gummisitze",
+    "size_bytes": 27460
+  },
+  {
+    "file": "sp_schiff.glb",
+    "height": 3.05,
+    "bbox_min": [
+      -0.752,
+      -0.3,
+      -1.7
+    ],
+    "bbox_max": [
+      0.752,
+      3.05,
+      1.76
+    ],
+    "tris": 1556,
+    "materials": [
+      "HolzGrau",
+      "PlatteBlau",
+      "PlatteGelb",
+      "Robinie",
+      "Seil",
+      "Verzinkt"
+    ],
+    "notes": "Spielschiff aus Holz mit Kajüte, Mast und Steuerrad",
+    "size_bytes": 74872
+  },
+  {
+    "file": "sp_tisch.glb",
+    "height": 0.765,
+    "bbox_min": [
+      -0.9,
+      -0.316,
+      -0.897
+    ],
+    "bbox_max": [
+      0.9,
+      0.765,
+      0.897
+    ],
+    "tris": 204,
+    "materials": [
+      "HolzGrau",
+      "Robinie"
+    ],
+    "notes": "Picknicktisch mit zwei Bänken",
+    "size_bytes": 16412
+  },
+  {
+    "file": "sp_turm.glb",
+    "height": 3.45,
+    "bbox_min": [
+      -0.95,
+      -0.3,
+      -3.35
+    ],
+    "bbox_max": [
+      0.95,
+      3.45,
+      1.55
+    ],
+    "tris": 826,
+    "materials": [
+      "Edelstahl",
+      "HolzGrau",
+      "PlatteBlau",
+      "PlatteGelb",
+      "PlatteGruen",
+      "PlatteRot",
+      "Robinie",
+      "Verzinkt"
+    ],
+    "notes": "Spielturm mit Dach, Rutsche und Kletterwand",
+    "size_bytes": 52720
+  },
+  {
+    "file": "sp_wippe.glb",
+    "height": 1.084,
+    "bbox_min": [
+      -1.664,
+      -0.3,
+      -0.22
+    ],
+    "bbox_max": [
+      1.664,
+      1.084,
+      0.22
+    ],
+    "tris": 656,
+    "materials": [
+      "Gummi",
+      "PlatteBlau",
+      "Robinie",
+      "Verzinkt"
+    ],
+    "notes": "Balkenwippe mit zwei Sitzen und Reifenpuffern",
+    "size_bytes": 33624
+  },
+  {
+    "file": "sport_408_5654.json",
+    "content": "Kunststoffplätze, Laufbahnen und Spielflächen mit Linien, Zäunen, Toren und Körben: Turnhalle und Grundschule Bünaustraße, Rathauspark, Reisewitzer Straße 18, Clara-Zetkin-Straße, Columbusstraße",
+    "tool": "tools/loebtau/sued/sport.py",
+    "source": "Lage, Maße und Linien an den Orthophotos der Landeshauptstadt Dresden (2015 bis 2025/2026) abgemessen, kein Bildinhalt übernommen. Zaunhöhen: GeoSN, DOM1",
+    "license": "Orthophotos der Landeshauptstadt Dresden: offene Daten. GeoSN: Datenlizenz Deutschland Namensnennung 2.0",
+    "assumption": "Farbtöne, Zahl der Sprintbahnen auf dem Schulhof, Lage der Zauntore und Tiefe der Fußballtore sind angenommen"
+  },
+  {
+    "file": "tor_schule.glb",
+    "height": 4.05,
+    "bbox_min": [
+      -8.02,
+      -0.7,
+      -2.094
+    ],
+    "bbox_max": [
+      8.02,
+      4.05,
+      2.82
+    ],
+    "tris": 3336,
+    "materials": [
+      "Gusseisen",
+      "Klinkerrot",
+      "Sandsteingrau",
+      "Sockelstein",
+      "SuedSteinalt"
+    ],
+    "notes": "Toranlage der 35. Oberschule an der Clara-Zetkin-Straße: zwei Pfeiler der Einfahrt, daneben je eine Pforte und eine Ziegelwand bis zur Straßenflucht.\nMaße aus dem Foto des Stadtarchivs 17.6.2.40-040065 entzerrt, Grundriss aus OpenStreetMap. ANNAHME: Ostseite wie die Westseite, Flügel der Einfahrt offen.\n+X in Blender ist Osten, die Straße liegt bei -Y",
+    "size_bytes": 209448
+  },
+  {
+    "file": "turm_bue5.glb",
+    "height": 6.75,
+    "bbox_min": [
+      -2.9,
+      -0.9,
+      -0.65
+    ],
+    "bbox_max": [
+      2.9,
+      6.75,
+      6.85
+    ],
+    "tris": 464,
+    "materials": [
+      "Fensterrot",
+      "Klinkergelb",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer"
+    ],
+    "notes": "Bünaustraße 5 und 7: gelber Klinkerturm über dem Eckrisalit, je ein breites Fenster nach vorn und zu den Seiten, flaches Walmdach; Höhe über der Traufe 6.75 m",
+    "size_bytes": 36840
+  },
+  {
+    "file": "turm_cz13.glb",
+    "height": 9.3,
+    "bbox_min": [
+      -4.95,
+      -0.25,
+      -3.575
+    ],
+    "bbox_max": [
+      4.95,
+      9.3,
+      4.95
+    ],
+    "tris": 757,
+    "materials": [
+      "Fensterrot",
+      "Putzweiss",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Clara-Zetkin-Straße 13: weißes Eckgeschoss mit Bogenfenstern, darauf ein Dachgeschoss aus Schiefer mit steilem Helm; Höhe über der Traufe 9.3 m",
+    "size_bytes": 48340
+  },
+  {
+    "file": "turm_eck.glb",
+    "height": 6.85,
+    "bbox_min": [
+      -2.372,
+      -1.2,
+      -2.372
+    ],
+    "bbox_max": [
+      2.372,
+      6.85,
+      2.372
+    ],
+    "tris": 772,
+    "materials": [
+      "Fensterrot",
+      "PutzHell",
+      "Putzweiss",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Würzburger Straße 2: Dachgeschoss des Eckerkers in Putz mit geschweifter Schieferhaube; Höhe über der Traufe 6.8 m",
+    "size_bytes": 48172
+  },
+  {
+    "file": "turm_fra16.glb",
+    "height": 7.6,
+    "bbox_min": [
+      -4.624,
+      -0.25,
+      -2.9
+    ],
+    "bbox_max": [
+      4.624,
+      7.6,
+      4.624
+    ],
+    "tris": 389,
+    "materials": [
+      "Fensterweiss",
+      "Klinkerrot",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Frankenbergstraße 16: rotes Eckgeschoss mit Steinbändern, steiler Schieferstumpf; Höhe über der Traufe 7.6 m",
+    "size_bytes": 32120
+  },
+  {
+    "file": "turm_fra20.glb",
+    "height": 8.7,
+    "bbox_min": [
+      -4.2,
+      -0.25,
+      -2.776
+    ],
+    "bbox_max": [
+      4.2,
+      8.7,
+      4.2
+    ],
+    "tris": 317,
+    "materials": [
+      "Fensterweiss",
+      "Putzweiss",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Frankenbergstraße 20, Ecke Waldheimer Straße: helles Eckgeschoss, steiler Schieferstumpf; Höhe über der Traufe 8.7 m",
+    "size_bytes": 26876
+  },
+  {
+    "file": "turm_kuppel.glb",
+    "height": 3.7,
+    "bbox_min": [
+      -2.1,
+      -1.2,
+      -0.28
+    ],
+    "bbox_max": [
+      2.1,
+      3.7,
+      3.3
+    ],
+    "tris": 570,
+    "materials": [
+      "Fensterrot",
+      "Putzgelb",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer"
+    ],
+    "notes": "Tharandter Straße 55: geputzter Dachaufbau über dem Seitenrisalit, zwei Bogenfenster, Steinbogen mit Kartusche, Schieferkuppel; Höhe über der Traufe 3.7 m",
+    "size_bytes": 31932
+  },
+  {
+    "file": "turm_wald12.glb",
+    "height": 9.6,
+    "bbox_min": [
+      -4.582,
+      -0.25,
+      -3.21
+    ],
+    "bbox_max": [
+      4.582,
+      9.6,
+      4.582
+    ],
+    "tris": 745,
+    "materials": [
+      "Fensterrot",
+      "Klinkerlachs",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Waldheimer Straße 12, Ecke Frankenbergstraße: lachsfarbenes Eckgeschoss mit zwei Dreiecksgiebeln, darüber ein schmaler Turm mit Bogenfenster und Zeltdach; Höhe über der Traufe 9.6 m",
+    "size_bytes": 45776
+  },
+  {
+    "file": "turm_wald2.glb",
+    "height": 6.95,
+    "bbox_min": [
+      -5.115,
+      -1.2,
+      -3.539
+    ],
+    "bbox_max": [
+      5.115,
+      6.95,
+      5.115
+    ],
+    "tris": 455,
+    "materials": [
+      "Fensterweiss",
+      "Klinkerrot",
+      "Putzweiss",
+      "Sandstein",
+      "Scheibe",
+      "Schiefer",
+      "Schiefergrat"
+    ],
+    "notes": "Waldheimer Straße 2, Ecke Clara-Zetkin-Straße: rotes Eckgeschoss mit weißen Lisenen, flaches Zeltdach mit Spitze; Höhe über der Traufe 6.9 m",
+    "size_bytes": 36780
+  },
+  {
+    "file": "vor_bue39.glb",
+    "height": 5.1,
+    "bbox_min": [
+      -14.12,
+      -0.8,
+      -0.9
+    ],
+    "bbox_max": [
+      14.12,
+      5.1,
+      1.55
+    ],
+    "tris": 3596,
+    "materials": [
+      "Gusseisen",
+      "Sandstein"
+    ],
+    "notes": "Bünaustraße 39 und 41: Säulenlaube vor beiden Erdgeschossen, auf dem Dach ein Austritt mit Eisengitter. Fuß in Geländehöhe; Höhe über der Traufe 5.1 m",
+    "size_bytes": 230844
+  },
+  {
+    "file": "zaun_schule.glb",
+    "height": 2.05,
+    "bbox_min": [
+      -2.884,
+      -0.7,
+      -0.21
+    ],
+    "bbox_max": [
+      2.884,
+      2.05,
+      0.21
+    ],
+    "tris": 1950,
+    "materials": [
+      "Gusseisen",
+      "Sandsteingrau",
+      "Sockelstein"
+    ],
+    "notes": "Straßenzaun der 35. Oberschule, Feld von 5,75 m. Gliederung nach dem Foto des Stadtarchivs 17.6.2.40-040065. +X in Blender ist Osten",
+    "size_bytes": 119100
+  },
+  {
+    "file": "zaun_schule_kurz.glb",
+    "height": 2.05,
+    "bbox_min": [
+      -1.459,
+      -0.7,
+      -0.21
+    ],
+    "bbox_max": [
+      1.459,
+      2.05,
+      0.21
+    ],
+    "tris": 1026,
+    "materials": [
+      "Gusseisen",
+      "Sandsteingrau",
+      "Sockelstein"
+    ],
+    "notes": "Straßenzaun der 35. Oberschule, kurzes Feld von 2,9 m vor der Toranlage",
+    "size_bytes": 65552
+  },
+  {
+    "file": "zaun_schule_tor.glb",
+    "height": 2.05,
+    "bbox_min": [
+      -0.809,
+      0.08,
+      -0.045
+    ],
+    "bbox_max": [
+      0.809,
+      2.05,
+      0.045
+    ],
+    "tris": 616,
+    "materials": [
+      "Gusseisen"
+    ],
+    "notes": "Schlupftür im Straßenzaun der 35. Oberschule, 1,6 m breit, ohne Sockel",
+    "size_bytes": 38968
+  }
+]

@@ -4,7 +4,7 @@
   "models": {
     "dvb_mast.glb": {
       "file": "dvb_mast.glb",
-      "tris": 1148,
+      "tris": 1180,
       "bbox_min": [
         -0.095,
         0.0,
@@ -213,7 +213,7 @@
         "depth_z": 0.076,
         "note": "nur das Rohr steht am Boden"
       },
-      "size_bytes": 176432
+      "size_bytes": 178924
     },
     "dfi_small.glb": {
       "file": "dfi_small.glb",
@@ -297,7 +297,7 @@
     },
     "dfi_large.glb": {
       "file": "dfi_large.glb",
-      "tris": 572,
+      "tris": 732,
       "bbox_min": [
         -0.13,
         0.0,
@@ -385,11 +385,11 @@
         "depth": 0.16,
         "bottom_y": 2.6
       },
-      "size_bytes": 64524
+      "size_bytes": 77012
     },
     "wall_shelter.glb": {
       "file": "wall_shelter.glb",
-      "tris": 1544,
+      "tris": 3456,
       "bbox_min": [
         -2.03,
         0.0,
@@ -568,11 +568,11 @@
         "height": 1.75,
         "uv": "Zelle 2 x 2 in shelter_posters.png, Leserichtung je Seite"
       },
-      "size_bytes": 570832
+      "size_bytes": 719564
     },
     "wall_shelter_long.glb": {
       "file": "wall_shelter_long.glb",
-      "tris": 1940,
+      "tris": 4316,
       "bbox_min": [
         -3.03,
         0.0,
@@ -751,11 +751,11 @@
         "height": 1.75,
         "uv": "Zelle 2 x 2 in shelter_posters.png, Leserichtung je Seite"
       },
-      "size_bytes": 597528
+      "size_bytes": 782296
     },
     "ticket_machine.glb": {
       "file": "ticket_machine.glb",
-      "tris": 108,
+      "tris": 1612,
       "bbox_min": [
         -0.315,
         0.0,
@@ -775,8 +775,10 @@
         "BinInside",
         "PosterEmitTicket",
         "StopSteel",
+        "StopSteelLight",
         "TicketFront",
-        "TicketYellow"
+        "TicketYellow",
+        "TimetableFrame"
       ],
       "anchors": {},
       "notes": "DVB-Fahrkartenautomat (frei gestaltet nach Recherche A2: gelb #F2B21B mit grauer Front, ≈ 0,6 x 0,4 x 1,8 m), Front mit Bildschirm = Godot -Z. PosterEmitTicket = Bildschirm (nachts leuchtend wie die Vitrinen).",
@@ -785,7 +787,7 @@
         1.8,
         0.4
       ],
-      "size_bytes": 56844
+      "size_bytes": 155348
     },
     "platform_rail.glb": {
       "file": "platform_rail.glb",
@@ -816,21 +818,21 @@
     },
     "stop_bin.glb": {
       "file": "stop_bin.glb",
-      "tris": 188,
+      "tris": 1760,
       "bbox_min": [
-        -0.1795,
+        -0.1824,
         0.0,
-        -0.1795
+        -0.1824
       ],
       "bbox_max": [
-        0.1795,
-        1.0738,
-        0.1795
+        0.1824,
+        1.0751,
+        0.1824
       ],
-      "height": 1.074,
+      "height": 1.075,
       "footprint": {
-        "width_x": 0.359,
-        "depth_z": 0.359
+        "width_x": 0.365,
+        "depth_z": 0.365
       },
       "materials": [
         "BinBase",
@@ -840,11 +842,11 @@
       ],
       "anchors": {},
       "notes": "Edelstahl-Abfallbehälter Ø 0,35 m mit schräg abgeschnittenem Deckel (Tram-Bahnsteige, z. B. Walpurgisstraße). Einwurf (dunkel) unter der niedrigen Deckelkante vorn = Godot -Z.",
-      "size_bytes": 11008
+      "size_bytes": 68872
     },
     "stop_bin_city.glb": {
       "file": "stop_bin_city.glb",
-      "tris": 46,
+      "tris": 820,
       "bbox_min": [
         -0.25,
         0.0,
@@ -853,22 +855,23 @@
       "bbox_max": [
         0.25,
         0.95,
-        0.2
+        0.21
       ],
       "height": 0.95,
       "footprint": {
         "width_x": 0.5,
-        "depth_z": 0.4
+        "depth_z": 0.41
       },
       "materials": [
         "BinBase",
         "BinGrey",
         "BinInside",
-        "BinLidOrange"
+        "BinLidOrange",
+        "StopSteelLight"
       ],
       "anchors": {},
       "notes": "Abfallbehälter der Stadtreinigung: grauer, nach unten verjüngter Korpus, oranger Deckel mit Einwurfhaube vorn (Godot -Z), ≈ 0,45 x 0,35 x 0,95 m (z. B. Fritz-Förster-Platz).",
-      "size_bytes": 7128
+      "size_bytes": 41428
     }
   }
 }

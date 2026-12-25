@@ -1,0 +1,77 @@
+[
+ {
+  "file": "gasometer.glb",
+  "bbox_min": [
+   -40.92,
+   0.0,
+   -42.757
+  ],
+  "bbox_max": [
+   41.098,
+   56.1,
+   35.432
+  ],
+  "tris": {
+   "gasometer_nah": 47195,
+   "gasometer_mittel": 16085,
+   "gasometer_fern": 8419,
+   "gasometer_kollision": 3181
+  },
+  "materials": [
+   "Bahnsteig",
+   "Beton",
+   "BetonErl",
+   "BetonErlRau",
+   "Dachbahn",
+   "Dunkel",
+   "Eisen",
+   "Eisengrau",
+   "Kollision",
+   "PutzHell",
+   "Rahmengelb",
+   "Rotbraun",
+   "Rotholz",
+   "Schwarz",
+   "Wellblech"
+  ],
+  "source": "tools/blender/reick/gasometer.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Großer Gasbehälter von Hans Erlwein in Dresden-Reick (1908) im heutigen Zustand: Stahlbetonmantel mit fünf Treppentürmen, oben offen, das Dach wurde 1998 gesprengt.",
+  "size_bytes": 2884012
+ },
+ {
+  "file": "panometer.glb",
+  "bbox_min": [
+   -27.27,
+   3.0,
+   -27.27
+  ],
+  "bbox_max": [
+   27.27,
+   44.2,
+   27.27
+  ],
+  "tris": {
+   "panometer_nah": 50403,
+   "panometer_mittel": 26163,
+   "panometer_fern": 10313,
+   "panometer_kollision": 1200
+  },
+  "materials": [
+   "DachReick",
+   "Dunkel",
+   "Eisen",
+   "Eisengrau",
+   "GlasFern",
+   "GlasHaus",
+   "KlinkerLachs",
+   "Kollision",
+   "SandsteinReick",
+   "Zink"
+  ],
+  "source": "tools/blender/reick/panometer.py",
+  "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
+  "notes": "Gasbehälter II der Gasanstalt Reick (1878), heute Panometer: Sandsteinrund mit 36 Achsen, flachem Kuppeldach und Laterne.",
+  "size_bytes": 3966928
+ }
+]

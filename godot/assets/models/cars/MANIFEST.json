@@ -74,17 +74,17 @@
   "length": 12.0,
   "width": 2.55,
   "height": 3.05,
-  "bbox_length": 12.109,
+  "bbox_length": 12.11,
   "bbox_width_with_mirrors": 3.16,
   "bbox_min": [
    -1.58,
-   -0.001,
+   0.0,
    -5.782
   ],
   "bbox_max": [
    1.58,
    3.054,
-   6.327
+   6.328
   ],
   "wheelbase": 5.845,
   "axle_z": {
@@ -291,27 +291,31 @@
    "BlackGloss",
    "BrakeDisc",
    "BrakeLightEmit",
+   "CarDetail",
    "CarPaint",
    "Chrome",
+   "DaylightEmit",
    "DestinationEmit",
    "Glass",
    "Handrail",
-   "HeadlightEmit",
    "IndicatorEmit",
    "Interior",
    "InteriorEmit",
    "InteriorFloor",
    "InteriorSeat",
+   "LampWell",
+   "MirrorGlass",
    "PlasticBlack",
-   "Plate",
-   "PlateBlue",
+   "Reflector",
+   "ReflectorRed",
+   "ReverseEmit",
    "Rim",
    "RoofUnit",
    "Rubber",
    "TaillightEmit"
   ],
-  "tris": 17644,
-  "size_bytes": 1901384,
+  "tris": 44328,
+  "size_bytes": 3645616,
   "notes": "Niederflur-Solobus 12 m, 3 Doppeltüren rechts (+X). Hinterachse Zwillingsreifen: Wheel_RL/RR sitzt in der Zwillingsmitte (track_width_rear), Reifen bei ±twin_tire_offset. Knoten: Bus/{Body,Glass,Interior,Lights,Wheel_*,Door_*}. Ursprung Mitte zwischen den Achsen."
  },
  "bus_articulated.glb": {
@@ -319,17 +323,17 @@
   "length": 18.075,
   "width": 2.55,
   "height": 3.05,
-  "bbox_length": 18.184,
+  "bbox_length": 18.185,
   "bbox_width_with_mirrors": 3.16,
   "bbox_min": [
    -1.58,
-   -0.001,
+   0.0,
    -5.782
   ],
   "bbox_max": [
    1.58,
    3.054,
-   12.402
+   12.403
   ],
   "wheelbase": 5.845,
   "wheelbase_rear": 5.99,
@@ -550,8 +554,8 @@
      0.0524,
      -0.9986
     ],
-    "parent": "Front",
-    "bulge": 0.035
+    "bulge": 0.035,
+    "parent": "Front"
    },
    {
     "name": "side_right",
@@ -596,45 +600,49 @@
    "BlackGloss",
    "BrakeDisc",
    "BrakeLightEmit",
+   "CarDetail",
    "CarPaint",
    "Chrome",
+   "DaylightEmit",
    "DestinationEmit",
    "Glass",
    "Handrail",
-   "HeadlightEmit",
    "IndicatorEmit",
    "Interior",
    "InteriorEmit",
    "InteriorFloor",
    "InteriorSeat",
+   "LampWell",
+   "MirrorGlass",
    "PlasticBlack",
-   "Plate",
-   "PlateBlue",
+   "Reflector",
+   "ReflectorRed",
+   "ReverseEmit",
    "Rim",
    "RoofUnit",
    "Rubber",
    "TaillightEmit"
   ],
-  "tris": 24464,
-  "size_bytes": 2362952,
+  "tris": 59696,
+  "size_bytes": 4643144,
   "notes": "Gelenkbus 18.1 m (Schubgelenk), 4 Doppeltüren rechts (+X). Knoten: Bus/Front (Vorderwagen, Wheel_FL/FR, Wheel_ML/MR, Door_1/2), Bus/Rear (Nachläufer, Ursprung = Gelenk, Wheel_RL/RR Zwilling, Door_3/4), Bus/Bellows (Faltenbalg + Drehteller, Ursprung = Gelenk, halben Knickwinkel mitdrehen). Ursprung der Wurzel: Mitte zwischen Vorder- und Mittelachse."
  },
  "limousine_ober.glb": {
   "file": "limousine_ober.glb",
   "class": "Obere Mittelklasse, Stufenheck",
   "length": 4.95,
-  "width": 1.875,
+  "width": 1.88,
   "height": 1.465,
-  "bbox_length": 4.997,
-  "bbox_width_with_mirrors": 2.099,
+  "bbox_length": 4.992,
+  "bbox_width_with_mirrors": 2.252,
   "bbox_min": [
-   -1.049,
-   0.16,
-   -2.37
+   -1.126,
+   -0.002,
+   -2.365
   ],
   "bbox_max": [
-   1.049,
-   1.475,
+   1.126,
+   1.48,
    2.627
   ],
   "wheelbase": 2.96,
@@ -648,53 +656,43 @@
   "wheel_radius": 0.345,
   "wheel_width": 0.235,
   "center_of_mass_height_hint": 0.46,
-  "tris": 9003,
+  "tris": 115273,
   "tris_parts": {
-   "Body": 5109,
-   "Glass": 324,
-   "Interior": 548,
-   "Lights": 494,
-   "Wheels": 2528
+   "Body": 66305,
+   "Glass": 3590,
+   "Interior": 13832,
+   "Lights": 3434,
+   "Wheels": 28112
   },
-  "size_bytes": 257672,
+  "tris_far": 15216,
+  "tris_shade": 4952,
+  "size_bytes": 4870768,
   "preview_paint": "#5C6368",
   "materials": [
-   "BlackGloss",
-   "BrakeDisc",
-   "BrakeLightEmit",
    "CarPaint",
-   "Chrome",
+   "CarDetail",
    "Glass",
-   "HeadlightEmit",
-   "IndicatorEmit",
-   "Interior",
-   "InteriorSeat",
-   "PlasticBlack",
-   "Plate",
-   "PlateBlue",
-   "Rim",
-   "Rubber",
-   "TaillightEmit"
+   "LampEmit"
   ],
-  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*}}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Gebaut mit tools/blender/cars_build.py."
+  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*},Far,Shade}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Teilnummern in UV.x, Verdeckung in UV2.x. Gebaut mit tools/blender/cars_build.py."
  },
  "kombi_nord.glb": {
   "file": "kombi_nord.glb",
   "class": "Großer Kombi nordischer Art",
   "length": 4.94,
-  "width": 1.875,
+  "width": 1.88,
   "height": 1.48,
-  "bbox_length": 4.978,
-  "bbox_width_with_mirrors": 2.101,
+  "bbox_length": 4.974,
+  "bbox_width_with_mirrors": 2.253,
   "bbox_min": [
-   -1.05,
-   0.165,
-   -2.396
+   -1.127,
+   -0.002,
+   -2.388
   ],
   "bbox_max": [
-   1.05,
-   1.488,
-   2.582
+   1.127,
+   1.491,
+   2.585
   ],
   "wheelbase": 2.94,
   "axle_z": {
@@ -706,54 +704,44 @@
   "track_width": 1.63,
   "wheel_radius": 0.345,
   "wheel_width": 0.235,
-  "center_of_mass_height_hint": 0.47,
-  "tris": 9543,
+  "center_of_mass_height_hint": 0.46,
+  "tris": 117729,
   "tris_parts": {
-   "Body": 5473,
-   "Glass": 244,
-   "Interior": 612,
-   "Lights": 566,
-   "Wheels": 2648
+   "Body": 66523,
+   "Glass": 3372,
+   "Interior": 14138,
+   "Lights": 3904,
+   "Wheels": 29792
   },
-  "size_bytes": 273368,
+  "tris_far": 15322,
+  "tris_shade": 5074,
+  "size_bytes": 4849052,
   "preview_paint": "#3B5169",
   "materials": [
-   "BlackGloss",
-   "BrakeDisc",
-   "BrakeLightEmit",
    "CarPaint",
-   "Chrome",
+   "CarDetail",
    "Glass",
-   "HeadlightEmit",
-   "IndicatorEmit",
-   "Interior",
-   "InteriorSeat",
-   "PlasticBlack",
-   "Plate",
-   "PlateBlue",
-   "Rim",
-   "Rubber",
-   "TaillightEmit"
+   "LampEmit"
   ],
-  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*}}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Gebaut mit tools/blender/cars_build.py."
+  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*},Far,Shade}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Teilnummern in UV.x, Verdeckung in UV2.x. Gebaut mit tools/blender/cars_build.py."
  },
  "suv_kompakt.glb": {
   "file": "suv_kompakt.glb",
   "class": "Kompakt-SUV",
   "length": 4.5,
-  "width": 1.836,
+  "width": 1.84,
   "height": 1.65,
-  "bbox_length": 4.535,
-  "bbox_width_with_mirrors": 2.052,
+  "bbox_length": 4.548,
+  "bbox_width_with_mirrors": 2.206,
   "bbox_min": [
-   -1.026,
-   0.21,
-   -2.277
+   -1.103,
+   -0.002,
+   -2.276
   ],
   "bbox_max": [
-   1.026,
-   1.658,
-   2.258
+   1.103,
+   1.661,
+   2.272
   ],
   "wheelbase": 2.68,
   "axle_z": {
@@ -765,54 +753,44 @@
   "track_width": 1.59,
   "wheel_radius": 0.355,
   "wheel_width": 0.235,
-  "center_of_mass_height_hint": 0.52,
-  "tris": 8801,
+  "center_of_mass_height_hint": 0.51,
+  "tris": 112535,
   "tris_parts": {
-   "Body": 5119,
-   "Glass": 232,
-   "Interior": 588,
-   "Lights": 454,
-   "Wheels": 2408
+   "Body": 65023,
+   "Glass": 3356,
+   "Interior": 14192,
+   "Lights": 3532,
+   "Wheels": 26432
   },
-  "size_bytes": 256192,
-  "preview_paint": "#E7E8E8",
+  "tris_far": 15228,
+  "tris_shade": 4832,
+  "size_bytes": 4830924,
+  "preview_paint": "#8E9499",
   "materials": [
-   "BlackGloss",
-   "BrakeDisc",
-   "BrakeLightEmit",
    "CarPaint",
-   "Chrome",
+   "CarDetail",
    "Glass",
-   "HeadlightEmit",
-   "IndicatorEmit",
-   "Interior",
-   "InteriorSeat",
-   "PlasticBlack",
-   "Plate",
-   "PlateBlue",
-   "Rim",
-   "Rubber",
-   "TaillightEmit"
+   "LampEmit"
   ],
-  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*}}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Gebaut mit tools/blender/cars_build.py."
+  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*},Far,Shade}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Teilnummern in UV.x, Verdeckung in UV2.x. Gebaut mit tools/blender/cars_build.py."
  },
  "suv_gross.glb": {
   "file": "suv_gross.glb",
   "class": "Großer SUV",
   "length": 4.95,
-  "width": 1.945,
+  "width": 1.95,
   "height": 1.76,
-  "bbox_length": 4.98,
-  "bbox_width_with_mirrors": 2.189,
+  "bbox_length": 5.012,
+  "bbox_width_with_mirrors": 2.354,
   "bbox_min": [
-   -1.095,
-   0.22,
-   -2.415
+   -1.177,
+   -0.002,
+   -2.43
   ],
   "bbox_max": [
-   1.095,
-   1.768,
-   2.565
+   1.177,
+   1.771,
+   2.582
   ],
   "wheelbase": 2.98,
   "axle_z": {
@@ -825,52 +803,42 @@
   "wheel_radius": 0.385,
   "wheel_width": 0.27,
   "center_of_mass_height_hint": 0.55,
-  "tris": 9695,
+  "tris": 121909,
   "tris_parts": {
-   "Body": 5677,
-   "Glass": 244,
-   "Interior": 636,
-   "Lights": 610,
-   "Wheels": 2528
+   "Body": 72075,
+   "Glass": 3922,
+   "Interior": 13788,
+   "Lights": 4012,
+   "Wheels": 28112
   },
-  "size_bytes": 283176,
+  "tris_far": 16208,
+  "tris_shade": 5010,
+  "size_bytes": 5155564,
   "preview_paint": "#2E3D3A",
   "materials": [
-   "BlackGloss",
-   "BrakeDisc",
-   "BrakeLightEmit",
    "CarPaint",
-   "Chrome",
+   "CarDetail",
    "Glass",
-   "HeadlightEmit",
-   "IndicatorEmit",
-   "Interior",
-   "InteriorSeat",
-   "PlasticBlack",
-   "Plate",
-   "PlateBlue",
-   "Rim",
-   "Rubber",
-   "TaillightEmit"
+   "LampEmit"
   ],
-  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*}}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Gebaut mit tools/blender/cars_build.py."
+  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*},Far,Shade}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Teilnummern in UV.x, Verdeckung in UV2.x. Gebaut mit tools/blender/cars_build.py."
  },
  "kompakt_modern.glb": {
   "file": "kompakt_modern.glb",
   "class": "Kompaktklasse, Schrägheck",
   "length": 4.29,
-  "width": 1.785,
+  "width": 1.79,
   "height": 1.46,
-  "bbox_length": 4.334,
-  "bbox_width_with_mirrors": 2.011,
+  "bbox_length": 4.332,
+  "bbox_width_with_mirrors": 2.145,
   "bbox_min": [
-   -1.005,
-   0.16,
-   -2.203
+   -1.072,
+   -0.002,
+   -2.201
   ],
   "bbox_max": [
-   1.005,
-   1.46,
+   1.072,
+   1.463,
    2.131
   ],
   "wheelbase": 2.63,
@@ -884,53 +852,43 @@
   "wheel_radius": 0.32,
   "wheel_width": 0.215,
   "center_of_mass_height_hint": 0.46,
-  "tris": 9041,
+  "tris": 109293,
   "tris_parts": {
-   "Body": 5127,
-   "Glass": 268,
-   "Interior": 564,
-   "Lights": 434,
-   "Wheels": 2648
+   "Body": 59091,
+   "Glass": 3116,
+   "Interior": 14214,
+   "Lights": 3080,
+   "Wheels": 29792
   },
-  "size_bytes": 254420,
+  "tris_far": 13622,
+  "tris_shade": 4566,
+  "size_bytes": 4476664,
   "preview_paint": "#8C1C24",
   "materials": [
-   "BlackGloss",
-   "BrakeDisc",
-   "BrakeLightEmit",
    "CarPaint",
-   "Chrome",
+   "CarDetail",
    "Glass",
-   "HeadlightEmit",
-   "IndicatorEmit",
-   "Interior",
-   "InteriorSeat",
-   "PlasticBlack",
-   "Plate",
-   "PlateBlue",
-   "Rim",
-   "Rubber",
-   "TaillightEmit"
+   "LampEmit"
   ],
-  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*}}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Gebaut mit tools/blender/cars_build.py."
+  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*},Far,Shade}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Teilnummern in UV.x, Verdeckung in UV2.x. Gebaut mit tools/blender/cars_build.py."
  },
  "kleinwagen_modern.glb": {
   "file": "kleinwagen_modern.glb",
   "class": "Kleinwagen, Schrägheck",
   "length": 4.05,
-  "width": 1.745,
+  "width": 1.75,
   "height": 1.45,
-  "bbox_length": 4.094,
-  "bbox_width_with_mirrors": 1.97,
+  "bbox_length": 4.092,
+  "bbox_width_with_mirrors": 2.1,
   "bbox_min": [
-   -0.985,
-   0.155,
-   -2.124
+   -1.05,
+   -0.002,
+   -2.121
   ],
   "bbox_max": [
-   0.985,
-   1.455,
-   1.97
+   1.05,
+   1.461,
+   1.971
   ],
   "wheelbase": 2.55,
   "axle_z": {
@@ -943,53 +901,43 @@
   "wheel_radius": 0.305,
   "wheel_width": 0.195,
   "center_of_mass_height_hint": 0.46,
-  "tris": 8255,
+  "tris": 100677,
   "tris_parts": {
-   "Body": 4593,
-   "Glass": 240,
-   "Interior": 540,
-   "Lights": 474,
-   "Wheels": 2408
+   "Body": 54751,
+   "Glass": 2696,
+   "Interior": 13862,
+   "Lights": 2936,
+   "Wheels": 26432
   },
-  "size_bytes": 226348,
+  "tris_far": 13096,
+  "tris_shade": 4380,
+  "size_bytes": 4192936,
   "preview_paint": "#2D7D8A",
   "materials": [
-   "BlackGloss",
-   "BrakeDisc",
-   "BrakeLightEmit",
    "CarPaint",
-   "Chrome",
+   "CarDetail",
    "Glass",
-   "HeadlightEmit",
-   "IndicatorEmit",
-   "Interior",
-   "InteriorSeat",
-   "PlasticBlack",
-   "Plate",
-   "PlateBlue",
-   "Rim",
-   "Rubber",
-   "TaillightEmit"
+   "LampEmit"
   ],
-  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*}}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Gebaut mit tools/blender/cars_build.py."
+  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*},Far,Shade}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Teilnummern in UV.x, Verdeckung in UV2.x. Gebaut mit tools/blender/cars_build.py."
  },
  "elektro_limo.glb": {
   "file": "elektro_limo.glb",
   "class": "Elektro-Limousine, Fließheck",
   "length": 4.72,
-  "width": 1.845,
+  "width": 1.85,
   "height": 1.44,
-  "bbox_length": 4.765,
-  "bbox_width_with_mirrors": 2.038,
+  "bbox_length": 4.751,
+  "bbox_width_with_mirrors": 2.191,
   "bbox_min": [
-   -1.019,
-   0.145,
-   -2.304
+   -1.095,
+   -0.002,
+   -2.294
   ],
   "bbox_max": [
-   1.019,
-   1.448,
-   2.461
+   1.095,
+   1.453,
+   2.456
   ],
   "wheelbase": 2.88,
   "axle_z": {
@@ -1002,35 +950,25 @@
   "wheel_radius": 0.335,
   "wheel_width": 0.235,
   "center_of_mass_height_hint": 0.45,
-  "tris": 8641,
+  "tris": 104189,
   "tris_parts": {
-   "Body": 4795,
-   "Glass": 360,
-   "Interior": 612,
-   "Lights": 466,
-   "Wheels": 2408
+   "Body": 57567,
+   "Glass": 3806,
+   "Interior": 12852,
+   "Lights": 3532,
+   "Wheels": 26432
   },
-  "size_bytes": 237976,
+  "tris_far": 13244,
+  "tris_shade": 4678,
+  "size_bytes": 4380696,
   "preview_paint": "#1E3759",
   "materials": [
-   "BlackGloss",
-   "BrakeDisc",
-   "BrakeLightEmit",
    "CarPaint",
-   "Chrome",
+   "CarDetail",
    "Glass",
-   "HeadlightEmit",
-   "IndicatorEmit",
-   "Interior",
-   "InteriorSeat",
-   "PlasticBlack",
-   "Plate",
-   "PlateBlue",
-   "Rim",
-   "Rubber",
-   "TaillightEmit"
+   "LampEmit"
   ],
-  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*}}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Gebaut mit tools/blender/cars_build.py."
+  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*},Far,Shade}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Teilnummern in UV.x, Verdeckung in UV2.x. Gebaut mit tools/blender/cars_build.py."
  },
  "transporter_modern.glb": {
   "file": "transporter_modern.glb",
@@ -1038,17 +976,17 @@
   "length": 5.14,
   "width": 1.93,
   "height": 1.97,
-  "bbox_length": 5.183,
-  "bbox_width_with_mirrors": 2.247,
+  "bbox_length": 5.205,
+  "bbox_width_with_mirrors": 2.516,
   "bbox_min": [
-   -1.124,
-   0.24,
-   -2.57
+   -1.258,
+   -0.002,
+   -2.586
   ],
   "bbox_max": [
-   1.124,
+   1.258,
    1.97,
-   2.613
+   2.619
   ],
   "wheelbase": 3.2,
   "axle_z": {
@@ -1061,52 +999,42 @@
   "wheel_radius": 0.345,
   "wheel_width": 0.215,
   "center_of_mass_height_hint": 0.61,
-  "tris": 9311,
+  "tris": 110150,
   "tris_parts": {
-   "Body": 5938,
-   "Glass": 176,
-   "Interior": 289,
-   "Lights": 476,
-   "Wheels": 2432
+   "Body": 65322,
+   "Glass": 2972,
+   "Interior": 11514,
+   "Lights": 2134,
+   "Wheels": 28208
   },
-  "size_bytes": 263148,
-  "preview_paint": "#E4E5E6",
+  "tris_far": 14364,
+  "tris_shade": 5646,
+  "size_bytes": 4379160,
+  "preview_paint": "#D9DBDC",
   "materials": [
-   "BlackGloss",
-   "BrakeDisc",
-   "BrakeLightEmit",
    "CarPaint",
-   "Chrome",
+   "CarDetail",
    "Glass",
-   "HeadlightEmit",
-   "IndicatorEmit",
-   "Interior",
-   "InteriorSeat",
-   "PlasticBlack",
-   "Plate",
-   "PlateBlue",
-   "Rim",
-   "Rubber",
-   "TaillightEmit"
+   "LampEmit"
   ],
-  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*}}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Gebaut mit tools/blender/cars_build.py."
+  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*},Far,Shade}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Teilnummern in UV.x, Verdeckung in UV2.x. Gebaut mit tools/blender/cars_build.py."
  },
  "taxi_limousine.glb": {
   "file": "taxi_limousine.glb",
   "class": "Taxi (obere Mittelklasse, Stufenheck)",
   "length": 4.95,
-  "width": 1.875,
-  "height": 1.602,
-  "bbox_length": 4.997,
-  "bbox_width_with_mirrors": 2.099,
+  "width": 1.88,
+  "height": 1.465,
+  "bbox_length": 4.992,
+  "bbox_width_with_mirrors": 2.252,
   "bbox_min": [
-   -1.049,
-   0.16,
-   -2.37
+   -1.126,
+   -0.002,
+   -2.365
   ],
   "bbox_max": [
-   1.049,
-   1.602,
+   1.126,
+   1.6,
    2.627
   ],
   "wheelbase": 2.96,
@@ -1119,36 +1047,25 @@
   "track_width": 1.62,
   "wheel_radius": 0.345,
   "wheel_width": 0.235,
-  "center_of_mass_height_hint": 0.5,
-  "tris": 9141,
+  "center_of_mass_height_hint": 0.46,
+  "tris": 114339,
   "tris_parts": {
-   "Body": 5173,
-   "Glass": 328,
-   "Interior": 548,
-   "Lights": 564,
-   "Wheels": 2528
+   "Body": 64797,
+   "Glass": 3590,
+   "Interior": 14304,
+   "Lights": 3536,
+   "Wheels": 28112
   },
-  "size_bytes": 264968,
+  "tris_far": 15262,
+  "tris_shade": 4978,
+  "size_bytes": 4834124,
   "preview_paint": "#E1CC9F",
   "materials": [
-   "BlackGloss",
-   "BrakeDisc",
-   "BrakeLightEmit",
    "CarPaint",
-   "Chrome",
+   "CarDetail",
    "Glass",
-   "HeadlightEmit",
-   "IndicatorEmit",
-   "Interior",
-   "InteriorSeat",
-   "PlasticBlack",
-   "Plate",
-   "PlateBlue",
-   "Rim",
-   "Rubber",
-   "TaillightEmit",
-   "TaxiSignEmit"
+   "LampEmit"
   ],
-  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*}}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Gebaut mit tools/blender/cars_build.py."
+  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*},Far,Shade}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Teilnummern in UV.x, Verdeckung in UV2.x. Gebaut mit tools/blender/cars_build.py."
  }
 }

@@ -1,0 +1,3030 @@
+[
+ {
+  "file": "haeuser_406_5654.json, haeuser_408_5654.json, haeuser_408_5656.json",
+  "inhalt": "Neubauten, abgerissene Häuser und entfallene Bäume je Kachel",
+  "script": "tools/loebtau/nord/neubau.py",
+  "quellen": "Grundrisse und Geschosszahlen: OpenStreetMap. Höhen und Staffelgeschosse: GeoSN, Oberflächenmodell DOM1. OpenStreetMap: ODbL 1.0. GeoSN: Datenlizenz Deutschland Namensnennung 2.0",
+  "annahme": "Wandfarbe und Fensterform der Neubauten"
+ },
+ {
+  "file": "aussehen.json, modelle.json",
+  "inhalt": "Vorgaben für den Fassadenbau je Haus und Verzeichnis der eigenen Modelle",
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "nach frei lizenzierten Fotos und Orthophotos der Landeshauptstadt Dresden beschrieben, keine Bilder enthalten",
+  "annahme": "Rückseiten; Merkmale, die auf den Fotos nicht zu sehen sind, bleiben weg"
+ },
+ {
+  "file": "haus_B4QI.glb",
+  "bau": "Rudolf-Renner-Straße 37/39 (39: 1895), Ecke Grumbacher Straße. Foto Rudolf-Renner-Straße 37 39 DD.jpg (um 2012) von Südwesten; Nordseite nach der Südseite angenommen",
+  "tris": {
+   "nah": 19988,
+   "mittel": 12058,
+   "fern": 5663,
+   "kollision": 127
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzrot",
+   "KlinkerDunkel",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_BPkF.glb",
+  "bau": "Kesselsdorfer Straße 21. Foto Kesselsdorfer Straße 21 DD.jpg (Commons, um 2010): ganze Straßenfront. Das Haus heute noch in denselben Umrissen (Orthophotos 2021 und 2025). ANNAHME: Hofseite; der Ruß auf dem Klinker bleibt weg",
+  "tris": {
+   "nah": 5259,
+   "mittel": 3111,
+   "fern": 1669,
+   "kollision": 86
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterrot",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "KlinkerHonig",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzHell",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schieferschuppen",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_BSVj.glb",
+  "bau": "Kesselsdorfer Straße 13, Geschäftshaus mit vorgewölbter Glasfassade und Tonnendach aus Zinkblech. Fotos Kesselsdorfer Straße 13 Dresden.jpg (Commons) und Kesselsdorfer Straße 13 (Commons, Juni 2022). Tonne und Dachhäuser nach DOM1. ANNAHME: Hofseite, Westwand ohne Fenster",
+  "tris": {
+   "nah": 3259,
+   "mittel": 1539,
+   "fern": 779,
+   "kollision": 41
+  },
+  "materials": [
+   "Attika",
+   "Attikagrau",
+   "Blechgrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Ladengrau",
+   "Putz",
+   "Putzweiss",
+   "Rinne",
+   "Sandstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Bgzj.glb",
+  "bau": "Burgkstraße 20, Eckhaus mit gelbem Putz und rotem Ziegeldach um einen flachen Blechdeckel, siehe zeile.py. Südfront aus den Orthophotos 2018 und 2025, Westfront 2012, Hofseite 2021. ANNAHME: Fenster der schrägen Südwestecke im Erdgeschoss, Haustür, Teilung der Fenster, Bauart der Hofbalkone, Fenster in den Zwerchgiebeln",
+  "tris": {
+   "nah": 12039,
+   "mittel": 7611,
+   "fern": 2883,
+   "kollision": 115
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Holztuer",
+   "Putz",
+   "PutzHell",
+   "Putzgelb",
+   "Putzgrau",
+   "Putzweiss",
+   "Rinne",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Burgkstrasse1.glb",
+  "bau": "Burgkstraße 1, siehe burgk1.py",
+  "tris": {
+   "nah": 8676,
+   "mittel": 5440,
+   "fern": 2846,
+   "kollision": 32
+  },
+  "materials": [
+   "Attika",
+   "Attikagrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gittergrau",
+   "GlasHaus",
+   "Ladengrau",
+   "Putz",
+   "Putzbraun",
+   "Putzgrau",
+   "Putzweiss"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_C71v.glb",
+  "bau": "Burgkstraße 37. Foto BraunsdorferStr6-DD.jpg (2013, rechter Rand: südlicher Risalit und zwei Achsen): Klinker, Zwillingstüren mit Balkonen, Zwerchhaus, Sandsteingauben. Zweites Zwerchhaus und fünf Gauben nach den Orthophotos 2018 bis 2025. ANNAHME: Tür in der Mittelachse, Rückseite",
+  "tris": {
+   "nah": 6882,
+   "mittel": 3484,
+   "fern": 1280,
+   "kollision": 48
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterrot",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzrot",
+   "KlinkerDunkel",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_C7Wt.glb",
+  "bau": "Burgkstraße 33 (1905), Ecke Braunsdorfer Straße: Eckbau ganz in Werkstein mit geschweifter Brüstung, halbrunden Pfeilern und achteckiger Haube. ANNAHME: Hofseiten",
+  "tris": {
+   "nah": 7889,
+   "mittel": 5589,
+   "fern": 2767,
+   "kollision": 226
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "KlinkerHonig",
+   "Putz",
+   "PutzHell",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_CALR.glb",
+  "bau": "Burgkstraße 7: dreigeschossiges Mietshaus mit Schiefermansarde, siehe suedhaeuser.py. Auf dem Dach laufen von der Mitte zu den beiden Straßenecken breite Kehlen, die an kleinen Kästen über der Traufe enden. Belegt: Dach und Balkone (DOM1, Orthophotos 2009 bis 2025), Achsen der Süd- und Nordseite, Wandfarbe (roter Backstein laut OpenStreetMap, im Orthophoto ein heller, lachsfarbener Ton). ANNAHME: Achsen der Burgkstraße und der Hofseite, Haustür im Hof, Gewände aus Sandstein, Bauart der Balkone. Der Dacheinschnitt der Hofseite ist nicht ausgeführt",
+  "tris": {
+   "nah": 8727,
+   "mittel": 5585,
+   "fern": 2137,
+   "kollision": 61
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Holztuer",
+   "Klinkerlachs",
+   "Putz",
+   "Putzgrau",
+   "Putzweiss",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_CFX8.glb",
+  "bau": "Burgkstraße 9: dreigeschossiges, hell verputztes Eckhaus mit rotem Mansardwalmdach, Walmgauben und einem Eckbau unter flachem Blechdach, siehe suedhaeuser.py. Belegt (DOM1, Orthophotos 2009 bis 2025): Dach, Gauben, Eckbau, Farben, Achsen der Nord-, West- und Südseite, Balkonturm im Hofwinkel, Stufen vor der schrägen Ecke. ANNAHME: Achsen und Balkone der Burgkstraße (DOM1 zeigt dort nur einen bis 9 m hohen Vorbau), Haustür in der Mittelachse der Nordseite, Gewände aus Sandstein, Fensterteilung",
+  "tris": {
+   "nah": 10606,
+   "mittel": 6678,
+   "fern": 2714,
+   "kollision": 80
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Holztuer",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzHell",
+   "Putzgrau",
+   "Putzweiss",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_CLkb.glb",
+  "bau": "Am Lerchenberg 25 / Burgkstraße: roter Klinkerbau mit Sandstein, zwei Eckerkern mit Türmen, einachsigen Risaliten, wechselnden Dreiecks-, Segment- und geraden Verdachungen, Erdgeschoss in Quadern, steilem Schieferrand und Flachdach. Belegt: Nordfront vollständig, Achsen der Burgkstraßenseite ab der dritten, Balkon dort, Südgiebel mit zwei Achsen, Dach mit Schornsteinen, siehe lerchenberg25.py. ANNAHME: fünf Achsen und Haustür der Nordostseite, Verdachungen und Balkontür der Burgkstraßenseite nach der Nordfront, Erdgeschoss der Nordostecke, Hofseite. Die verblassten Wirtshausinschriften im Erdgeschoss sind weggelassen",
+  "tris": {
+   "nah": 17544,
+   "mittel": 11600,
+   "fern": 3800,
+   "kollision": 80
+  },
+  "materials": [
+   "Attika",
+   "Blechgrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fenstergruen",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "KlinkerDunkel",
+   "Klinkerrot",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Tuergruen",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_CQ6K.glb",
+  "bau": "Kesselsdorfer Straße 57: Eckhaus aus gelbem Klinker mit Sandstein, Schiefermansarde und vollem viertem Geschoss über der abgeschrägten Ecke. Belegt: Ostfront mit zwei Doppelachsen, Ecke mit Ladentür, Balkon und je einer Achse an drei Seiten, Nordfront mit vier Achsen, Laden und Hauseingang, Gesimse, Gauben, Schornsteine, Dachform. ANNAHME: Fenster der Hofseiten, deren Mansarden als senkrechte Schieferflächen geführt sind; Muster der Reliefs und des Balkongitters",
+  "tris": {
+   "nah": 15100,
+   "mittel": 8440,
+   "fern": 3750,
+   "kollision": 239
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterrot",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Holzdunkel",
+   "KlinkerDunkel",
+   "Klinkergelb",
+   "Klinkerrot",
+   "Ladengrau",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schieferplatte",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_CWsh.glb",
+  "bau": "Kesselsdorfer Straße 34. Foto 17.6.2.40-040091 (2022), Straßenbild von 2017 von Südosten",
+  "tris": {
+   "nah": 3125,
+   "mittel": 2179,
+   "fern": 817,
+   "kollision": 20
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzrot",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_CY8u.glb",
+  "bau": "Rudolf-Renner-Straße 36 (1900), Ecke Grumbacher Straße. Foto 17.6.2.40-040292 von 2022: Südfront, Ecke und Ostfront, ohne Aufschriften. Rückseite ANNAHME",
+  "tris": {
+   "nah": 11046,
+   "mittel": 7324,
+   "fern": 3760,
+   "kollision": 97
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterrot",
+   "Fensterweiss",
+   "GlasHaus",
+   "KlinkerHonig",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_CgFx.glb",
+  "bau": "Kesselsdorfer Straße 64, Eckhaus mit Balkonen an der Schräge und Haube. Foto Kesselsdorfer Straße 64 DD.jpg (Commons, um 2010): Straßenfront und Schräge vollständig, Westfront schräg. Schriften und Markisen weggelassen. Haube mit Blechlaterne: Höhen nach DOM1. ANNAHME: Ostseite, Hofseite, Achsen der Westfront",
+  "tris": {
+   "nah": 9952,
+   "mittel": 6116,
+   "fern": 2419,
+   "kollision": 184
+  },
+  "materials": [
+   "Blechgrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fenstergruen",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "KlinkerApricot",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Tuergruen"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Conertplatz1.glb",
+  "bau": "Conertplatz 1, weiße Fenster, Erdgeschosstür aus Glas und hellem Metall",
+  "tris": {
+   "nah": 7053,
+   "mittel": 3327,
+   "fern": 903,
+   "kollision": 40
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "KlinkerHonig",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_DDLD.glb",
+  "bau": "Burgkstraße 41. Foto PennricherStr1-DD.jpg (2013, linker Rand: nördlicher Risalit und zwei Achsen): Klinker, Zwillingsfenster mit Balkonen, Zwerchhaus, Sandsteingauben, weiße Fenster. Zweites Zwerchhaus, fünf Gauben und die obere Reihe kleiner Dachaufbauten nach den Orthophotos 2018 bis 2025. ANNAHME: Tür in der Mittelachse, Rückseite",
+  "tris": {
+   "nah": 7343,
+   "mittel": 3777,
+   "fern": 1449,
+   "kollision": 45
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzrot",
+   "KlinkerDunkel",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_DJ5Z.glb",
+  "bau": "Burgkstraße 16, Mittelhaus mit flachem Risalit unter einem Segmentgiebel mit gewölbtem Blechdach, siehe zeile.py. Straßenfront aus dem Orthophoto 2012, Dach aus DOM1 und Orthophotos 2018 und 2025. ANNAHME: Fenster im Giebelfeld, Haustür, Teilung der Fenster, Fenster der Hofseite, Form der Hofgaube",
+  "tris": {
+   "nah": 4786,
+   "mittel": 3090,
+   "fern": 1274,
+   "kollision": 86
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Holztuer",
+   "Klinkerrot",
+   "Putz",
+   "Putzweiss",
+   "Rinne",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_DNyL.glb",
+  "bau": "Rudolf-Renner-Straße 55, Ecke Kesselsdorfer Straße: Klinkerhaus mit Sandstein, vorspringender Schräge mit zwei Loggien, Attika, Haube und Laterne. Fotos Rudolf-Renner-Straße 55 DD.jpg (um 2012, Westfront und Schräge) und Dresden, Rudolf-Renner-Straße 55 (Februar 2022, Schräge und Südfront). Kesselsdorfer Straße: Achsen aus schräger Sicht zurückgerechnet. ANNAHME: Ost- und Hofseite, Teilung der Läden am Ostende",
+  "tris": {
+   "nah": 16514,
+   "mittel": 10167,
+   "fern": 4111,
+   "kollision": 68
+  },
+  "materials": [
+   "Blechgrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterrot",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "KlinkerOrange",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_DRoD.glb",
+  "bau": "Gohliser Straße 1, Ecke Kesselsdorfer Straße. Foto 17.6.2.40-040091 (2022), Straßenbild von 2017 von Südosten; Achsen an der Gohliser Straße hinter dem Turm angenommen",
+  "tris": {
+   "nah": 11318,
+   "mittel": 7132,
+   "fern": 3054,
+   "kollision": 84
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzrot",
+   "KlinkerDunkel",
+   "KlinkerHonig",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_DTxi.glb",
+  "bau": "Grumbacher Straße 28, Rettungswache. Foto 17.6.2.40-040293 vom 21.04.2022 (Westseite und Südfront), Orthophotos 2021 (Nordseite mit Toren) und 2025/26 (Südfront), ohne die Aufschrift. ANNAHME: Teilung der Tore, untere Fenster der Osthälfte, Ostseite",
+  "tris": {
+   "nah": 2872,
+   "mittel": 2044,
+   "fern": 1002,
+   "kollision": 18
+  },
+  "materials": [
+   "Attika",
+   "Attikagrau",
+   "Dachbahn",
+   "Eisengrau",
+   "GlasHaus",
+   "Ladengrau",
+   "Putz",
+   "PutzZiegel",
+   "Putzcreme",
+   "Putzgrau"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_DatH.glb",
+  "bau": "Burgkstraße 24. Foto 17.6.2.40-040420 vom 12.06.2022 zeigt die nördliche Hälfte bis zur Haustür: rote Klinkerstreifen mit je zwei Achsen, dazwischen Naturstein. Südliche Hälfte danach gespiegelt, Mittelgiebel nur nach dem DOM1 (Höhe, Breite) und in schlichter Form: ANNAHME. Dach nach DOM1 und Orthophoto 2018",
+  "tris": {
+   "nah": 5467,
+   "mittel": 3745,
+   "fern": 1451,
+   "kollision": 41
+  },
+  "materials": [
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "KlinkerZiegel",
+   "Naturstein",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_DlUw.glb",
+  "bau": "Am Lerchenberg 23: grün verputztes Mietshaus der Reformzeit mit Sandsteinerdgeschoss, Spitzbogenfenstern unter Ziegelbögen, getrepptem Ziegelgiebel über der Haustür, zwei Balkonen mit dunkelgrüner Bretterbrüstung, Rundbogenfenstern im ersten und Dreiecksverdachungen im zweiten Obergeschoss, rotem Dachstreifen und grauem Flachdach. Belegt: alles bis zur fünften Achse, Lage der sechsten Achse und das Ziegeldach rechts über dem ersten Obergeschoss, siehe lerchenberg23.py. ANNAHME: Fenster unter diesem Dach (von der Straße verdeckt), schmales Fenster rechts der Haustür, Teilung der Fenster, Hofseite",
+  "tris": {
+   "nah": 6709,
+   "mittel": 4913,
+   "fern": 2131,
+   "kollision": 51
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzGruen",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Tuergruen"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_DvEE.glb",
+  "bau": "Wernerstraße 19, gelber Klinkerbau mit Risalit am linken Ende. Fotos Wernerstr19-DD.jpg (Commons, um 2010, fast frontal) und Wernerstraße 21 (Commons, 12.06.2022): heute dunkle Rahmen, gereinigter Sandstein, drei Gauben mit rotem Dach. ANNAHME: Seite nach Nordosten, Hofseite",
+  "tris": {
+   "nah": 6349,
+   "mittel": 3963,
+   "fern": 1459,
+   "kollision": 66
+  },
+  "materials": [
+   "Biberschwanz",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "KlinkerHonig",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_DxYH.glb",
+  "bau": "Kesselsdorfer Straße 41, grün verputztes Eckhaus mit Holzerker an der Schräge. Foto Kesselsdorfer Straße 41 DD.jpg (Commons, 2013): Straßenfront, Schräge, Westfront. Werbung weggelassen. Erker nach dem Grundriss im LoD2. ANNAHME: Anstrich heute wie 2013; Süd- und Ostseite, Anbau",
+  "tris": {
+   "nah": 9680,
+   "mittel": 6996,
+   "fern": 2650,
+   "kollision": 202
+  },
+  "materials": [
+   "Blechgruen",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Holzbraun",
+   "Putz",
+   "PutzHell",
+   "PutzLaub",
+   "PutzTanne",
+   "Putzgrau",
+   "Rinne",
+   "Sandstein",
+   "Schiefer"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_E84c.glb",
+  "bau": "Kesselsdorfer Straße 52: hell apricotfarbener Putzbau mit Sandstein, breiter Mittelrisalit mit vollem viertem Geschoss, in der Mitte Portal und zwei Loggien mit steinernen Balusterbalkonen, Läden im Erdgeschoss. Belegt: Süd- und Ostfront, Dachform, Gauben, Schornstein, Treppenhausrisalit der Hofseite. ANNAHME: Westfront spiegelbildlich zur Ostfront, Verteilung der Hoffenster, Muschelfeld unter dem oberen Balkon vereinfacht",
+  "tris": {
+   "nah": 13000,
+   "mittel": 8428,
+   "fern": 3346,
+   "kollision": 64
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzApricot",
+   "Putzcreme",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schieferplatte",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_EK97.glb",
+  "bau": "Kesselsdorfer Straße 72: heller Putzbau mit Sandstein, symmetrische Front mit zwei Eckrisaliten, Kastenerkern mit Schweifgiebel und Austritt, rotem Mansarddach und breitem Dachhaus über der Mitte, Läden im Erdgeschoss. Belegt: Süd- und Ostfront, Läden, Erker, Dachform, Gauben, Schornstein. Das Foto zeigt den Zustand vor der Erneuerung, die Luftbilder ab 2018 zeigen helle Wände, neue Ziegel und graue Gaubendächer. ANNAHME: Westfront spiegelbildlich zur Ostfront, Lage der Fenster in den Seitenvorlagen und auf der Hofseite, weiße Fenster, genauer Putzton",
+  "tris": {
+   "nah": 15788,
+   "mittel": 8790,
+   "fern": 3378,
+   "kollision": 177
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Holzbraun",
+   "Ladengrau",
+   "Putz",
+   "PutzHell",
+   "Putzcreme",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Ziegeldach"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Ej1L.glb",
+  "bau": "Burgkstraße 19 (1903): roter Klinkerbau mit breitem Mittelrisalit und hohem Stufengiebel, Erdgeschoss in genutetem Sandstein. Foto Burgkstr19-DD.jpg (2013), Höhen aus der zurückgerechneten Kamera, Traufe und Giebelspitze am DOM1 geprüft (das LoD2 führt als Traufe die niedrigere Hofseite). Bauplastik vereinfacht. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 8361,
+   "mittel": 6692,
+   "fern": 2130,
+   "kollision": 41
+  },
+  "materials": [
+   "Eisengrau",
+   "Fenstergruen",
+   "Fensterweiss",
+   "GlasHaus",
+   "KlinkerDunkel",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Tuergruen"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Ek8F.glb",
+  "bau": "Wernerstraße 12 und 14, sanierte Häusergruppe aus gelbem Klinker mit drei Ziergiebeln. Foto Wernerstr12-14-DD.jpg (Commons, um 2010): Westseite und ganze Straßenfront, entzerrt; das Orthophoto 2025 zeigt denselben Zustand. Traufe, First und Giebel der Ostseite nach DOM1. Der Kranz über den Fenstern ist vereinfacht. ANNAHME: Schräge und Ostseite (Fensterachsen, Giebel wie an der Straße), Hofseite",
+  "tris": {
+   "nah": 21606,
+   "mittel": 14616,
+   "fern": 6019,
+   "kollision": 110
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "KlinkerHonig",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schieferplatte",
+   "Sockelstein",
+   "Tuergruen"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Ekn9.glb",
+  "bau": "Kesselsdorfer Straße 35 (östliche Hälfte), orange verputztes Haus mit Gastwirtschaft im Sockelgeschoss. Foto Dresden, Kesselsdorfer Straße 35 (Commons, Juni 2022): Straßenfront und Ostwand mit grünen Klappläden. Wandmalerei, Ranken und Schriften weggelassen. Höhen nach DOM1. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 4100,
+   "mittel": 2940,
+   "fern": 1274,
+   "kollision": 70
+  },
+  "materials": [
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Ladengrau",
+   "Ladengruen",
+   "Putz",
+   "PutzHell",
+   "Putzorange",
+   "Rinne",
+   "Sandstein",
+   "Schiefer"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_EpQt.glb",
+  "bau": "Braunsdorfer Straße 6 (1905), Ecke Burgkstraße: dunkelroter Klinkerbau mit zwei Haubengiebeln und abgeschrägter Ecke. Foto BraunsdorferStr6-DD.jpg (Commons, 2013, unsaniert), Kamera zurückgerechnet (3,1 Bildpunkte). ANNAHME: Hofseiten; Schaufenster und Tür statt der damals geschlossenen Rollläden",
+  "tris": {
+   "nah": 14031,
+   "mittel": 9839,
+   "fern": 3407,
+   "kollision": 62
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holztuer",
+   "KlinkerDunkel",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Ez0K.glb",
+  "bau": "Rudolf-Renner-Straße 35. Straßenbild von 2017 (KartaView) von Süden, Höhe der Haube nach dem DOM1; letzte Achsen der Südseite angenommen",
+  "tris": {
+   "nah": 13094,
+   "mittel": 8118,
+   "fern": 3830,
+   "kollision": 63
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzrot",
+   "KlinkerDunkel",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_F3rb.glb",
+  "bau": "Kesselsdorfer Straße 50 (1893), Eckhaus mit Kuppel. Fotos Kesselsdorfer Straße 50 DD.jpg (Commons, 2010: Straßenfront und Schräge) und Dresden, Kesselsdorfer Straße 50 (Juni 2022: Schräge und Ostfront). Schriften weggelassen. Kuppel und Dach nach DOM1. ANNAHME: West- und Hofseite",
+  "tris": {
+   "nah": 12881,
+   "mittel": 7877,
+   "fern": 3739,
+   "kollision": 120
+  },
+  "materials": [
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Holzdunkel",
+   "KlinkerHonig",
+   "KlinkerZiegel",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_F5j3.glb",
+  "bau": "Gohliser Straße 23, Ecke Grumbacher Straße, siehe gohliser23.py",
+  "tris": {
+   "nah": 17647,
+   "mittel": 10773,
+   "fern": 4139,
+   "kollision": 73
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Holzbraun",
+   "KlinkerOrange",
+   "Klinkergelb",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Schieferschuppen",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_FBkj.glb",
+  "bau": "Hermsdorfer Straße 4: östliche Hälfte des Doppelhauses, weißer Putz, drei Geschosse, steiles Ziegeldach. Nach Orthophotos 2009 bis 2025, LoD2 und DOM1. ANNAHME: Fenster der Ostseite, Fensterteilung, Haustür, Sockel, Fenster in der breiten Südgaube",
+  "tris": {
+   "nah": 3506,
+   "mittel": 2221,
+   "fern": 1003,
+   "kollision": 28
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gittergrau",
+   "GlasHaus",
+   "Holzbraun",
+   "Putz",
+   "PutzHell",
+   "Putzgrau",
+   "Putzweiss",
+   "Rinne",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_FCaR.glb",
+  "bau": "Hermsdorfer Straße 2, Ecke Burgkstraße: viergeschossiges Eckhaus, helles Erdgeschoss, ziegelrote Obergeschosse mit hellen Einfassungen, abgeschrägte Ecke aus hellem Stein. Straßenbilder gibt es nicht. Belegt: Dach mit Hofflügel, Flachdach des Hofanbaus und zwei Dacheinschnitten (DOM1, Orthophotos), Achsen, Fensterhöhen und Farben der Südseite (2025 entzerrt), Vorsprung des Eckfelds um rund 0,25 m, Balkone im Hof (2012). Weniger sicher: Achsen der Burgkstraße (2018 und 2021 im Schatten). ANNAHME: Haustür im nördlichen Vorsprung, Klinker statt Putz, Form der Verdachungen, Fensterteilung, Bauart der Balkone",
+  "tris": {
+   "nah": 11357,
+   "mittel": 7593,
+   "fern": 2943,
+   "kollision": 98
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Holzbraun",
+   "Holztuer",
+   "Klinkerlachs",
+   "Putz",
+   "PutzHell",
+   "Putzgrau",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_FGHJ.glb",
+  "bau": "Wernerstraße 38, Ecke Burgkstraße: verputztes Mietshaus mit Läden im gelblichen Erdgeschoss, drei hellen Obergeschossen, steilem rotem Ziegeldach mit Blechgauben und schräger Ecke bis unter das obere Dach. Belegt: Nordostseite vollständig, Dach, alle Gauben, Doppelfenster an der Wernerstraße und Nordwestseite, Ladenfront im östlichen Teil, siehe werner38.py. ANNAHME: Fenster der Burgkstraßenseite unter den Gauben, Erdgeschoss dort und an den Nordwestseiten, Ladentür in der Ecke, Lage der Haustür auf 0,5 m",
+  "tris": {
+   "nah": 7767,
+   "mittel": 4497,
+   "fern": 2465,
+   "kollision": 47
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzrot",
+   "Putz",
+   "Putzcreme",
+   "Putzgelb",
+   "Rinne",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_FOn7.glb",
+  "bau": "Kesselsdorfer Straße 11, weiß verputztes Geschäftshaus über zwei mit Schiefer verkleideten Ladengeschossen. Fotos Kesselsdorfer Straße 11 Dresden.jpg (Commons) und Kesselsdorfer Straße 13 (Commons, Juni 2022). Dach, Dachhaus und Höhe des Ladenflügels nach DOM1 (LoD2 dort 5,3 m, gemessen 8,6 m). ANNAHME: Hofseite, Ostgiebel ohne Fenster",
+  "tris": {
+   "nah": 3906,
+   "mittel": 2158,
+   "fern": 782,
+   "kollision": 22
+  },
+  "materials": [
+   "Attika",
+   "Attikagrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Ladengrau",
+   "Putz",
+   "Putzweiss",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schieferplatte"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Ffhz.glb",
+  "bau": "Gohliser Straße 26: roter Klinker mit Sandsteinbändern, zwei flache Endrisalite, hellblaue Fensterrahmen, Mansarddach mit steinernen Doppelgauben. Belegt: Westfront mit sechs Achsen, Geschosshöhen, Bänder, Verdachungen, Traufe 12,0 m, eine Gaube je zwei Achsen, geschlossene Seitenwände, zwei Fensterachsen in der Mitte der Süd- und der Nordseite. ANNAHME: Hofseite mit Eingang, Fenstermaße der Süd- und Nordseite, Breite der Gauben außerhalb der Westfront",
+  "tris": {
+   "nah": 8682,
+   "mittel": 7030,
+   "fern": 2654,
+   "kollision": 52
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterazur",
+   "GlasHaus",
+   "Holzbraun",
+   "KlinkerHell",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schieferplatte",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_FgPJ.glb",
+  "bau": "Burgkstraße 31. Foto von Nr. 29 (Commons, 2009, rechter Rand mit der südlichen Achse) und Burgkstr33-DD.jpg (2013, nördliche Achse): Erdgeschoss glatter Sandstein, zwei Geschosse roter Klinker, Schiefermansarde mit steinernen Rundbogengauben über jeder Achse, dunkelrote Fenster. Fünf Gauben im Orthophoto 2025. ANNAHME: Tür in der Mitte, Rückseite",
+  "tris": {
+   "nah": 3163,
+   "mittel": 2295,
+   "fern": 1131,
+   "kollision": 41
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterrot",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzrot",
+   "KlinkerDunkel",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_FiPR.glb",
+  "bau": "Kesselsdorfer Straße 33: cremegelber Putzbau mit Sandsteingliederung, breiter Mittelrisalit mit vollem viertem Geschoss, darin zwei Achsen mit flachen Balkonen übereinander, Schiefermansarde an den Ecken. Belegt: Straßen- und Westfront, Freitreppe vor den beiden Eingängen, Gauben, Dachform, Schornsteine, Fensterachsen und zwei hölzerne Balkontürme der Hofseite. ANNAHME: Ostfront spiegelbildlich zur Westfront, Teilung der Hoffenster und der Balkone, Muster der Gitter. Die beiden kleinen Dachterrassen über der Hofseite sind weggelassen",
+  "tris": {
+   "nah": 12896,
+   "mittel": 7480,
+   "fern": 3356,
+   "kollision": 62
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterrot",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Holzrot",
+   "KlinkerZiegel",
+   "Putz",
+   "Putzcreme",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schieferplatte",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_FjSg.glb",
+  "bau": "Burgkstraße 30 (1904), Ecke Braunsdorfer Straße: Klinkerhaus mit drei Eckgiebeln und Schieferhaube. ANNAHME: Hofseiten",
+  "tris": {
+   "nah": 14288,
+   "mittel": 11199,
+   "fern": 2873,
+   "kollision": 94
+  },
+  "materials": [
+   "Eisengrau",
+   "Fenstertuerkis",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "KlinkerOrange",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_FryJ.glb",
+  "bau": "Wernerstraße 16 bis 20, Häusergruppe aus rotem Klinker mit zwei Eckpavillons, Mittelgiebel zwischen Rundpfeilern und Werksteinerkern. Foto Wernerstr16-20-DD.jpg (Commons, um 2010): Straßenfront und Westseite, entzerrt. Dach, Pavillons, Seitengiebel und Dachhäuser nach DOM1, Schornsteine und Dachfenster nach dem Orthophoto 2025. Bretter vor den Ladenöffnungen, Schriften und Antennen weggelassen, Köpfe an der Schräge nur als Steinblock. ANNAHME: Läden heute verglast, Eingang in der Mitte (hinter der Litfaßsäule), Ostseite spiegelbildlich nach der Westseite, Hofseite",
+  "tris": {
+   "nah": 16104,
+   "mittel": 10892,
+   "fern": 4252,
+   "kollision": 86
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_G2xW.glb",
+  "bau": "Burgkstraße 39 (1909), Naturstein und Putz: Eckrisalite mit gequaderten Pfeilern und Balkonen, Mitte mit sechs Achsen, gestuftem Gesims, Fliesenschmuck, Kammputzfries und breitem Zwerchhaus. Foto Burgkstr39-DD.jpg (2013, unsaniert), Maße aus der zurückgerechneten Kamera (Fehler 1,5 Bildpunkte), Traufe am DOM1 geprüft. Das Orthophoto 2025 zeigt ein neues rotes Ziegeldach ohne Schornsteine und Gauben mit Ziegelsattel. ANNAHME: heutige Farben (Fotostand vor der Sanierung), Erdgeschoss des nördlichen Risalits rechts, Rückseite",
+  "tris": {
+   "nah": 10111,
+   "mittel": 6163,
+   "fern": 1917,
+   "kollision": 69
+  },
+  "materials": [
+   "Biberschwanz",
+   "Eisengrau",
+   "Fenstergruen",
+   "Fensterrot",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzdunkel",
+   "Holzrot",
+   "Kiesbraun",
+   "Naturstein",
+   "Putz",
+   "Putz39",
+   "Putzweiss",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_G53r.glb",
+  "bau": "Kesselsdorfer Straße 36. Foto 17.6.2.40-040092 (2022, westlicher Risalit mit Tür), Straßenbilder von 2017 und 2022; der Turm mit der offenen Laterne steht über dem östlichen Risalit",
+  "tris": {
+   "nah": 6023,
+   "mittel": 4009,
+   "fern": 1942,
+   "kollision": 34
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzrot",
+   "KlinkerZiegel",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_G5Z3.glb",
+  "bau": "Burgkstraße 32 und 34 (1906): rote Klinker über glattem Sandsteinerdgeschoss, je Haus ein flacher Balkonrisalit an der Außenseite. Die Hälften sind bis auf Zentimeter gespiegelt. ANNAHME: Nordseite wie Südseite, Hofseite, zweites Balkonfenster im Norden (im Foto hinter einem Baum)",
+  "tris": {
+   "nah": 12842,
+   "mittel": 7834,
+   "fern": 2120,
+   "kollision": 160
+  },
+  "materials": [
+   "Blech",
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterrot",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzHell",
+   "Putzweiss",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_GCA0.glb",
+  "bau": "Hermsdorfer Straße 6: westliche Hälfte des Doppelhauses, weißer Putz, drei Geschosse, steiles Ziegeldach. Nach Orthophotos 2009 bis 2025, LoD2 und DOM1. ANNAHME: Fenster der Westseite, Fensterteilung, Haustür, Sockel, Fenster in der breiten Südgaube",
+  "tris": {
+   "nah": 3494,
+   "mittel": 2213,
+   "fern": 1003,
+   "kollision": 28
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gittergrau",
+   "GlasHaus",
+   "Holzbraun",
+   "Putz",
+   "PutzHell",
+   "Putzgrau",
+   "Putzweiss",
+   "Rinne",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_GDG9.glb",
+  "bau": "Grumbacher Straße 29, Kindertagesstätte. Fotos 17.6.2.40-040295 (Nordfront mit Eingang) und -040294 (Westseite) vom 21.04.2022, beide entzerrt (0,9 und 0,5 px); Traufe 8,45 m und First 12,75 m nach DOM1. Dachfenster, Fluchtrutsche und Zahl der Nordfenster nach den Orthophotos 2015 bis 2025. ANNAHME: Fenster und Türen der Süd- und Ostseite, Stützen und Austritt der Rutsche, Stufen des Eingangs im Einzelnen",
+  "tris": {
+   "nah": 13834,
+   "mittel": 7404,
+   "fern": 3426,
+   "kollision": 62
+  },
+  "materials": [
+   "Attikagrau",
+   "Biberschwanz",
+   "Blechgrau",
+   "Bruestungsgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzrot",
+   "Ladengrau",
+   "Putz",
+   "Putzcreme",
+   "Putzweiss",
+   "Rinne",
+   "Sockelstein",
+   "Tuerkoralle"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_GJLs.glb",
+  "bau": "Kesselsdorfer Straße 38 (1904). Foto 17.6.2.40-040092 (2022): ganze Straßenfront mit Turm, ohne Aufschriften; Maskenkopf und Relief nur als glatte Steine. Straßenbilder von 2017; Westseite nach der Straßenseite angenommen",
+  "tris": {
+   "nah": 8379,
+   "mittel": 4997,
+   "fern": 2495,
+   "kollision": 65
+  },
+  "materials": [
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Holzrot",
+   "KlinkerHonig",
+   "Ladengrau",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_GSmp.glb",
+  "bau": "Am Lerchenberg 21: weiß verputztes Mietshaus mit Sandsteingewänden, hohem Giebel links, rechts daneben drittes Obergeschoss hinter Schiefer mit ausgestelltem Fuß, rotem Satteldach und kleiner Schieferhaube über der grünen Haustür. Belegt: gesamte Straßenfront (Straßenbild 2017), siehe lerchenberg23.py. ANNAHME: Teilung der Bogenfenster links, Hofseite",
+  "tris": {
+   "nah": 3401,
+   "mittel": 2289,
+   "fern": 1105,
+   "kollision": 79
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "KlinkerZiegel",
+   "Putz",
+   "Putzweiss",
+   "Rinne",
+   "Sandstein",
+   "Schieferplatte",
+   "Sockelstein",
+   "Tuergruen"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_GT5g.glb",
+  "bau": "Altlöbtau 20. Fotos Altlöbtau22-DD.jpg (2013, rechter Rand) und 17.6.2.40-040299 vom 21.04.2022 (östlicher Risalit und Brandwand), Orthophoto 2025/26 (ganze Südfront): gelber Klinker, Erdgeschoss Sandstein, in beiden Seitenrisaliten je drei Loggien unter Segmentbögen, dazwischen vier Achsen, mittig ein niedriges Zwerchhaus. ANNAHME: Lage der Haustür, Fenster des Zwerchhauses, Nordseite",
+  "tris": {
+   "nah": 7959,
+   "mittel": 4021,
+   "fern": 1709,
+   "kollision": 74
+  },
+  "materials": [
+   "Biberschwanz",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gittercreme",
+   "Gitterfern",
+   "GlasHaus",
+   "Holzdunkel",
+   "KlinkerHonig",
+   "KlinkerZiegel",
+   "Putz",
+   "Putz39",
+   "Putzcreme",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_GU5g.glb",
+  "bau": "Rudolf-Renner-Straße 34. Foto R.-Renner-Str34-DD.jpg (2013) von Nordosten",
+  "tris": {
+   "nah": 12107,
+   "mittel": 7715,
+   "fern": 4117,
+   "kollision": 125
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterrot",
+   "Fensterweiss",
+   "GlasHaus",
+   "KlinkerHonig",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_GWUU.glb",
+  "bau": "Burgkstraße 13, siehe burgk13.py",
+  "tris": {
+   "nah": 14012,
+   "mittel": 8076,
+   "fern": 2410,
+   "kollision": 80
+  },
+  "materials": [
+   "Blechgrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterblau",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Kiesbraun",
+   "Putz",
+   "PutzHell",
+   "Putzcreme",
+   "Rinne",
+   "Sockelstein",
+   "Tuerblau"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Ga0B.glb",
+  "bau": "Kesselsdorfer Straße 43, spitzes Eckhaus mit Giebel zur Kreuzung. Foto Kesselsdorfer Straße 43 DD.jpg (Commons, 2010): Giebelseite und Front zur Saalhausener Straße. Werbung weggelassen. Dach nach DOM1. ANNAHME: Front zur Kesselsdorfer Straße (nach der Front zur Saalhausener Straße), Rückseite",
+  "tris": {
+   "nah": 13210,
+   "mittel": 10108,
+   "fern": 4019,
+   "kollision": 153
+  },
+  "materials": [
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterocker",
+   "Fensterweiss",
+   "GlasHaus",
+   "KlinkerHonig",
+   "KlinkerZiegel",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_GezF.glb",
+  "bau": "Kesselsdorfer Straße 46, freistehendes Würfelhaus. Foto Kesselsdorfer Straße 46 DD.jpg (Commons, um 2010): ganze Straßenfront, ohne Aufschriften; das große verputzte Dachhaus ist eine neuere Zutat. Dach, Dachhaus und Seitenrisalite nach DOM1 und Orthophotos 2021 und 2025. ANNAHME: Fenster der West-, Ost- und Nordseite",
+  "tris": {
+   "nah": 7698,
+   "mittel": 5566,
+   "fern": 2441,
+   "kollision": 130
+  },
+  "materials": [
+   "Dachbahn",
+   "Eisengrau",
+   "Fenstergruen",
+   "Fensterweiss",
+   "GlasHaus",
+   "KlinkerApricot",
+   "KlinkerDunkel",
+   "KlinkerZiegel",
+   "Putz",
+   "Putzlachs",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Ggv4.glb",
+  "bau": "Kesselsdorfer Straße 23 mit dem Eckturm und dem zweigeschossigen Anbau nach Westen. Fotos Kesselsdorfer Straße 23 DD.jpg und Kesselsdorfer21-23 dresden.jpg (Commons, um 2010): Nordseite vollständig. Turm, Dach, First, Anbau nach DOM1 und Orthophotos 2021 und 2025. ANNAHME: Westseite (nach der Nordseite und dem gleichartigen Eckhaus Bünaustraße 2), Teilung der Schaufenster im Anbau, Hofseite",
+  "tris": {
+   "nah": 9597,
+   "mittel": 6021,
+   "fern": 2825,
+   "kollision": 67
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterrot",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "KlinkerHonig",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzHell",
+   "Putzocker",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Gohliser21.glb",
+  "bau": "Gohliser Straße 21, siehe gohliser.py",
+  "tris": {
+   "nah": 16210,
+   "mittel": 11664,
+   "fern": 3741,
+   "kollision": 72
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "KlinkerDunkel",
+   "KlinkerHonig",
+   "Putz",
+   "PutzHell",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Gohliser22.glb",
+  "bau": "Gohliser Straße 22, siehe gohliser.py",
+  "tris": {
+   "nah": 20156,
+   "mittel": 13597,
+   "fern": 4494,
+   "kollision": 73
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blech",
+   "Eisengrau",
+   "Fenstergruen",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "KlinkerOrange",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Gohliser24.glb",
+  "bau": "Gohliser Straße 24, siehe gohliser.py",
+  "tris": {
+   "nah": 18357,
+   "mittel": 13185,
+   "fern": 3625,
+   "kollision": 67
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "KlinkerHonig",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Schieferschuppen",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Grjp.glb",
+  "bau": "Burgkstraße 29 (1903), Jugendstilhaus ganz in Werkstein, vom Bildhauer Adolf Heinrich: Seitenrisalite mit eingezogener Brüstung und Balkonnischen, Mittelgiebel mit ovalem Fenster, Portal mit geschweiftem Schieferdach. Vereinfacht: Bauplastik am Portal und die Reliefs. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 9074,
+   "mittel": 4538,
+   "fern": 1762,
+   "kollision": 49
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Holzbraun",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Tuerblau",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Grumbacher37.glb",
+  "bau": "Grumbacher Straße 37, Ecke Conertplatz, roter Klinker mit gelbem Zickzackfries. Westfront vermessen nach dem Foto vom Conertplatz (Commons, 17.04.2022), Ecke und Nordfront nach Grumbacher Straße 37 DD.JPG (Commons, um 2012). Laden im Risalit und an der Ecke ohne Schrift und Markise. ANNAHME: Lage der fünf Einzelachsen im Norden auf 0,3 m genau, Hofseite",
+  "tris": {
+   "nah": 12588,
+   "mittel": 7288,
+   "fern": 1806,
+   "kollision": 55
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "KlinkerHell",
+   "Klinkergelb",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_H0zX.glb",
+  "bau": "Altlöbtau 18, Bauernhaus mit Fachwerkgiebel zum Anger, ockerfarbene Gefache, dunkle Balken, vier Giebelgauben nach Osten, Holztor daneben. Foto Dresden, Altlöbtau 18 (Commons, 21.04.2022) von Südosten; Höhen nach DOM1 (First 10,4 m, Traufe 4,8 m) und Gelände, Längen der Ostseite nach dem Orthophoto 2025. ANNAHME: Westseite, Nordgiebel, Breite des Hoftors auf 0,5 m genau, Nordende der Ostseite (im Foto von Büschen verdeckt)",
+  "tris": {
+   "nah": 3021,
+   "mittel": 1947,
+   "fern": 675,
+   "kollision": 20
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gittercreme",
+   "Gittergrau",
+   "GlasHaus",
+   "Holzdunkel",
+   "KlinkerZiegel",
+   "Putz",
+   "Putzorange",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_H4gj.glb",
+  "bau": "Conertplatz 2, roter Klinker mit zwei Risaliten, großen Korbbogenfenstern, Reliefplatten, Zickzackfries und eigenem Walmdach über der Mitte (First dort 21,6 m, sonst 20,2 m nach DOM1). Linker Laden wie 2022: zwei Fenster über verputzter Brüstung (2012 noch Ladentür). ANNAHME: Hofseite",
+  "tris": {
+   "nah": 10764,
+   "mittel": 5446,
+   "fern": 1478,
+   "kollision": 50
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fenstergruen",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "KlinkerDunkel",
+   "KlinkerHonig",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Tuergruen",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_H6Zs.glb",
+  "bau": "Burgkstraße 22 in der Bauart der Nachbarn 24 und 26: Sandsteinerdgeschoss, rote Klinker, steiler Schieferstreifen mit zwei Gauben, kleiner Zwerchgiebel, siehe zeile.py. Belegt sind das Dach (DOM1, Orthophotos 2009 bis 2025), die Lage der Gauben und des Giebels, die Farben von Erdgeschoss und Obergeschossen (Orthophoto 2012, Vergleich mit Nr. 26) und ungefähr die Achsen (Helligkeitsverlauf 2012, Abstand rund 1,7 m wie bei Nr. 26). ANNAHME: Geschosshöhen nach Nr. 26, Haustür in der dunklen Mittelachse, Fensterformen, Gesimse, Fenster der Hofseite",
+  "tris": {
+   "nah": 3655,
+   "mittel": 2593,
+   "fern": 1257,
+   "kollision": 104
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holztuer",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_H6gO.glb",
+  "bau": "Gohliser Straße 25: heller Putzbau mit Schieferdach, zur Straße ein breiter Mittelrisalit mit viertem Geschoss und großem Dreiecksgiebel, an den Ostenden der Seiten Loggien. Belegt: Umriss, Höhen, Dachform mit Quergiebel, Farbe, Fensterachsen und je zwei Loggien der Nord- und Südseite, Gauben. ANNAHME: Fenster und Schmuck der Straßen- und der Hofseite, Lage des Eingangs, Tiefe der Loggien. Die Dachterrasse auf der Hofseite ist weggelassen, dort liegt ein flach geneigtes Dach",
+  "tris": {
+   "nah": 9256,
+   "mittel": 6896,
+   "fern": 3108,
+   "kollision": 144
+  },
+  "materials": [
+   "Attika",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Putz",
+   "PutzHell",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schieferplatte",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_H7dU.glb",
+  "bau": "Conertplatz 9, Endhaus der Südreihe mit Ecktürmchen, zwei Ziergiebeln und Tonnengauben. Nordfront nach Conertplatz 9 DD.JPG (Commons, um 2012, Kamera zurückgerechnet), Westseite und heutige Farbe (heller, blasser Putz statt des früheren Orange) nach Conertplatz 9e (Commons, 17.04.2022). Maske und Girlanden über den Fenstern vereinfacht. ANNAHME: Westseite unter dem zweiten Obergeschoss (von Bäumen verdeckt), Hofseite",
+  "tris": {
+   "nah": 12549,
+   "mittel": 6841,
+   "fern": 2750,
+   "kollision": 31
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterblau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Putz",
+   "PutzApricot",
+   "Putzweiss",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_HAKg.glb",
+  "bau": "Burgkstraße 21. Foto Burgkstr19-DD.jpg (2013, rechter Rand mit zwei Achsen): gelber Klinker, Sandstein im Erdgeschoss, grüne Fenster, gerade Verdachungen, Gesimse auf Höhe von Nr. 19. Schieferdach nach dem Orthophoto 2025, Mittelvorsprung nach dem Kataster. ANNAHME: Achsen der rechten Hälfte, Tür in der Mitte, Rückseite",
+  "tris": {
+   "nah": 3676,
+   "mittel": 2516,
+   "fern": 1000,
+   "kollision": 71
+  },
+  "materials": [
+   "Eisengrau",
+   "Fenstergruen",
+   "Fensterweiss",
+   "GlasHaus",
+   "KlinkerHonig",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Tuergruen"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_HF8j.glb",
+  "bau": "Burgkstraße 12, viergeschossiges Eckhaus mit abgeschrägtem Eckbau unter hellem Blechdach, siehe suedhaeuser.py. Achsen der Burgkstraße und der Nordseite aus dem Farbverlauf im Orthophoto 2012 (helle Einfassungen, dunkle Fenster), Südseite 2021. Ostwand laut 2015 und 2018 hell und ohne erkennbare Fenster. ANNAHME: Lage der Haustür an der dunkelsten Stelle der Nordseite, Teilung der Fenster, Bauart der Balkone, Fenster im Hof",
+  "tris": {
+   "nah": 9515,
+   "mittel": 6381,
+   "fern": 2605,
+   "kollision": 68
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Holztuer",
+   "Putz",
+   "Putzcreme",
+   "Putzgrau",
+   "Putzweiss",
+   "Rinne",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_HOd0.glb",
+  "bau": "Am Lerchenberg 19: beige verputztes, fast spiegelgleiches Mietshaus mit Giebel in der Mitte, dreiseitigem Erker mit Schieferhaube über zwei Geschossen, kleinen Ziegeldächern über den äußeren Achsen und braunem Satteldach. Belegt: gesamte Straßenfront (Straßenbilder 2017), siehe lerchenberg23.py. ANNAHME: Tiefe des Erkers, Hofseite",
+  "tris": {
+   "nah": 3046,
+   "mittel": 2070,
+   "fern": 910,
+   "kollision": 37
+  },
+  "materials": [
+   "Attika",
+   "Biberschwanz",
+   "Blechgrau",
+   "Dachstein",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzrot",
+   "KlinkerZiegel",
+   "Putz",
+   "Putzcreme",
+   "Rinne",
+   "Sandstein",
+   "Schieferplatte",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_HSR6.glb",
+  "bau": "Burgkstraße 17. Straßenfront nach Foto Burgkstr19-DD.jpg (2013, linker Rand): gelber Klinker, Sandstein im Erdgeschoss, blaue Fenster, gerade Verdachungen, Gesimse auf Höhe von Nr. 19; je drei Achsen beiderseits des Mittelvorsprungs, bestätigt an den Orthophotos 2015 und 2021. Dach mit breitem Aufbau, Hofanbau mit Dachterrasse, Dachfenster und Trittstufen nach DOM1 und Orthophotos 2012 bis 2025. ANNAHME: Tür in der Mitte, Türfarbe, Fenster und Farbe der Hofseite",
+  "tris": {
+   "nah": 5164,
+   "mittel": 3574,
+   "fern": 1438,
+   "kollision": 58
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterblau",
+   "Fensterweiss",
+   "Gittergrau",
+   "GlasHaus",
+   "Holzbraun",
+   "KlinkerHonig",
+   "KlinkerZiegel",
+   "Putz",
+   "Putzcreme",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Tuerblau"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_HSfn.glb",
+  "bau": "Kesselsdorfer Straße 40 (1895), freistehendes Würfelhaus. Fotos Kesselsdorfer Straße 40 DD.jpg und 40 Dresden.jpg (Commons, 2010 und 2015): Straßenfront, West- und Ostseite; ohne Aufschriften, Markisen und Laternen. Mansarde, aufgesetztes Mittelgeschoss und Dach nach DOM1 und Orthophotos 2021 und 2025. ANNAHME: Nordseite",
+  "tris": {
+   "nah": 7542,
+   "mittel": 5308,
+   "fern": 2414,
+   "kollision": 45
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterrot",
+   "GlasHaus",
+   "Holzrot",
+   "KlinkerApricot",
+   "KlinkerZiegel",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_HXUP.glb",
+  "bau": "Gohliser Straße 19: weißer Putzbau mit Schieferdach, zur Straße in der Mitte ein volles viertes Geschoss mit kleinem Dreiecksgiebel, sonst Mansarde mit Gauben. Belegt: Umriss, Höhen, Dachform, Farbe, fünf Fensterachsen der Nord- und Südseite, Gauben. ANNAHME: Fenster und Schmuck der Straßen- und der Hofseite, Lage des Eingangs. Balkone im Hof weggelassen",
+  "tris": {
+   "nah": 9362,
+   "mittel": 6926,
+   "fern": 3012,
+   "kollision": 54
+  },
+  "materials": [
+   "Attika",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Putz",
+   "Putzweiss",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schieferplatte",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_HZHW.glb",
+  "bau": "Burgkstraße 15 (1903), Ecke Hermsdorfer Straße. Foto 17.6.2.40-040421 vom 12.06.2022 (Nordfront und Ecke) und Foto Burgkstraße 15 DD.JPG von 2012 (Nordfront und Westseite), gemeinsam entzerrt (Kamera aus Grundriss und Gelände, 0,7 und 2,0 px): Traufe 12,55 m, Giebelkopf 19,5 m, am DOM1 geprüft. Aufschrift des Hotels weggelassen. Die Front zur Burgkstraße ist nur im Streiflicht zu sehen: Giebelbreite aus DOM1 und Fallrohr, fünf Öffnungen im Erdgeschoss. ANNAHME: ihre Fenster in den Obergeschossen und deren Schmuck, dritte Achse der Westseite, sechste Achse der Nordfront im Erdgeschoss, Hofseite. Das Orthophoto von 2025 zeigt das Haus eingerüstet, der Bau folgt dem Stand von 2022",
+  "tris": {
+   "nah": 20246,
+   "mittel": 14209,
+   "fern": 4310,
+   "kollision": 94
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "KlinkerZiegel",
+   "Klinkergelb",
+   "Naturstein",
+   "Putz",
+   "PutzHell",
+   "Putzlachs",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_He02.glb",
+  "bau": "Kesselsdorfer Straße 44: Mietshaus mit vier vollen Geschossen, flachem Walmdach, Läden im Erdgeschoss, Mittelrisalit mit Doppelfenstern, Balkon und kleinem Giebel. Belegt: Süd- und Westfront mit einem Blindfenster je Geschoss, Traufen, Dachform, Schornsteine, sechs Achsen der Hofseite. Das Foto zeigt den Zustand vor der Erneuerung; die Luftbilder ab 2018 zeigen helle Wände. ANNAHME: genauer Putzton, Ostfront spiegelbildlich zur Westfront, Fenstermaße der Hofseite, Hofeingang",
+  "tris": {
+   "nah": 8408,
+   "mittel": 5588,
+   "fern": 2301,
+   "kollision": 41
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gittercreme",
+   "Gitterfern",
+   "GlasHaus",
+   "Holzbraun",
+   "KlinkerZiegel",
+   "Ladengrau",
+   "Putz",
+   "PutzHell",
+   "Putzcreme",
+   "Putzgrau",
+   "Rinne",
+   "Sandstein",
+   "Schieferplatte",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_HgNR.glb",
+  "bau": "Burgkstraße 28 (1906), Ecke Braunsdorfer Straße: gelber Klinkerbau mit zwei geschweiften Giebeln und Eckturm mit Laterne. Foto Burgkstr28-DD.jpg (Commons, 2013), Kamera zurückgerechnet (2,4 Bildpunkte, Turmspitze stimmt mit DOM1 überein), Gauben nach Orthophoto 2025. ANNAHME: Hofseite; Ladenschilder von 2013 weggelassen",
+  "tris": {
+   "nah": 10915,
+   "mittel": 8351,
+   "fern": 3014,
+   "kollision": 60
+  },
+  "materials": [
+   "Blech",
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergruen",
+   "GlasHaus",
+   "KlinkerHonig",
+   "Putz",
+   "Putzweiss",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Tuergruen",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_I1tz.glb",
+  "bau": "Gohliser Straße 16, Ecke Hermsdorfer Straße. Foto 17.6.2.40-040297 von 2022 (dort als Burgkstraße 15 geführt), entzerrt über Grundriss, Gelände und Mauerfuß (1,0 px): Traufe 11,40 m, Traufe des Eckgeschosses 14,85 m, am DOM1 geprüft. Aufschriften und Leuchtkästen weggelassen, Lage des Terrassendachs nach dem Orthophoto 2021. ANNAHME: Erdgeschoss der Westfront hinter dem Terrassendach, Ost- und Südseite",
+  "tris": {
+   "nah": 11413,
+   "mittel": 7643,
+   "fern": 3225,
+   "kollision": 99
+  },
+  "materials": [
+   "Biberschwanz",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Klinkerrot",
+   "Ladengrau",
+   "Putz",
+   "PutzHell",
+   "Putzcreme",
+   "Putzweiss",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_I61r.glb",
+  "bau": "Kesselsdorfer Straße 59 und 61: gelber Klinker mit Fensterpaaren in Steinrahmen, Läden unter flachen Bögen, Eckvorlagen mit breiter Giebelgaube, Schiefermansarde, in der Mitte volles viertes Geschoss unter eigenem Dreiecksdach. Belegt: Straßenfront, geschlossene Westwand, Dachform mit Rücksprung im Südwesten, Schornsteine, Gauben, dunkel gestrichenes Erdgeschoss von Nr. 59, Achslage und Klinker des Ostgiebels, heller Putz der Hofseite. ANNAHME: Ladenfenster im Ostgiebel, Fensterachsen der Hofseite und der Hofvorlagen, Muster der Reliefs, Eckvorlage von Nr. 59 über dem Erdgeschoss spiegelbildlich zu Nr. 61",
+  "tris": {
+   "nah": 22608,
+   "mittel": 10744,
+   "fern": 4262,
+   "kollision": 302
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterrot",
+   "Fensterweiss",
+   "GlasHaus",
+   "KlinkerDunkel",
+   "KlinkerZiegel",
+   "Klinkergelb",
+   "Klinkerocker",
+   "Putz",
+   "PutzHell",
+   "Putzcreme",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schieferplatte",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_I7IX.glb",
+  "bau": "Gohliser Straße 18, Ecke Hermsdorfer Straße. Fotos GohliserStr18 DD.jpg (2012) und Gohliser Straße 18 DD.jpg, gemeinsam über den Grundriss entzerrt (1,7 und 1,4 px): Traufe 11,45 m, Eckgeschoss 14,05 m, Blechdach der Ecke 15,1 m und Hauptdach 16,3 m wie im DOM1. Vorsprung der Nordseite nach dem Kataster, ihre drei Achsen, Gauben und die Schornsteine nach den Orthophotos 2018 bis 2025. Aufschriften und Leuchtkästen weggelassen. ANNAHME: Ostseite, Hofseite, Schwelle der Haustür in der Westfront (hinter der Einfriedung)",
+  "tris": {
+   "nah": 20558,
+   "mittel": 10663,
+   "fern": 4610,
+   "kollision": 152
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Eisengrau",
+   "Fenstergruen",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "KlinkerZiegel",
+   "Klinkergelb",
+   "Putz",
+   "Putzcreme",
+   "Putzweiss",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Tuergruen"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_IEWw.glb",
+  "bau": "Burgkstraße 26: rote Klinker, Mittelrisalit mit zwei Balkonen und Giebel zwischen Steinpfeilern, Mansarddach mit vier Werksteingauben. Foto 17.6.2.40-040420 (Commons, 12.06.2022), frontal, 37,5 Bildpunkte je Meter; Dachneigung nach DOM1. Hofseite ANNAHME",
+  "tris": {
+   "nah": 6920,
+   "mittel": 3990,
+   "fern": 1454,
+   "kollision": 150
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterrot",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "KlinkerZiegel",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_IXZm.glb",
+  "bau": "Conertplatz 17, Wohnhaus in hellem Rauputz mit blauen Klappläden, Bogenloggien an beiden Enden, Kastengesims und verglastem Dachaufbau. Fotos Conertplatz 17 (Commons, 17.04.2022, entzerrt) und Conertplatz 17 DD.JPG (um 2012); Dach und Gauben nach DOM1 und Orthophoto 2025. Rechter Teil des Erdgeschosses hinter einem Baum: Fenster gespiegelt zur linken Seite angenommen. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 7075,
+   "mittel": 3399,
+   "fern": 1337,
+   "kollision": 59
+  },
+  "materials": [
+   "Biberschwanz",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "KlinkerZiegel",
+   "Ladenblau",
+   "Ladengrau",
+   "Putz",
+   "PutzHell",
+   "PutzMint",
+   "Putzweiss",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Tuerkoralle"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Iezh.glb",
+  "bau": "Grumbacher Straße 35: weiß verputztes, frei stehendes Mietshaus mit drei Geschossen über hohem Sockel, graubraunem Mansarddach und Giebelhaus zur Straße, siehe grumbacher35.py. Belegt: Dach, Gauben und Dachfenster, an der Straßenseite außen je drei dunkle Balkone und dazwischen zwei Fensterachsen, breiter Balkon vor dem Dachgeschoss, Achsen und Stahlbalkone der Südseite. ANNAHME: Achsen der Ost- und Westseite (unter den Gauben angesetzt), Haustür im Osten, Sandsteingewände, Fensterteilung. Das helle Band auf dem Süddach ist belegt, sein Zweck nicht",
+  "tris": {
+   "nah": 7396,
+   "mittel": 4960,
+   "fern": 2078,
+   "kollision": 22
+  },
+  "materials": [
+   "Blechgrau",
+   "Dachstein",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Holztuer",
+   "Ladengrau",
+   "Putz",
+   "Putzgrau",
+   "Putzweiss",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_IsSd.glb",
+  "bau": "Burgkstraße 18, heller Winkelbau mit rotem Ziegelwalmdach, siehe zeile.py. Dachflächen aus dem DOM1 (Rest 0,02 m), Burgkstraße aus dem Orthophoto 2012, Nordseite mit Vordach und dunklen Balkonen 2021, Hofseite 2018 und 2025. ANNAHME: Hoffronten nach Osten, Haustür, Teilung der Fenster, Bauart der Balkone, Ausbau der Dachterrassen",
+  "tris": {
+   "nah": 11515,
+   "mittel": 6767,
+   "fern": 2365,
+   "kollision": 109
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Holztuer",
+   "Klinkerrot",
+   "Putz",
+   "PutzHell",
+   "Putzgrau",
+   "Putzweiss",
+   "Rinne",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_IyXm.glb",
+  "bau": "Conertplatz 3, dunkelgrüne Fenster und zweiflügelige grüne Haustür; die drei südlichen Achsen nach dem Foto von 2012",
+  "tris": {
+   "nah": 7407,
+   "mittel": 3459,
+   "fern": 927,
+   "kollision": 40
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fenstergruen",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "KlinkerHonig",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Tuergruen"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_IzUZ.glb",
+  "bau": "Kesselsdorfer Straße 66, Eckhaus aus rotem und gelbem Klinker mit Spitzhelm. Foto Kesselsdorfer Straße 66 DD.jpg (Commons, um 2010): Straßenfront, Schräge und Ostfront. Werbung weggelassen. Helm und Dach nach DOM1. ANNAHME: West- und Hofseite, hintere Achsen der Ostfront hinter dem Baum",
+  "tris": {
+   "nah": 10509,
+   "mittel": 7152,
+   "fern": 3931,
+   "kollision": 336
+  },
+  "materials": [
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterrot",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "KlinkerHonig",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_J5TR.glb",
+  "bau": "Emil-Ueberall-Straße 2, Ecke Burgkstraße: fünfgeschossiger Neubau der Neunzigerjahre mit rotem Walmdach und einem Balkonvorbau vor der ganzen Südseite. Foto 040301 der Serie Stadtbildfotografie (Commons, April 2022): Südostecke mit Stützen, Platten, Geländern, Fallrohr und Holzwand. Südfelder und Wandscheiben, Balkone im Osten und Westen, Dach und Dreiecksgaube nach Orthophotos 2009 bis 2025 und DOM1. ANNAHME: Fenster hinter den Balkonen, Fenster der Nordseite nur ungefähr, Haustür auf der Westseite am Weg",
+  "tris": {
+   "nah": 6835,
+   "mittel": 5325,
+   "fern": 3947,
+   "kollision": 22
+  },
+  "materials": [
+   "Biberschwanz",
+   "Blechgrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Putz",
+   "Putzcreme",
+   "Rinne",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_J9HY.glb",
+  "bau": "Kesselsdorfer Straße 42 (1900), freistehendes Würfelhaus. Foto Kesselsdorfer Straße 42 DD.jpg (Commons, um 2010): Straßenfront und Westseite, ohne Aufschriften und Markisen; Reliefs nur als glatte Felder. Dach nach DOM1 und Orthophotos 2021 und 2025. ANNAHME: Ostseite (gespiegelt nach der Westseite), Nordseite",
+  "tris": {
+   "nah": 9408,
+   "mittel": 6816,
+   "fern": 3150,
+   "kollision": 83
+  },
+  "materials": [
+   "Fensterdunkel",
+   "Fensterrot",
+   "GlasHaus",
+   "KlinkerOrange",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_JDPa.glb",
+  "bau": "Altlöbtau 22 (1910), Ecke Burgkstraße. Foto Altlöbtau22-DD.jpg (2013)",
+  "tris": {
+   "nah": 8332,
+   "mittel": 4912,
+   "fern": 2332,
+   "kollision": 85
+  },
+  "materials": [
+   "Biberschwanz",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzrot",
+   "Putz",
+   "PutzGruen",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_JEy0.glb",
+  "bau": "Wernerstraße 21, Eckhaus mit zwei Schweifgiebeln, Pavillondach mit zwei Spitzen und rotem Portal in der Schräge. Fotos Wernerstr19-21-DD.jpg (Commons, um 2010) und Wernerstraße 21 (Commons, 12.06.2022). Rote Rahmen, Erdgeschoss links weiß gestrichen wie 2022. Das DOM1 zeigt das Haus mit abgenommenem Dach (2025 eingerüstet), Dach deshalb nach den Fotos und dem First des LoD2. ANNAHME: Hofseite, Zahl der Schornsteine",
+  "tris": {
+   "nah": 12399,
+   "mittel": 8363,
+   "fern": 3203,
+   "kollision": 52
+  },
+  "materials": [
+   "Biberschwanz",
+   "Eisengrau",
+   "Fensterrot",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzrot",
+   "KlinkerHonig",
+   "KlinkerZiegel",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_JQlI.glb",
+  "bau": "Burgkstraße 27. Foto von Nr. 29 (Commons, 2009, linker Rand mit der nördlichen Achse): Erdgeschoss Sandstein, 1. und 2. Obergeschoss roter Klinker, 3. Obergeschoss hell, breite weiße Fenster. Dunkles Satteldach ohne Aufbauten nach dem Orthophoto 2025. ANNAHME: fünf gleiche Achsen, Tür in der Mitte, Rückseite",
+  "tris": {
+   "nah": 2815,
+   "mittel": 1907,
+   "fern": 695,
+   "kollision": 41
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gittercreme",
+   "GlasHaus",
+   "Holztuer",
+   "KlinkerDunkel",
+   "Putz",
+   "Putz39",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Werkstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_JZXX.glb",
+  "bau": "Kesselsdorfer Straße 60 und 62: zwei gespiegelte Häuser aus gelbem Klinker, Erdgeschoss aus Sandstein, Rautenfries, Zahnkranz, rotes Mansarddach mit Doppelgauben, je fünf Achsen mit vollem viertem Geschoss. Belegt: Straßenfront, Westgiebel, Läden an beiden Enden, Portale, Gesimse, Gauben, Dachform, Schornsteine, Achsen und heller Putz der Hofseite. ANNAHME: Ostgiebel wie Westgiebel, Bögen über allen Doppelfenstern des zweiten Obergeschosses, Fenstermaße und Treppenhausfenster der Hofseite, Lage der Hofgauben auf 0,5 m",
+  "tris": {
+   "nah": 27134,
+   "mittel": 11538,
+   "fern": 5026,
+   "kollision": 174
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fenstergruen",
+   "Fensterrot",
+   "Fensterweiss",
+   "GlasHaus",
+   "KlinkerDunkel",
+   "KlinkerZiegel",
+   "Klinkergelb",
+   "Klinkerrot",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Tuergruen",
+   "Werkstein",
+   "Ziegeldach"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_JfkS.glb",
+  "bau": "Rudolf-Renner-Straße 33. Straßenbild von 2017 (KartaView) von Süden, Höhe der Haube nach dem DOM1; Nordseite angenommen",
+  "tris": {
+   "nah": 10745,
+   "mittel": 7161,
+   "fern": 3569,
+   "kollision": 60
+  },
+  "materials": [
+   "Eisengrau",
+   "Fenstergruen",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "KlinkerDunkel",
+   "Putz",
+   "PutzHell",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Tuergruen"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_JgQF.glb",
+  "bau": "Kesselsdorfer Straße 55, Eckhaus mit geschweiftem Giebel und zwei Türmchen. Foto KesselsdorferStr55-DD.jpg (Commons, 2012): Straßenfront, Schräge und Westfront vollständig. Die Wetterfahne bleibt ohne Jahreszahl. Maße entzerrt, Traufe nach DOM1. ANNAHME: Ost- und Hofseite",
+  "tris": {
+   "nah": 10719,
+   "mittel": 7001,
+   "fern": 3473,
+   "kollision": 201
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterrot",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Holzrot",
+   "KlinkerDunkel",
+   "KlinkerHonig",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_Pennricher1.glb",
+  "bau": "Pennricher Straße 1, siehe burgkstrasse.py",
+  "tris": {
+   "nah": 12040,
+   "mittel": 8456,
+   "fern": 2732,
+   "kollision": 55
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "KlinkerDunkel",
+   "Putz",
+   "Putzcreme",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_burgk10.glb",
+  "bau": "Burgkstraße 10 (Neubau nach 2021). Orthophoto 2025/26: grauer Körper, weißes Feld auf der Südfront, links davon Loggien, rotbraunes Substratdach mit zwei Dachterrassen, Balkone nach Osten",
+  "tris": {
+   "nah": 5690,
+   "mittel": 3578,
+   "fern": 1678,
+   "kollision": 46
+  },
+  "materials": [
+   "Attika",
+   "Attikagrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Ladengrau",
+   "Putz",
+   "Putzgrau",
+   "Putzweiss",
+   "Substrat"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Umriss und Ansichten nach Orthophotos der Landeshauptstadt Dresden 2021 und 2025/26 nachgebaut, Lage OpenStreetMap (ODbL 1.0), Höhen DOM1: © GeoSN, dl-de/by-2-0; keine Bilder enthalten",
+  "annahme": "Fenster außerhalb der Südfront, Hauseingänge, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_burgk10alt.glb",
+  "bau": "Burgkstraße 10, kleines Haus an der Straße: ein Geschoss unter flachem grauem Walmdach mit zwei hellen Schornsteinen, Windfang zur Straße, Glasdach an der Ostseite. Belegt: Umriss samt Windfang, Höhen, Dach, Schornsteine, Glasdach. ANNAHME: Wandfarbe, Fenster, Türen",
+  "tris": {
+   "nah": 662,
+   "mittel": 422,
+   "fern": 214,
+   "kollision": 16
+  },
+  "materials": [
+   "Attika",
+   "Attikagrau",
+   "Dachhell",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Ladengrau",
+   "Putz",
+   "PutzHell",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_burgk4.glb",
+  "bau": "Burgkstraße 4 (Neubau zwischen 2018 und 2021): vier weiße Geschosse, begrüntes Staffelgeschoss mit umlaufender Dachterrasse, zweigeschossiger Anbau mit Terrasse im Osten. Belegt: Baukörper und Höhen, Südseite mit geschlossener Wandscheibe, gerilltem Feld über der eingezogenen Gartenterrasse, Balkonen und Fensterachse, Balkone der Straßenseite, Lage des Aufzugskopfs. ANNAHME: Fenster der Nord-, Ost- und Westseite, Haustür im Norden am Ende des Zugangswegs, Geländerform, Holzton des Staffelgeschosses nur nach der Farbe im Orthophoto",
+  "tris": {
+   "nah": 7932,
+   "mittel": 4002,
+   "fern": 1444,
+   "kollision": 38
+  },
+  "materials": [
+   "Attika",
+   "Diele",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "Gittergrau",
+   "GlasHaus",
+   "Gruendach",
+   "Ladengrau",
+   "Putz",
+   "Putzgrau",
+   "Putzweiss"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_burgk6.glb",
+  "bau": "Burgkstraße 6: eingeschossiger Flachbau mit dunkler Dachbahn, heller Blechkante zur Straße, heller ausgebesserter Fläche und zwei Oberlichtern, Zustand bis 2021. Im Orthophoto von 2025 ist das Haus ohne Dach im Umbau, der Zustand danach ist nicht belegt. Belegt: Umriss, Höhe, Dach. ANNAHME: Wandfarbe, Fenster, Türen",
+  "tris": {
+   "nah": 572,
+   "mittel": 372,
+   "fern": 190,
+   "kollision": 24
+  },
+  "materials": [
+   "Attika",
+   "Dachhell",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Ladengrau",
+   "Putz",
+   "PutzHell",
+   "Sockelstein"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_burgk8.glb",
+  "bau": "Burgkstraße 8: helle Gewerbehalle mit flachem Satteldach, das nördliche Zwei-Drittel weiß, das südliche hellgrau, dunkelblaue Dachkante, im Hof zwei angebaute Vordächer und ein freies Dach auf Stützen. Belegt: Umriss, Höhen, Dachfarben, Dachkante der Südseite, kleine hohe Fenster im Süden der Straßenseite (Orthophoto 2012). ANNAHME: Größe der Fenster, Rolltore zur Hofseite, Stützen der Vordächer",
+  "tris": {
+   "nah": 646,
+   "mittel": 446,
+   "fern": 394,
+   "kollision": 16
+  },
+  "materials": [
+   "Attika",
+   "Attikagrau",
+   "Blechgrau",
+   "Dachhell",
+   "Fensterblau",
+   "GlasHaus",
+   "Putz",
+   "Putzweiss"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_go20.glb",
+  "bau": "Gohliser Straße 20: weißer Putzbau, dunkelrote Fensterflügel in weißen Rahmen, rotes Ziegeldach mit Blechgauben, Balkone mit weißen Feldern und roten Stützen, flach gedecktes Treppenhaus in der Mitte der Straßenseite. Belegt: Fensterachsen und Höhen der Süd- und Westfront, Balkone dieser Fronten, Nische und Eingangsvorbau im Süden, Dachform, vier kleine Fensterachsen und Nische im Norden. ANNAHME: Fenster und Balkontüren der Ostseite, Brüstungshöhen im Norden, Tür des Vorbaus, Breite der Gauben im Norden und Osten",
+  "tris": {
+   "nah": 12818,
+   "mittel": 7884,
+   "fern": 1814,
+   "kollision": 24
+  },
+  "materials": [
+   "Attika",
+   "Blechgrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterrot",
+   "GlasHaus",
+   "Holzbraun",
+   "Putz",
+   "Putzweiss",
+   "Rinne",
+   "Ziegeldach"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Grundriss und Dach LoD2, Höhen DOM1: © GeoSN, dl-de/by-2-0; Ansichten nach den hier oder im Skript des Hauses genannten Belegen nachgebaut (Fotos bei Wikimedia Commons, Straßenbilder bei KartaView, Orthophotos der Landeshauptstadt Dresden), keine Bilder enthalten",
+  "annahme": "Fenster der Rückseiten und Hofwände, deren Stoff nur wo im Orthophoto 2021 oder 2025/26 sichtbar"
+ },
+ {
+  "file": "haus_neu22.glb",
+  "bau": "Grumbacher Straße 22 (Neubau nach 2021). Orthophoto 2025/26: weiße Wände, Brüstungen in Holzton, Kiesdach",
+  "tris": {
+   "nah": 4882,
+   "mittel": 3042,
+   "fern": 1348,
+   "kollision": 20
+  },
+  "materials": [
+   "Attika",
+   "Bretterhell",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Kiesbraun",
+   "Ladengrau",
+   "Putz",
+   "Putzweiss"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Umriss und Ansichten nach Orthophotos der Landeshauptstadt Dresden 2021 und 2025/26 nachgebaut, Lage OpenStreetMap (ODbL 1.0), Höhen DOM1: © GeoSN, dl-de/by-2-0; keine Bilder enthalten",
+  "annahme": "Fenster außerhalb der Südfront, Hauseingänge, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_neu23.glb",
+  "bau": "Grumbacher Straße 23 (im Bau 2021). Orthophoto 2025/26: weiße Wände, grünes Steildach, elf Gauben und eine Dachterrasse",
+  "tris": {
+   "nah": 4104,
+   "mittel": 2584,
+   "fern": 1282,
+   "kollision": 24
+  },
+  "materials": [
+   "Attika",
+   "Blechgrau",
+   "Blechgruen",
+   "Bruestungsgrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Kiesbraun",
+   "Ladengrau",
+   "Putz",
+   "Putzweiss"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Umriss und Ansichten nach Orthophotos der Landeshauptstadt Dresden 2021 und 2025/26 nachgebaut, Lage OpenStreetMap (ODbL 1.0), Höhen DOM1: © GeoSN, dl-de/by-2-0; keine Bilder enthalten",
+  "annahme": "Fenster außerhalb der Südfront, Hauseingänge, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_neu24.glb",
+  "bau": "Grumbacher Straße 24 (Neubau nach 2021), Bauart wie Nr. 22",
+  "tris": {
+   "nah": 4882,
+   "mittel": 3042,
+   "fern": 1348,
+   "kollision": 20
+  },
+  "materials": [
+   "Attika",
+   "Bretterhell",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Kiesbraun",
+   "Ladengrau",
+   "Putz",
+   "Putzweiss"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Umriss und Ansichten nach Orthophotos der Landeshauptstadt Dresden 2021 und 2025/26 nachgebaut, Lage OpenStreetMap (ODbL 1.0), Höhen DOM1: © GeoSN, dl-de/by-2-0; keine Bilder enthalten",
+  "annahme": "Fenster außerhalb der Südfront, Hauseingänge, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_neu25.glb",
+  "bau": "Grumbacher Straße 25 (im Bau 2021), Bauart wie Nr. 23",
+  "tris": {
+   "nah": 4104,
+   "mittel": 2584,
+   "fern": 1282,
+   "kollision": 24
+  },
+  "materials": [
+   "Attika",
+   "Blechgrau",
+   "Blechgruen",
+   "Bruestungsgrau",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Kiesbraun",
+   "Ladengrau",
+   "Putz",
+   "Putzweiss"
+  ],
+  "script": "tools/loebtau/nord/haeuser.py",
+  "quellen": "Umriss und Ansichten nach Orthophotos der Landeshauptstadt Dresden 2021 und 2025/26 nachgebaut, Lage OpenStreetMap (ODbL 1.0), Höhen DOM1: © GeoSN, dl-de/by-2-0; keine Bilder enthalten",
+  "annahme": "Fenster außerhalb der Südfront, Hauseingänge, Tiefe der Loggien"
+ }
+]

@@ -241,26 +241,48 @@
   },
   {
     "file": "hydrant.glb",
-    "height": 1.04,
+    "height": 1.106,
     "bbox_min": [
-      -0.195,
+      -0.142,
       0.0,
-      -0.195
+      -0.123
     ],
     "bbox_max": [
-      0.195,
-      1.04,
-      0.157
+      0.142,
+      1.106,
+      0.123
     ],
-    "tris": 885,
+    "tris": 863,
     "materials": [
       "Alu",
+      "HydrantGrey",
       "HydrantRed",
-      "MetalDark",
-      "Reflex"
+      "MetalDark"
     ],
-    "notes": "Ueberflurhydrant ~1.04 m, Feuerrot (HydrantRed), Reflexband weiss, zwei B-Abgaenge seitlich (+-X), A-Abgang vorn nach +Y(Blender)=-Z(Godot), Kupplungen Alu.",
-    "size_bytes": 42868
+    "notes": "Schlanker Überflurhydrant 1,1 m: verzinktes Standrohr, roter Kopf, zwei B-Abgänge (+-X).",
+    "size_bytes": 41844
+  },
+  {
+    "file": "hydrant_sign.glb",
+    "height": 1.872,
+    "bbox_min": [
+      -0.1,
+      0.0,
+      -0.032
+    ],
+    "bbox_max": [
+      0.1,
+      1.872,
+      0.026
+    ],
+    "tris": 82,
+    "materials": [
+      "PlateBack",
+      "PlateFace",
+      "Post"
+    ],
+    "notes": "Hydrantenschild H 100 an 1,86-m-Pfosten, Schild nach +Y(Blender)=-Z(Godot).",
+    "size_bytes": 31780
   },
   {
     "file": "paper_container.glb",
