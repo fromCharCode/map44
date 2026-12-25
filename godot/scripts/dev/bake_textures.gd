@@ -49,6 +49,7 @@ func _bake_texcache() -> void:
 			if sub in TexLib.BIG_SETS and kind != "rough":
 				TexLib.image(sub, kind, 2048)
 				n += 1
+	n += Terrain.bake_ground(TexLib.bake_dir)        # Quellen liegen hinter .gdignore und fehlen im Paket
 	TexLib.bake_dir = ""
 	print("BAKE texcache: %d Bilder -> res://texcache/" % n)
 
