@@ -271,8 +271,9 @@ func apply_quality(q: int) -> void:
 
 
 func _gi_an() -> bool:
-	## SDFGI ab „Hoch“, unter Metal nur auf Wunsch (gi=2); „Mittel“ und „Niedrig“ nehmen das Himmelslicht direkt (gi=0 für alle)
-	return quality >= 2 and float(tune["gi"]) > (1.5 if _is_metal() else 0.5)
+	## SDFGI nur auf Wunsch (gi=2, ab „Hoch“), sonst beleuchtet der Himmel die Schattenseiten direkt. Das gilt auch für Vulkan
+	## (Linux, Windows): Dort kommt zwar Sonnenlicht an, enge Höfe und Schatten zwischen hohen Häusern blieben aber schwarz
+	return quality >= 2 and float(tune["gi"]) > 1.5
 
 
 func _umgebung() -> void:

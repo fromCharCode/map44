@@ -20,6 +20,10 @@ block() { sed -n '/^# >>> Kartendaten/,/^# <<< Kartendaten/p' "$1"; }
 diff <(block install/install.sh) <(block install/install-macos.sh) >/dev/null \
   || fail "Kartendaten-Block in install.sh und install-macos.sh weicht ab"
 ok "Kartendaten-Block in beiden Shell-Installern gleich"
+game_block() { sed -n '/^# >>> Spielpaket/,/^# <<< Spielpaket/p' "$1"; }
+[ -n "$(game_block install/install.sh)" ] && diff <(game_block install/install.sh) <(game_block install/install-macos.sh) >/dev/null \
+  || fail "Spielpaket-Block in install.sh und install-macos.sh fehlt oder weicht ab"
+ok "Spielpaket-Block in beiden Shell-Installern gleich"
 
 # Packer (Python-Teil aus package_release.sh)
 sed -n "/^\.venv\/bin\/python - \"\$STAGE\" .*<<'PY'$/,/^PY$/p" \
@@ -94,7 +98,12 @@ curl() {
   [ -n "\$code" ] && printf 404; return 0
 }
 EOF
-sed -n '/^fetch() {/,/^}/p' install/install.sh >> "$T/run.sh"
+# Download und Prüfsumme aus dem Installer des Systems, auf dem der Test läuft (sha256sum bzw. shasum)
+if [ "$(uname -s)" = Darwin ]; then
+  sed -n '/^check() {/,/^}/p;/^fetch() {/,/^}/p' install/install-macos.sh >> "$T/run.sh"
+else
+  sed -n '/^fetch() {/,/^}/p' install/install.sh >> "$T/run.sh"
+fi
 block install/install.sh >> "$T/run.sh"
 echo 'install_data "$1" "$DEST"' >> "$T/run.sh"
 run() { DEST="$T/dest" bash "$T/run.sh" "$@"; }
@@ -113,7 +122,7 @@ ok "Teil-Update (geänderte, entfernte und neue Kachel)"
 run data-v3
 [ "$(cat "$T/dest/data/streets.json" "$T/dest/data/VERSION")" = "r3
 data-v3" ] || fail "Austausch aller Pakete"
-[ "$(ls "$T/dest/data/.packs" | wc -l)" = 3 ] || fail "Austausch aller Pakete: Dateilisten"
+[ "$(ls "$T/dest/data/.packs" | wc -l | tr -d ' ')" = 3 ] || fail "Austausch aller Pakete: Dateilisten"
 ok "Austausch aller Pakete (.packs bleibt erhalten)"
 run data-v3; ok "erneuter Lauf ohne Änderungen"
 
@@ -171,6 +180,46 @@ out=$(run data-v0 2>&1 || true); [[ "$out" == *LEGACY-ASSETS* ]] || fail "404 f�
 ok "alte Datenversion (404) -> bisheriges Verfahren"
 out=$(MOCK_HTTP=503 run data-v3 2>&1 || true); [[ "$out" == "DIE "*503* ]] || fail "5xx nicht als Fehler gemeldet: $out"
 ok "Serverfehler (503) bricht mit Meldung ab"
+
+# Spielpaket: eine Datei (bis v0.4.20) oder Teile (tools/split_release.py)
+mkdir -p "$T/rel/g1" "$T/rel/g2" "$T/spiel"
+head -c 5000 /dev/urandom > "$T/spiel/map44.pck"; echo data-v3 > "$T/spiel/DATA_VERSION"
+python3 - "$T" <<'PYG'
+import hashlib, os, sys, zipfile
+sys.path.insert(0, "tools")
+import split_release
+t = sys.argv[1]
+split_release.TEIL = 2000
+for rel in ("g1", "g2"):
+    d = os.path.join(t, "rel", rel)
+    z = os.path.join(d, "map44-test.zip")
+    with zipfile.ZipFile(z, "w") as zf:
+        for n in ("map44.pck", "DATA_VERSION"):
+            zf.write(os.path.join(t, "spiel", n), n)
+    names = [z] if rel == "g1" else split_release.teile(z)
+    assert len(names) == (1 if rel == "g1" else 3) and os.path.exists(z) == (rel == "g1")
+    with open(os.path.join(d, "SHA256SUMS"), "w") as f:
+        for n in names:
+            f.write(f"{hashlib.sha256(open(n, 'rb').read()).hexdigest()}  {os.path.basename(n)}\n")
+PYG
+{ sed '/^sum_of() /d' "$T/run.sh" | sed '/^install_data "\$1" "\$DEST"$/d'
+  sed -n '/^sum_of() {/,/^}/p' install/install.sh; game_block install/install.sh
+  echo 'urls=$(ls "$REL/$1" | grep -v SHA256SUMS | sed "s|^|https://github.com/x/y/releases/download/$1/|")'
+  echo 'fetch_game map44-test.zip "$urls" "$REL/$1/SHA256SUMS"'; } > "$T/game.sh"
+for g in g1 g2; do
+  rm -rf "$T/dl" "$T/aus"; bash "$T/game.sh" $g >/dev/null || fail "Spielpaket $g"
+  unzip -oq "$T/dl/map44-test.zip" -d "$T/aus" && diff -r "$T/spiel" "$T/aus" >/dev/null || fail "Spielpaket $g: Inhalt"
+  [ "$(ls "$T/dl")" = map44-test.zip ] || fail "Spielpaket $g: Reste $(ls "$T/dl")"
+done
+ok "Spielpaket als eine Datei und in Teilen"
+cp "$T/rel/g2/map44-test.zip.002" "$T/teil.bak"; echo kaputt > "$T/rel/g2/map44-test.zip.002"; rm -rf "$T/dl"
+out=$(bash "$T/game.sh" g2 2>&1 || true); [[ "$out" == *"DIE Download fehlgeschlagen"* ]] || fail "beschädigter Teil nicht abgelehnt: $out"
+[ ! -e "$T/dl/map44-test.zip" ] || fail "beschädigter Teil: Zip trotzdem zusammengesetzt"
+rm "$T/rel/g2/map44-test.zip.002"
+out=$(bash "$T/game.sh" g2 2>&1 || true); [[ "$out" == DIE*unvollständig* ]] || fail "fehlender Teil nicht gemeldet: $out"
+cp "$T/teil.bak" "$T/rel/g2/map44-test.zip.002"
+ok "beschädigter oder fehlender Teil: Abbruch mit Meldung"
+
 if command -v pwsh >/dev/null 2>&1; then
   pwsh -NoProfile -File tools/test_installer.ps1 "$T/rel" || fail "PowerShell-Test"
 else

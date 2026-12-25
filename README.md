@@ -5,7 +5,7 @@ Ein Open-World-Spiel in **ganz Dresden**: 117 Kacheln à 2 × 2 km, gebaut aus o
 mit Verkehr, Fußgängern, Straßenbahnen und Bussen nach Fahrplan, Tag/Nacht und Wetter. Gebaut mit Godot 4.7.
 
 *An open-world driving game set in all of Dresden, generated from open geodata (terrain, aerial imagery, 3D buildings,
-streets, street trees, transit stops). Installers below download the game and the map data (~5 GB once; updates only fetch changed map packs).*
+streets, street trees, transit stops). Installers below download the game (~2.5 GB) and the map data (~5 GB once; updates only fetch changed map packs).*
 
 ## Schnell installieren
 
@@ -42,15 +42,28 @@ Prüfsummen und setzen abgebrochene Downloads fort. Erneut ausführen = Update (
 wenn sich ihre Version ändert). Deinstallieren unter Linux/macOS: `… install.sh | bash -s -- --uninstall` bzw.
 `… install-macos.sh | bash -s -- --uninstall`.
 
-**Manuell:** `map44-<system>-x86_64.zip` aus dem neuesten Release entpacken, die Kartendaten
-`map44-data-*-NN.zip` aus dem zugehörigen Daten-Release (`data-v…`) in denselben Ordner entpacken (es entsteht
-`data/`), dann `map44.x86_64` bzw. `map44.exe` starten.
+Beim ersten Start übersetzt der Grafiktreiber die Shader, und das Spiel legt Zwischenspeicher für Straßen und Brücken an. Das
+dauert einmalig einige Minuten, danach lädt es deutlich schneller.
+
+**Manuell:** Das Spielpaket liegt wegen der Größengrenze von GitHub in Teilen vor. Alle Teile eines Systems aus dem neuesten
+Release laden und zusammensetzen, danach entpacken:
+
+```bash
+cat map44-linux-x86_64.zip.* > map44-linux-x86_64.zip                                             # Linux, macOS
+copy /b map44-windows-x86_64.zip.001+map44-windows-x86_64.zip.002 map44-windows-x86_64.zip        # Windows (cmd)
+```
+
+Die Pakete der Kartendaten nennt das Manifest `map44-data-v….manifest` im zugehörigen Daten-Release (`data-v…`), je Zeile mit
+dem Release, in dem das Paket liegt. Sie kommen in denselben Ordner (es entsteht `data/`), dann `map44.x86_64` bzw.
+`map44.exe` starten.
 
 ### Systemanforderungen
 
-- 64-Bit Linux, Windows 10/11 oder macOS 11+ (Apple Silicon/Intel mit Metal), ab ~4 GB Grafikspeicher
-- 8 GB RAM (16 GB empfohlen), rund 8 GB freier Platz
-- Getestet auf AMD RX 6700 XT in 1080p und 4K (FSR 2 wird bei hohen Auflösungen automatisch genutzt)
+- 64-Bit Linux, Windows 10/11 (Vulkan) oder macOS 11+ (Metal), möglichst eine Grafikkarte mit 8 GB Speicher
+- 16 GB RAM, rund 15 GB freier Platz während der Installation (danach rund 9 GB)
+- Seit Version 0.5.0 ist die Grafik deutlich anspruchsvoller. Gemessen auf einem Apple M5 Pro in 1080p: rund 40 bis 55
+  Bilder pro Sekunde. Auf schwächeren Geräten die Grafikstufe mit F2 senken. Über 1200 Bildzeilen rechnet das Spiel intern
+  kleiner und skaliert mit FSR 2 bzw. MetalFX hoch
 
 ## Steuerung
 
@@ -73,9 +86,15 @@ wenn sich ihre Version ändert). Deinstallieren unter Linux/macOS: `… install.
 
 ## Was drin ist
 
-- Ganz Dresden aus Geodaten: Gelände (DGM1), Luftbilder, 3D-Gebäude (LoD2) mit Fassadenstil nach Baujahr und
-  Stadtstruktur, Wahrzeichen (Frauenkirche, Hofkirche, Semperoper, Hausmannsturm, Kreuzkirche, Hochhaus am
-  Pirnaischen Platz mit „Naddl und Ronny siegt“ …), Elbe mit Dampfern, Brücken
+- Ganz Dresden aus Geodaten: Gelände (DGM1), Luftbilder, 3D-Gebäude (LoD2) mit Fassaden nach Baujahr, Bauart und
+  Stadtteil. Viele Wandfarben sind an Straßenfotos abgelesen, Erker und Klinker nur gesetzt, wo sie belegt sind
+- Eigene Modelle der Altstadt (Frauenkirche, Hofkirche, Residenzschloss, Zwinger, Semperoper, Brühlsche Terrasse,
+  Neumarkt, Kulturpalast …), dazu Bauten in Neustadt, Loschwitz, Pillnitz und weiteren Stadtteilen, Kirchen, Denkmäler und
+  das Hochhaus am Pirnaischen Platz mit „Naddl und Ronny siegt“
+- Löbtau als Schwerpunkt: Kesselsdorfer, Tharandter, Reisewitzer, Burgk- und Grumbacher Straße, Friedens- und
+  Hoffnungskirche, Annenfriedhof, Weißeritz mit ihren Brücken und das Heizkraftwerk Nossener Brücke
+- Die Schiffe der Weißen Flotte mit ihren Anlegestellen
+- Tageslicht mit gerechneten Wolken, Regen, nassen Straßen und beleuchteten Nächten
 - Straßen in echter Breite (aus dem öffentlichen Straßenraum abgeleitet), Gehwege bis zur Hauskante, Granit-Bordsteine,
   Markierungen, Ampeln, Verkehrszeichen; Gehwegbeläge je Viertel; über 120 000 echte Bäume aus dem Dresdner
   Baumkataster (Art, Höhe, Standort) mit Baumscheiben; Grünstreifen und Allee-Mittelstreifen als Rasen; Plätze wie
@@ -87,13 +106,16 @@ wenn sich ihre Version ändert). Deinstallieren unter Linux/macOS: `… install.
   Oberflächenmodell (DOM1) korrigiert; auf den Brücken Fahrbahn in echter Breite und Spurzahl (Recherche bzw. Deckbreite),
   erhöhte Gehwege mit Bordstein, Schotterbett und Gleise auf Bahnbrücken, Fahrleitung über Straßenbahnbrücken;
   Pfeiler, Stützen und Widerlager stehen nie auf Straßen, Gleisen oder Wegen darunter, Unterführungen haben
-  Lichtraumhöhe; die 2024 eingestürzte und abgerissene Carolabrücke fehlt wie in echt
-- Verkehr mit Vorfahrt und Ampeln, Fußgänger, Buslinien (OSM) mit Zielanzeigen
+  Lichtraumhöhe. Anstelle der 2024 eingestürzten Carolabrücke steht die Königin-Carola-Brücke von 1895 mit
+  Steinbögen, Pavillons und Figurenschmuck
+- Dichter Verkehr mit Vorfahrt, Ampeln, Spurwechseln und unterschiedlichen Fahrweisen, Fußgänger, Buslinien (OSM) mit
+  Zielanzeigen
 - Straßenbahnen der DVB (NGT D12DD und NGT DX DD, maßstäblich nachgebaut) auf ihren echten Linien mit Zielanzeigen,
   Haltestellen an allen 1 761 echten Steigen: Masten mit Linien und Zielen, Bahnsteige mit Bordhöhe,
   Blindenleitstreifen und Schutzgittern an Inseln, Wartehallen, Abfahrtstafeln im DVB-Format („3 Wilder Mann 2“, Takt
   nach Tageszeit, echte Bahnen live)
-- Fahrphysik mit Reifenmodell, Federung, ABS/ESP, Schaden, Reifenspuren
+- Fahrphysik mit Reifenmodell, Federung, ABS/ESP, Reifenspuren. Unfälle verformen das Blech an der getroffenen Stelle,
+  Scheiben und Leuchten brechen, Teile lösen sich
 
 - Befahrbare Straßentunnel (Coschütz und Dölzschen auf der A17, Bramschstraße, Wiener Platz, Waldschlößchen,
   Altfranken …) mit Portalbauwerken, Beleuchtung und Markierungen
@@ -116,7 +138,8 @@ Brückenprüfung ohne Fahren (lädt je Kachel das 3×3-Umfeld, prüft auf und un
 jeder Spur): `godot --headless --path godot -- --cam=0,0,0,-30,80 --bridgeaudit [--auditout=<json>]`;
 Durchfahrt mit Fahrphysik: `--drive=x,z --routetest=<kachel>:<weg-id>` bzw. `--routelist=<json>`. Release-Pakete:
 `tools/package_release.sh <version> <datenversion> [vorherige]` – Kartendaten in 2×2-km-Paketen; Pakete mit
-unverändertem Inhalt verweist das Manifest auf das ältere Release, hochzuladen ist nur `dist/UPLOAD_DATA`. Erster
+unverändertem Inhalt verweist das Manifest auf das ältere Release, hochzuladen ist nur `dist/UPLOAD_DATA`. Spielpakete über
+1,9 GB teilt `tools/split_release.py`, die Installer setzen sie wieder zusammen. Erster
 Vollbau (Vorversion ohne Manifest) mit `MAP44_FULL_DATA=1`. **Alte `data-v*`-Releases nie löschen** – neuere Manifeste
 verweisen auf ihre Pakete. Installer-Test: `tools/test_installer.sh`.
 
@@ -133,7 +156,8 @@ Die Geodaten stammen aus offenen Quellen und dürfen mit Namensnennung weitergeg
 - © Statistische Ämter des Bundes und der Länder, Zensus 2022 (Gebäude nach Baujahr), dl-de/by-2-0
 - Soll-Fahrplandaten des Nahverkehrs: gtfs.de, bereitgestellt von DELFI e.V., CC BY 4.0 (Fahrplan der Bahnen und Busse)
 - Kulturdenkmale (Baujahr, Fassadenmerkmale, Standorte von Denkmälern und Brunnen): Denkmallisten der deutschsprachigen Wikipedia, CC BY-SA 4.0
-- Wandfarben vieler Gebäude: aus Straßenfotos von Mapillary abgeleitet (Bilder der Mapillary-Mitwirkenden, CC BY-SA 4.0)
+- Wandfarben vieler Gebäude: aus Straßenfotos von Mapillary abgeleitet (Bilder der Mapillary-Mitwirkenden, CC BY-SA 4.0) und
+  an der Reihe „Stadtbildfotografie Dresden“ auf Wikimedia Commons abgelesen (Albrecht Voß, CC BY-SA 4.0)
 - Texturen: ambientCG (CC0), Klänge: freesound.org (CC0), Schriften: Noto (SIL OFL 1.1)
 
 Alle 3D-Modelle (Fahrzeuge, Straßenbahnen, Haltestellen, Möbel, Bäume, Wahrzeichen) sind eigens für dieses Projekt

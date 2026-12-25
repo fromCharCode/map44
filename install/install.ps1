@@ -2,7 +2,7 @@
 #
 #   irm https://raw.githubusercontent.com/fromCharCode/map44/main/install/install.ps1 | iex
 #
-# Lädt die neueste Spielversion und die Kartendaten (~5 GB, einmalig) von GitHub-Releases, installiert nach
+# Lädt die neueste Spielversion (~2,5 GB) und die Kartendaten (~5 GB, einmalig) von GitHub-Releases, installiert nach
 # %LOCALAPPDATA%\Map44 und legt Verknüpfungen im Startmenü und auf dem Desktop an. Erneut ausführen = Update
 # (von den Kartendaten nur geänderte Pakete; abgebrochene Downloads werden fortgesetzt).
 # Deinstallieren: Ordner %LOCALAPPDATA%\Map44 und die Verknüpfungen "Map44 Dresden" löschen.
@@ -202,19 +202,44 @@
         }
         Set-Content -Path (Join-Path $dataDir 'VERSION') -Value $need -NoNewline
     }
+    # Spielpaket: GitHub nimmt je Datei höchstens 2 GB. Größere Pakete liegen in Teilen vor (<name>.zip.001, .002 ...),
+    # die einzeln geladen und geprüft und dann zu einer Zip-Datei zusammengesetzt werden. Ergebnis: $Dl\<name>.zip
+    function FetchGame($zip, $assets, $sumFile) {
+        $out = Join-Path $Dl $zip
+        $one = $assets | Where-Object { $_.name -eq $zip } | Select-Object -First 1
+        if ($one) { Fetch $one.browser_download_url $out (SumOf $sumFile $zip); return }
+        $pattern = '^' + [regex]::Escape($zip) + '\.\d{3}$'
+        $parts = @($assets | Where-Object { $_.name -match $pattern } | Sort-Object name)
+        if (-not $parts.Count) { throw "$zip nicht im neuesten Release gefunden." }
+        $want = @(Get-Content $sumFile | Where-Object { ($_ -split '\s+')[1] -match $pattern }).Count
+        if ($parts.Count -ne $want) { throw "$zip ist im Release unvollständig ($($parts.Count) von $want Teilen) - bitte später erneut versuchen." }
+        $i = 0
+        foreach ($p in $parts) {
+            $i++
+            Say "Spiel Teil $i/$($parts.Count)"
+            Fetch $p.browser_download_url (Join-Path $Dl $p.name) (SumOf $sumFile $p.name)
+        }
+        $dst = [IO.File]::Create($out)
+        try {
+            foreach ($p in $parts) {
+                $src = [IO.File]::OpenRead((Join-Path $Dl $p.name))
+                try { $src.CopyTo($dst, 4MB) } finally { $src.Dispose() }
+                Remove-Item -Force (Join-Path $Dl $p.name)
+            }
+        } finally { $dst.Dispose() }
+    }
     # <<< Kartendaten
 
     Say 'Suche die neueste Version ...'
     $game = Assets "$Api/latest"
-    $gz = $game | Where-Object { $_.name -eq 'map44-windows-x86_64.zip' } | Select-Object -First 1
-    if (-not $gz) { throw 'Keine Windows-Version im neuesten Release gefunden.' }
     $sums = $game | Where-Object { $_.name -eq 'SHA256SUMS' } | Select-Object -First 1
     $sumFile = Join-Path $Dl 'SHA256SUMS'
-    if ($sums) { Invoke-WebRequest -Uri $sums.browser_download_url -OutFile $sumFile -UseBasicParsing }
+    if (-not $sums) { throw 'Im neuesten Release fehlen die Prüfsummen - bitte später erneut versuchen.' }
+    Invoke-WebRequest -Uri $sums.browser_download_url -OutFile $sumFile -UseBasicParsing
 
-    Say 'Lade das Spiel ...'
-    $gzip = Join-Path $Dl $gz.name
-    Fetch $gz.browser_download_url $gzip (SumOf $sumFile $gz.name)
+    Say 'Lade das Spiel (rund 2,5 GB) ...'
+    $gzip = Join-Path $Dl 'map44-windows-x86_64.zip'
+    FetchGame 'map44-windows-x86_64.zip' $game $sumFile
     Expand $gzip $Dest
     if (-not $env:MAP44_KEEP_ZIPS) { Remove-Item -Force $gzip }
 

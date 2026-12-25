@@ -126,5 +126,29 @@ $script:MockHttp = 0
 if ($err -notlike '*HTTP 503*') { Fail "Serverfehler nicht gemeldet: $err" }
 Ok 'Serverfehler (503) bricht mit Meldung ab'
 
+# Spielpaket: eine Datei oder Teile (Schein-Releases g1 und g2 aus test_installer.sh). curl.exe und tar.exe fehlen
+# außerhalb von Windows, Fetch nimmt dann Invoke-WebRequest.
+function GameAssets($g) {
+    @(Get-ChildItem (Join-Path $Rel $g) | Where-Object { $_.Name -ne 'SHA256SUMS' } |
+        ForEach-Object { [pscustomobject]@{ name = $_.Name; browser_download_url = "https://github.com/x/y/releases/download/$g/$($_.Name)" } })
+}
+function GameZip($path) {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $z = [IO.Compression.ZipFile]::OpenRead($path)
+    try { return (@($z.Entries | ForEach-Object { "$($_.FullName):$($_.Length)" }) -join ' ') } finally { $z.Dispose() }
+}
+foreach ($g in 'g1', 'g2') {
+    Remove-Item -Force (Join-Path $Dl '*') -ErrorAction SilentlyContinue
+    FetchGame 'map44-test.zip' (GameAssets $g) (Join-Path $Rel "$g/SHA256SUMS")
+    $got = GameZip (Join-Path $Dl 'map44-test.zip')
+    if ($got -ne 'map44.pck:5000 DATA_VERSION:8') { Fail "Spielpaket ${g}: $got" }
+    if (@(Get-ChildItem $Dl).Count -ne 1) { Fail "Spielpaket ${g}: Reste" }
+}
+Ok 'Spielpaket als eine Datei und in Teilen'
+$err = $null
+try { FetchGame 'map44-test.zip' @(GameAssets 'g2' | Where-Object { $_.name -notlike '*.002' }) (Join-Path $Rel 'g2/SHA256SUMS') } catch { $err = "$_" }
+if ($err -notlike '*unvollständig*') { Fail "fehlender Teil nicht gemeldet: $err" }
+Ok 'fehlender Teil: Abbruch mit Meldung'
+
 Remove-Item -Recurse -Force $T
 Write-Host 'Alle ps1-Tests bestanden.'

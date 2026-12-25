@@ -3,7 +3,7 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/fromCharCode/map44/main/install/install-macos.sh | bash
 #
-# Lädt die neueste Spielversion und die Kartendaten (~5 GB, einmalig) von GitHub-Releases:
+# Lädt die neueste Spielversion (~2,5 GB) und die Kartendaten (~5 GB, einmalig) von GitHub-Releases:
 #   App:          ~/Applications/Map44.app   (Universal-Binary, ad-hoc signiert)
 #   Kartendaten:  ~/Library/Application Support/Godot/app_userdata/Dresden/data
 #                 (Benutzer-Datenordner des Spiels; nicht in der App, sonst bricht die Signatur)
@@ -36,7 +36,7 @@ for c in curl unzip shasum; do
   command -v "$c" >/dev/null 2>&1 || die "'$c' fehlt (gehört eigentlich zu macOS)."
 done
 FREE_GB=$(df -g "$HOME" | awk 'NR==2 {print $4}')
-[ "${FREE_GB:-99}" -ge 12 ] || say "Achtung: nur ${FREE_GB} GB frei – Download und Entpacken brauchen rund 12 GB."
+[ "${FREE_GB:-99}" -ge 15 ] || say "Achtung: nur ${FREE_GB} GB frei – Download und Entpacken brauchen rund 15 GB."
 
 mkdir -p "$DL" "$APPS" "$USERDIR"
 
@@ -68,6 +68,35 @@ fetch() {  # $1 url, $2 datei, $3 erwartete sha256 (optional); mit Fortsetzen
 sum_of() {  # $1 sha256-datei, $2 dateiname
   [ -f "$1" ] && grep " $2\$" "$1" | cut -d' ' -f1 || true
 }
+
+# >>> Spielpaket (in install.sh und install-macos.sh wortgleich; tools/test_installer.sh prüft das)
+# GitHub nimmt je Datei höchstens 2 GB. Größere Spielpakete liegen deshalb in Teilen vor (<name>.zip.001, .002 …).
+# Jeder Teil wird einzeln geladen und geprüft, danach entsteht daraus wieder eine Zip-Datei.
+fetch_game() {  # $1 name der zip, $2 urls des release (eine je zeile), $3 prüfsummendatei; Ergebnis: $DL/$1
+  local zip="$1" urls="$2" sums="$3" u parts n want i=0 name sum
+  u=$(echo "$urls" | grep -E "/$zip\$" | head -1 || true)
+  if [ -n "$u" ]; then
+    fetch "$u" "$DL/$zip" "$(sum_of "$sums" "$zip")"
+    return 0
+  fi
+  parts=$(echo "$urls" | grep -E "/$zip\.[0-9]{3}\$" | sort || true)
+  [ -n "$parts" ] || die "$zip nicht im neuesten Release gefunden."
+  n=$(echo "$parts" | wc -l | tr -d ' ')
+  want=$(grep -cE " $zip\.[0-9]{3}\$" "$sums" 2>/dev/null || true)
+  [ "$n" = "${want:-0}" ] || die "$zip ist im Release unvollständig ($n von ${want:-0} Teilen) – bitte später erneut versuchen."
+  for u in $parts; do
+    i=$((i + 1)); name=$(basename "$u"); sum=$(sum_of "$sums" "$name")
+    say "Spiel Teil $i/$n"
+    fetch "$u" "$DL/$name" "$sum"
+  done
+  rm -f "$DL/$zip"
+  for u in $parts; do
+    name=$(basename "$u")
+    cat "$DL/$name" >> "$DL/$zip"
+    rm -f "$DL/$name"
+  done
+}
+# <<< Spielpaket
 
 # >>> Kartendaten (in install.sh und install-macos.sh wortgleich; tools/test_installer.sh prüft das)
 # Kartendaten alter Datenversionen (ohne Manifest): alle Teile laden, dann data/ komplett ersetzen
@@ -174,13 +203,12 @@ install_data() {  # $1 datenversion, $2 zielordner (enthält data/)
 
 say "Suche die neueste Version …"
 GAME_URLS=$(assets "$API/latest")
-GAME_URL=$(echo "$GAME_URLS" | grep -E '/map44-macos\.zip$' | head -1)
-SUMS_URL=$(echo "$GAME_URLS" | grep -E '/SHA256SUMS$' | head -1)
-[ -n "$GAME_URL" ] || die "Keine macOS-Version im neuesten Release gefunden."
-[ -n "$SUMS_URL" ] && curl -fsSL -o "$DL/SHA256SUMS" "$SUMS_URL"
+SUMS_URL=$(echo "$GAME_URLS" | grep -E '/SHA256SUMS$' | head -1 || true)
+[ -n "$SUMS_URL" ] || die "Im neuesten Release fehlen die Prüfsummen – bitte später erneut versuchen."
+curl -fsSL -o "$DL/SHA256SUMS" "$SUMS_URL"
 
-say "Lade das Spiel …"
-fetch "$GAME_URL" "$DL/map44-macos.zip" "$(sum_of "$DL/SHA256SUMS" map44-macos.zip)"
+say "Lade das Spiel (rund 2,5 GB) …"
+fetch_game map44-macos.zip "$GAME_URLS" "$DL/SHA256SUMS"
 TMP="$DL/app"
 rm -rf "$TMP" && mkdir -p "$TMP"
 unzip -oq "$DL/map44-macos.zip" -d "$TMP"

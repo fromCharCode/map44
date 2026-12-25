@@ -19,7 +19,8 @@
 #   SHA256SUMS
 # Hochladen (Beispiel):
 #   (cd dist && xargs -d '\n' gh release create <data-version> --latest=false < UPLOAD_DATA)
-#   gh release create <version> dist/map44-*-x86_64.zip dist/map44-macos.zip dist/SHA256SUMS
+#   gh release create <version> dist/map44-*-x86_64.zip* dist/map44-macos.zip* dist/SHA256SUMS
+# Spielpakete über 1,9 GB liegen als <name>.zip.001, .002 … in dist/ (tools/split_release.py).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 VER="${1:?Version angeben, z. B. v0.1.0}"
@@ -117,7 +118,7 @@ cp godot/data/bus_routes.json godot/data/tram_routes.json godot/data/streets.jso
 # data/VERSION schreibt der Installer erst nach dem vollständigen Entpacken
 
 echo "==> Spielpakete"
-rm -f "$DIST"/map44-*.zip "$DIST"/SHA256SUMS "$DIST"/*.sha256 "$DIST"/*.manifest "$DIST"/UPLOAD_DATA
+rm -f "$DIST"/map44-*.zip "$DIST"/map44-*.zip.[0-9]* "$DIST"/SHA256SUMS "$DIST"/*.sha256 "$DIST"/*.manifest "$DIST"/UPLOAD_DATA
 for plat in linux windows; do
   P="$ROOT/build/pkg_$plat"
   rm -rf "$P" && mkdir -p "$P"
@@ -204,6 +205,7 @@ print(f"{len(groups)} Datenpakete: {len(upload)} neu ({mb:.0f} MB), {reused} unv
 PY
 fi
 
-echo "==> Prüfsummen"
-(cd "$DIST" && sha256sum map44-linux-x86_64.zip map44-windows-x86_64.zip map44-macos.zip > SHA256SUMS)
+echo "==> Teilen (GitHub: höchstens 2 GB je Datei) und Prüfsummen"
+python3 tools/split_release.py "$DIST"/map44-linux-x86_64.zip "$DIST"/map44-windows-x86_64.zip "$DIST"/map44-macos.zip
+(cd "$DIST" && sha256sum map44-linux-x86_64.zip* map44-windows-x86_64.zip* map44-macos.zip* > SHA256SUMS)
 ls -la "$DIST"
