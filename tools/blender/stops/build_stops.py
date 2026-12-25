@@ -214,8 +214,52 @@ class MB:
         return ob
 
 
-def box(mb, lo, hi, mk, skip=()):
-    """Achsparalleler Quader von lo bis hi; skip: Seiten weglassen ('-x','+x','-y','+y','-z','+z')."""
+def box(mb, lo, hi, mk, skip=(), ch=None, omit=()):
+    """Achsparalleler Quader von lo bis hi; skip: Seiten weglassen ('-x','+x','-y','+y','-z','+z').
+    ch = Fasenbreite. Ohne Angabe bekommen alle Teile ab 1,8 cm Dicke eine Fase von 1,5 bis 4 mm: Blech und Holz haben
+    nie eine mathematisch scharfe Kante, und erst die Fase fängt das Streiflicht ein. An weggelassenen Seiten keine.
+    omit lässt nur die Fläche weg, die Fase bleibt (für eine eingesetzte Platte)."""
+    d = min(hi[i] - lo[i] for i in range(3))
+    if ch is None:
+        ch = min(0.004, max(0.0015, d * 0.08)) if d >= 0.018 else 0.0
+    if ch > 0.0:
+        has = {(i, s): ("-+"[s] + "xyz"[i]) not in skip for i in range(3) for s in (0, 1)}
+        c = Vector(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2))
+        e = (lo, hi)
+
+        def pt(sg, full):
+            """Eckpunkt sg; auf den Achsen in full liegt er außen, sonst um die Fase eingerückt (sofern die Nachbarseite da ist)"""
+            q = []
+            for i in range(3):
+                v = e[sg[i]][i]
+                if i not in full and has[(i, sg[i])]:
+                    v += ch if sg[i] == 0 else -ch
+                q.append(v)
+            return Vector(q)
+        for i in range(3):
+            j, k = (i + 1) % 3, (i + 2) % 3
+            for si in (0, 1):
+                if has[(i, si)] and ("-+"[si] + "xyz"[i]) not in omit:
+                    P = []
+                    for a, b in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                        sg = [0, 0, 0]
+                        sg[i], sg[j], sg[k] = si, a, b
+                        P.append(pt(sg, (i,)))
+                    mb.poly(P, mk, outward=sum(P, Vector()) / 4 - c)
+                for sj in (0, 1):
+                    if has[(i, si)] and has[(j, sj)]:         # Kante zwischen den Seiten i und j
+                        P = []
+                        for b, ax in ((0, i), (0, j), (1, j), (1, i)):
+                            sg = [0, 0, 0]
+                            sg[i], sg[j], sg[k] = si, sj, b
+                            P.append(pt(sg, (ax,)))
+                        o = Vector((0, 0, 0))
+                        o[i], o[j] = 2 * si - 1, 2 * sj - 1
+                        mb.poly(P, mk, outward=o)
+        for sg in ((a, b, d_) for a in (0, 1) for b in (0, 1) for d_ in (0, 1)):
+            if all(has[(i, sg[i])] for i in range(3)):
+                mb.poly([pt(sg, (i,)) for i in range(3)], mk, outward=[2 * q - 1 for q in sg])
+        return
     x0, y0, z0 = lo
     x1, y1, z1 = hi
     c = Vector(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
@@ -1011,33 +1055,110 @@ def build_ticket_machine():
     mb = MB()
     W, D, H = 0.60, 0.40, 1.80
     box(mb, (-W / 2 + 0.04, -D / 2 + 0.04, 0.0), (W / 2 - 0.04, D / 2 - 0.04, 0.10), "StopSteel", skip=("-z",))
-    box(mb, (-W / 2, -D / 2, 0.10), (W / 2, D / 2, H), "TicketYellow")
+    box(mb, (-W / 2, -D / 2, 0.10), (W / 2, D / 2, H), "TicketYellow", ch=0.008, omit=("+y",))
     # Dachhaube mit Überstand vorn
-    box(mb, (-W / 2 - 0.015, -D / 2 - 0.01, H), (W / 2 + 0.015, D / 2 + 0.07, H + 0.035), "StopSteel")
-    # Frontplatte 0,50 x 1,30 leicht vorgesetzt, darin Bildschirm (leuchtend) und Entnahmefach (vertieft)
+    box(mb, (-W / 2 - 0.015, -D / 2 - 0.01, H), (W / 2 + 0.015, D / 2 + 0.07, H + 0.035), "StopSteel", ch=0.007)
+    # Frontplatte 0,50 x 1,30 leicht vorgesetzt; Bedienfelder liegen erhaben darauf, das Entnahmefach ist wirklich vertieft
     FW, FH = 0.50, 1.30
     fz1 = H - 0.08
     fz0 = fz1 - FH
     yf = D / 2 + 0.012
-    box(mb, (-FW / 2 - 0.012, D / 2, fz0 - 0.012), (FW / 2 + 0.012, yf, fz1 + 0.012), "StopSteel", skip=("-y",))
+    for x0, x1, z0, z1 in ((-W / 2 + 0.008, -FW / 2, 0.108, H - 0.008), (FW / 2, W / 2 - 0.008, 0.108, H - 0.008), (-FW / 2, FW / 2, 0.108, fz0), (-FW / 2, FW / 2, fz1, H - 0.008)):
+        xz_face(mb, D / 2, [(x0, z0), (x1, z0), (x1, z1), (x0, z1)], "TicketYellow", 1)
+    box(mb, (-FW / 2 - 0.012, D / 2, fz0 - 0.012), (FW / 2 + 0.012, yf, fz1 + 0.012), "StopSteel", skip=("-y", "+y"), ch=0.0)
+    PX = FW / 320.0                                          # Bildpunkte der Frontzeichnung (320 x 832) in Metern
 
     def fuv(x, z, sd):
         return ((FW / 2 - x) / FW, (z - fz0) / FH)
-    xz_face(mb, yf + 0.001, [(-FW / 2, fz0), (FW / 2, fz0), (FW / 2, fz1), (-FW / 2, fz1)], "TicketFront", 1, fuv)
-    # Bildschirm (Texturbereich 0,06..0,44 x 0,165..0,485 von oben) als eigene, nachts leuchtende Fläche
+
+    def w(px, py):
+        return FW / 2 - px * PX, fz1 - py * PX
+
+    def flat(px0, py0, px1, py1, y, mk="TicketFront"):
+        (xa, za), (xb, zb) = w(px0, py0), w(px1, py1)
+        xz_face(mb, y, [(xa, za), (xb, za), (xb, zb), (xa, zb)], mk, 1, fuv)
+
+    def slab(px0, py0, px1, py1, h, ch=0.003, y0=None, mk="TicketFront"):
+        """Erhabenes Feld mit gefaster Kante, Zeichnung läuft durch"""
+        y0 = yf if y0 is None else y0
+        (xa, za), (xb, zb) = w(px0, py0), w(px1, py1)
+        o = [(xa, za), (xb, za), (xb, zb), (xa, zb)]
+        n = [(xa - ch, za - ch), (xb + ch, za - ch), (xb + ch, zb + ch), (xa - ch, zb + ch)]
+        c = Vector(((xa + xb) / 2, y0, (za + zb) / 2))
+        for i in range(4):
+            j = (i + 1) % 4
+            m = Vector(((o[i][0] + o[j][0]) / 2, y0, (o[i][1] + o[j][1]) / 2)) - c
+            uv = [fuv(*n[i], 1), fuv(*n[j], 1)]
+            mb.poly([(o[i][0], y0, o[i][1]), (o[j][0], y0, o[j][1]), (o[j][0], y0 + h - ch, o[j][1]), (o[i][0], y0 + h - ch, o[i][1])], mk,
+                    [uv[0], uv[1], uv[1], uv[0]], outward=m)
+            mb.poly([(o[i][0], y0 + h - ch, o[i][1]), (o[j][0], y0 + h - ch, o[j][1]), (n[j][0], y0 + h, n[j][1]), (n[i][0], y0 + h, n[i][1])], mk,
+                    [uv[0], uv[1], uv[1], uv[0]], outward=m.normalized() + Vector((0, 1, 0)))
+        xz_face(mb, y0 + h, n, mk, 1, fuv)
+
+    # Tragplatte rund um das Entnahmefach (Bildpunkte 53..267 x 584..696)
+    tx0, tx1, ty0, ty1 = 53, 267, 584, 696
+    for q in ((0, 0, 320, ty0), (0, ty1, 320, 832), (0, ty0, tx0, ty1), (tx1, ty0, 320, ty1)):
+        flat(*q, yf + 0.001)
+    (xa, za), (xb, zb) = w(tx0, ty0), w(tx1, ty1)
+    yb = yf - 0.095
+    for P, o in (([(xa, yb, za), (xb, yb, za), (xb, yb, zb), (xa, yb, zb)], (0, 1, 0)), ([(xa, yb, za), (xb, yb, za), (xb, yf, za), (xa, yf, za)], (0, 0, -1)),
+                 ([(xa, yb, zb), (xb, yb, zb), (xb, yf, zb), (xa, yf, zb)], (0, 0, 1)), ([(xa, yb, za), (xa, yb, zb), (xa, yf, zb), (xa, yf, za)], (-1, 0, 0)),
+                 ([(xb, yb, za), (xb, yb, zb), (xb, yf, zb), (xb, yf, za)], (1, 0, 0))):
+        mb.poly(P, "BinInside", outward=o)
+    for z0, z1, x0, x1 in ((za, za + 0.014, xb - 0.014, xa + 0.014), (zb - 0.014, zb, xb - 0.014, xa + 0.014), (zb, za, xa, xa + 0.014), (zb, za, xb - 0.014, xb)):
+        box(mb, (x0, yf, z0), (x1, yf + 0.012, z1), "StopSteel", skip=("-y",), ch=0.003)
+    # Klappe aus Kunststoff, leicht nach innen gekippt
+    mb.poly([(xa - 0.003, yf - 0.006, za - 0.002), (xb + 0.003, yf - 0.006, za - 0.002), (xb + 0.003, yf - 0.045, zb + 0.045), (xa - 0.003, yf - 0.045, zb + 0.045)],
+            "TimetableFrame", outward=(0, 1, -0.4))
+    cyl(mb, (xa - 0.003, yf - 0.006, za - 0.004), (xb + 0.003, yf - 0.006, za - 0.004), 0.004, "StopSteelLight", seg=8, caps=False)
+    # Tastenfeld, Schein- und Münzeinwurf, Hinweisschild
+    slab(28, 358, 141, 512, 0.007)
+    for i in range(3):
+        for j in range(4):
+            slab(38.5 + 32 * i, 368.5 + 34.5 * j, 62.5 + 32 * i, 392.5 + 34.5 * j, 0.0055, 0.0018, yf + 0.007)
+    slab(172, 358, 292, 422, 0.012)
+    slab(172, 442, 292, 512, 0.010)
+    slab(28, 742, 292, 794, 0.004, 0.0015)
+    for q, y in (((184, 384, 281, 397), 0.012), ((43, 340, 130, 355), 0.0)):      # Lippen über und unter dem Schlitz
+        (x1, z1), (x0, z0) = w(q[0], q[1]), w(q[2], q[3])
+        for za_, zb_ in ((z1 - 0.004, z1 + 0.004), (z0 - 0.004, z0 + 0.004)):
+            box(mb, (x0, yf + y, za_), (x1, yf + y + 0.010, zb_), "StopSteelLight", skip=("-y",), ch=0.002)
+    cx, cz = w(256, 477)
+    cyl(mb, (cx, yf + 0.010, cz), (cx, yf + 0.017, cz), 0.028, "StopSteelLight", seg=20)
+    box(mb, (cx - 0.0025, yf + 0.0165, cz - 0.019), (cx + 0.0025, yf + 0.0178, cz + 0.019), "BinInside", skip=("-y",), ch=0.0)
+    # Kartenleser neben dem Bildschirmrahmen, Sprechtaste mit Lautsprecherlochung
+    cx, cz = w(232, 536)
+    cyl(mb, (cx, yf, cz), (cx, yf + 0.006, cz), 0.015, "StopSteelLight", seg=16)
+    cyl(mb, (cx, yf + 0.006, cz), (cx, yf + 0.011, cz), 0.010, "TicketYellow", seg=16)
+    for i in range(5):
+        for j in range(3):
+            px, pz = w(58 + 9 * i, 528 + 9 * j)
+            cyl(mb, (px, yf, pz), (px, yf + 0.0014, pz), 0.0026, "BinInside", seg=6)
+    # Bildschirm (Texturbereich 0,06..0,44 x 0,165..0,485 von oben) als eigene, nachts leuchtende Fläche in tiefem Rahmen
     sx0, sx1 = -FW / 2 + 0.06, -FW / 2 + 0.44
     sz1, sz0 = fz1 - 0.165, fz1 - 0.485
-    box(mb, (sx0 - 0.02, yf, sz0 - 0.02), (sx1 + 0.02, yf + 0.02, sz0), "StopSteel", skip=("-y",))
-    box(mb, (sx0 - 0.02, yf, sz1), (sx1 + 0.02, yf + 0.03, sz1 + 0.02), "StopSteel", skip=("-y",))
+    box(mb, (sx0 - 0.02, yf, sz0 - 0.02), (sx1 + 0.02, yf + 0.018, sz0), "StopSteel", skip=("-y",), ch=0.004)
+    box(mb, (sx0 - 0.02, yf, sz1), (sx1 + 0.02, yf + 0.045, sz1 + 0.012), "StopSteel", skip=("-y",), ch=0.003)      # Blendschutz
     for xa, xb in ((sx0 - 0.02, sx0), (sx1, sx1 + 0.02)):
-        box(mb, (xa, yf, sz0), (xb, yf + 0.025, sz1), "StopSteel", skip=("-y",))
+        box(mb, (xa, yf, sz0), (xb, yf + 0.022, sz1), "StopSteel", skip=("-y",), ch=0.004)
     xz_face(mb, yf + 0.003, [(sx0, sz0), (sx1, sz0), (sx1, sz1), (sx0, sz1)], "PosterEmitTicket", 1, fuv)
-    # seitliche Lüftungsschlitze und Türfuge
+    # Türfuge rundum (Front ist die Tür), Scharniere, zwei Schlösser
     for side in (-1, 1):
-        for k in range(5):
-            z = 0.30 + k * 0.035
-            yz_face(mb, side * (W / 2 + 0.001), [(-0.12, z), (0.12, z), (0.12, z + 0.012), (-0.12, z + 0.012)],
-                    "BinInside", side)
+        yz_face(mb, side * (W / 2 + 0.0008), [(D / 2 - 0.040, 0.13), (D / 2 - 0.036, 0.13), (D / 2 - 0.036, H - 0.02), (D / 2 - 0.040, H - 0.02)], "BinInside", side)
+    for z in (0.32, 0.95, 1.58):
+        cyl(mb, (W / 2 + 0.004, D / 2 - 0.038, z), (W / 2 + 0.004, D / 2 - 0.038, z + 0.09), 0.007, "StopSteelLight", seg=8)
+    for z in (0.55, 1.35):
+        cyl(mb, (-W / 2, D / 2 - 0.075, z), (-W / 2 - 0.004, D / 2 - 0.075, z), 0.013, "StopSteelLight", seg=14)
+        box(mb, (-W / 2 - 0.0046, D / 2 - 0.0765, z - 0.006), (-W / 2 - 0.004, D / 2 - 0.0735, z + 0.006), "BinInside", ch=0.0)
+    # Lüftung: ausgestellte Lamellen statt aufgemalter Striche
+    for side in (-1, 1):
+        for k in range(6):
+            z = 0.28 + k * 0.030
+            x0 = side * W / 2
+            mb.poly([(x0, -0.13, z + 0.020), (x0, 0.09, z + 0.020), (x0 + side * 0.008, 0.09, z + 0.004), (x0 + side * 0.008, -0.13, z + 0.004)], "TicketYellow", outward=(side, 0, 0.6))
+            mb.poly([(x0 + side * 0.001, -0.13, z + 0.004), (x0 + side * 0.001, 0.09, z + 0.004), (x0 + side * 0.008, 0.09, z + 0.004), (x0 + side * 0.008, -0.13, z + 0.004)], "BinInside", outward=(0, 0, -1))
+            for y in (-0.13, 0.09):
+                mb.poly([(x0, y, z + 0.020), (x0 + side * 0.008, y, z + 0.004), (x0, y, z + 0.004)], "TicketYellow", outward=(0, y + 0.02, 0))
     mb.build("TicketMachine", smooth_angle=30.0)
     extra = {"notes": "DVB-Fahrkartenautomat (frei gestaltet nach Recherche A2: gelb #F2B21B mit grauer Front, "
                       "≈ 0,6 x 0,4 x 1,8 m), Front mit Bildschirm = Godot -Z. PosterEmitTicket = Bildschirm "
@@ -1094,7 +1215,7 @@ def build_bin_steel():
     new_scene()
     mb = MB()
     R = 0.175
-    seg = 16
+    seg = 40
     Z0 = 0.04
 
     def ztop(y):
@@ -1132,6 +1253,19 @@ def build_bin_steel():
         mb.face([ring_b[k], ring_b[k2], ring_t[k2], ring_t[k]], "BinLid", outward=(math.cos(a), math.sin(a), 0))
     mb.face(ring_t, "BinLid", outward=(0, 0.45, 1))
     mb.face(ring_b, "BinLid", outward=(0, -0.45, -1))
+    # Umgebördelte Ringe oben und unten, senkrechter Falz, Schloss, Ascherblech an der Einwurfkante
+    for z, r in ((Z0 + 0.012, 0.006), (Z0 + 0.055, 0.004)):
+        tube(mb, [((R + 0.001) * math.cos(2 * math.pi * i / seg), (R + 0.001) * math.sin(2 * math.pi * i / seg), z) for i in range(seg)], r, "BinSteel", seg=6, closed=True)
+    lip = []
+    for i in range(15):
+        a = math.radians(34 + (146 - 34) * i / 14)
+        x, y = (R + 0.001) * math.cos(a), (R + 0.001) * math.sin(a)
+        lip.append((x, y, ztop(y) - 0.077))
+    tube(mb, lip, 0.005, "BinSteel", seg=8, cap0=True, cap1=True)
+    box(mb, (-0.012, -R - 0.004, Z0 + 0.06), (0.012, -R + 0.004, ztop(-R) - 0.09), "BinSteel", ch=0.0015)
+    for a in (-62.0,):
+        c, q = math.cos(math.radians(a)), math.sin(math.radians(a))
+        cyl(mb, (R * c, R * q, 0.80), ((R + 0.006) * c, (R + 0.006) * q, 0.80), 0.011, "BinLid", seg=12)
     mb.build("Bin", smooth_angle=50.0)
     extra = {"notes": "Edelstahl-Abfallbehälter Ø 0,35 m mit schräg abgeschnittenem Deckel (Tram-Bahnsteige, "
                       "z. B. Walpurgisstraße). Einwurf (dunkel) unter der niedrigen Deckelkante vorn = Godot -Z."}
@@ -1144,21 +1278,36 @@ def build_bin_city():
     # leicht nach unten verjüngter Korpus
     bw0, bd0, bw1, bd1 = 0.40, 0.30, 0.45, 0.35
     Z0, Z1 = 0.02, 0.86
-    lo = [(-bw0 / 2, -bd0 / 2), (bw0 / 2, -bd0 / 2), (bw0 / 2, bd0 / 2), (-bw0 / 2, bd0 / 2)]
-    hi = [(-bw1 / 2, -bd1 / 2), (bw1 / 2, -bd1 / 2), (bw1 / 2, bd1 / 2), (-bw1 / 2, bd1 / 2)]
-    for i in range(4):
-        j = (i + 1) % 4
-        pts = [(lo[i][0], lo[i][1], Z0), (lo[j][0], lo[j][1], Z0), (hi[j][0], hi[j][1], Z1), (hi[i][0], hi[i][1], Z1)]
-        c = Vector(((lo[i][0] + lo[j][0]) / 2, (lo[i][1] + lo[j][1]) / 2, 0))
-        mb.poly(pts, "BinGrey", outward=c)
-    mb.poly([(x, y, Z0) for x, y in lo], "BinGrey", outward=(0, 0, -1))
+    # gerundete Ecken, zwei Sicken und ein Randwulst wie bei gespritztem Kunststoff
+    def ring(z, grow=0.0):
+        t = (z - Z0) / (Z1 - Z0)
+        hx, hy = (bw0 + (bw1 - bw0) * t) / 2 + grow, (bd0 + (bd1 - bd0) * t) / 2 + grow
+        rc = 0.035
+        return [(sx * (hx - rc) + rc * math.cos(a), sy * (hy - rc) + rc * math.sin(a), z)
+                for sx, sy, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for a in [math.radians(a0 + 22.5 * i) for i in range(5)]]
+    prof = [(Z0, -0.006), (Z0 + 0.008, 0.0), (0.24, 0.0), (0.245, -0.004), (0.262, -0.004), (0.267, 0.0), (0.60, 0.0), (0.605, -0.004), (0.622, -0.004), (0.627, 0.0),
+            (Z1 - 0.045, 0.0), (Z1 - 0.040, 0.009), (Z1 - 0.006, 0.009), (Z1, 0.004)]
+    R_ = [[mb.vert(p) for p in ring(z, q)] for z, q in prof]
+    n = len(R_[0])
+    for A, B in zip(R_[:-1], R_[1:]):
+        for i in range(n):
+            j = (i + 1) % n
+            f = [A[i], A[j], B[j], B[i]]
+            c = sum((mb.v[k] for k in f), Vector()) / 4
+            mb.face(f, "BinGrey", outward=(c.x, c.y, 0))
+    mb.face(R_[0], "BinGrey", outward=(0, 0, -1))
+    mb.face(R_[-1], "BinGrey", outward=(0, 0, 1))
     box(mb, (-bw0 / 2 + 0.03, -bd0 / 2 + 0.03, 0.0), (bw0 / 2 - 0.03, bd0 / 2 - 0.03, Z0), "BinBase", skip=("-z",))
     # Deckel orange mit Einwurfhaube vorn
-    box(mb, (-0.25, -0.20, Z1), (0.25, 0.20, Z1 + 0.05), "BinLidOrange")
-    box(mb, (-0.17, -0.12, Z1 + 0.05), (0.17, 0.10, Z1 + 0.09), "BinLidOrange")
+    box(mb, (-0.25, -0.20, Z1), (0.25, 0.20, Z1 + 0.05), "BinLidOrange", ch=0.008)
+    box(mb, (-0.17, -0.12, Z1 + 0.05), (0.17, 0.10, Z1 + 0.09), "BinLidOrange", ch=0.006)
+    box(mb, (-0.145, 0.098, Z1 + 0.084), (0.145, 0.128, Z1 + 0.090), "BinLidOrange", ch=0.002)      # Regenlippe
+    for x in (-0.14, 0.14):
+        cyl(mb, (x - 0.03, -0.202, Z1 + 0.012), (x + 0.03, -0.202, Z1 + 0.012), 0.008, "BinBase", seg=8)      # Scharniere
+    cyl(mb, (0, bd1 / 2 + 0.008, Z1 - 0.12), (0, bd1 / 2 + 0.002, Z1 - 0.12), 0.012, "StopSteelLight", seg=12)      # Schloss
     xz_face(mb, 0.1005, [(-0.13, Z1 + 0.055), (0.13, Z1 + 0.055), (0.13, Z1 + 0.085), (-0.13, Z1 + 0.085)],
             "BinInside", 1)
-    mb.build("Bin", smooth_angle=20.0)
+    mb.build("Bin", smooth_angle=40.0)
     extra = {"notes": "Abfallbehälter der Stadtreinigung: grauer, nach unten verjüngter Korpus, oranger Deckel "
                       "mit Einwurfhaube vorn (Godot -Z), ≈ 0,45 x 0,35 x 0,95 m (z. B. Fritz-Förster-Platz)."}
     export("stop_bin_city.glb", extra)

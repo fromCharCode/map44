@@ -238,9 +238,8 @@ func _process(_delta: float) -> void:
 		if not _prev_attach.is_empty() or not world.attach_log.is_empty():
 			print("   davor eingehängt: ", _summ(_prev_attach), " | dieses Bild: ", _summ(world.attach_log))
 	_prev_attach = world.attach_log.duplicate()
-	_prev_lab = [Buildings.label_ms, StreetLife.label_ms]
-	Buildings.label_ms = 0.0
-	StreetLife.label_ms = 0.0
+	_prev_lab = [Nahtexte.ms, 0.0]
+	Nahtexte.ms = 0.0
 	world.attach_log.clear()
 	if _t < 3.0:
 		return                     # Einschwingen

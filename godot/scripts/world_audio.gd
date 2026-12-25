@@ -134,7 +134,7 @@ func _process(delta: float) -> void:
 		_vol(sl["drive"], clampf(tram.speed / 8.0, 0.0, 1.0) * 0.9)
 		(sl["drive"] as AudioStreamPlayer3D).pitch_scale = clampf(0.7 + tram.speed / 20.0, 0.7, 1.3)
 		_ensure_playing(sl["drive"])
-		sl["bell_t"] = float(sl["bell_t"]) - delta
+		sl["bell_t"] = 0.0 if tram.take_bell() else float(sl["bell_t"]) - delta      # Verkehr: Klingeln bei Abfahrt und Hindernis
 		if float(sl["bell_t"]) <= 0.0:
 			sl["bell_t"] = _rng.randf_range(20.0, 60.0)
 			if tram.speed > 2.0 and pos.distance_to(lp) < 60.0:

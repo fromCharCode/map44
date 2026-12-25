@@ -1,0 +1,117 @@
+Grundlagen der Modelle in diesem Ordner: Was gemessen oder belegt ist und was angenommen wurde.
+Grundrisse stammen überall aus dem Kataster des Stadtmodells, Dachhöhen aus dem amtlichen Oberflächenmodell DOM1 (Landesvermessung Sachsen),
+Fronten aus frei zugänglichen Fotos, deren Kameras an Grundriss und Höhen angepasst wurden. Fotos liegen nicht im Projekt. Schriften sind
+neutral, Betreiber und Marken fehlen mit Absicht, Plakate zeigen erfundene Motive.
+
+KULTURPALAST (kulturpalast.py), Stand nach 2017
+Belegt: 102,8 x 71,8 m, Höhe 19,35 m; Wandbild 30 x 10,5 m aus 466 Betonplatten (Gerhard Bondzin, 1968/69); Bronzetüren 1969;
+  Wiedereröffnung 28.04.2017 nach Umbau durch gmp.
+Gemessen: Teilungen und Höhen der Süd-, West- und Nordwestseite aus fünf gemeinsam ausgeglichenen Fotos, Saaldach aus einem Luftbild.
+Angenommen: Plattenteilung und Schaufenster der Ostseite, Räume hinter dem Glas, Stützentiefe, Dachgeräte, Helligkeit bei Nacht.
+Wandbild: nur Plattenteilung und Farbeindruck, kein erkennbares Motiv (wandbild.py). Die Rechtefrage ist offen, das Bild liegt deshalb
+  als eigener Werkstoff mit eigener Textur vor und lässt sich ohne Neubau tauschen.
+Nordseite: am 25.12. aus einem Foto von 2018 neu gemessen (Restfehler 1,2 Bildpunkte). Das Dach steht dort 1,06 m über statt 2,96 m im Süden,
+  zwischen Wandbild und Südwestecke liegen 20 Felder. Wandbild, Fugen und Stützen der Westseite rückten dadurch 1,8 m nach Norden.
+Betongitter der Nordseite: gemeinsamer Ausgleich von Kamera und Raster, Restfehler ein halber Bildpunkt. 13 Zeilen alle 0,81 m, Öffnung
+  1,23 x 0,54 m, Stege 0,27 m, Fenster 0,20 m und geschlossene Platten 0,14 m hinter der Vorderkante.
+Erdgeschoss der Nordseite: Eingang und erste niedrige Öffnung nach dem Foto von 2018. Niedrige Fenster alle 4,50 m, Kulissentor mit
+  Laufschiene, Dehnfugen und gerippte Platten der untersten Gitterreihe nach einem Foto von 2011 (vor dem Umbau, Restfehler 0,6 Bildpunkte).
+  Ostseite: 20 Glasfelder, geschlossenes Feld, 4 Glasfelder nach einem Foto von der Frauenkirche (vor 2017). Dazu
+  zehn weiße Aushangtafeln von 1,07 x 1,0 m alle 3,04 m aus demselben Foto (flacher Blick, Lage auf 0,3 m genau).
+  Angenommen: Westliche Hälfte seit dem Umbau unverändert, dafür fand sich kein neueres Foto. Weggelassen: Fenstergitter und Rampe von 2011.
+
+VORPLATZ DES KULTURPALASTS (kp_platz.py), Stand 2023
+Gemessen: Lage der Streifen, Rinnen, Becken und Bänke aus dem amtlichen Luftbild, Platten quadratisch mit 1,035 m und Wiederholung nach 8,97 m aus
+  einem Foto von 2024, Höhen und Formen von Becken und Bänken aus zwei Fotos von 2023, Gefälle aus dem Geländemodell.
+Angenommen: graue Platten unter dem Balkon (Foto von 2009), Schachtdeckel, Zahl und Höhe der Strahlen, Wassertiefe, Breite der hellen Randzone bis
+  zum Bord des Spiels. Pflanzkübel und Grundwasserleitungen auf Zeit fehlen mit Absicht.
+
+HAUPTBAHNHOF (hbf_*.py)
+Belegt: Halle 60 m breit und 186 m lang, Mittelschiff 59 m weit und bis 32 m hoch, Seitenschiffe 31 und 32 m weit und bis 19 m hoch, Kuppel bis
+  34 m, 67 Schlitzoberlichter, Membran aus PTFE 0,7 mm; Umbau 2001 bis 2006 (Foster).
+Angenommen: Stahlfarben, Durchlass der Membran 13 %, Einbauten, Nutzung im Erdgeschoss, Leitstreifen, Schienenprofil.
+
+NEUE SYNAGOGE UND GEMEINDEHAUS (synagoge*.py)
+Gemessen: Schichthöhe 0,60 m, 35 Schichten über dem Hof, je Schicht 0,2205 Grad gedreht, Oberkante 22,76, Mauern 5,36 und 2,36.
+Belegt: Tür 2,2 x 5,5 m mit goldener Inschrift (Jesaja 56,7).
+Angenommen: Windfang, Bauart des Oberlichts, Fenster zur Terrasse, Räume. Zahl der kleinen Fenster 48, die Literatur nennt 39 an den Straßenseiten.
+
+GLÄSERNE MANUFAKTUR (vw_*.py)
+Belegt: Henn, 2001; Turm 40 m hoch, 16 Ebenen, 280 Fahrzeuge.
+Gemessen: Luftbild 2024, Wegefoto 2019, Lageplan.
+Angenommen: Innenausbau, Aufzüge, Südostsockel, Stellung der Wagen, Treppen, Brückenstützen, Höhe der Blendentafeln.
+
+FERNSEHTURM (fernsehturm.py, ft_fuss.py)
+Belegt: 252 m, Fuß rund 231 m über NHN, Beton bis rund 167 m, Kelch 97 bis 130 m, Umfang der Geschosse 11 bis 15, Aussicht 148 m, Café 145 m,
+  Eröffnung 1969.
+Angenommen: Lage der Türen, Richtung der Schüsseln, Ostseite des Technikgebäudes, Gerätegrößen, Richtung der Flugfeuer.
+
+ALTMARKT-GALERIE UND ALTMARKT 25 (ag_*.py, am25.py)
+Gemessen: Baukörper C Süd und B Ost, Steinplatten 1,283 x 0,625 m, Loggien, Giebel, Passagendach 16,35 bis 18,95, Dächer Webergasse und Sägezahn,
+  Nordteil von Norden und Westen, Scheffelgasse, beide Fronten von Altmarkt 25.
+Angenommen: Läden der Westseiten, Nordseite von C, Terrassenseite von A, Hofseiten, Wände am Herbert-Wehner-Platz, Südseite des Kopfbaus, Räume,
+  Gangtiefe 4,5 m und Rückseiten von Altmarkt 25, Reliefs.
+
+ALTMARKT WESTSEITE MIT CAFÉ PRAG (aw_*.py, cafe*.py)
+Gemessen: Achsen, Bögen, Erker, Portale, Giebel und Türmchen aus drei Fotos (Restfehler 1 bis 3 Bildpunkte); Ostfront des Cafés (acht Achsen zu
+  4,205 m, Traufe 26,85), Bänder und offene Nordwestecke der Markthalle aus zwei Baustellenfotos von 2013.
+Angenommen: Läden, Reliefs an den Haustüren, Länge der Durchgänge, Rückseite; Nordfront des Cafés gespiegelt, Westwand, Lichthof, Loggiatiefe
+  1,5 m; Süd- und Westseite der Markthalle.
+
+ALTMARKT 10 (a10.py) UND HOTEL ALTMARKT 7 (a7.py)
+Gemessen: Nordfronten entzerrt, Westachsen von Altmarkt 10, Ostfront des Hotels bis zur sechsten Achse, Dachstufen und Gauben.
+Angenommen: Südfront und Südflügel von Altmarkt 10, Hofwände, Räume; Ostfront des Hotels ab der siebten Achse, Südfront unter der Traufe, Halle
+  unter dem Flügel, Gangtiefe 3,4 m.
+
+MARIENSTRASSE 11 BIS 15 (ma_*.py)
+Gemessen: Westfront, Südseite, Südostecke, Hofstufen, Balkone, Dach.
+Angenommen: die meisten Achsen und Läden an der Wallstraße, Nordseite (gespiegelt), Garagenlüftung im Norden, Bepflanzung, Räume.
+
+MARIENSTRASSE 5 BIS 9 MIT WALLSTRASSE (nblib.py, nb_*.py)
+Gemessen: Umriss aus Kataster, Dachhöhen und Türme aus dem Oberflächenmodell, Fensterachsen, Ladenzone und Farben der Westfront, der Südseite und der
+  Ostfront aus sechs Fotos, Gartenhof aus dem Luftbild.
+Angenommen: Hofwände hinter den Bäumen, Räume der Läden, Dachgeräte, Bepflanzung. Eckläden ohne Einblick auf den Fotos bleiben ohne Raum.
+
+ALTMARKT OSTSEITE (os_*.py)
+Gemessen: Kopfbau, lange Zeile und Ecke aus angepassten Kameras; Wilsdruffer Straße aus einem Foto von der Frauenkirche (Höhen genau, Lage
+  auf 0,3 m).
+Angenommen: Räume, Gangtiefe 5,35 m, Figuren und Reliefmotive, Südseite an der Kreuzkirche, untere Hofgeschosse, vier Bögen der Arkade von Süden,
+  Hofbauten; die Front zur Weißen Gasse stimmt nur auf etwa einen Meter.
+
+SÄCHSISCHER LANDTAG (lt_*.py), Stand 2024 vor der Erweiterung
+Belegt: Altbau 1928 bis 1931 (Barthold, Tiede), Neubau 1991 bis 1994 (Peter Kulka).
+Gemessen: Fronten aus sechs Außen- und vier Hoffotos.
+Angenommen: Achsen und Tore an der Devrientstraße, Nordkopf, Höfe, Räume und Bestuhlung, Straßenseite des Verbindungsbaus, Westende des Beckens.
+
+KRISTALLPALAST (uf_*.py)
+Belegt: Coop Himmelb(l)au, eröffnet 1998, acht Säle mit 2668 Plätzen auf fünf Ebenen.
+Gemessen: alle Hauptkanten aus zwölf gemeinsam ausgeglichenen Fotos, Glasraster, Vordach, Trichter, Treppen, Foyer, Fugen im Beton.
+Angenommen: Tiefe der inneren Teile, verdeckte Treppen im Nordosten, Raster der Ostseite, Dachgeräte.
+
+RUNDKINO (rundkino.py), Pavillon im Stand vor 2021
+Belegt: eröffnet 7.10.1972 (Manfred Fasold, Winfried Sziegoleit), Gitterornamente Gerhard Papstein, Durchmesser 50 m, Höhe rund 20 m.
+Gemessen: 72 Streifen zu 14 Kassetten, 36 Gitterfelder, Fensterband, Terrasse, Rampen, Treppen, Dachaufbau.
+Angenommen: Ostseite zwischen 68 und 167 Grad, Räume, Rückwand der Streifen, kleine Dachgeräte, Höhe des nordöstlichen Beets.
+
+MILITÄRHISTORISCHES MUSEUM (mhlib.py, mh_*.py)
+Gemessen: Vorderfront aus drei gemeinsam ausgeglichenen Fotos, Attika 21,45, Ebenen des Keils (Dach auf 0,13 m, Vorderseite auf 0,2 m), Teilung,
+  Neigung und Stoßreihen der Lamellen, Sichtband, Stahltragwerk der Front aus zwei Baustellenfotos, Oberlichter, Vorplatz mit Mauer, Treppe,
+  Wegen, Bänken, Fahnenmasten und Lichtstelen aus Luftbild und Oberflächenmodell.
+Ungenauer: Tragwerk der Westseite (0,5 m), hintere Ecken des Keils, Front des Nordanbaus.
+Angenommen: Tiefe und Höhe der Plattform, Räume, Tiefe der Lamellen, Hofseiten der Keilarme, äußere Längsseite des Ostflügels, Hofachsen, Lüfter,
+  Sitzauflagen der Bänke, Profile der Geländerpfosten. Das Kunstwerk am Portal fehlt, die Mauer am Eingang trägt nur den Namen des Hauses.
+
+SCHWIMMSPORTKOMPLEX FREIBERGER PLATZ (shlib.py, sh_*.py)
+Belegt: alte Halle 1969, Neubau und Umbau 2016.
+Gemessen: Umrisse aus Kataster, Höhen aus Oberflächenmodell, Fronten aus sechs Fotos (vier 2017, eines 2021): Glasraster und Stützen der alten
+  Halle, Fensterbänder, Foyer mit Eingang, Nordseite von Sprunghalle und Treppenhaus. Stufenanlage, Pflaster, Rinnen, Masten, Stele und Bänke
+  aus zwei entzerrten Fotos, gegen Geländemodell und Karte geprüft (Beginn jeder Stufe auf etwa 1,5 m in der Länge).
+Angenommen: Räume und Becken, Südseiten, Hofseiten und die drei anderen Seiten der Sprunghalle, Nebengebäude, Rückseite des Treppenhauses, Lage der
+  dunklen Rechtecke auf den Tafeln, südliches Ende der Stufen, Zahl und Form der Fahrradbügel, Bepflanzung. Das Zeichen des Betreibers fehlt.
+
+FÜR ALLE BAUTEN
+Farben: Dächer, Kupfer und Glas sind an Fotos gemessen, jeweils als Verhältnis zu einer besonnten hellen Fläche im selben Bild. Die Dächer am Altmarkt
+  lagen vorher etwa um die Hälfte zu hell. Das Flachdach des Hotels Altmarkt 7 folgt einem Turmfoto von 2014 und dem Luftbild, die Größe der Kiesfelder ist geschätzt.
+Bepflanzung (pflanzen.py): Standorte von Bäumen und Beeten nach Luftbild und Fotos, Arten nur nach dem Augenschein. In den Innenhöfen frei gesetzt.
+Einrichtung der Läden (aglib.py, malib.py): Regale, Tische und Leuchten sind angenommen.
+Synagoge, Hof: Verteilung der hellen Steine nach dem Luftbild, Breite des Plattenstreifens an der Straßenbahn angenommen.

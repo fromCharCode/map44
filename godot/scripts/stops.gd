@@ -2,7 +2,7 @@ class_name Stops
 extends Node3D
 ## Haltestellen einer Kachel (Pipeline: tools/stops.py -> city["stops"]): Bahnsteige (erhöht, Bordkante, Blinden-
 ## leitstreifen, Kollision), DVB-Masten mit Name und Linien, Wartehallen, Abfahrtsanzeiger (Departures) und Mülleimer.
-## Aufbau im Kachel-Thread; Beschriftungen (Label3D) entstehen erst im Haupt-Thread (_process), Anzeiger werden alle
+## Aufbau im Kachel-Thread; Beschriftungen (Label3D) entstehen erst im Haupt-Thread und in Kameranähe (nahtexte.gd), Anzeiger werden alle
 ## paar Sekunden aktualisiert.
 
 const DIR := "res://assets/models/stops/"
@@ -10,6 +10,9 @@ const DIR := "res://assets/models/stops/"
 const FALLBACK := {"dvb_mast": "", "wall_shelter": "res://assets/models/props/bus_stop.glb",
 	"wall_shelter_long": "res://assets/models/props/bus_stop.glb", "dfi_large": "", "dfi_small": "", "stop_bin": "",
 	"ticket_machine": ""}
+## Haltestellen mit eigenem Bahnsteigdach: Name -> [Modell des Dachs, Leuchten darunter als [x, z, Höhe über dem Bahnsteig]].
+## Die normalen Wartehallen entfallen dort, sobald das Modell vorhanden ist. Das Dach selbst stellt das Skript des Stadtteils auf
+const ROOFED := {"Tharandter Straße": ["res://assets/models/loebtau/nord/zentralhaltestelle.glb", []]}
 const VIS := {"dvb_mast": 220.0, "wall_shelter": 300.0, "wall_shelter_long": 300.0, "dfi_large": 220.0, "dfi_small": 160.0,
 	"stop_bin": 120.0, "ticket_machine": 160.0}
 
@@ -19,12 +22,13 @@ static var _man_loaded := false
 static var _mats := {}
 
 var terrain: Terrain
+var light_heads: Array[Vector3] = []       # LED-Leisten der Wartehallen, tile.gd gibt sie an den Laternenvorrat
 var _label_specs: Array = []
 var _dfi_specs: Array = []       # [Transform3D (Anzeigemitte), w, h, name, lines, pos2]
-var _dfis: Array = []            # [name, pos2, lines, [ [Label3D linie, Label3D ziel, Label3D min] … ] ]
+var _dfis := {}                  # Nummer in _dfi_specs -> [name, pos2, lines, [ [Label3D linie, Label3D ziel, Label3D min], usw. ] ], nur Tafeln in Kameranähe
+var _dfi_neu: Array[int] = []    # Tafeln, die noch entstehen müssen
 var _dfi_t := 0.0
 var _near_t := 0.0
-var _was_near := false
 
 
 static func manifest() -> Dictionary:
@@ -116,9 +120,20 @@ func build(t: Terrain, data: Dictionary) -> void:
 	for m in data.get("masts", []):
 		if String(m[6]) == "tram" and String(m[5]).split(",", false).size() >= 4:
 			big[String(m[4])] = true
+	var roofs := {}
 	for s in data.get("shelters", []):
-		_place(String(s[0]), float(s[1]), float(s[2]), float(s[3]), float(s[4]))
-		_shelter_name(String(s[0]), float(s[1]), float(s[2]), float(s[3]), float(s[4]), String(s[5]))
+		var own: Array = ROOFED.get(String(s[5]), [])
+		var roofed := not own.is_empty() and ResourceLoader.exists(String(own[0]))
+		if not roofed:
+			_place(String(s[0]), float(s[1]), float(s[2]), float(s[3]), float(s[4]))
+			_shelter_name(String(s[0]), float(s[1]), float(s[2]), float(s[3]), float(s[4]), String(s[5]))
+		elif not roofs.has(s[5]):
+			roofs[s[5]] = true
+			for l: Array in own[1]:
+				light_heads.append(Vector3(float(l[0]), float(s[4]) + float(l[2]), float(l[1])))
+		var lp := _anchor(String(s[0]), "Anchor_Light", Vector3(0.0, 2.33, 0.0))
+		if lp["found"] and not roofed:
+			light_heads.append(Vector3(float(s[1]), float(s[4]) - 0.06, float(s[2])) + Basis(Vector3.UP, float(s[3])) * (lp["pos"] as Vector3))
 		if big.get(String(s[5]), false):
 			big[String(s[5])] = false
 			var at := _anchor(String(s[0]), "Anchor_Ticket", Vector3.ZERO)
@@ -129,7 +144,9 @@ func build(t: Terrain, data: Dictionary) -> void:
 		_dfi(d)
 	for b in data.get("bins", []):
 		_place("stop_bin", float(b[0]), float(b[1]), float(b[2]), float(b[3]))
-	set_process(not _label_specs.is_empty() or not _dfi_specs.is_empty())
+	if not _label_specs.is_empty():
+		Nahtexte.an(self, _label_specs, _schrift)
+	set_process(not _dfi_specs.is_empty())
 
 
 func _place(model: String, x: float, z: float, yaw: float, y: float) -> Node3D:
@@ -311,7 +328,7 @@ static func _tex_mat(tex: String, with_normal: bool) -> StandardMaterial3D:
 	return m
 
 
-func _make_dfi(spec: Array) -> void:
+func _make_dfi(spec: Array) -> Array:
 	var xf: Transform3D = spec[0]
 	var w: float = spec[1]
 	var h: float = spec[2]
@@ -343,12 +360,12 @@ func _make_dfi(spec: Array) -> void:
 			add_child(lb)
 			row.append(lb)
 		rows.append(row)
-	_dfis.append([String(spec[3]), spec[5], String(spec[4]).replace(" ", "").split(",", false), rows,
-		spec[6] if spec.size() > 6 else Vector2.ZERO, w])   # Tafelbreite (Zielspalte je Zeile aus der Minutenbreite)
+	return [String(spec[3]), spec[5], String(spec[4]).replace(" ", "").split(",", false), rows,
+		spec[6] if spec.size() > 6 else Vector2.ZERO, w]   # Tafelbreite (Zielspalte je Zeile aus der Minutenbreite)
 
 
-func _update_dfis() -> void:
-	for d in _dfis:
+func _update_dfis(welche: Array) -> void:
+	for d in welche:
 		var rows: Array = d[3]
 		var dep := Departures.board(String(d[0]), d[1], d[2], rows.size(), d[4])
 		if OS.has_environment("DRESDEN_TTDBG") and not dep.is_empty():
@@ -393,45 +410,47 @@ static func _fit_text(txt: String, lb: Label3D, max_w: float) -> String:
 	return t
 
 
+static func _schrift(spec: Dictionary) -> Label3D:
+	var lb := Label3D.new()
+	if spec.has("_fit"):
+		var fit: Vector2 = spec["_fit"]
+		var sz := ThemeDB.fallback_font.get_string_size(String(spec["text"]), HORIZONTAL_ALIGNMENT_CENTER, -1, 64)
+		spec["pixel_size"] = minf(fit.x / maxf(sz.x, 1.0), fit.y / maxf(sz.y, 1.0))
+		spec.erase("_fit")
+	for k in spec:
+		lb.set(k, spec[k])
+	return lb
+
+
+## Abfahrtstafeln: Jede hat 18 Schriften. Sie entstehen auf 95 m Entfernung (zu sehen sind sie bis 60 m), jenseits von 130 m
+## verschwinden sie wieder. Neue Tafeln füllen sich sofort, danach alle 4 s.
 func _process(delta: float) -> void:
-	var n := 0
-	while n < 60 and not _label_specs.is_empty():
-		var spec: Dictionary = _label_specs.pop_back()
-		var lb := Label3D.new()
-		if spec.has("_fit"):
-			var fit: Vector2 = spec["_fit"]
-			var sz := ThemeDB.fallback_font.get_string_size(String(spec["text"]), HORIZONTAL_ALIGNMENT_CENTER, -1, 64)
-			spec["pixel_size"] = minf(fit.x / maxf(sz.x, 1.0), fit.y / maxf(sz.y, 1.0))
-			spec.erase("_fit")
-		for k in spec:
-			lb.set(k, spec[k])
-		add_child(lb)
-		n += 1
-	while n < 80 and not _dfi_specs.is_empty():
-		_make_dfi(_dfi_specs.pop_back())
-		n += 6
-	if _dfis.is_empty():
-		if _label_specs.is_empty() and _dfi_specs.is_empty():
-			set_process(false)
-		return
-	# alle 0,5 s Nähe prüfen; beim Herankommen sofort füllen, danach alle 4 s aktualisieren
 	_dfi_t -= delta
 	_near_t -= delta
 	if _near_t <= 0.0:
 		_near_t = 0.5
 		var cam := get_viewport().get_camera_3d()
-		var nr := cam == null or _near(cam.global_position)
-		if nr and (not _was_near or _dfi_t <= 0.0):
-			_dfi_t = 4.0
-			_update_dfis()
-		_was_near = nr
-
-
-func _near(p: Vector3) -> bool:
-	for d in _dfis:
-		if (d[1] as Vector2).distance_to(Vector2(p.x, p.z)) < 120.0:
-			return true
-	return false
+		if cam == null:
+			return
+		var q := Vector2(cam.global_position.x, cam.global_position.z)
+		_dfi_neu.clear()
+		for i in _dfi_specs.size():
+			var d := (_dfi_specs[i][5] as Vector2).distance_to(q)
+			if _dfis.has(i):
+				if d > 130.0:
+					for r: Array in _dfis[i][3]:
+						for lb: Label3D in r:
+							lb.queue_free()
+					_dfis.erase(i)
+			elif d < 95.0:
+				_dfi_neu.append(i)
+	if not _dfi_neu.is_empty():
+		var i: int = _dfi_neu.pop_back()
+		_dfis[i] = _make_dfi(_dfi_specs[i])
+		_update_dfis([_dfis[i]])
+	if _dfi_t <= 0.0:
+		_dfi_t = 4.0
+		_update_dfis(_dfis.values())
 
 
 # --- Schutzgitter an Haltestelleninseln (tools/platform_rails.py: [x, z, y, yaw] je 2-m-Segment) ------------------
@@ -583,7 +602,7 @@ func _platforms(plats: Array) -> void:
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
 	mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
-	mi.visibility_range_end = 700.0
+	mi.visibility_range_end = RenderUtil.cell_range(700.0, RenderUtil.mesh_half(mesh))   # ein Netz je Kachel
 	add_child(mi)
 	if col.size() >= 3:
 		var body := StaticBody3D.new()

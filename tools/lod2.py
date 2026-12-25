@@ -110,9 +110,21 @@ def _unit(el, uid, attrs_from):
             "function": fn.text if fn is not None else None, "storeys": stv}
 
 
-def read_tile(path: Path, bbox=None):
-    """Gibt Liste von Teilen zurück. bbox=(minE,minN,maxE,maxN) filtert nach Gebäudemitte."""
-    parts = []
+def _extent(el):
+    """Hüllquader eines Gebäudes ((minE, minN), (maxE, maxN)): aus der Datei, sonst aus den Punkten."""
+    lc = el.find(".//" + G + "lowerCorner")
+    uc = el.find(".//" + G + "upperCorner")
+    if lc is not None and uc is not None:
+        return [float(x) for x in lc.text.split()], [float(x) for x in uc.text.split()]
+    v = [[float(x) for x in pl.text.split()] for pl in el.iter(G + "posList") if pl.text]
+    es, ns = [x for q in v for x in q[0::3]], [x for q in v for x in q[1::3]]
+    return ((min(es), min(ns)), (max(es), max(ns))) if es else None
+
+
+def iter_tile(path: Path, bbox=None, over=None):
+    """Liefert die Teile einer LoD2-Kachel nacheinander, damit große Kacheln nicht als Ganzes im Speicher liegen.
+    bbox=(minE,minN,maxE,maxN): nur Gebäude, deren Hülle das Gebiet (+ 40 m) schneidet.
+    over=(minE,minN,maxE,maxN): nur Gebäude, deren Hülle über dieses Gebiet hinausragt."""
     with zipfile.ZipFile(path) as z:
         name = [n for n in z.namelist() if n.endswith(".gml")][0]
         with z.open(name) as f:
@@ -120,36 +132,83 @@ def read_tile(path: Path, bbox=None):
                 if el.tag != B + "Building":
                     continue
                 gid = el.get(G + "id") or ""
-                if bbox is not None:
-                    lc = el.find(".//" + G + "lowerCorner")
-                    uc = el.find(".//" + G + "upperCorner")
-                    if lc is not None and uc is not None:
-                        a = [float(x) for x in lc.text.split()]
-                        b = [float(x) for x in uc.text.split()]
+                if bbox is not None or over is not None:
+                    ext = _extent(el)
+                    if ext is not None:
+                        a, b = ext
+                        if over is not None and a[0] >= over[0] and a[1] >= over[1] and b[0] <= over[2] and b[1] <= over[3]:
+                            el.clear()
+                            continue
                         # Hüllquader muss das (erweiterte) Gebiet schneiden
-                        if b[0] < bbox[0] - 40 or a[0] > bbox[2] + 40 or b[1] < bbox[1] - 40 or a[1] > bbox[3] + 40:
+                        if bbox is not None and (b[0] < bbox[0] - 40 or a[0] > bbox[2] + 40 or b[1] < bbox[1] - 40 or a[1] > bbox[3] + 40):
                             el.clear()
                             continue
                 subs = [p.find(B + "BuildingPart") for p in el.findall(B + "consistsOfBuildingPart")]
                 u = _unit(el, gid, el)
                 if u:
-                    parts.append(u)
+                    yield u
                 for i, p in enumerate(subs):
                     if p is None:
                         continue
                     u = _unit(p, f"{gid}_{i}", el)
                     if u:
-                        parts.append(u)
+                        yield u
                 el.clear()
-    return parts
 
 
-def read_area(bbox):
+def read_tile(path: Path, bbox=None):
+    """Gibt Liste von Teilen zurück. bbox=(minE,minN,maxE,maxN) filtert nach Hüllquader."""
+    return list(iter_tile(path, bbox))
+
+
+def _cached(path: Path, folder: str, make):
+    """Auszug einer LoD2-Kachel, zwischengespeichert als JSON (atomar geschrieben, mehrere Läufe zugleich erlaubt)."""
+    import json
+    import os
+    cache = RAW / folder / (path.stem + ".json")
+    if not (cache.exists() and cache.stat().st_mtime >= path.stat().st_mtime):
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        tmp = cache.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(make()))
+        os.replace(tmp, cache)
+    return json.loads(cache.read_text())
+
+
+def _square(name: str):
+    """Gebiet einer Kacheldatei in Metern, aus ihrem Namen."""
+    e, n = (int(v) * 1000.0 for v in name[len("lod2_33"):].split("_")[:2])
+    return (e, n, e + 2000.0, n + 2000.0)
+
+
+def _hull(part):
+    pts = [q for ext, _ in part["roofs"] + part["walls"] + part["ground"] for q in ext]
+    es, ns = [q[0] for q in pts], [q[1] for q in pts]
+    return (min(es), min(ns), max(es), max(ns)) if pts else None
+
+
+def read_area(bbox, margin=300.0):
+    """Alle Teile, deren Gebäude das Gebiet berührt. Ein Gebäude steht nur in einer Kacheldatei, auch wenn es über deren Rand
+    ragt. Deshalb kommen aus den Nachbardateien (Umkreis margin) die überstehenden Gebäude dazu, sonst baut niemand die Teile
+    jenseits der Grenze. Wem ein Teil gehört, entscheidet build_city.py nach seiner Lage (TILE_BOX), doppelt entsteht keines."""
+    own = tile_names(*bbox)
     res = []
-    for n in tile_names(*bbox):
+    for n in own:
         p = RAW / "lod2" / n
         if p.exists():
             res += read_tile(p, bbox)
+    have = {p["id"] for p in res}
+    for n in tile_names(bbox[0] - margin, bbox[1] - margin, bbox[2] + margin, bbox[3] + margin):
+        p = RAW / "lod2" / n
+        if n in own or not p.exists():
+            continue
+        houses = {}
+        for part in _cached(p, "lod2_over", lambda: list(iter_tile(p, over=_square(n)))):
+            houses.setdefault(part["id"].rsplit("_", 1)[0], []).append(part)
+        for lst in houses.values():
+            # ganzes Gebäude oder gar nicht: Aufsätze brauchen ihr unterstes Teil als Bezug
+            hs = [h for h in map(_hull, lst) if h]
+            if any(h[2] >= bbox[0] - 40 and h[0] <= bbox[2] + 40 and h[3] >= bbox[1] - 40 and h[1] <= bbox[3] + 40 for h in hs):
+                res += [q for q in lst if q["id"] not in have]
     return res
 
 
@@ -157,18 +216,8 @@ BRIDGE_FUNCTIONS = ("53001_1800", "51009_1700")
 
 
 def _bridge_cache(path: Path):
-    """Alle Brücken-Einheiten einer LoD2-Kachel (zwischengespeichert als JSON, atomar geschrieben)."""
-    import json
-    import os
-    cache = RAW / "lod2_bridges" / (path.stem + ".json")
-    if cache.exists() and cache.stat().st_mtime >= path.stat().st_mtime:
-        return json.loads(cache.read_text())
-    parts = [p for p in read_tile(path) if (p.get("function") or "").startswith(BRIDGE_FUNCTIONS)]
-    cache.parent.mkdir(parents=True, exist_ok=True)
-    tmp = cache.with_suffix(f".{os.getpid()}.tmp")
-    tmp.write_text(json.dumps(parts))
-    os.replace(tmp, cache)
-    return json.loads(cache.read_text())
+    """Alle Brücken-Einheiten einer LoD2-Kachel."""
+    return _cached(path, "lod2_bridges", lambda: [p for p in iter_tile(path) if (p.get("function") or "").startswith(BRIDGE_FUNCTIONS)])
 
 
 def read_bridges(bbox, margin=40.0):
@@ -180,12 +229,8 @@ def read_bridges(bbox, margin=40.0):
         if not p.exists():
             continue
         for part in _bridge_cache(p):
-            pts = [q for ext, _ in part["roofs"] + part["walls"] + part["ground"] for q in ext]
-            if not pts:
-                continue
-            es = [q[0] for q in pts]
-            ns = [q[1] for q in pts]
-            if max(es) < x0 or min(es) > x1 or max(ns) < y0 or min(ns) > y1:
+            h = _hull(part)
+            if h is None or h[2] < x0 or h[0] > x1 or h[3] < y0 or h[1] > y1:
                 continue
             res.append(part)
     return res

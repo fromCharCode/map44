@@ -5,33 +5,33 @@ extends Node3D
 const PROPS := "res://assets/models/props/"
 const CELL := 125.0
 const ALTMARKT := Vector2(494.0, 12.0)
-const BROAD := ["tree_linden", "tree_linden_b", "tree_maple", "tree_maple_b", "tree_plane", "tree_plane_b"]
-const NEEDLE := ["tree_pine", "tree_pine_b"]
-const SMALL := ["tree_small", "tree_small_b"]
 
 var terrain: Terrain
 var index: RoadIndex
 var lamp_mats: Array = []
 var lamp_heads: Array[Vector3] = []
+var _deck_heads := {}          # Leuchtenkopf über einem Brückendeck -> Deckhöhe
+var lamp_kinds := PackedByteArray()       # Leuchtentyp je Kopf (Lichtquellen: street_lights.gd)
 var signal_sets := [{}, {}]        # je Gruppe: {"red": Mat, "yellow": Mat, "green": Mat}
 var signal_nodes: Array = []        # {pos: Vector2, group: int}
-var lights: Array[SpotLight3D] = []
 static var _part_cache := {}   # statisch: einmal im Haupt-Thread vorgeladen (prewarm), Kachel-Thread liest nur
 static var _model_h := {}
 static var _sig_parts: Array = []
+static var _lamp_fill := {}    # Kachel -> zusätzliche Laternen an dunklen Kreuzungen (tools/lamp_fill.py)
 
 
 ## Im Haupt-Thread vor dem ersten Kachelaufbau: alle Modelle einmal zerlegen (gleichzeitiges Instanziieren
 ## derselben Szene im Kachel-Thread und im Haupt-Thread (TreeLOD, KI) führte zu Abstürzen).
 static func prewarm() -> void:
+	var fill: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/lamp_fill.json"))
+	_lamp_fill = fill if fill is Dictionary else {}
 	var d := Dressing.new()
-	for nm in BROAD + NEEDLE + SMALL + ["tree_linden", "tree_pine", "tree_small"] + LAMP_MODELS + [
+	for nm in LAMP_MODELS + LAMP_NEAR.values() + [
 			"traffic_light", "bench", "bin", "bike_rack"]:
 		d._parts(nm)
 	d._signal_head_parts()
-	far_material()
+	TreeModels.prewarm()
 	d.free()
-var _light_timer := 0.0
 var night := 0.0
 static var clock := 0.0     # gemeinsame Ampeluhr (vom World-Manager gesetzt)
 
@@ -40,8 +40,16 @@ func build(t: Terrain, city: Dictionary, idx: RoadIndex) -> void:
 	terrain = t
 	index = idx
 	if OS.has_environment("DRESDEN_TRACE"): print("  T _trees")
-	_trees(city["trees"])
+	# Aufrufzeilen gruen: vor die Hauswand gerückte Bäume (FacadeParts._fell) tragen noch die Fußhöhe ihres alten Orts
+	for b: Array in city.get("versetzt", []):
+		b[2] = t.height_at(float(b[0]), float(b[1]))
+	_trees(city["trees"], city["lamps"], city["barriers"])
+	GroundCover.haeuser_sperren(t, (city.get("boden", []) as Array) + (city.get("boden_frei", []) as Array))      # Aufrufzeile gruen: kein Bewuchs in ergänzten Häusern und auf begehbaren Flächen (boden_frei: Terrassen, Treppen)
+	_iron(city)
 	if OS.has_environment("DRESDEN_TRACE"): print("  T _lamps")
+	# an die Kachel anhängen, damit auch Fußgänger die Masten kennen
+	(city["lamps"] as Array).append_array(_lamp_fill.get(Tile.key_at(t.center.x, t.center.y), []))
+	BridgeParts.lift_lamps(city)          # Brücken (bruecken): Masten auf das Deck statt auf das Gelände darunter
 	_lamps(city["lamps"])
 	if city.has("signal_heads"):
 		if OS.has_environment("DRESDEN_TRACE"): print("  T _signal_heads")
@@ -51,18 +59,122 @@ func build(t: Terrain, city: Dictionary, idx: RoadIndex) -> void:
 	# Bänke/Mülleimer/Radständer setzt bei vorhandenem Straßenleben street_life.gd (sonst doppelt)
 	if city.get("life", {}).get("furniture", []).is_empty():
 		_props(city["props"])
-	for i in 6:
-		var sl := SpotLight3D.new()
-		sl.visible = false
-		sl.spot_range = 26.0
-		sl.spot_angle = 75.0
-		sl.spot_angle_attenuation = 0.8
-		sl.light_color = Color(1.0, 0.78, 0.5)
-		sl.light_energy = 0.0
-		sl.shadow_enabled = false
-		sl.rotation_degrees = Vector3(-90, 0, 0)
-		add_child(sl)
-		lights.append(sl)
+
+
+# --- Schachtdeckel, Straßenabläufe ---------------------------------------------------------------------------
+static var _iron_mesh: PlaneMesh
+
+
+func _iron(city: Dictionary) -> void:
+	## Deckel liegen bündig in der Fahrbahn, Abläufe in der Rinne direkt am Bordstein. Die Listen werden danach geleert:
+	## parked_cars.gd zeichnete daraus schwebende Scheiben.
+	var items: Array = []
+	var tram := {}                                   # Gleisabschnitte je 16-m-Feld
+	for r in city.get("rails", []):
+		if String(r["kind"]) != "tram" or bool(r["bridge"]):
+			continue
+		var rp: Array = r["pts"]
+		for i in rp.size() - 1:
+			var a := Vector2(rp[i][0], rp[i][1])
+			var b := Vector2(rp[i + 1][0], rp[i + 1][1])
+			for j in int(a.distance_to(b) / 8.0) + 2:
+				var q := a.move_toward(b, 8.0 * float(j))
+				var k := Vector2i(floori(q.x / 16.0), floori(q.y / 16.0))
+				if not tram.has(k):
+					tram[k] = []
+				if (tram[k] as Array).is_empty() or tram[k][-1] != [a, b]:
+					tram[k].append([a, b])
+	for m in city.get("manholes", []):
+		var x := float(m[0])
+		var z := float(m[1])
+		var near := 9.0
+		for oz in range(-1, 2):
+			for ox in range(-1, 2):
+				for sg: Array in tram.get(Vector2i(floori(x / 16.0) + ox, floori(z / 16.0) + oz), []):
+					near = minf(near, Geometry2D.get_closest_point_to_segment(Vector2(x, z), sg[0], sg[1]).distance_to(Vector2(x, z)))
+		if near > 0.25 and near < 1.25:
+			continue                                 # läge auf einer Schiene
+		var q := _hash01(x, z)
+		items.append([ground_xf(terrain, x, z, q * TAU), 0.0, fposmod(q * 7.31, 1.0), 0.80, 0.80])
+		# daneben gelegentlich eine Schieberkappe (Wasser, Gas)
+		if q > 0.6:
+			items.append([ground_xf(terrain, x + 1.3 * cos(q * 40.0), z + 1.3 * sin(q * 40.0), 0.0), 3.0, q, 0.19, 0.19])
+	var grid := {}
+	for ci in terrain.curbs.size():
+		var p: PackedVector2Array = terrain.curbs[ci]["p"]
+		for i in p.size() - 1:
+			var c := (p[i] + p[i + 1]) * 0.5
+			var k := Vector2i(floori(c.x / 8.0), floori(c.y / 8.0))
+			if not grid.has(k):
+				grid[k] = []
+			grid[k].append([p[i], p[i + 1]])
+	for g in city.get("grates", []):
+		var q := Vector2(float(g[0]), float(g[1]))
+		var yaw := float(g[2])
+		var best := 3.0
+		var k := Vector2i(floori(q.x / 8.0), floori(q.y / 8.0))
+		var pos := q
+		for dz in range(-1, 2):
+			for dx in range(-1, 2):
+				for sg: Array in grid.get(k + Vector2i(dx, dz), []):
+					var a: Vector2 = sg[0]
+					var b: Vector2 = sg[1]
+					var h := Geometry2D.get_closest_point_to_segment(q, a, b)
+					var d := h.distance_to(q)
+					if d < best:
+						best = d
+						var t := (b - a).normalized()
+						pos = h - Vector2(t.y, -t.x) * 0.165          # Fahrbahn liegt rechts der Laufrichtung
+						yaw = atan2(t.x, t.y)
+		items.append([ground_xf(terrain, pos.x, pos.y, yaw), 1.0, _hash01(q.x, q.y), 0.31, 0.50])
+	spawn_iron(self, terrain, items)
+	city["manholes"] = []
+	city["grates"] = []
+
+
+static func ground_xf(t: Terrain, x: float, z: float, yaw: float) -> Transform3D:
+	## auf die Oberfläche gelegt, mit deren Neigung
+	var hx := t.height_at(x + 0.4, z) - t.height_at(x - 0.4, z)
+	var hz := t.height_at(x, z + 0.4) - t.height_at(x, z - 0.4)
+	var up := Vector3(-hx, 0.8, -hz).normalized()
+	var fw := Vector3(sin(yaw), 0.0, cos(yaw))
+	var side := up.cross(fw).normalized()
+	return Transform3D(Basis(side, up, side.cross(up).normalized()), Vector3(x, t.height_at(x, z) + 0.012, z))
+
+
+static func spawn_iron(parent: Node3D, t: Terrain, items: Array) -> void:
+	## items: [Transform3D, Art, Zufall, Breite, Länge] (shaders/street_iron.gdshader), je 125-m-Zelle ein MultiMesh
+	if items.is_empty():
+		return
+	if _iron_mesh == null:
+		var pm := PlaneMesh.new()
+		pm.size = Vector2.ONE
+		_iron_mesh = pm
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/street_iron.gdshader")
+	mat.set_shader_parameter("noise_tex", t.material.get_shader_parameter("noise_tex"))
+	mat.render_priority = 2
+	var cells := {}
+	for it in items:
+		var o: Vector3 = (it[0] as Transform3D).origin
+		var k := Vector2i(floori((o.x + 1000.0) / CELL), floori((o.z + 1000.0) / CELL))
+		if not cells.has(k):
+			cells[k] = []
+		cells[k].append(it)
+	for k in cells:
+		var xf: Array = []
+		var cd: Array = []
+		for it: Array in cells[k]:
+			var x: Transform3D = it[0]
+			xf.append(Transform3D(x.basis * Basis.from_scale(Vector3(it[3], 1.0, it[4])), x.origin))
+			cd.append(Color(it[1], it[2], it[3], it[4]))
+		var teil := Nahteile.Teil.new()
+		teil.netz = _iron_mesh
+		teil.stoff = mat
+		teil.eigen = true
+		teil.bis = RenderUtil.cell_range(170.0, RenderUtil.half_extent(xf))
+		teil.rand = 20.0
+		Nahteile.an(parent).legen(teil, xf, Transform3D.IDENTITY, [], cd)
 
 
 func _parts(name: String) -> Array:
@@ -98,9 +210,10 @@ func _cell(x: float, z: float) -> Vector2i:
 	return Vector2i(floori((x + 1000.0) / CELL), floori((z + 1000.0) / CELL))
 
 
-func _spawn(name: String, by_cell: Dictionary, range_end: float, shadows: bool = true, parts_override: Array = [], brk: Array = []) -> void:
+func _spawn(name: String, by_cell: Dictionary, range_end: float, shadows: bool = true, parts_override: Array = [], brk: Array = []) -> Array:
 	## brk = [Radius, Höhe, Masse kg, Bruchgeschwindigkeit km/h, Sachschaden €]: Mast als Zylinder, fest und ab der
-	## Bruchgeschwindigkeit umfahrbar (Breakables)
+	## Bruchgeschwindigkeit umfahrbar (Breakables). Rückgabe: Kollisionsformen in der Reihenfolge der Zellen
+	var shapes: Array = []
 	var parts := parts_override if not parts_override.is_empty() else _parts(name)
 	for key in by_cell:
 		var xfs: Array = by_cell[key]
@@ -118,226 +231,57 @@ func _spawn(name: String, by_cell: Dictionary, range_end: float, shadows: bool =
 				cs.transform = Transform3D(Basis(), base.origin + Vector3(0, float(brk[1]) * 0.5, 0))
 				Breakables.tag(cs, mms, i, parts, base, brk[2], brk[3], brk[4])
 				body.add_child(cs)
+				shapes.append(cs)
 			add_child(body)
+		var shown := RenderUtil.cell_range(range_end, RenderUtil.half_extent(xfs))
 		for part in parts:
-			var mm := MultiMesh.new()
-			mms.append(mm)
-			mm.transform_format = MultiMesh.TRANSFORM_3D
-			mm.mesh = part["mesh"]
-			RenderUtil.fill_multimesh(mm, xfs, part["xf"])
-			var inst := MultiMeshInstance3D.new()
-			inst.multimesh = mm
-			inst.visibility_range_end = range_end
-			inst.visibility_range_end_margin = range_end * 0.15
-			inst.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-			if not shadows:
-				inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			add_child(inst)
+			var teil := Nahteile.Teil.new()
+			mms.append(teil)
+			teil.netz = part["mesh"]
+			teil.bis = shown
+			teil.rand = range_end * 0.15
+			if shadows:
+				teil.schatten = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+			Nahteile.an(self).legen(teil, xfs, part["xf"])
+	return shapes
 
 
 func _hash01(a: float, b: float) -> float:
 	return fposmod(sin(a * 12.9898 + b * 78.233) * 43758.5453, 1.0)
 
 
-const SPECIES := ["tree_linden", "tree_linden_b", "tree_maple", "tree_maple_b", "tree_plane", "tree_plane_b", "tree_pine", "tree_pine_b", "tree_small", "tree_small_b"]
-var tree_data := {}     # für TreeLOD: pos, sp, xf, mm, mi, grid
-static var _blob_cache := {}
-static var _blob_mat: Material
+var tree_data := {}
 
 
-static func far_material() -> Material:
-	## Fernkronen: Laubklumpen-Shader (shaders/tree_far.gdshader), im Haupt-Thread vorgewärmt (prewarm)
-	if _blob_mat == null:
-		var m := ShaderMaterial.new()
-		m.shader = load("res://shaders/tree_far.gdshader")
-		_blob_mat = m
-	return _blob_mat
-
-
-func _blob_for(name: String, needle: bool) -> ArrayMesh:
-	## Einfache Krone (Ellipsoid/Kegel + Stamm) in den Maßen des Baummodells, für die Ferne.
-	if _blob_cache.has(name):
-		return _blob_cache[name]
-	var parts := _parts(name)
-	var bb := AABB()
-	var first := true
-	for p in parts:
-		var ab: AABB = (p["xf"] as Transform3D) * (p["mesh"] as Mesh).get_aabb()
-		bb = ab if first else bb.merge(ab)
-		first = false
-	var rxz := maxf(bb.size.x, bb.size.z) * 0.5
-	var top := bb.end.y
-	var verts := PackedVector3Array()
-	var norms := PackedVector3Array()
-	var cols := PackedColorArray()
-	var idx := PackedInt32Array()
-	var base_col := Color(0.17, 0.30, 0.10)
-	if name.begins_with("tree_pine"):
-		base_col = Color(0.07, 0.19, 0.09)
-	elif name.begins_with("tree_small"):
-		base_col = Color(0.20, 0.33, 0.12)
-	var cm: Mesh
-	if needle:
-		var cone := CylinderMesh.new()
-		cone.top_radius = 0.0
-		cone.bottom_radius = rxz * 0.85
-		cone.height = top * 0.8
-		cone.radial_segments = 8
-		cone.rings = 1
-		cm = cone
-	else:
-		var sp := SphereMesh.new()
-		sp.radius = 1.0
-		sp.height = 2.0
-		sp.radial_segments = 12
-		sp.rings = 6
-		cm = sp
-	var arrs: Array = cm.get_mesh_arrays()
-	var pv: PackedVector3Array = arrs[Mesh.ARRAY_VERTEX]
-	var pn: PackedVector3Array = arrs[Mesh.ARRAY_NORMAL]
-	var pi: PackedInt32Array = arrs[Mesh.ARRAY_INDEX]
-	var cy := top * (0.5 if needle else 0.66)
-	# knubbeliger Umriss: Radius je Richtung mit einigen Beulen (Laubballen) und abgeflachter Unterseite;
-	# gleiche Richtung = gleicher Versatz (Nahtstellen der Kugel bleiben geschlossen)
-	var ph := float(name.hash() % 997) * 0.37
-	for i in pv.size():
-		var v := pv[i]
-		var dn := v.normalized() if v.length() > 1e-4 else Vector3.UP
-		if not needle:
-			var lump := 0.16 * sin(dn.x * 4.1 + ph) * sin(dn.z * 3.7 - ph * 0.6) + 0.1 * sin(dn.y * 5.3 + dn.x * 2.9 + ph * 1.3) \
-				+ 0.07 * sin((dn.x + dn.z) * 7.9 + ph * 2.1)
-			var rr := 1.0 + lump - (0.12 if dn.y < -0.3 else 0.0)
-			v = Vector3(dn.x * rxz * rr, dn.y * top * 0.36 * rr, dn.z * rxz * rr)
-		else:
-			var jag := 1.0 + 0.12 * sin(v.y * 9.0 + atan2(v.z, v.x) * 4.0 + ph)
-			v = Vector3(v.x * jag, v.y, v.z * jag)
-		var noise := 0.85 + 0.3 * fposmod(sin(v.x * 7.3 + v.y * 3.1 + v.z * 5.7) * 43758.5, 1.0)
-		verts.append(v + Vector3(0, cy, 0))
-		norms.append(pn[i])
-		cols.append(Color(base_col.r * noise, base_col.g * noise, base_col.b * noise, 1.0))
-	idx.append_array(pi)
-	# Stamm
-	var tr := CylinderMesh.new()
-	tr.top_radius = 0.18
-	tr.bottom_radius = 0.28
-	tr.height = top * 0.45
-	tr.radial_segments = 5
-	tr.rings = 1
-	var ta: Array = tr.get_mesh_arrays()
-	var tv: PackedVector3Array = ta[Mesh.ARRAY_VERTEX]
-	var tn: PackedVector3Array = ta[Mesh.ARRAY_NORMAL]
-	var ti: PackedInt32Array = ta[Mesh.ARRAY_INDEX]
-	var k := verts.size()
-	for i in tv.size():
-		verts.append(tv[i] + Vector3(0, top * 0.225, 0))
-		norms.append(tn[i])
-		cols.append(Color(0.2, 0.15, 0.1, 0.0))     # Alpha 0 = Stamm (tree_far.gdshader)
-	for i in ti:
-		idx.append(i + k)
-	var arr := []
-	arr.resize(Mesh.ARRAY_MAX)
-	arr[Mesh.ARRAY_VERTEX] = verts
-	arr[Mesh.ARRAY_NORMAL] = norms
-	arr[Mesh.ARRAY_COLOR] = cols
-	arr[Mesh.ARRAY_INDEX] = idx
-	# Normalen der verbeulten Krone neu berechnen (sonst Beleuchtung wie Kugel)
-	var st := SurfaceTool.new()
-	st.create_from_arrays(arr)
-	st.generate_normals()
-	var mesh := st.commit()
-	mesh.surface_set_material(0, far_material())
-	_blob_cache[name] = mesh
-	return mesh
-
-
-func _trees(trees: Array) -> void:
+func _trees(trees: Array, lamps: Array, barriers: Array) -> void:
+	## Darstellung der Bäume übernimmt TreeLOD (TreeModels.build_tile); hier bleiben Lage und Stammkörper.
+	preload("res://scripts/park_gardens.gd").baeume(terrain, trees)
+	TreeModels.bereinige(trees, lamps)
+	TreeModels.auf_gelaende(trees, terrain, barriers)
+	preload("res://scripts/park_beds.gd").build(self, terrain)
+	preload("res://scripts/park_gardens.gd").build(self, terrain)
+	preload("res://scripts/baumscheiben.gd").build(self, terrain, trees)
 	var pos := PackedVector3Array()
-	var sp := PackedInt32Array()
 	var xfs: Array = []
-	var mm_ref: Array = []
-	var mm_idx := PackedInt32Array()
-	var cls_groups := {}    # [klasse, zelle] -> Array [entry, blob_xf]
-	var ref_h := {}
-	for cl in 3:
-		var nm: String = ["tree_linden", "tree_pine", "tree_small"][cl]
-		_parts(nm)
-		ref_h[cl] = float(_model_h.get(nm, 15.0))
 	for t in trees:
-		var h: float = t[3]
-		var r := _hash01(t[0], t[1])
-		var name: String
-		var cl := 0
-		var hint := String(t[6]) if t.size() > 6 else ""
-		if int(t[4]) == 1:
-			name = NEEDLE[int(r * 2) % 2]
-			cl = 1
-		elif hint in SMALL or (hint == "" and h < 6.5):
-			name = hint if hint in SMALL else SMALL[int(r * 2) % 2]
-			cl = 2
-		elif hint in BROAD:
-			name = hint                    # Baumart aus dem Dresdner Baumkataster
-		else:
-			name = BROAD[int(r * 6) % 6]
-		_parts(name)
-		var mh: float = _model_h.get(name, 15.0)
-		var s := clampf(h / mh, 0.5, 2.4)
-		var yaw := r * TAU
-		var p := Vector3(t[0], t[2] - 0.1, t[1])
-		var xf := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * s), p)
-		var entry := pos.size()
+		var p := Vector3(t[0], float(t[2]) - 0.1, t[1])
 		pos.append(p)
-		sp.append(SPECIES.find(name))
-		xfs.append(xf)
-		mm_ref.append(null)
-		mm_idx.append(0)
-		var bxf := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * s * mh / float(ref_h[cl])), p)
-		var key := [cl, _cell(t[0], t[1])]
-		if not cls_groups.has(key):
-			cls_groups[key] = []
-		cls_groups[key].append([entry, bxf])
-	for key in cls_groups:
-		var list: Array = cls_groups[key]
-		var cl: int = key[0]
-		var blob := _blob_for(["tree_linden", "tree_pine", "tree_small"][cl], cl == 1)
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = blob
-		var bx: Array = []
-		for i in list.size():
-			bx.append(list[i][1])
-			mm_ref[list[i][0]] = mm
-			mm_idx[list[i][0]] = i
-		RenderUtil.fill_multimesh(mm, bx)
-		var inst := MultiMeshInstance3D.new()
-		inst.multimesh = mm
-		inst.visibility_range_end = 950.0                 # Baumkronen früh sichtbar (vorher 420 m: ploppten ins Bild)
-		inst.visibility_range_end_margin = 120.0
-		inst.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(inst)
-	# räumliches Gitter (32 m) für TreeLOD
-	var grid := {}
-	for i in pos.size():
-		var gk := Vector2i(floori(pos[i].x / 32.0), floori(pos[i].z / 32.0))
-		if not grid.has(gk):
-			grid[gk] = []
-		grid[gk].append(i)
-	var xf_far: Array = []
-	xf_far.resize(pos.size())
-	for key in cls_groups:
-		for it in cls_groups[key]:
-			xf_far[it[0]] = it[1]
-	tree_data = {"pos": pos, "sp": sp, "xf": xfs, "xf_far": xf_far, "mm": mm_ref, "mi": mm_idx, "grid": grid, "near": {}}
+		xfs.append(Transform3D(Basis(), p))
+	tree_data = {"pos": pos, "xf": xfs}
 	# Stämme als Hindernis: nur Bäume im Umkreis von 25 m einer Straße (erreichbar), nicht IN der Fahrbahn
 	# (Laserscan-Bäume stehen vereinzelt auf Straßen). Kleine Bäume (< 6,5 m) umfahrbar, große fest.
 	for i in pos.size():
 		var hit := index.nearest(pos[i].x, pos[i].z, 25.0)
 		if hit.is_empty():
+			TreeModels.frei(trees[i], INF, terrain)
 			continue
 		var dd := Vector2(float(hit["px"]) - pos[i].x, float(hit["pz"]) - pos[i].z).length()
-		if dd < float(hit["road"]["width"]) * 0.5 + 0.6:
+		TreeModels.frei(trees[i], dd - float(hit["road"]["width"]) * 0.5, terrain)
+		var fest: bool = trees[i].size() > 7 and trees[i][7]       # von Hand geprüfter Standort, auch im Parkstreifen (TreeModels.pick)
+		if dd < float(hit["road"]["width"]) * 0.5 + 0.6 and not fest:
 			continue
-		var small := int(sp[i]) >= SPECIES.size() - SMALL.size() and float(trees[i][3]) < 6.5
+		var hint: String = trees[i][6] if trees[i].size() > 6 else ""
+		var small := int(trees[i][4]) == 0 and float(trees[i][3]) < 6.5 and (hint == "" or hint.begins_with("tree_small"))
 		(_trunk_small if small else _trunk_big).append(i)
 
 
@@ -403,6 +347,8 @@ func _yaw_arm_neg_z(d: Vector2) -> float:
 
 # Leuchtentypen (Pipeline build_lamps): 0 moderne Mastleuchte (LED), 1 historischer Kandelaber, 2 Gaslaterne,
 # 3 DDR-Peitschenmast (Natriumdampf). Kopf = Lichtpunkt im Modell (Ausleger zeigt nach -Z zur Fahrbahn).
+const LampNear := preload("res://scripts/lamp_near.gd")
+const LAMP_NEAR := {"streetlamp_old": "streetlamp_old_nah"}      # Nahhülle je Modell (tools/laternenfuss.py)
 const LAMP_MODELS := ["streetlamp", "streetlamp_old", "streetlamp_gas", "streetlamp_whip"]
 const LAMP_HEAD := [Vector3(0, 7.6, -2.5), Vector3(0, 3.9, 0), Vector3(0, 3.4, 0), Vector3(0, 8.9, -2.29)]
 const LAMP_COLOR := [Color(0.98, 0.95, 0.88), Color(1.0, 0.82, 0.55), Color(1.0, 0.86, 0.62), Color(1.0, 0.66, 0.3)]
@@ -424,12 +370,15 @@ func _lamps(lamps: Array) -> void:
 		if lt >= LAMP_MODELS.size() or not ResourceLoader.exists(PROPS + String(LAMP_MODELS[lt]) + ".glb"):
 			lt = 0
 		var name: String = LAMP_MODELS[lt]
-		var xf := Transform3D(Basis(Vector3.UP, yaw), Vector3(l[0], l[2], l[1]))
+		var xf := Transform3D(Basis(Vector3.UP, yaw), Vector3(l[0], maxf(l[2], terrain.height_at(l[0], l[1])), l[1]))
 		var cell := _cell(p.x, p.y)
 		if not groups[name].has(cell):
 			groups[name][cell] = []
 		groups[name][cell].append(xf)
 		lamp_heads.append(xf * (LAMP_HEAD[lt] as Vector3))
+		lamp_kinds.append(lt)
+		if l.size() > 4:                     # Brücken (bruecken): Lichtfleck auf dem Deck, siehe BridgeParts.lift_lamps
+			_deck_heads[lamp_heads[-1]] = float(l[4])
 	for name in groups:
 		if (groups[name] as Dictionary).is_empty():
 			continue
@@ -448,8 +397,28 @@ func _lamps(lamps: Array) -> void:
 		# dünne Masten: keine Schatten (tausende Leuchten je Kachel)
 		# Mast fest, ab 45 km/h umfahrbar (Kandelaber/Gaslaterne aus Guss: schwerer, erst ab 55)
 		var cast: bool = name in ["streetlamp_old", "streetlamp_gas"]
-		_spawn(name, groups[name], 560.0, false, [], [0.11 if cast else 0.08, 3.5, 260.0 if cast else 170.0, 55.0 if cast else 45.0, 4500.0])
+		var shapes := _spawn(name, groups[name], 560.0, false, [], [0.11 if cast else 0.08, 3.5, 260.0 if cast else 170.0, 55.0 if cast else 45.0, 4500.0])
+		var hull: Array = _parts(LAMP_NEAR[name]) if LAMP_NEAR.has(name) else []
+		if not hull.is_empty():
+			var xfs: Array = []
+			for key in groups[name]:
+				xfs.append_array(groups[name][key])
+			for cs in shapes:
+				# umgefahren fliegt das runde Modell weg, nicht das sparsame
+				((cs as Node).get_meta("brk") as Array)[2] = parts + hull
+			var near := LampNear.new()
+			near.name = "LampNear"
+			near.setup(shapes, xfs, hull, parts)
+			add_child(near)
 	_light_pools()
+	if not lamp_heads.is_empty():
+		var cols := PackedColorArray()
+		for i in lamp_heads.size():
+			# Leuchten altern verschieden: leichte Streuung in Helligkeit und Ton
+			var j := _hash01(lamp_heads[i].x, lamp_heads[i].z)
+			var c: Color = LAMP_COLOR[lamp_kinds[i]]
+			cols.append(Color(c.r, c.g * lerpf(0.94, 1.03, j), c.b * lerpf(0.85, 1.08, j)) * lerpf(0.75, 1.15, fposmod(j * 7.31, 1.0)))
+		add_child(FarLights.build(PackedVector3Array(lamp_heads), cols))
 
 
 func _light_pools() -> void:
@@ -462,6 +431,7 @@ func _light_pools() -> void:
 	m.shader = load("res://shaders/light_pool.gdshader")
 	quad.material = m
 	var by_cell := {}
+	var all: Array = []
 	for h in lamp_heads:
 		var c := _cell(h.x, h.z)
 		if not by_cell.has(c):
@@ -469,23 +439,32 @@ func _light_pools() -> void:
 		by_cell[c].append(h)
 	for c in by_cell:
 		var list: Array = by_cell[c]
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = quad
 		var lx: Array = []
 		for i in list.size():
 			var h: Vector3 = list[i]
-			var gy := terrain.height_at(h.x, h.z)
+			var gy: float = _deck_heads.get(h, terrain.height_at(h.x, h.z))
 			var r := clampf((h.y - gy) * 0.75, 2.5, 6.5)
 			lx.append(Transform3D(Basis().scaled(Vector3(r * 2.0, 1.0, r * 2.0)), Vector3(h.x, gy + 0.05, h.z)))
-		RenderUtil.fill_multimesh(mm, lx)
-		var inst := MultiMeshInstance3D.new()
-		inst.multimesh = mm
-		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		inst.visibility_range_end = 520.0                 # Lichtkegel der Laternen (vorher 260 m)
-		inst.visibility_range_end_margin = 60.0
-		inst.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-		add_child(inst)
+		var teil := Nahteile.Teil.new()
+		teil.netz = quad
+		teil.bis = 520.0                                   # Lichtkegel der Laternen (vorher 260 m)
+		teil.rand = 60.0
+		Nahteile.an(self).legen(teil, lx)
+		all.append_array(lx)
+	# Dahinter die Flecken der ganzen Kachel in einem Aufruf, sonst liegen ferne Straßen nachts im Dunkeln
+	var fm: ShaderMaterial = m.duplicate()
+	fm.set_shader_parameter("begin", Vector2(450.0, 520.0))
+	var fq := PlaneMesh.new()
+	fq.size = Vector2(1.6, 1.6)
+	fq.material = fm
+	var far := MultiMesh.new()
+	far.transform_format = MultiMesh.TRANSFORM_3D
+	far.mesh = fq
+	RenderUtil.fill_multimesh(far, all)
+	var fi := MultiMeshInstance3D.new()
+	fi.multimesh = far
+	fi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(fi)
 
 
 func _signal_parts(group: int) -> Array:
@@ -567,23 +546,19 @@ func _signal_heads(heads: Array, ctls: Array) -> void:
 		var list: Array = by_cell[cell]
 		var mms: Array = []
 		for part in parts:
-			var mm := MultiMesh.new()
-			mms.append(mm)
-			mm.transform_format = MultiMesh.TRANSFORM_3D
-			mm.use_custom_data = true
-			mm.mesh = part["mesh"]
+			var teil := Nahteile.Teil.new()
+			mms.append(teil)
+			teil.netz = part["mesh"]
+			teil.eigen = true
+			teil.bis = 420.0
+			teil.rand = 30.0
+			teil.schatten = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 			var sx: Array = []
 			var sc: Array = []
 			for it in list:
 				sx.append(it[0])
 				sc.append(it[1])
-			RenderUtil.fill_multimesh(mm, sx, part["xf"], [], sc)
-			var inst := MultiMeshInstance3D.new()
-			inst.multimesh = mm
-			inst.visibility_range_end = 420.0
-			inst.visibility_range_end_margin = 30.0
-			inst.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-			add_child(inst)
+			Nahteile.an(self).legen(teil, sx, part["xf"], [], sc)
 		# Kollision: Mast als dünner Zylinder
 		var body := StaticBody3D.new()
 		body.collision_layer = 1 | Breakables.LAYER
@@ -653,7 +628,7 @@ func _props(props: Array) -> void:
 func set_night(n: float) -> void:
 	night = n
 	for m in lamp_mats:
-		(m as StandardMaterial3D).emission_energy_multiplier = n * 7.0
+		(m as StandardMaterial3D).emission_energy_multiplier = n * 9.0
 
 
 func signal_state(group: int) -> String:
@@ -677,25 +652,3 @@ func _process(delta: float) -> void:
 			(set_["red"] as StandardMaterial3D).emission_energy_multiplier = 4.0 if st == "red" else 0.0
 			(set_["yellow"] as StandardMaterial3D).emission_energy_multiplier = 4.0 if st == "yellow" else 0.0
 			(set_["green"] as StandardMaterial3D).emission_energy_multiplier = 4.0 if st == "green" else 0.0
-
-
-func update_lights(focus: Vector3, delta: float) -> void:
-	_light_timer -= delta
-	if _light_timer > 0.0:
-		return
-	_light_timer = 0.4
-	var e := night
-	# Die nächsten Laternen zum Fokus bekommen echtes Licht
-	var cands: Array = []
-	for h in lamp_heads:
-		var d := h.distance_squared_to(focus)
-		if d < 120.0 * 120.0:
-			cands.append([d, h])
-	cands.sort_custom(func(a, b): return a[0] < b[0])
-	for i in lights.size():
-		if i < cands.size() and e > 0.02:
-			lights[i].visible = true
-			lights[i].global_position = cands[i][1]
-			lights[i].light_energy = e * 14.0
-		else:
-			lights[i].visible = false

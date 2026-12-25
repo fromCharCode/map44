@@ -56,13 +56,14 @@ const BRAKE_FRONT := 0.66
 const HOLD_W := 14.0            # 1/s Eigenkreisfrequenz der Haltefeder im Stand
 const STEER_RATIO := 15.0       # Lenkübersetzung Lenkrad : Rad (nur Anzeige im Cockpit)
 
+const HEAD_ENERGY := 46.0      # ein Kegel statt zwei, Helligkeit steckt im Projektorbild
 const MODEL_FILE := "taxi_limousine.glb"   # Karosserie; das Cockpit dazu heißt interior/<name>_cockpit.glb
 
 var cockpit: CarCockpit         # Innenraum für die Fahrerperspektive (null, wenn keiner gebaut ist)
 var wheels := {}                # "FL" -> {node, local, steer, drive, rear, ...}
 var model: Node3D
-var emit := {}
-var paint_mat: StandardMaterial3D
+var _made := {}                 # Rückgabe von CarModel.make (Leuchten)
+var paint_mat: ShaderMaterial
 
 var in_throttle := 0.0
 var in_brake := 0.0
@@ -117,7 +118,6 @@ var steer_assist := 1.0         # Lenkhilfe (0 = aus, 1 = voll)
 var damage: CarDamage
 var damage_enabled := true
 var _hits: Array = []
-var _smoke: GPUParticles3D
 var _last_reset_t := -10.0
 static var debug := false
 var dbg := ""
@@ -128,7 +128,7 @@ var _dbg := {}
 var _kappa_rear := 0.0
 
 
-func setup(paint: Color = Color(0.93, 0.89, 0.74)) -> void:
+func setup(paint: Color = Color(0.81, 0.745, 0.63)) -> void:
 	mass = MASS
 	can_sleep = false
 	collision_layer = 2
@@ -142,6 +142,11 @@ func setup(paint: Color = Color(0.93, 0.89, 0.74)) -> void:
 	center_of_mass = Vector3(0, 0.52, -0.10)
 	inertia = Vector3(800, 2870, 3090)
 
+	# SCHADEN: Blech rutscht an Mauern und anderen Wagen entlang. Der Reibwert 0,35 ist geschätzt (Blech an Putz oder Blech).
+	# Er gilt nur für die Karosserie: Die Reifen sind Strahlen mit eigenem Beiwert (MU)
+	var skin := PhysicsMaterial.new()
+	skin.friction = CarDamage.GLIDE
+	physics_material_override = skin
 	var cs1 := CollisionShape3D.new()
 	var b1 := BoxShape3D.new()
 	b1.size = Vector3(1.82, 0.62, 4.8)       # Karosserie reicht von z = −2,37 (Bug) bis +2,63 (Heck)
@@ -155,9 +160,9 @@ func setup(paint: Color = Color(0.93, 0.89, 0.74)) -> void:
 	cs2.position = Vector3(0, 1.18, 0.62)
 	add_child(cs2)
 
-	var made := CarModel.make(MODEL_FILE, paint, true)
+	var made := CarModel.make(MODEL_FILE, paint, true, 0.0)     # Taxi-Elfenbein ist ein Unilack
 	model = made["root"]
-	emit = made["emit"]
+	_made = made
 	paint_mat = made["paint"]
 	add_child(model)
 	# Cockpit für die Fahrerperspektive (falls es zum Karosseriemodell eines gibt)
@@ -179,27 +184,30 @@ func setup(paint: Color = Color(0.93, 0.89, 0.74)) -> void:
 			"omega": 0.0,
 			"dmg_grip": 1.0,
 		}
-	paint_mat.vertex_color_use_as_albedo = true
 	var wl := {}
 	for k in wheels:
 		wl[k] = wheels[k]["local"]
 	damage = CarDamage.new()
 	damage.setup(self, model, wl)
+	damage.on_change = _apply_damage_effects
 	contact_monitor = true
 	max_contacts_reported = 8
-	_make_smoke()
-	for sx in [-0.62, 0.62]:
-		var sl := SpotLight3D.new()
-		sl.position = Vector3(sx, 0.68, -2.26)
-		sl.spot_range = 60.0
-		sl.spot_angle = 32.0
-		sl.spot_angle_attenuation = 0.7
-		sl.light_energy = 0.0
-		sl.light_color = Color(1.0, 0.94, 0.82)
-		sl.shadow_enabled = false
-		sl.rotation_degrees = Vector3(-2.5, 0, 0)
-		add_child(sl)
-		_headlights.append(sl)
+	# Ein Kegel für beide Scheinwerfer: das Projektorbild trägt die Lichtverteilung (siehe CarModel.beam_texture)
+	var sl := SpotLight3D.new()
+	sl.position = Vector3(0, 0.66, -2.36)
+	sl.spot_range = 75.0
+	sl.spot_angle = CarModel.BEAM_ANGLE
+	sl.spot_angle_attenuation = 0.4
+	sl.spot_attenuation = 0.6       # flacher als in der Natur: Neben Laternen wäre die Fahrbahn sonst nicht sichtbar heller
+	sl.light_energy = 0.0
+	sl.light_color = Color(1.0, 0.95, 0.87)
+	sl.light_projector = CarModel.beam_texture()
+	sl.light_volumetric_fog_energy = 0.15      # sonst steht vor der Haube eine graue Wolke im Dunst
+	sl.shadow_enabled = true
+	sl.shadow_bias = 0.04
+	sl.visible = false
+	add_child(sl)
+	_headlights.append(sl)
 
 
 func _torque(r: float) -> float:
@@ -233,6 +241,8 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 			_vehicle_contact(state, i, col, (col as AICar).mass_kg())
 		elif col is StaticBody3D and (col as Node).has_meta("parked_owner"):
 			_vehicle_contact(state, i, col, 1250.0)
+		elif col is DamageWreck:
+			_wreck_contact(state, i, col as DamageWreck)
 	var dv_max := 0.0
 	for i in n:
 		dv_max = maxf(dv_max, state.get_contact_impulse(i).length() / mass)
@@ -241,21 +251,31 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	if dv_max > 0.8:
 		cam_kick = maxf(cam_kick, dv_max)
 	for i in n:
-		var imp := state.get_contact_impulse(i).length()
-		var dv := imp / mass
-		if dv < 2.4 or not damage_enabled:
-			continue
-		var cp: Vector3 = state.get_contact_local_position(i)
-		var lp := global_transform.affine_inverse() * cp
-		var com_l := center_of_mass
-		var dir_in := (com_l - lp)
-		dir_in.y *= 0.35
-		if _hits.size() < 6:
-			_hits.append({"pos": lp, "dir": dir_in, "sev": dv * 1.05})
-			_burst_req.append([cp, dv])
+		var dv := state.get_contact_impulse(i).length() / mass
 		if dv >= 1.5:
 			_crash_rumble = maxf(_crash_rumble, clampf(dv / 9.0, 0.25, 1.0))
+		if not damage_enabled or damage == null or damage.busy():
+			continue
+		# Fester Gegner: der Wagen schiebt sich über mehrere Physikschritte hinein, das rechnet CarDamage. Fahrzeuge
+		# laufen über _vehicle_contact.
+		var col := state.get_contact_collider_object(i)
+		# AICar ist auch ein AnimatableBody3D, deshalb zuerst prüfen. Bäume haben keinen Knoten, col ist dann null
+		if col is AICar or col is RigidBody3D or (col != null and (col as Node).has_meta("parked_owner")):
+			continue
+		if col is AnimatableBody3D:
+			_tram_contact(state, i, col as AnimatableBody3D)
+			continue
+		var cp: Vector3 = state.get_contact_local_position(i)
+		var cn := state.get_contact_local_normal(i)
+		if absf(cn.y) > 0.6:
+			continue                         # Boden, Bordstein, Rampe
+		if cn.dot(state.transform * center_of_mass - cp) < 0.0:
+			cn = -cn
+		damage.contact(cp, cn, _v_before, _w_before)
+		if dv > 2.0 and _burst_req.size() < 4:
+			_burst_req.append([cp, dv])
 	_v_before = state.linear_velocity
+	_w_before = state.angular_velocity
 
 
 var _rumble_t := 0.0
@@ -264,7 +284,45 @@ var _rr_extra := 0.0
 var impact_events: Array = []
 var cam_kick := 0.0              # Stoßstärke für die Kamera (CamRig liest und setzt zurück)
 var _v_before := Vector3.ZERO    # Geschwindigkeit vor dem letzten Physikschritt (Stoßberechnung)
+var _w_before := Vector3.ZERO
 var _veh_cd := {}
+
+
+## Stoß mit einer Bahn: sie weicht nicht aus und wird nicht langsamer, deshalb zählt das Tempo gegeneinander. Die Bewegung
+## rechnet der Löser, hier entsteht das Blech auf beiden Seiten.
+func _tram_contact(state: PhysicsDirectBodyState3D, i: int, tram: AnimatableBody3D) -> void:
+	var key := tram.get_instance_id()
+	var now := Time.get_ticks_msec()
+	if int(_veh_cd.get(key, 0)) > now or _hits.size() >= 4:
+		return
+	var cp := state.get_contact_collider_position(i)
+	var n := state.get_contact_local_normal(i)
+	n.y = 0.0
+	if n.length() < 0.3:
+		return
+	n = n.normalized()
+	if n.dot(state.transform * center_of_mass - cp) < 0.0:
+		n = -n
+	var closing := (state.get_contact_collider_velocity_at_position(i) - _v_before).dot(n)
+	if closing < 1.6:
+		return
+	_veh_cd[key] = now + 400
+	_hits.append({"pos": state.transform.affine_inverse() * cp, "dir": state.transform.basis.inverse() * n, "v": closing, "m": mass, "rub": Color(0.62, 0.47, 0.05), "foe": CarDamage.HARD_TRAM})
+	CarDamage.of_tram(tram).call_deferred("strike", tram.global_transform.affine_inverse() * cp, tram.global_transform.basis.inverse() * -n, closing, mass, CarDamage.paint_of(self))
+
+
+## Stoß gegen ein schon verunglücktes, frei bewegliches Fahrzeug: die Bewegung rechnet der Löser, hier nur das Blech
+func _wreck_contact(state: PhysicsDirectBodyState3D, i: int, w: DamageWreck) -> void:
+	var key := w.get_instance_id()
+	var now := Time.get_ticks_msec()
+	if not damage_enabled or int(_veh_cd.get(key, 0)) > now or _hits.size() >= 4:
+		return
+	var p := CarDamage.push(state, i, self, _v_before, _w_before, w.global_transform * w.center_of_mass, w.linear_velocity, w.mass)
+	if p.is_empty() or p["v"] < 1.6:
+		return
+	_veh_cd[key] = now + 400
+	var inv := state.transform.affine_inverse()
+	_hits.append({"pos": inv * (p["at"] as Vector3), "dir": inv.basis * (p["n"] as Vector3), "v": p["v"], "m": p["m"], "rub": CarDamage.paint_of(w)})
 
 
 func _vehicle_contact(state: PhysicsDirectBodyState3D, i: int, col: Object, m2: float) -> void:
@@ -276,7 +334,6 @@ func _vehicle_contact(state: PhysicsDirectBodyState3D, i: int, col: Object, m2: 
 	var now := Time.get_ticks_msec()
 	if _veh_cd.get(key, 0) > now:
 		return
-	var cp := state.get_contact_collider_position(i)
 	var other_pos: Vector3
 	var other_v := Vector3.ZERO
 	var shape_node: Node = null
@@ -289,35 +346,26 @@ func _vehicle_contact(state: PhysicsDirectBodyState3D, i: int, col: Object, m2: 
 		var owner_id := body.shape_find_owner(sidx)
 		shape_node = body.shape_owner_get_owner(owner_id) as Node
 		other_pos = (shape_node as Node3D).global_position if shape_node is Node3D else body.global_position
-	var n := global_position - other_pos
-	n.y = 0.0
-	if n.length() < 0.01:
-		return
-	n = n.normalized()                               # vom anderen Fahrzeug zu mir
-	var v1 := _v_before
-	var v1n := v1.dot(n)
-	var v2n := other_v.dot(n)
-	var closing := v2n - v1n                         # > 0: wir nähern uns
-	if closing < 0.8:
+	var p := CarDamage.push(state, i, self, _v_before, _w_before, other_pos, other_v, m2)
+	if p.is_empty() or p["v"] < 0.8:
 		return
 	_veh_cd[key] = now + 400
-	var m1 := mass
-	var e := 0.15
-	var v1n_new := (m1 * v1n + m2 * v2n + m2 * e * (v2n - v1n)) / (m1 + m2)
-	var v2n_new := (m1 * v1n + m2 * v2n + m1 * e * (v1n - v2n)) / (m1 + m2)
-	var lv := state.linear_velocity
+	var n: Vector3 = p["n"]                          # vom anderen Fahrzeug zu mir
+	var cp: Vector3 = p["at"]
+	var closing: float = p["v"]                      # > 0: wir nähern uns
+	var j: float = 1.15 * closing * float(p["m"])
+	CarDamage.bounce(state, self, _v_before, _w_before, p, j)
 	if OS.has_environment("DRESDEN_TRACE"):
-		print("STOSS mit %s closing %.1f v1n %.1f v2n %.1f -> %.1f / %.1f, lv %s" % [col.get_class(), closing, v1n, v2n, v1n_new, v2n_new, str(lv)])
-	# Normalanteil des Spielers auf das Stoßergebnis setzen (Tangential- und Vertikalanteil bleiben)
-	state.linear_velocity = lv + n * (v1n_new - lv.dot(n))
-	var dv_other := n * (v2n_new - v2n)
-	var r := cp - other_pos
-	var Iy := m2 * (4.5 * 4.5 + 1.8 * 1.8) / 12.0
-	var w_y := r.cross(dv_other * m2).y / Iy
+		print("STOSS mit %s closing %.1f, wirksame Masse %.0f kg, Tempo %s -> %s, Drehrate %.2f" % [col.get_class(), closing, p["m"], str(_v_before), str(state.linear_velocity), state.angular_velocity.y])
+	var dv_other := -n * j / m2
+	var w_y: float = float(p["spin2"]) * j
+	CarDamage.note(cp, p["m"])
 	if impact_events.size() < 8:
 		impact_events.append(closing)
 	cam_kick = maxf(cam_kick, closing)
 	_burst(cp, closing)
+	if damage_enabled and _hits.size() < 4:
+		_hits.append({"pos": state.transform.affine_inverse() * cp, "dir": state.transform.basis.inverse() * n, "v": closing, "m": p["m"], "rub": CarDamage.paint_of(col) if col is AICar else Color(0.42, 0.41, 0.39), "foe": CarDamage.hard_of(col) if col is AICar else 1.0})
 	if col is AICar:
 		(col as AICar).player_impact(dv_other, w_y, cp, n)
 	elif shape_node != null:
@@ -334,7 +382,6 @@ var engine_temp := 0.35           # 0 kalt .. 1 kocht
 var engine_dead := false
 var _engine_msg := 0
 var engine_note := ""             # Hinweis für die Anzeige ("Motor überhitzt", "Motor ausgefallen")
-var _steam: GPUParticles3D
 
 
 func _burst(world_p: Vector3, strength: float) -> void:
@@ -383,33 +430,22 @@ func _engine_think(delta: float) -> void:
 	## Last, der Motor verliert Leistung und fällt bei Überhitzung aus (F5 repariert).
 	if damage == null or not damage_enabled:
 		return
-	var leak := clampf((damage.front - 0.35) / 0.5, 0.0, 1.0)
-	if leak > 0.0:
-		coolant = maxf(coolant - leak * delta / 45.0, 0.0)           # leer nach 45 s bis einigen Minuten
-	var load := clampf(absf(in_throttle) * 0.7 + rpm / 9000.0, 0.0, 1.2)
-	var cooling := (0.25 + clampf(absf(speed) / 20.0, 0.0, 1.0) * 0.75) * coolant
-	var target := clampf(0.35 + load * 0.25 + (1.0 - coolant) * (0.35 + load * 0.5) - cooling * 0.1, 0.2, 1.3)
-	engine_temp = move_toward(engine_temp, target, delta * (0.02 if target > engine_temp else 0.035))
-	var hot := clampf((engine_temp - 0.8) / 0.25, 0.0, 1.0)
-	if not engine_dead and engine_temp >= 1.05:
-		engine_dead = true
-	var base := clampf(1.0 - 0.7 * damage.front - 0.1 * damage.total, 0.2, 1.0)
-	engine_health = 0.0 if engine_dead else base * (1.0 - 0.6 * hot)
-	var stage := 3 if engine_dead else (2 if hot > 0.05 else (1 if leak > 0.0 and coolant < 0.6 else 0))
-	if stage != _engine_msg:
-		_engine_msg = stage
-		engine_note = ["", "Kühlmittel läuft aus", "Motor überhitzt – anhalten!", "Motor ausgefallen (F5 = reparieren)"][stage]
-	if _steam == null and (leak > 0.0 or hot > 0.0):
-		_steam = _smoke.duplicate() as GPUParticles3D
-		var q := (_steam.draw_pass_1 as QuadMesh).duplicate() as QuadMesh
-		var sm := (q.material as StandardMaterial3D).duplicate() as StandardMaterial3D
-		sm.albedo_color = Color(0.92, 0.93, 0.95, 0.42)               # weißer Dampf statt dunklem Rauch
-		q.material = sm
-		_steam.draw_pass_1 = q
-		add_child(_steam)
-	if _steam:
-		_steam.emitting = (leak > 0.0 and coolant > 0.02) or hot > 0.3
-		_steam.amount = 10 + int(hot * 30.0)
+	if damage.total <= 0.0 and damage.mech.fire <= 0.0:
+		return
+	var m := damage.mech
+	m.step(delta, clampf(absf(in_throttle) * 0.7 + rpm / 9000.0, 0.0, 1.2), absf(speed))
+	coolant = m.coolant
+	engine_temp = m.temp
+	engine_dead = m.dead
+	engine_health = m.health
+	if m.stage != _engine_msg:
+		_engine_msg = m.stage
+		engine_note = ["", "Kühlmittel läuft aus", "Motor überhitzt, bitte anhalten", "Motor ausgefallen (F5 = reparieren)", "Motorbrand (F5 = reparieren)"][m.stage]
+	for k in wheels:
+		var w: Dictionary = wheels[k]
+		w["dmg_grip"] = m.grip(k)
+		if w["contact"] or w["broken"]:
+			m.wheel_sparks(delta, k, w["pos"] if w.has("pos") else global_transform * (w["local"] as Vector3), linear_velocity)
 
 
 func _process(delta: float) -> void:
@@ -422,13 +458,7 @@ func _process(delta: float) -> void:
 		return
 	if not _hits.is_empty():
 		var h: Dictionary = _hits.pop_front()
-		# nahe, gleichzeitige Treffer zusammenfassen
-		for o in _hits.duplicate():
-			if (o["pos"] as Vector3).distance_to(h["pos"]) < 0.8:
-				h["sev"] = maxf(h["sev"], o["sev"])
-				_hits.erase(o)
-		damage.impact(h["pos"], h["dir"], h["sev"])
-		_apply_damage_effects()
+		damage.strike(h["pos"], h["dir"], h["v"], h["m"], h["rub"], h.get("foe", 1.0))
 
 
 func _update_rumble(delta: float) -> void:
@@ -453,52 +483,11 @@ func _update_rumble(delta: float) -> void:
 
 
 func _apply_damage_effects() -> void:
-	if not engine_dead:
-		engine_health = clampf(1.0 - 0.7 * damage.front - 0.1 * damage.total, 0.2, 1.0)
 	for k in wheels:
 		var w: Dictionary = wheels[k]
-		w["dmg_grip"] = 1.0 - 0.3 * float(damage.wheel_dmg[k])
+		w["dmg_grip"] = damage.mech.grip(k)
 		w["broken"] = bool(damage.wheel_lost[k])
 		(w["node"] as Node3D).visible = not w["broken"]
-	if _smoke:
-		_smoke.emitting = damage.front > 0.4
-		_smoke.amount = 14 + int(damage.front * 40.0)
-
-
-func _make_smoke() -> void:
-	_smoke = GPUParticles3D.new()
-	_smoke.position = Vector3(0, 0.95, -1.5)
-	_smoke.amount = 20
-	_smoke.lifetime = 1.8
-	_smoke.emitting = false
-	_smoke.local_coords = false
-	_smoke.visibility_aabb = AABB(Vector3(-5, -2, -5), Vector3(10, 8, 10))
-	var pm := ParticleProcessMaterial.new()
-	pm.direction = Vector3(0, 1, 0)
-	pm.spread = 25.0
-	pm.initial_velocity_min = 1.2
-	pm.initial_velocity_max = 2.4
-	pm.gravity = Vector3(0, 0.3, 0)
-	pm.scale_min = 0.5
-	pm.scale_max = 1.4
-	var curve := Curve.new()
-	curve.add_point(Vector2(0, 0.3))
-	curve.add_point(Vector2(1, 2.2))
-	var ct := CurveTexture.new()
-	ct.curve = curve
-	pm.scale_curve = ct
-	_smoke.process_material = pm
-	var q := QuadMesh.new()
-	q.size = Vector2(1.0, 1.0)
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	m.albedo_color = Color(0.12, 0.12, 0.13, 0.55)
-	m.albedo_texture = Boats._puff_tex()
-	q.material = m
-	_smoke.draw_pass_1 = q
-	add_child(_smoke)
 
 
 func repair() -> void:
@@ -509,6 +498,8 @@ func repair() -> void:
 		coolant = 1.0
 		engine_temp = 0.35
 		engine_dead = false
+		engine_note = ""
+		_engine_msg = 0
 
 
 func _read_input(delta: float) -> void:
@@ -601,6 +592,8 @@ func cruise_throttle(delta: float) -> float:
 func _physics_process(delta: float) -> void:
 	_read_input(delta)
 	Breakables.check(self, delta)
+	if damage:
+		damage.resolve()                 # Schaden: anstehenden Aufprall beginnen, bevor die Fahrkräfte rechnen
 	_slip_acc = 0.0
 	var space := get_world_3d().direct_space_state
 	var up_body := global_transform.basis.y
@@ -647,7 +640,7 @@ func _physics_process(delta: float) -> void:
 		var w_as := clampf((spd_abs - 4.0) / 5.0, 0.0, 1.0) * steer_assist
 		target = lerpf(target, clampf(target, lo, hi), w_as)
 	if damage:
-		target += (float(damage.wheel_dmg["FL"]) - float(damage.wheel_dmg["FR"])) * 0.07 + (damage.left - damage.right) * 0.012
+		target += damage.pull(spd_abs)
 	var rate := 3.2 if absf(target) > absf(steer_angle) else 5.5
 	steer_angle = move_toward(steer_angle, target, rate * delta * (0.35 + 0.65 * (1.0 - clampf(spd_abs / 40.0, 0.0, 0.8))))
 
@@ -770,6 +763,7 @@ func _physics_process(delta: float) -> void:
 		var c := -SUSP_DROOP
 		if best <= SUSP_REST + SUSP_DROOP:
 			c = SUSP_REST - best
+			c -= damage.flat_drop(k) if damage != null else 0.0      # SCHADEN: platter Reifen, die Ecke sinkt ab
 			w["contact"] = true
 			w["pos"] = origin - up_body * (best + WHEEL_R)
 			w["normal"] = n0 if n0 != Vector3.ZERO else best_n
@@ -1001,21 +995,21 @@ func _update_visuals(delta: float) -> void:
 		node.position = Vector3(w["local"].x, HUB_REST + clampf(c, -SUSP_DROOP, 0.14), w["local"].z)
 		var st := steer_angle if w["steer"] else 0.0
 		node.transform.basis = Basis(Vector3.UP, st) * Basis(Vector3.RIGHT, -_wheel_roll[k])
+		if damage:
+			damage.pose_wheel(k, node)       # Schaden: verbogene Aufhängung, platter Reifen
 	# Leuchten
-	var head := (1.0 if lights_on else 0.0) * (1.0 - (damage.head_dmg if damage else 0.0))
-	_set_emit("HeadlightEmit", head * 3.0)
-	_set_emit("IndicatorEmit", 0.0)
-	var tail := (0.8 if lights_on else 0.0)
-	_set_emit("TaillightEmit", tail + (0.0 if not braking else 3.0) + (0.0))
-	_set_emit("BrakeLightEmit", 4.0 if braking else tail * 0.5)
-	_set_emit("TaxiSignEmit", (1.6 if lights_on else 0.35) * (1.0 if _taxi_sign else 0.0))
+	var broken: float = damage.head_dmg if damage else 0.0
+	var on := 1.0 if lights_on else 0.0
+	# einzelne Leuchten schaltet der Schadensshader ab, „broken“ träfe alle zugleich
+	CarModel.set_lights(_made, on, 1.0 if braking else 0.0, 0.0, 1.0 if speed < -0.4 else 0.0, 1.0, 0.0)
+	for mi in _made["lights"]:
+		(mi as MeshInstance3D).set_instance_shader_parameter("sign_on", (1.0 if _taxi_sign else 0.0) * lerpf(0.35, 0.55, on))
 	for sl in _headlights:
-		sl.light_energy = (6.0 if lights_on else 0.0) * (1.0 - (damage.head_dmg if damage else 0.0))
-
-
-func _set_emit(nm: String, v: float) -> void:
-	if emit.has(nm):
-		(emit[nm] as StandardMaterial3D).emission_energy_multiplier = v
+		sl.visible = lights_on and broken < 0.98         # tagsüber keine Schattenkarte rechnen
+		sl.light_energy = HEAD_ENERGY * (0.5 * (damage.lamp_light(8) + damage.lamp_light(9)) if damage else 1.0)
+		# fällt eine Seite aus, rückt der gemeinsame Kegel zur anderen
+		if damage:
+			sl.position.x = 0.62 * (smoothstep(0.5, 0.6, float(damage.lamp[8])) - smoothstep(0.5, 0.6, float(damage.lamp[9])))
 
 
 func reset_upright() -> void:

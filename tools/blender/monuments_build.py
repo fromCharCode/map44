@@ -97,15 +97,6 @@ def _figures(poses):
     return out
 
 
-def _sit(extra):
-    """Reitersitz: Schenkel gespreizt nach vorn, Unterschenkel hängen; extra = Armhaltung."""
-    p = []
-    for side, sg in (("L", -1), ("R", 1)):   # im Modell liegt _L bei -X
-        p += [("UpperLeg_" + side, (sg * 0.50, 0.70, -0.50)), ("LowerLeg_" + side, (sg * 0.10, -0.22, -1.0)),
-              ("Foot_" + side, (sg * 0.15, 1.0, -0.12))]
-    return p + extra
-
-
 POSES = {
     "rest": [],
     # Standbild: Spielbein leicht vor, rechte Hand vor der Brust (Schriftrolle), Kopf gedreht
@@ -113,13 +104,6 @@ POSES = {
               ("Neck", (0.0, 0.05, 1.0)), ("Head", (0.10, 0.06, 1.0)),
               ("UpperArm_R", (0.22, 0.12, -0.95)), ("LowerArm_R", (-0.45, 0.78, 0.35)), ("Hand_R", (-0.5, 0.6, 0.6)),
               ("UpperArm_L", (-0.25, -0.05, -0.95)), ("LowerArm_L", (-0.12, 0.25, -0.95))],
-    # König: Zügel links, Zepter rechts auf den Schenkel gestützt
-    "king": _sit([("UpperArm_L", (-0.15, 0.35, -0.92)), ("LowerArm_L", (0.28, 0.85, -0.40)),
-                  ("UpperArm_R", (0.30, 0.20, -0.92)), ("LowerArm_R", (0.10, 0.90, -0.15))]),
-    # Imperator: Zügel links, rechter Arm mit Feldherrnstab weit ausgestreckt
-    "imperator": _sit([("UpperArm_L", (-0.15, 0.35, -0.92)), ("LowerArm_L", (0.28, 0.85, -0.40)),
-                       ("UpperArm_R", (0.70, 0.45, -0.50)), ("LowerArm_R", (0.65, 0.70, 0.05)),
-                       ("Hand_R", (0.6, 0.75, 0.1))]),
 }
 FIG = {}
 
@@ -322,29 +306,6 @@ def horse(m, rearing=False):
     return s, M
 
 
-def rider_group(pose, m, rearing):
-    """Pferd mit Reiter in Lebensgröße, Hufe auf z = 0, Mitte etwa im Ursprung."""
-    s, M = horse(m, rearing)
-    f, j = fig(pose, m)
-    f.add(cloak([(1.45, -0.02, 0.23, 0.15), (1.25, -0.08, 0.30, 0.22), (1.00, -0.20, 0.36, 0.30),
-                 (0.84, -0.36, 0.40, 0.36), (0.80, -0.44, 0.38, 0.34)], m))
-    hand, tip = j["Hand_R"]
-    d = (tip - hand).normalized()
-    if pose == "imperator":      # Feldherrnstab in Armrichtung
-        f.add(tube([hand + d * 0.05, hand + d * 0.50], 0.025, 6, m))
-    else:                        # Zepter, schräg nach oben
-        u = (d + V((0.25, 0.0, 1.0))).normalized()
-        f.add(tube([hand + d * 0.12 - u * 0.12, hand + d * 0.12 + u * 0.55], 0.02, 6, m))
-        f.add(ico(0.045, m, 1).move(*(hand + d * 0.12 + u * 0.58)))
-    seat = V((0, -0.06, 1.50))
-    S = M_T(seat.x, seat.y, seat.z - 0.86)
-    if rearing:                  # Reiter sitzt aufrechter, als das Pferd steigt
-        S = M_T(*seat) @ M_R("X", -22) @ M_T(*(-seat)) @ S
-    f.xf(M @ S)
-    s.add(f)
-    return s
-
-
 # ====================================================================== Modelle
 MODELS = {}
 
@@ -509,45 +470,9 @@ def mon_fountain_small():
     return s, "Trinkbrunnen: achteckiger Sandsteinpfeiler mit Schale und Bronzeauslauf, Knopf vorn (+Y)."
 
 
-def _reiter(m, pose, rearing, ped_h, total_h, pw, pd):
-    s, zs, zc = pedestal(pw, pd, ped_h, r=0.12)
-    g = rider_group(pose, m, rearing)
-    lo = min(v.z for v in g.v)
-    hi = max(v.z for v in g.v)
-    k = (total_h - ped_h - 0.12) / (hi - lo)
-    ys = [v.y for v in g.v]
-    g.move(0, -(min(ys) + max(ys)) / 2, -lo).scale(k, k, k)
-    ly = (max(ys) - min(ys)) * k
-    # Plinthe unter den Hufen
-    s.add(stack([(pw + 0.1, min(ly + 0.2, pd + 0.3), ped_h), (pw + 0.05, min(ly + 0.15, pd + 0.25), ped_h + 0.12)], m, r=0.1))
-    g.move(0, 0, ped_h + 0.12)
-    s.add(g)
-    return s, zs, zc, pw, pd
+# Die beiden Reiterdenkmäler (mon_reiter, mon_reiter_gold) baut tools/blender/landmarks/reiter.py
 
-
-@model
-def mon_reiter():
-    s, zs, zc, pw, pd = _reiter(BRONZE, "king", False, 5.2, 9.0, 1.9, 3.7)
-    # umlaufender Bronzefries am Sockel und Inschrifttafel vorn
-    h = (zc - zs) * 0.34
-    z0 = zs + (zc - zs) * 0.50
-    s.add(stack([(pw + 0.05, pd + 0.05, z0), (pw + 0.05, pd + 0.05, z0 + h)], BRONZE, r=0.13))
-    s.add(plaque(1.3, 0.7, zs + (zc - zs) * 0.25, pd / 2, t=0.04))
-    return s, ("Reiterstandbild (Vorbild König Johann): schreitendes Pferd mit Reiter in Bronze, Mantel und Zepter, "
-               "hoher Sandsteinsockel mit Bronzefries. Pferdekopf zeigt nach +Y.")
-
-
-@model
-def mon_reiter_gold():
-    s, zs, zc, pw, pd = _reiter(GOLD, "imperator", True, 5.0, 8.5, 1.8, 3.2)
-    s.add(plaque(1.2, 1.5, (zs + zc) / 2, pd / 2, m=GOLD, t=0.04))
-    s.add(plaque(1.2, 1.5, (zs + zc) / 2, -pd / 2, m=GOLD, t=0.04, back=True))
-    return s, ("Goldener Reiter (Vorbild August der Starke): steigendes Pferd, Reiter mit Umhang und ausgestrecktem "
-               "Feldherrnstab, vergoldet, Sandsteinsockel 5 m mit goldenen Inschrifttafeln. Pferdekopf zeigt nach +Y.")
-
-
-VIEWS = {"mon_reiter": ((35, 12), (270, 8)), "mon_reiter_gold": ((35, 12), (270, 8)),
-         "mon_fountain": ((35, 28), (0, 8)), "mon_statue": ((25, 12), (215, 12)), "mon_bust": ((25, 10), (215, 10))}
+VIEWS = {"mon_fountain": ((35, 28), (0, 8)), "mon_statue": ((25, 12), (215, 12)), "mon_bust": ((25, 10), (215, 10))}
 
 
 def main():

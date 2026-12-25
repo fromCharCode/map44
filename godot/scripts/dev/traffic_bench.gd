@@ -66,19 +66,106 @@ func start(m: Node, tr: Traffic, secs: float) -> void:
 	traffic = tr
 	duration = secs
 	traffic.ignore_player = true
+	# Der erste Fremdunfall fiele sonst in jede Messung und machte aus der Stauprüfung eine Unfallprüfung. --unfall lässt ihn zu
+	traffic.accidents_enabled = OS.get_cmdline_user_args().has("--unfall")
 	var p := traffic.player as RigidBody3D
 	p.freeze = true
+	way_at = float(main.args.get("imweg", -1.0))
+	way_from = p.global_position
 	p.global_position += Vector3(0, 60.0, 0)
-	print("TRAFFICBENCH Start: %.0f s, Ziel %d Autos, %d Busse" % [duration, traffic.target_count, traffic.bus_target])
+	# Neben die Fahrbahn. Für den Verkehr ändert das nur den Mittelpunkt: Der Spieler schwebt und wird nicht beachtet.
+	var pc = load("res://scripts/dev/ped_count.gd")
+	if pc != null and main.peds != null:
+		walkers = pc.new()
+		walkers.center = Vector2(p.global_position.x, p.global_position.z)
+		p.global_position += pc.beside(main.world, p.global_position)
+	# Ursachenzählung am Anfang jeder Schlange. Läufe zum Vergleich: --peds=0 (ohne Fußgänger), --trams=0 (ohne Bahnen)
+	var jl = load("res://scripts/dev/jam_log.gd")
+	if jl != null:
+		jam = jl.new()
+		jam.flow = traffic.flow
+		jam.center = Vector2(p.global_position.x, p.global_position.z)
+		jam.car_of = traffic.car_at
+	gaps.traffic = traffic
+	gaps.center = Vector2(p.global_position.x, p.global_position.z)
+	gaps.lines = String(main.args.get("buslines", "")).split(",", false)
+	print("TRAFFICBENCH Start: %.0f s, Ziel %d Autos, %d Busse, Fremdunfälle %s" % [duration, traffic.target_count, traffic.bus_target, "an" if traffic.accidents_enabled else "aus"])
 
 
+const WALL_MAX := 400000         # ms seit Programmstart
 var own_us := 0
+var walkers = null               # Fußgänger auf der Fahrbahn (ped_count.gd)
+var jam = null                   # wer hält die Schlangen auf (jam_log.gd)
+var metrics = preload("res://scripts/dev/traffic_metrics.gd").new()
+var gaps = preload("res://scripts/dev/pass_gap.gd").new()   # Abstand beim Begegnen, --buslines=61,333 setzt Linienbusse dazu
 
 
 func _physics_process(delta: float) -> void:
 	var _t0 := Time.get_ticks_usec()
 	_bench(delta)
 	own_us += Time.get_ticks_usec() - _t0
+
+
+var way_at := -1.0               # --imweg=<s>: ab dann steht der Spieler mitten in der nächsten engen Straße
+var way_from := Vector3.ZERO
+var way_on := -1.0               # seit wann er dort steht
+var way_hits := {}               # uid -> [t, Tempo, Ort]
+var way_tilt := 0.0              # größte Schräglage (Grad) eines Wagens beim Zurücksetzen
+var way_back := {}               # uid -> true, hat zurückgesetzt
+
+
+## Setzt den Spieler in die nächste Gasse, sobald dort niemand fährt, und misst dann, ob ihn jemand berührt
+func _in_the_way() -> void:
+	var p := traffic.player as RigidBody3D
+	var fl := traffic.flow
+	var net := fl.net
+	if way_on < 0.0:
+		if t < way_at:
+			return
+		var best := -1
+		var where := Vector2.ZERO
+		var near := INF
+		for de in net.de_lane.size():
+			var l := net.de_lane[de]
+			if l < 0 or net.l_al[l] == 0 or net.len_[l] < 12.0:
+				continue
+			var q := net.project(l, way_from.x, way_from.z)
+			var x := clampf(q.x, 4.0, net.len_[l] - 4.0)
+			var d := net.at(l, x).distance_to(Vector3(way_from.x, net.at(l, x).y, way_from.z))
+			if d < near:
+				near = d
+				best = l
+				where = Vector2(x, 0.0)
+		if best < 0:
+			return
+		var at := net.at(best, where.x)
+		for c in traffic.cars:
+			if (c as AICar).world_pos().distance_to(at) < 14.0:
+				return
+		var dir := net.dir_at(best, where.x)
+		way_on = t
+		traffic.ignore_player = false
+		p.global_transform = Transform3D(Basis(Vector3.UP, atan2(-dir.x, -dir.y)), at + Vector3(0, 0.5, 0))
+		p.linear_velocity = Vector3.ZERO
+		print("IMWEG t=%.0f s: Spieler steht auf %s bei (%.0f, %.0f)" % [t, net.edges[net.l_de[best] >> 1].get("name", ""), at.x, at.z])
+		return
+	if fl.player_in.is_empty():
+		return
+	var m := Vector2(fl.player_in[0], fl.player_in[1])
+	var f := Vector2(fl.player_in[2], fl.player_in[3])
+	var s := Vector2(-f.y, f.x) * (float(fl.player_in[6]) - 0.1)
+	f *= float(fl.player_in[5]) - 0.1
+	var me := PackedVector2Array([m + f + s, m + f - s, m - f - s, m - f + s])
+	for c in traffic.cars:
+		var ac := c as AICar
+		if ac.world_pos().distance_squared_to(p.global_position) < 100.0 and not way_hits.has(ac.uid) and _hit(_corners(ac), me):
+			way_hits[ac.uid] = [snappedf(t, 0.1), snappedf(ac.speed, 0.1), ac.world_pos().round()]
+		var i := ac.slot
+		if i >= 0 and i < fl.lane.size() and fl.mode[i] != TrafficFlow.FREE and fl.al_back[i] > 0.0:
+			way_back[ac.uid] = true
+			if net.l_de[fl.lane[i]] >= 0:
+				var to := net.dir_at(fl.lane[i], fl.s[i])
+				way_tilt = maxf(way_tilt, absf(rad_to_deg(wrapf(ac.heading - atan2(-to.x, -to.y), -PI, PI))))
 
 
 var crash_at := -1.0
@@ -122,9 +209,32 @@ func _crash_test(delta: float) -> void:
 			print("CRASHTEST t+%.1f Spieler %s frozen=%s v=%.1f | Ziel #%d wrack=%s v=%.1f ω=%.2f Abstand %.1f" % [crash_log_t, str(p.global_position), str(p.freeze), p.linear_velocity.length(), crash_target.uid, str(crash_target.wrecked), tv.length(), crash_target.wreck.angular_velocity.y if crash_target.wreck else 0.0, p.global_position.distance_to(crash_target.world_pos())])
 
 
+var _all_there := false
+var _wait := 0.0
+
+
 func _bench(delta: float) -> void:
 	if traffic == null:
 		return
+	if not _all_there:
+		# erst messen, wenn alle Kacheln im Umkreis stehen (ohne Fenster läuft die Simulation schneller als der Aufbau)
+		var w := traffic.terrain as World
+		if w != null and not w.all_loaded():
+			return
+		_all_there = true
+		print("TRAFFICBENCH alle Kacheln geladen nach %.0f s" % (Time.get_ticks_msec() / 1000.0))
+		_wait = 1.0
+	if _wait > 0.0:
+		# die Kachel reicht ihren Straßengraphen erst ein paar Bilder später herein
+		_wait -= delta
+		if _wait > 0.0:
+			return
+		if main.args.has("time"):
+			main.env_mgr.set_time(float(main.args["time"]))   # die Uhr lief während des Aufbaus Stunden voraus
+		Timetable.hours = main.env_mgr.hours
+		traffic.flow.refill_next = true
+		if not gaps.lines.is_empty():
+			gaps.setup()
 	t += delta
 	frame += 1
 	if crash_at >= 0.0:
@@ -166,8 +276,17 @@ func _bench(delta: float) -> void:
 			bus_at[ac.uid] = b.at_stop
 			if b.line < 0 and not bus_lost.has(ac.uid):
 				bus_lost[ac.uid] = b.world_pos()
+	gaps.feed(t)
 	if frame % 6 == 0:
 		_check_overlaps(cars)
+		if way_at >= 0.0:
+			_in_the_way()
+		gaps.sample(t)
+		metrics.sample(traffic, delta * 6.0)
+		if jam != null and frame % 30 == 0:
+			jam.sample(delta * 30.0)
+		if walkers != null:
+			walkers.sample(main.peds, delta * 6.0)
 	_report_t += delta
 	if _report_t > 30.0:
 		_report_t = 0.0
@@ -183,7 +302,8 @@ func _bench(delta: float) -> void:
 			_shot_n += 1
 			if cams.size() > 1:
 				_place_cam(_shot_n)
-	if t >= duration:
+	# heavy.sh beendet jeden Lauf nach 420 s, auch mitten in der Messung. Vorher selbst abschließen, sonst fehlt das Ergebnis.
+	if t >= duration or Time.get_ticks_msec() > WALL_MAX:
 		_report(true)
 		main.get_tree().quit()
 
@@ -198,8 +318,8 @@ func _check_overlaps(cars: Array) -> void:
 			continue
 		var pa: Vector3 = P[i]
 		for j in range(i + 1, cars.size()):
-			if pa.distance_squared_to(P[j]) > 400.0:
-				continue
+			if pa.distance_squared_to(P[j]) > 400.0 or absf(pa.y - P[j].y) > 2.5:
+				continue                                 # auch wer auf der Brücke über mir fährt, zählt nicht
 			var b := cars[j] as AICar
 			if b.ghost_t > 0.0 or b.wrecked:
 				continue
@@ -207,7 +327,23 @@ func _check_overlaps(cars: Array) -> void:
 				var key := "%d-%d" % [mini(a.uid, b.uid), maxi(a.uid, b.uid)]
 				if not pairs.has(key):
 					pairs[key] = true
-					overlaps.append([t, a.world_pos(), a.speed, b.speed, _desc(a), _desc(b), rad_to_deg(wrapf(b.heading - a.heading, -PI, PI))])
+					overlaps.append([t, a.world_pos(), a.speed, b.speed, _desc(a), _desc(b), rad_to_deg(wrapf(b.heading - a.heading, -PI, PI)), _fluss(a), _fluss(b)])
+
+
+## Querend und in Fahrt? Nur das sieht im Spiel aus, als führen zwei Wagen durcheinander hindurch
+static func _crossing(o: Array) -> bool:
+	return absf(o[6]) > 25.0 and absf(o[6]) < 155.0 and maxf(o[2], o[3]) > 0.5
+
+
+## Was der Verkehrsfluss über den Wagen weiß: Bahn, Grund zum Bremsen, Reihenfolge in der Ampelanlage, gelöste Verklemmung
+func _fluss(c: AICar) -> String:
+	var fl := traffic.flow
+	var i := c.slot
+	if i < 0 or i >= fl.lane.size() or fl.mode[i] == TrafficFlow.FREE:
+		return "nicht im Verkehrsfluss"
+	var l := fl.lane[i]
+	return "Bahn %d%s s %.1f von %.1f v %.1f Grund %d wegen Platz %d (ich %d), Anlage %d Nr %d halt %d, frei noch %.1f s%s" % [l, "k" if fl.net.l_de[l] < 0 else "s", fl.s[i], fl.net.len_[l], fl.v[i], fl.why[i], fl.w_on[i], i,
+		fl.net.l_grp[fl.sig_l[i]] if fl.sig_l[i] >= 0 else -1, fl.adm[i], fl.g_hold[i], fl.free_t[i] - fl.time, ", schiebt sich vorbei" if fl.squeeze.has(i) else ""]
 
 
 func _desc(c: AICar) -> String:
@@ -231,8 +367,10 @@ func _corners(c: AICar) -> PackedVector2Array:
 
 
 func _obb(a: AICar, b: AICar) -> bool:
-	var pa := _corners(a)
-	var pb := _corners(b)
+	return _hit(_corners(a), _corners(b))
+
+
+static func _hit(pa: PackedVector2Array, pb: PackedVector2Array) -> bool:
 	for poly in [pa, pb]:
 		for k in 4:
 			var e: Vector2 = poly[(k + 1) % 4] - poly[k]
@@ -291,14 +429,26 @@ func _report(final: bool) -> void:
 	for c in traffic.cars:
 		mk += (c as AICar).markers.size()
 		rs += (c as AICar).route.size()
-	var jr := 0
-	for k in traffic.jreg:
-		jr += (traffic.jreg[k] as Array).size()
+	var fl := traffic.flow
+	var steps := maxf(float(traffic.prof_steps), 1.0)
+	print("  Verkehrsfluss: %d Fahrzeuge im Umkreis, davon %d als AICar · Hauptthread %.2f ms je Bild · Hintergrund %.2f ms je Schritt (%d Schritte) · Zählwerk %s" % [
+		fl.n_flow, traffic.cars.size(), traffic.prof_main / 1000.0 / maxf(float(phys_n), 1.0), traffic.prof_flow / 1000.0 / steps, traffic.prof_steps, str(fl.st)])
+	var need := 0.0
+	for q in fl.cls_len_need:
+		need += q
+	print("  Gassen: %d Wagen mit Erlaubnis, zurückgesetzt %d, umgekehrt %d, anders weiter %d, ohne Erlaubnis %d" % [fl.alleys.by.size(), int(fl.st.get("al_zurueck", 0)), int(fl.st.get("al_heraus", 0)), int(fl.st.get("al_umweg", 0)), int(fl.st.get("al_wild", 0))])
+	if way_on >= 0.0:
+		print("  IMWEG seit %.0f s: Spieler berührt von %d Wagen %s, nahe Wagen beim Zurücksetzen %d, größte Schräglage %.0f Grad" % [t - way_on, way_hits.size(), str(way_hits), way_back.size(), way_tilt])
+	print("  Nachfrage: %.2f Uhr, Stufe %.2f, Soll %.0f Fahrzeuge auf %d Kanten im Umkreis %.0f m um %s" % [fl.hour, fl.level, need, fl.act.size(), fl.radius, str(fl.center)])
+	red_runs = int(fl.st["red"])                  # Ampeln überwacht der Verkehrsfluss für alle Fahrzeuge
+	traffic.prof_main = 0
+	traffic.prof_flow = 0
+	traffic.prof_steps = 0
 	var parts := ""
 	for k in AICar.prof_parts:
 		parts += " %s %.2f" % [k, AICar.prof_parts[k] / 1000.0 / maxf(float(phys_n), 1.0)]
 	AICar.prof_parts.clear()
-	print("  Teile:%s | Marken %d Routenpunkte %d jreg %d Knoten %d Kanten %d" % [parts, mk, rs, jr, traffic.nodes.size(), traffic.edges.size()])
+	print("  Teile:%s | Marken %d Routenpunkte %d Knoten %d Kanten %d" % [parts, mk, rs, traffic.nodes.size(), traffic.edges.size()])
 	phys_ms = 0.0
 	phys_n = 0
 	print("TRAFFICBENCH t=%.0f s Fahrzeuge %d (Busse %d, max %d) Ø %.1f km/h stehend %d | Überschneidungen %d | Rot %d Gelb %d | Patt>40s %d | Halte %d angefahren/%d weiter, Linie verloren %d | %s" % [
@@ -347,8 +497,18 @@ func _report(final: bool) -> void:
 			lines.append("%s→%s (%.0f m)" % [tr.routes[tu.route]["ref"], tr.routes[tu.route]["to"], float(pr2[1])])
 		print("  Straßenbahn: Gleise mit Richtung +%d/−%d, ohne %d · Haltepunkte %d · Bahnen richtig %d, falsch %d, frei %d, halten %d" % [pf[2], pf[0], pf[1], nst, ok, bad, free, dw])
 		print("  Bahnlinien: %d von %d auf ihrer Linie · %s" % [on_line, tr.trams.size(), ", ".join(lines)])
+	metrics.report()
+	if walkers != null:
+		walkers.report()
+	if final:
+		gaps.report()
+	if final and jam != null:
+		jam.report()
+		print(jam.verdict(duration, overlaps.filter(_crossing).size()))
+		var lets: Array = traffic.flow.let_list()
+		print("  Nach %.0f s Warten auf Vorfahrt durchgelassen: %d Fahrzeuge an %d Einmündungen, häufigste [Zahl, x, z]: %s" % [TrafficFlow.EAGER_T, lets.reduce(func(n: int, q: Array) -> int: return n + int(q[0]), 0), lets.size(), str(lets.slice(0, 6))])
 	if final:
 		for o in overlaps.slice(0, 20):
-			print("  Überschneidung t=%.1f bei %s (v %.1f / %.1f, Δψ %.0f°)\n      A: %s\n      B: %s" % [o[0], str(o[1]), o[2], o[3], o[6], o[4], o[5]])
+			print("  Überschneidung t=%.1f bei %s (v %.1f / %.1f, Δψ %.0f°)\n      A: %s\n         %s\n      B: %s\n         %s" % [o[0], str(o[1]), o[2], o[3], o[6], o[4], o[7], o[5], o[8]])
 		for k in deadlocks.keys().slice(0, 8):
 			print("  Patt bei ", deadlocks[k])

@@ -100,11 +100,19 @@ for d in data/processed/tiles/*/; do
     cp "$d"/facades/*.dds "$STAGE/data/tiles/$k/facades/" 2>/dev/null || true
   fi
 done
+# Scheitert eine Kachel, endet der Export: Ein Datenpaket mit Lücken soll nicht ausgeliefert werden
+BAKE=()
 for i in 0 1 2 3 4 5; do
   "$GODOT" --headless --path godot -s res://scripts/dev/bake_textures.gd -- \
     --tiles_src="$ROOT/data/processed/tiles" --tiles_out="$STAGE/data/tiles" --part=$i/6 &
+  BAKE+=($!)
 done
-wait
+for p in "${BAKE[@]}"; do
+  wait "$p" || { echo "Fehler: Vorbacken der Kacheln gescheitert, siehe Meldung oben" >&2; kill "${BAKE[@]}" 2>/dev/null || true; exit 1; }
+done
+for d in "$STAGE"/data/tiles/*/; do
+  [ ! -f "$d/tex_ortho.res" ] || [ -s "$d/strasse.bin" ] || { echo "Fehler: strasse.bin fehlt in $d" >&2; exit 1; }
+done
 cp godot/data/bus_routes.json godot/data/tram_routes.json godot/data/streets.json godot/data/elbe.json godot/data/timetable.json "$STAGE/data/"
 # data/VERSION schreibt der Installer erst nach dem vollständigen Entpacken
 

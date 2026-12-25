@@ -7,6 +7,7 @@ const SIZE := 2000.0
 const ORIGIN_E := 411000.0
 const ORIGIN_N := 5656200.0
 
+const RoadFix := preload("res://scripts/road_fix.gd")
 var key := ""            # "410_5656"
 var e_km := 0
 var n_km := 0
@@ -51,6 +52,24 @@ func build(k: String, noise: ImageTexture) -> void:
 	city = JSON.parse_string(FileAccess.get_file_as_string(dir + "city.json"))
 	if city == null:
 		return
+	ElbBridges.attach(self)          # Elbbrücken: Modelle statt LoD2-Körper (scripts/elb_bridges.gd)
+	RoadFix.apply(city, k, Rect2(center_of(e_km, n_km) - Vector2.ONE * SIZE * 0.5, Vector2.ONE * SIZE))     # versetzte Achsen, falsche Breiten (strasse)
+	Underpass.prepare(city, k)       # bruecken: Widerlager und Gehwege unter Brücken (underpass.gd), nach RoadFix wegen city["_fix"]
+	Carola.attach(self)              # carola: Königin-Carola-Brücke von 1895 mit Straßen und Verkehrsnetz (carola.gd)
+	# Verkehr: Lage der Gleise in der Fahrbahn für Straßen und Verkehrsnetz, damit Markierung und Fahrwege dieselbe Aufteilung
+	# haben (LaneLayout). Dazu die Bahnsteigkanten: Neben einer Insel fährt man an der haltenden Bahn vorbei, sonst wartet man
+	# auf die Fahrgäste.
+	if LaneLayout.lay_tracks(city) > 0 and city.has("graph"):
+		var edge := PackedVector2Array()
+		for pl in (city.get("stops", {}) as Dictionary).get("platforms", []):
+			for q in pl["pts"]:
+				edge.append(Vector2(q[0], q[1]))
+		city["graph"]["platforms"] = edge
+	SignalCtl.tune(city.get("graph", {}), city.get("signal_heads", []))   # Verkehr: Grünzeiten nach Belastung, bevor Leuchten und Verkehr sie lesen
+	Landmarks.filter_stadt(city)      # Wahrzeichen: Mauern, Treppen und Becken im Zwinger kommen aus dem Modell
+	Loebtau.daten(self)              # LÖBTAU: Kartendaten des Viertels, verteilt an scripts/loebtau_*.gd
+	Alleys.lay(city)                                    # Verkehr: Lücken zum Ausweichen in engen Straßen
+	FacadeParts.apply(city, k)               # Aufrufzeile gebaeude: Gebäudeteile jenseits der Kachelgrenze ergänzen
 	var meta = JSON.parse_string(FileAccess.get_file_as_string(dir + "terrain.json"))
 	terrain = Terrain.new()
 	terrain.name = "Terrain"
@@ -62,6 +81,16 @@ func build(k: String, noise: ImageTexture) -> void:
 	terrain.build(meta, noise, dir, center_of(e_km, n_km))
 	if Time.get_ticks_msec() - _t_terrain > 150: print("Kachel %s: terrain %d ms" % [k, Time.get_ticks_msec() - _t_terrain])
 
+	Altstadt.einbauen(self, noise)      # ALTSTADT: ersetzt LoD2-Gebäude durch Modelle, vor dem Gebäudebau (altstadt.gd)
+	Nahbau.aufnehmen(self)
+	Neustadt.einbauen(self, noise)      # NEUSTADT: Bauten der Inneren Neustadt, gleicher Weg wie bei der Altstadt (neustadt.gd)
+	Moderne.einbauen(self, noise)       # MODERNE: Kulturpalast und andere Bauten der Moderne, gleicher Ablauf (moderne.gd)
+	Nahbau.aufnehmen(self)
+	Kirchen.einbauen(self, noise)       # KIRCHEN: Kirchen und Rathäuser der Stadtteile, gleicher Weg wie bei der Altstadt (kirchen.gd)
+	Pillnitz.einbauen(self, noise)      # PILLNITZ: Schloss Pillnitz und Orte am Elbweg, gleicher Weg wie bei der Altstadt (pillnitz.gd)
+	StadtteilBauten.einbauen(self, noise)          # Aufrufzeile stadtteile: Einzelbauten mit eigenem Modell, vor den Gebäuden
+	Loebtau.vor(self, noise)            # LÖBTAU: eigene Modelle, vor den Gebäuden
+	Nahbau.aufnehmen(self)              # Feinteile der Bauwerke gleich wieder freigeben, sie laden erst in Kameranähe
 	buildings = Buildings.new()
 	buildings.name = "Buildings"
 	_mods.append(buildings)
@@ -73,6 +102,9 @@ func build(k: String, noise: ImageTexture) -> void:
 	var _t_buildings := Time.get_ticks_msec()
 	var photo_list := PhotoFacades.load_list(k, dir)
 	buildings.tile_key = k
+	buildings.terrain = terrain
+	Loschwitz.einbauen(self, noise)          # Bergbahnen und Bauten in Loschwitz (loschwitz.gd)
+	buildings.roads = city["roads"]          # Aufrufzeile gebaeude: Haustüren zur Straße
 	buildings.build(Landmarks.filter_buildings(city["buildings"]), noise)
 	if Time.get_ticks_msec() - _t_buildings > 150: print("Kachel %s: buildings %d ms" % [k, Time.get_ticks_msec() - _t_buildings])
 	if not photo_list.is_empty():
@@ -80,6 +112,8 @@ func build(k: String, noise: ImageTexture) -> void:
 		pf.name = "PhotoFacades"
 		_mods.append(pf)
 		pf.build(terrain, k, dir, photo_list)
+	Vorgarten.einbauen(self)                 # Aufrufzeile stadtteile: Zäune, Hecken und Wege der Vorgärten, nach den Gebäuden
+	Loebtau.nach(self, noise)                # LÖBTAU: Ausstattung nach den Gebäuden
 	landmarks = Landmarks.new()
 	landmarks.name = "Landmarks"
 	_mods.append(landmarks)
@@ -88,6 +122,7 @@ func build(k: String, noise: ImageTexture) -> void:
 	build_step = "landmarks"
 	var _t_landmarks := Time.get_ticks_msec()
 	landmarks.build(terrain, noise)
+	Nahbau.aufnehmen(self)
 	if Time.get_ticks_msec() - _t_landmarks > 150: print("Kachel %s: landmarks %d ms" % [k, Time.get_ticks_msec() - _t_landmarks])
 
 	water = Water.new()
@@ -104,6 +139,13 @@ func build(k: String, noise: ImageTexture) -> void:
 	build_step = "road_index"
 	var _t_road_index := Time.get_ticks_msec()
 	road_index.build(city["roads"])
+	# Wege über Plätze brauchen die Bodenmaske der Kartendaten. Liegt der Straßenraum im Zwischenspeicher, lädt terrain.gd sie nicht
+	if terrain._job >= 0:
+		Terrain.Parallel.wait(terrain._job)
+		terrain._job = -1
+	if terrain._s0 == null:
+		terrain._s0 = Image.load_from_file(terrain.data_dir + "splat0.png")
+	city["walks"] = Peds.side_walks(city, road_index, terrain)       # FAHRZEUGE: Gehwege und Wege über Plätze schon im Ladefaden rechnen
 	if Time.get_ticks_msec() - _t_road_index > 150: print("Kachel %s: road_index %d ms" % [k, Time.get_ticks_msec() - _t_road_index])
 	roads_node = Roads.new()
 	roads_node.name = "Roads"
@@ -113,6 +155,7 @@ func build(k: String, noise: ImageTexture) -> void:
 	build_step = "roads_node"
 	var _t_roads_node := Time.get_ticks_msec()
 	roads_node.build(terrain, city, road_index)
+	Loebtau.boden(self, noise)               # LÖBTAU: was auf Gehweg und Fahrbahn liegt, erst jetzt gibt es Bordsteine und angehobene Gehwege
 	if Time.get_ticks_msec() - _t_roads_node > 150: print("Kachel %s: roads_node %d ms" % [k, Time.get_ticks_msec() - _t_roads_node])
 
 	if not (city.get("tunnels", []) as Array).is_empty() and not OS.has_environment("DRESDEN_NOTUNNELS"):
@@ -156,6 +199,7 @@ func build(k: String, noise: ImageTexture) -> void:
 	var _t_life := Time.get_ticks_msec()
 	if OS.has_environment("DRESDEN_TRACE"): print("Kachel %s: %s start" % [k, "life"])
 	life.build(terrain, city.get("life", {}))
+	terrain.mask = null                      # Bodenmaske (21 MB): ab hier fragt niemand mehr danach
 	if OS.has_environment("DRESDEN_TRACE"): print("Kachel %s: %s ende" % [k, "life"])
 	if Time.get_ticks_msec() - _t_life > 150: print("Kachel %s: life %d ms" % [k, Time.get_ticks_msec() - _t_life])
 
@@ -167,6 +211,10 @@ func build(k: String, noise: ImageTexture) -> void:
 	build_step = "stops"
 	var _t_stops := Time.get_ticks_msec()
 	stops.build(terrain, city.get("stops", {}))
+	# Wartehallen leuchten nachts mit: gleicher Lichtvorrat wie die Straßenlaternen
+	for h in stops.light_heads:
+		dressing.lamp_heads.append(h)
+		dressing.lamp_kinds.append(StreetLights.SHELTER)
 	if Time.get_ticks_msec() - _t_stops > 150: print("Kachel %s: stops %d ms" % [k, Time.get_ticks_msec() - _t_stops])
 	RenderUtil.gi_off(stops)
 
@@ -212,6 +260,10 @@ func build(k: String, noise: ImageTexture) -> void:
 	# Kleinteile und Wasser aus der globalen Beleuchtung nehmen (siehe RenderUtil.gi_off)
 	for gm in [dressing, life, parked, water, tram_container]:
 		RenderUtil.gi_off(gm)
+	Nahbau.aufnehmen(self)          # Feinteile der Bauwerke erst laden, wenn die Kamera herankommt
+	# Nur der Bau braucht Umrisse und Brückennetze der Karte. Als Dictionary belegen sie das Zehnfache der Datei
+	for schluessel: String in ["buildings", "bridge_meshes", "bridge_arches"]:
+		city.erase(schluessel)
 	# Kinder vorübergehend lösen: der Manager hängt sie zeitbudgetiert wieder ein
 	var lst: Array = []
 	for m in _mods:

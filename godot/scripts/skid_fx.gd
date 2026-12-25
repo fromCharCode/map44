@@ -20,13 +20,17 @@ func setup(c: PlayerCar) -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	var pm := PlaneMesh.new()
 	pm.size = Vector2(1.0, 1.0)
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.025, 0.025, 0.025, 1.0)
-	mat.vertex_color_use_as_albedo = true          # Instanzfarbe (Alpha = Deckkraft)
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.roughness = 0.75
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mat.render_priority = 1
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://shaders/skid.gdshader")
+	var fn := FastNoiseLite.new()
+	fn.frequency = 0.03
+	var nt := NoiseTexture2D.new()                 # entsteht im Hintergrund, bis dahin ist die Spur gleichmäßig
+	nt.width = 256
+	nt.height = 256
+	nt.seamless = true
+	nt.noise = fn
+	mat.set_shader_parameter("noise_tex", nt)
+	mat.render_priority = 3
 	pm.material = mat
 	mm = MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D

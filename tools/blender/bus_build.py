@@ -23,6 +23,10 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import veg_facade_lib as L  # noqa: E402
 
+if __name__ == "__main__":
+    sys.modules["bus_build"] = sys.modules["__main__"]      # bus_details liest die Maße dieses Laufs
+import bus_details as D  # noqa: E402
+
 OUT = os.path.join(L.MODELS, "cars")
 
 # ---------------------------------------------------------------- Maße
@@ -36,14 +40,14 @@ ROOF_UNIT_H = 0.17
 WHEEL_R, WHEEL_W = 0.48, 0.28
 ARCH_R, ARCH_Z, ARCH_IN = 0.58, 0.48, 0.72
 TRACK_F, TRACK_M, TRACK_R, TWIN = 2.10, 2.10, 1.82, 0.165
-NT, NP, NA = 6, 5, 18
+NT, NP, NA = 10, 8, 26
 DOOR_W = 1.25
 LEAF_W = DOOR_W / 2 - 0.005
 LEAF_H = Z_WTOP - Z_FLOOR - 0.02
 DOOR_OUT, DOOR_SLIDE = 0.10, LEAF_W + 0.02
 LED_TILE = 0.16
 
-EMIT = {"HeadlightEmit", "TaillightEmit", "BrakeLightEmit", "IndicatorEmit", "DestinationEmit"}
+EMIT = {"LampWell", "DaylightEmit", "ReverseEmit", "TaillightEmit", "BrakeLightEmit", "IndicatorEmit", "DestinationEmit"}
 INTERIOR = {"Interior", "InteriorFloor", "InteriorSeat", "Handrail", "InteriorEmit"}
 UVS = {"InteriorSeat": 4.0, "InteriorFloor": 2.0}
 
@@ -113,7 +117,12 @@ def materials():
     m("Handrail", color=(0.80, 0.50, 0.0, 1), rough=0.35, metal=0.1)
     e = m("InteriorEmit", color=(0.9, 0.9, 0.86, 1), rough=0.5)
     _emission(e, (1.0, 0.96, 0.88, 1), 1.0)
-    m("HeadlightEmit", color=(0.342, 0.393, 0.448, 1), rough=0.1)
+    m("LampWell", color=(0.342, 0.393, 0.448, 1), rough=0.1)
+    m("DaylightEmit", color=(0.55, 0.57, 0.60, 1), rough=0.25)
+    m("ReverseEmit", color=(0.50, 0.48, 0.48, 1), rough=0.2)
+    m("Reflector", color=(0.62, 0.20, 0.012, 1), rough=0.22)
+    m("ReflectorRed", color=(0.30, 0.008, 0.007, 1), rough=0.22)
+    m("MirrorGlass", color=(0.80, 0.81, 0.82, 1), rough=0.03, metal=1.0)
     m("IndicatorEmit", color=(0.692, 0.133, 0.0023, 1), rough=0.2)
     m("TaillightEmit", color=(0.171, 0.0015, 0.0023, 1), rough=0.2)
     m("BrakeLightEmit", color=(0.319, 0.0023, 0.0023, 1), rough=0.2)
@@ -123,8 +132,7 @@ def materials():
     m("Rim", color=(0.342, 0.355, 0.393, 1), rough=0.35, metal=0.6)
     m("BrakeDisc", color=(0.10, 0.095, 0.089, 1), rough=0.6)
     m("Rubber", color=(0.0049, 0.0049, 0.0049, 1), rough=0.9)
-    m("Plate", color=(0.848, 0.848, 0.848, 1), rough=0.5)
-    m("PlateBlue", color=(0.0039, 0.0196, 0.3185, 1), rough=0.5)
+    m("CarDetail", color=(0.72, 0.72, 0.69, 1), rough=0.5)
     m("Bellows", color=(0.025, 0.025, 0.027, 1), rough=0.85, double=True)
     return M
 
@@ -600,44 +608,10 @@ class Car:
 
     # ---------------------------------------------------------- Anbauteile
     def front_details(self):
-        y = self.y_front
-        for sx in (-1, 1):
-            self.cuboid(sx * 0.66, sx * 0.90, y, y + 0.018, 0.655, 0.80, "PlasticBlack", faces={"+y": "HeadlightEmit"})
-            self.cuboid(sx * 0.915, sx * 1.005, y, y + 0.016, 0.655, 0.80, "PlasticBlack",
-                        faces={"+y": "IndicatorEmit"})
-            self.cuboid(sx * 0.66, sx * 1.005, y, y + 0.012, 0.807, 0.826, "PlasticBlack",
-                        faces={"+y": "HeadlightEmit"})
-            self.cuboid(sx * 0.72, sx * 0.88, y + 0.05, y + 0.058, 0.40, 0.46, "PlasticBlack",
-                        faces={"+y": "HeadlightEmit"})
-            self.cuboid(sx * WH, sx * (WH + 0.008), y - 0.80, y - 0.70, 0.70, 0.755, "PlasticBlack",
-                        faces={"+x" if sx > 0 else "-x": "IndicatorEmit"})
-            # Spiegel ("Hörner" vom Dach)
-            arm = [(sx * 1.12, y - 0.30, ZT - 0.02), (sx * 1.40, y - 0.12, ZT - 0.06),
-                   (sx * 1.47, y + 0.08, 2.62), (sx * 1.47, y + 0.12, 2.36)]
-            self.tube(arm, 0.022, 6, "PlasticBlack", cap1=True)
-            self.cuboid(sx * 1.34, sx * 1.58, y + 0.08, y + 0.17, 1.92, 2.36, "PlasticBlack", faces={"-y": "Chrome"})
-            # Wischer in Ruhelage
-            x0, x1 = (-0.98, -0.10) if sx < 0 else (0.02, 0.86)
-            self.cuboid(x0, x1, y + 0.002, y + 0.022, 1.00, 1.022, "PlasticBlack", nx=4)
-            self.cuboid(x0 - 0.02 if sx < 0 else x0, x0 + 0.05 if sx < 0 else x0 + 0.07, y, y + 0.035, 0.985, 1.03,
-                        "PlasticBlack")
-        self.cuboid(-(WH - 0.10), WH - 0.10, y - 0.02, y + 0.05, 0.30, 0.56, "PlasticBlack", nx=8)
-        self.cuboid(-0.26, 0.26, y + 0.05, y + 0.054, 0.36, 0.47, "PlasticBlack", faces={"+y": "Plate"})
-        self.cuboid(-0.26, -0.225, y + 0.054, y + 0.056, 0.36, 0.47, "PlateBlue")
+        D.front(self)
 
     def rear_details(self):
-        y = self.y_rear
-        for sx in (-1, 1):
-            for z0, z1, mat in ((0.66, 0.76, "Chrome"), (0.76, 0.98, "TaillightEmit"), (0.98, 1.18, "BrakeLightEmit"),
-                                (1.18, 1.34, "IndicatorEmit")):
-                self.cuboid(sx * 0.84, sx * 1.04, y - 0.018, y, z0, z1, "PlasticBlack", faces={"-y": mat})
-        for k in range(5):
-            z = 0.72 + k * 0.07
-            self.cuboid(-0.70, 0.70, y - 0.012, y, z, z + 0.03, "PlasticBlack")
-        self.cuboid(-(WH - 0.10), WH - 0.10, y - 0.05, y + 0.02, 0.30, 0.56, "PlasticBlack", nx=8)
-        self.cuboid(-0.26, 0.26, y - 0.054, y - 0.05, 0.36, 0.47, "PlasticBlack", faces={"-y": "Plate"})
-        self.cuboid(0.225, 0.26, y - 0.056, y - 0.054, 0.36, 0.47, "PlateBlue")
-        self.cuboid(-0.25, 0.25, y + 0.03, y + 0.06, 2.33, 2.37, "PlasticBlack", faces={"-y": "BrakeLightEmit"})
+        D.rear(self)
 
     def roof_box(self, x0, x1, y0, y1, h, ch=0.05, fans=0):
         z0, z1 = ZT - 0.01, ZT + h
@@ -811,9 +785,10 @@ class Car:
         self.underbody()
         for spec in self.roof_units:
             self.roof_box(*spec)
+        D.apply(self)
         self.interior()
 
-    def D(self, p):
+    def warp(self, p):
         q = Vector(p)
         if self.fc:
             w = sstep(self.y_front - R - 0.35, self.y_front - R, p.y)
@@ -825,12 +800,12 @@ class Car:
 
     def deform(self):
         for mb in self.mb.values():
-            mb.v = [self.D(v) for v in mb.v]
+            mb.v = [self.warp(v) for v in mb.v]
 
     def display_info(self):
         out = {}
         for name, cs in self.displays.items():
-            P = [self.D(c) for c in cs]
+            P = [self.warp(c) for c in cs]
             cen = sum(P, Vector()) / 4
             w = (P[1] - P[0]).length
             h = ((P[3] - P[0]).length + (P[2] - P[1]).length) / 2
@@ -842,12 +817,9 @@ class Car:
 # =====================================================================
 # Räder, Türen, Faltenbalg
 # =====================================================================
-TIRE_PROF = [(-0.118, 0.292), (-0.132, 0.33), (-0.140, 0.38), (-0.139, 0.43), (-0.128, 0.462), (-0.105, 0.477),
-             (-0.07, 0.480), (0.0, 0.481), (0.07, 0.480), (0.105, 0.477), (0.128, 0.462), (0.139, 0.43),
-             (0.140, 0.38), (0.132, 0.33), (0.118, 0.292)]
 RIM_PROF = [(0.118, 0.292), (0.108, 0.272), (0.080, 0.262), (0.062, 0.245), (0.058, 0.165), (0.066, 0.140),
             (0.095, 0.128), (0.105, 0.10), (0.108, 0.0)]
-SEG = 24
+SEG = 44
 
 
 def revolve(mb, prof, x_off, ref, mat_fn, smooth):
@@ -908,7 +880,7 @@ def wheel_meshes(twin):
     tire, rim = L.MB(), L.MB()
     offs = (-TWIN, TWIN) if twin else (0.0,)
     for xo in offs:
-        revolve(tire, TIRE_PROF, xo, (0.0, 0.385), lambda i: "Rubber", True)
+        revolve(tire, D.tire_profile(), xo, (0.0, 0.385), lambda i: "Rubber", True)
     xo = offs[-1]
     revolve(rim, RIM_PROF, xo, (-0.4, 0.2), lambda i: "Rim" if i < 5 else "Chrome", False)
     for k in range(10):
@@ -1102,6 +1074,8 @@ def disp_json(dinfo, origin=Vector()):
         d = dinfo[name]
         out.append(dict(name=name, center=gd(d["center"] - origin), width=round(d["width"], 3),
                         height=round(d["height"], 3), normal=gd(d["normal"])))
+        if name == "front":
+            out[-1]["bulge"] = 0.035        # Wölbung der Front vor der Mitte der Anzeigefläche (bus_car.gd)
     return out
 
 
@@ -1231,7 +1205,7 @@ def write_manifest(entries):
     for e in entries:
         m[e["file"]] = e
     with open(p, "w") as fh:
-        json.dump(m, fh, indent=2, ensure_ascii=False)
+        json.dump(m, fh, indent=1, ensure_ascii=False)
 
 
 def main():

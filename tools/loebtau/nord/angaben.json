@@ -1,0 +1,19 @@
+{
+"_": "Je OSM-Weg das Aussehen. Belegt sind Grundriss (OSM), Höhe und Dachform (DOM1), Dachton (Luftbild). Wandton und Fensterform sind Annahme, solange kein Foto vorliegt: heller Putz, stehende Fenster der Zeit nach 1990.",
+"972338532": {"style": 0, "era": 12, "wall": "e4dfd3", "annahme": "Wandton, Fenster"},
+"985121356": {"style": 0, "era": 12, "wall": "e6e2d8", "annahme": "Wandton, Fenster"},
+"1036375876": {"style": 0, "era": 12, "wall": "e8e5dc", "annahme": "Wandton, Fenster"},
+"1036375877": {"style": 0, "era": 12, "wall": "e8e5dc", "annahme": "Wandton, Fenster"},
+"1036375878": {"style": 0, "era": 12, "wall": "e8e5dc", "annahme": "Wandton, Fenster"},
+"1078268003": {"style": 0, "era": 12, "wall": "e4e0d6", "annahme": "Wandton, Fenster"},
+"1131049035": {"style": 0, "era": 12, "wall": "e9e7e0", "annahme": "Wandton, Fenster"},
+"1131049036": {"style": 0, "era": 12, "wall": "ece9e1", "roof": "85776d", "beleg": "Orthophoto der Stadt 2025/26 (heller Putz, Kiesdach, helle Attika); eigenes Modell haus_neu22, dieser Eintrag ist nur der Rückfall", "annahme": "Fenster"},
+"1131049037": {"style": 0, "era": 12, "wall": "ece9e1", "roof": "85776d", "beleg": "Orthophoto der Stadt 2025/26 (heller Putz, Kiesdach, helle Attika); eigenes Modell haus_neu24, dieser Eintrag ist nur der Rückfall", "annahme": "Fenster"},
+"1131049038": {"style": 0, "era": 12, "wall": "ecebe6", "roof": "cbdcba", "schraeg": {"laenge": 17.4, "traufe": 12.0, "kante": 14.9, "innen": 1.8, "streifen": 12.2, "attika": "e6e5e0", "dach": "8d7a6c"}, "beleg": "Orthophoto der Stadt 2025/26 (Farbe, Dachform), DOM1 (Höhen); eigenes Modell haus_neu25, dieser Eintrag ist nur der Rückfall", "annahme": "Fenster"},
+"1131049039": {"style": 0, "era": 12, "wall": "ecebe6", "roof": "cbdcba", "schraeg": {"laenge": 18.4, "traufe": 12.5, "kante": 15.4, "innen": 1.8, "streifen": 12.7, "attika": "e6e5e0", "dach": "8d7a6c"}, "beleg": "Orthophoto der Stadt 2025/26 (Farbe, Dachform), DOM1 (Höhen); eigenes Modell haus_neu23, dieser Eintrag ist nur der Rückfall", "annahme": "Fenster"},
+"1182217782": {"style": 0, "era": 12, "wall": "ebe9e3", "annahme": "Wandton, Fenster"},
+"1187523147": {"style": 0, "era": 12, "wall": "e6e0d2", "annahme": "Wandton, Fenster"},
+"1187523857": {"style": 0, "era": 12, "wall": "8c959b", "roof": "8f6a5c", "beleg": "Orthophoto der Stadt 2025/26 (Farben); eigenes Modell haus_burgk10, dieser Eintrag ist nur der Rückfall", "annahme": "Fenster"},
+"1265257909": {"style": 0, "era": 12, "wall": "dedad0", "kind": "retail", "annahme": "Wandton, Fenster, Ladenzone"},
+"1288882306": {"style": 0, "era": 12, "wall": "e6e2d8", "annahme": "Wandton, Fenster"}
+}

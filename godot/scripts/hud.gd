@@ -100,6 +100,7 @@ func _draw() -> void:
 		_text("Schaden %d %%" % int(car.damage.total * 100.0), dx + Vector2(60.0, -4.0), 13, Color(1, 1, 1, 0.75), true)
 		if car.damage.front > 0.4:
 			_text("MOTOR", dx + Vector2(60.0, -22.0), 14, Color(1.0, 0.4, 0.3), true)
+		DamageGauge.show(self, dx, car)          # SCHADEN: Motortemperatur, erst sichtbar, wenn Kühlmittel fehlt
 
 	# Uhrzeit, Straße
 	if env_mgr:

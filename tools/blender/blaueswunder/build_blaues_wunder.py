@@ -10,14 +10,16 @@ Koordinaten (Blender): X quer (+X = oberstrom/SO), Y längs (+Y = Loschwitz/NO, 
 Ursprung = Brückenmitte (Mittelgelenk) auf Fahrbahnoberkante. Fahrbahn selbst ist NICHT enthalten (Spiel nutzt
 LoD2-Deck); Gehwegbeläge, Geländer, Leuchten, Pfeiler, Treppen und Türmchen sind enthalten.
 
-Materialien: BridgeSteelBlue, BridgeRail, BridgeStone, BridgeWood, BridgeGlass, BridgeDark, BridgeLampGlass
-(leuchtend), BridgeMesh (halbtransparent, Treppenkäfig).
+Materialien: BridgeSteelBlue, BridgeRail, BridgeStone, BridgeWood (Bohlenbelag), BridgeTimber (Bohlenschranke an der
+Fahrbahn), BridgeDark, BridgeLampGlass, BridgeMesh (halbtransparent, Treppenkäfig).
+Die Füllstäbe der Gehweggeländer stehen nicht im Modell: Das Skript schreibt ihre Linien nach <out>_rails.json, das Spiel
+setzt dort Einzelstäbe in der Nähe und eine flimmerfreie Füllung in der Ferne (scripts/bridge_parts.gd, wonder_fill).
 Leerknoten LampLight_### an jeder Laterne (für Punktlichter im Spiel).
 
 Aufruf: flatpak run --filesystem=host org.blender.Blender -b --python build_blaues_wunder.py -- <out.glb>
 Keine fremden Modelle/Texturen.
 """
-import bpy, sys, math
+import bpy, bmesh, sys, os, math, json
 from mathutils import Vector
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -39,6 +41,18 @@ SW_Z = 0.21               # Gehwegoberfläche über Fahrbahn (DOM: +0,21)
 SW_IN = XT + 0.55         # Gehweg Innenkante
 SW_OUT = 9.85             # Gehweg Außenkante (DOM 99%-Kante ±10,3 inkl. Pixelsaum)
 CLEAR = 5.0               # Unterkante Querriegel über Fahrbahn
+# Überhöhung: Fahrbahnhöhe im Spiel (Deckmesh der Kachel 416_5656) über Station y, Bezug 4,42 m (blaues_wunder.json).
+# Ohne sie steckten Gehwege und Geländer in Brückenmitte 1,6 m tief in der Fahrbahn.
+DECK = [(-150, 4.53), (-135, 4.65), (-115, 4.815), (-105, 4.96), (-85, 5.48), (-75, 5.74), (-65, 5.86), (-35, 5.94), (-5, 6.02), (5, 6.045),
+        (15, 6.04), (55, 6.01), (65, 5.94), (75, 5.78), (95, 5.485), (135, 4.97), (150, 4.77)]
+
+
+def camber(y):
+    y = max(DECK[0][0], min(DECK[-1][0], y))
+    for (y0, z0), (y1, z1) in zip(DECK[:-1], DECK[1:]):
+        if y <= y1:
+            return z0 + (z1 - z0) * (y - y0) / (y1 - y0) - 4.42
+    return DECK[-1][1] - 4.42
 
 
 def top_h(a):
@@ -95,10 +109,11 @@ def mat(name, hexc, rough=0.5, metal=0.0, emit=None, alpha=1.0, double=False):
 bpy.ops.wm.read_factory_settings(use_empty=True)
 MATS = {
     "steel": mat("BridgeSteelBlue", "#94BACD", rough=0.6),
+    "plate": mat("BridgeSteelPlate", "#94BACD", rough=0.6),
     "rail": mat("BridgeRail", "#80B1D2", rough=0.5, double=True),
     "stone": mat("BridgeStone", "#A39579", rough=0.92),
     "wood": mat("BridgeWood", "#71665A", rough=0.85),
-    "glass": mat("BridgeGlass", "#24313A", rough=0.12),
+    "timber": mat("BridgeTimber", "#6B5A4C", rough=0.88),
     "dark": mat("BridgeDark", "#3B4449", rough=0.55),
     "lamp": mat("BridgeLampGlass", "#F4E7C8", rough=0.2, emit="#FFE2A6"),
     "mesh": mat("BridgeMesh", "#557A8C", rough=0.6, alpha=0.38, double=True),
@@ -256,32 +271,13 @@ def prism_yz(g, m, poly, x0, x1):
     """Prisma aus Profil in der Y-Z-Ebene (gegen Uhrzeigersinn mit Y nach rechts, Z oben = Blick von +X), quer X."""
     n = len(poly)
     vs = [(x1, y, z) for y, z in poly] + [(x0, y, z) for y, z in poly]
-    fs = [[i, n + i, n + (i + 1) % n, (i + 1) % n][::-1] for i in range(n)]
+    fs = [[i, n + i, n + (i + 1) % n, (i + 1) % n] for i in range(n)]
     fs += [list(range(n)), list(range(2 * n - 1, n - 1, -1))]
     g.add(vs, fs, m)
 
 
 def quad(g, m, p0, p1, p2, p3):
     g.add([p0, p1, p2, p3], [[0, 1, 2, 3]], m)
-
-
-def bar_quad(g, m, p, t, wdt, z0, z1):
-    """Senkrechter Geländerstab als Fläche in der Geländerebene (doppelseitiges Material)."""
-    a = V((p[0], p[1], 0)) - V(t) * (wdt / 2)
-    b = V((p[0], p[1], 0)) + V(t) * (wdt / 2)
-    quad(g, m, (a.x, a.y, z0), (b.x, b.y, z0), (b.x, b.y, z1), (a.x, a.y, z1))
-
-
-def strip_quad(g, m, pa, pb, wdt):
-    """Schmaler Streifen von pa nach pb in der senkrechten Ebene der beiden Punkte (Zierstäbe)."""
-    pa, pb = V(pa), V(pb)
-    ax = (pb - pa)
-    hor = V((ax.x, ax.y, 0))
-    if hor.length < 1e-6:
-        hor = V((0, 1, 0))
-    nrm = hor.normalized().cross(ZA)            # Normale der Geländerebene
-    off = ax.normalized().cross(nrm) * (wdt / 2)
-    quad(g, m, pa - off, pb - off, pb + off, pa + off)
 
 
 S = "Superstructure"
@@ -295,8 +291,50 @@ LOW_NODES = [YK - j * PC / 2 for j in range(7)]            # Mittelstück, 6 = M
 TALL = 7.3                                                 # ab dieser Gurt-Oberkante Querverband über Fahrbahn
 
 
+def laced(g, p0, p1, w, d, side=XA, step=0.62):
+    """Vergitterter Stab wie am Original: zwei U-Profile, auf beiden Seiten mit Flachstäben im Zickzack verbunden,
+    an den Enden Bindebleche. w = Breite entlang 'side', d = Profilhöhe."""
+    p0, p1 = V(p0), V(p1)
+    ax = p1 - p0
+    L = ax.length
+    if L < 1.6:
+        box(g, STEEL, p0, p1, w, d, side=side)
+        return
+    a = ax.normalized()
+    u, v = _frame(a, V(side))
+    for s in SIGNS:
+        o = u * (s * (w / 2 - 0.012))
+        box(g, STEEL, p0 + o, p1 + o, 0.024, d, side=side, caps=False)                    # Steg
+        for t in SIGNS:                                                                      # Flansche nach innen
+            f = u * (s * (w / 2 - 0.045)) + v * (t * (d / 2 - 0.010))
+            box(g, STEEL, p0 + f, p1 + f, 0.09, 0.020, side=side, caps=False)
+    for t in SIGNS:
+        off = v * (t * (d / 2 + 0.006))
+        for e in (0.45, L - 0.45):
+            box(g, STEEL, p0 + a * (e - 0.22) + off, p0 + a * (e + 0.22) + off, w, 0.012, side=side, caps=False)
+        n = max(1, int((L - 1.4) / step))
+        st = (L - 1.4) / n
+        for i in range(n):
+            s = 1.0 if (i + (t > 0)) % 2 else -1.0
+            q0 = p0 + a * (0.7 + st * i) + u * (s * (w / 2 - 0.05)) + off
+            q1 = p0 + a * (0.7 + st * (i + 1)) - u * (s * (w / 2 - 0.05)) + off
+            box(g, STEEL, q0, q1, 0.055, 0.012, side=u, caps=False)
+
+
 def diag(g, ya, za, yb, zb, x, w=0.24, d=0.27):
-    box(g, STEEL, (x, ya, za), (x, yb, zb), w, d, side=XA)
+    laced(g, (x, ya, za), (x, yb, zb), w + 0.10, d, side=XA)
+
+
+def gusset(g, x, y, z, hy, hz, up):
+    """Knotenbleche beiderseits des Gurts, Ecken gebrochen. up = +1: Bleche ragen vom Untergurt nach oben."""
+    c = 0.32
+    pr = [(y - hy, 0.0), (y + hy, 0.0), (y + hy, hz * (1 - c)), (y + hy * (1 - c), hz), (y - hy * (1 - c), hz), (y - hy, hz * (1 - c))]
+    prof = [(py, z + pz * up) for py, pz in pr]
+    if up < 0:
+        prof.reverse()
+    for s in SIGNS:
+        xx = x + s * 0.225
+        prism_yz(g, MATS["plate"], prof, xx - 0.009, xx + 0.009)
 
 
 def truss_half(sx, sy):
@@ -319,7 +357,14 @@ def truss_half(sx, sy):
     box(g, STEEL, (x, sy * YK, TOP_LOW - 0.22), (x, sy * 0.05, TOP_LOW - 0.22), 0.62, 0.45, side=XA)
     # --- Pfosten
     for a in SIDE_NODES[1:10] + CENTER_NODES[1:10]:
-        box(g, STEEL, (x, sy * a, BC), (x, sy * a, zc(a)), 0.42, 0.52, side=XA, caps=False)
+        if zc(a) - CH / 2 - BC > 2.2:
+            laced(g, (x, sy * a, BC), (x, sy * a, zc(a)), 0.42, 0.52, side=XA)
+        else:
+            box(g, STEEL, (x, sy * a, BC), (x, sy * a, zc(a)), 0.42, 0.52, side=XA, caps=False)
+        gh = min(1.05, (zc(a) - CH / 2 - BC) * 0.42)
+        if gh > 0.25:
+            gusset(g, x, sy * a, BC - 0.05, 0.95, gh, 1.0)
+            gusset(g, x, sy * a, zc(a) - CH / 2 + 0.05, 0.95, gh, -1.0)
     for a in LOW_NODES[1:6]:
         box(g, STEEL, (x, sy * a, BC), (x, sy * a, TOP_LOW - 0.4), 0.34, 0.26, side=XA, caps=False)
     box(g, STEEL, (x, sy * 0.3, BC), (x, sy * 0.3, TOP_LOW - 0.1), 0.5, 0.4, side=XA)    # Gelenkpfosten
@@ -429,6 +474,15 @@ def edge_samples():
     return sorted(ys)
 
 
+def deck_underside():
+    """Längsträger auf den Querträgern und Buckelbleche unter der Fahrbahn (sonst sähe man von unten durch das Deck)."""
+    g = geo("Superstructure")
+    for x in (-4.6, -2.3, 0.0, 2.3, 4.6):
+        box(g, STEEL, (x, -YE, -0.66), (x, YE, -0.66), 0.05, 0.56, side=XA, caps=False)
+        box(g, STEEL, (x, -YE, -0.93), (x, YE, -0.93), 0.24, 0.04, side=XA, caps=False)
+    box(g, STEEL, (0, -YE, -0.36), (0, YE, -0.36), 2 * XT - 0.3, 0.05, side=XA, caps=False)
+
+
 def walkways():
     g = geo("Walkways")
     ys = edge_samples()
@@ -461,42 +515,50 @@ def polyline_samples(pts, step):
     return out
 
 
-def railing(g, m, path, z0, h, bar_step, post_step, rails, ornament=False):
-    """Geländer entlang Polylinie path [(x, y)], Fuß bei z0, Höhe h."""
-    for zr, rw, rd in rails:
-        sweep(g, m, [(x, y, z0 + zr) for x, y in path], rd, rw, side=ZA)
+RAIL_LINES = []           # Füllstäbe der Gehweggeländer für das Spiel: Linie, Unter- und Oberkante über der Linie
+
+
+def railing(g, m, path, z0, h, post_step, bar_step=0.0):
+    """Geländer aus Flachstahl entlang der Polylinie path [(x, y)], Fuß bei z0, Höhe h: breiter flacher Handlauf, Untergurt
+    12 cm über dem Belag, Pfosten im Abstand post_step. Stäbe nur bei bar_step > 0 im Modell, sonst als Linie für das Spiel."""
+    sweep(g, m, [(x, y, z0 + h - 0.022) for x, y in path], 0.045, 0.10, side=ZA)
+    sweep(g, m, [(x, y, z0 + 0.12) for x, y in path], 0.05, 0.035, side=ZA)
     for (p, t) in polyline_samples(path, post_step):
-        box(g, m, (p[0], p[1], z0), (p[0], p[1], z0 + h), 0.07, 0.07, side=XA, caps=False)
-    zl = z0 + rails[-1][0]
-    zh = z0 + rails[1][0] if len(rails) > 1 else z0 + h
-    for (p, t) in polyline_samples(path, bar_step):
-        bar_quad(g, m, p, t, 0.032, zl, zh)
-    if ornament:   # Rautenband (Zick-Zack) zwischen zwei Bandstäben
-        smp = polyline_samples(path, bar_step / 2)
-        za, zb = z0 + 0.55, z0 + 0.85
-        for i in range(len(smp) - 1):
-            (pa, _), (pb, _) = smp[i], smp[i + 1]
-            if i % 2 == 0:
-                strip_quad(g, m, (pa[0], pa[1], za), (pb[0], pb[1], zb), 0.03)
-            else:
-                strip_quad(g, m, (pa[0], pa[1], zb), (pb[0], pb[1], za), 0.03)
+        box(g, m, (p[0], p[1], z0 - 0.05), (p[0], p[1], z0 + h - 0.04), 0.085, 0.05, side=t, caps=False)
+    if bar_step > 0.0:
+        for (p, t) in polyline_samples(path, bar_step):
+            box(g, m, (p[0], p[1], z0 + 0.12), (p[0], p[1], z0 + h - 0.04), 0.03, 0.012, side=t, caps=False)
+    else:
+        RAIL_LINES.append(([(x, y, z0) for x, y in path], 0.14, h - 0.045))
+
+
+def timber_fence(g, path):
+    """Bohlenschranke zwischen Fahrbahn und Hauptträger (Fotos 2025): Kanthölzer alle 2,2 m, drei waagerechte Bohlen zur
+    Fahrbahn hin, darüber ein flacher Holm."""
+    m = MATS["timber"]
+    for (p, t) in polyline_samples(path, 2.2):
+        box(g, m, (p[0], p[1], -0.05), (p[0], p[1], 1.10), 0.14, 0.14, side=XA)
+    s = -1.0 if path[0][0] > 0 else 1.0
+    x = path[0][0] + s * 0.10
+    (x0, y0), (x1, y1) = path[0], path[-1]
+    n = max(1, round(abs(y1 - y0) / 4.4))
+    for i in range(n):                                                                   # Bohlen je 4,4 m, 12 mm Stoß
+        ya, yb = y0 + (y1 - y0) * i / n + 0.006, y0 + (y1 - y0) * (i + 1) / n - 0.006
+        for z, hh in ((0.33, 0.20), (0.66, 0.20), (0.97, 0.16)):
+            box(g, m, (x, ya, z), (x, yb, z), 0.055, hh, side=XA)
+        box(g, m, (path[0][0] + s * 0.03, ya, 1.125), (path[0][0] + s * 0.03, yb, 1.125), 0.24, 0.05, side=XA)
 
 
 def railings():
     g = geo("Railings")
     m = MATS["rail"]
     ys = edge_samples()
+    cuts = [(-YE + 0.4, -YP - 1.4), (-YP + 1.4, YP - 1.4), (YP + 1.4, YE - 0.4)]         # am Pylon unterbrochen
     for sx in SIGNS:
-        # Außengeländer (folgt Ausbuchtungen)
-        path = [(sx * (sw_out(y) - 0.1), y) for y in ys]
-        railing(g, m, path, SW_Z, 1.15, 0.24, 2.4, [(1.12, 0.06, 0.09), (0.97, 0.05, 0.06), (0.12, 0.05, 0.06)])
-        # Gehweg-Innengeländer und Fahrbahngeländer, am Pylon unterbrochen
-        for xi, z0, h, step, rails, orn in (
-                (XT + 0.62, SW_Z, 1.1, 0.42, [(1.07, 0.06, 0.08), (0.92, 0.05, 0.05), (0.12, 0.05, 0.05)], False),
-                (XT - 0.62, 0.0, 1.0, 0.75, [(0.97, 0.06, 0.08), (0.85, 0.04, 0.04), (0.55, 0.04, 0.04), (0.1, 0.05, 0.05)], True)):
-            cuts = [(-YE + 0.4, -YP - 1.4), (-YP + 1.4, YP - 1.4), (YP + 1.4, YE - 0.4)]
-            for y0, y1 in cuts:
-                railing(g, m, [(sx * xi, y0), (sx * xi, y1)], z0, h, step, 3.0, rails, ornament=orn)
+        railing(g, m, [(sx * (sw_out(y) - 0.1), y) for y in ys], SW_Z, 1.15, 2.1)         # außen, folgt den Ausbuchtungen
+        for y0, y1 in cuts:
+            railing(g, m, [(sx * (XT + 0.62), y0), (sx * (XT + 0.62), y1)], SW_Z, 1.1, 2.1)
+            timber_fence(geo("Fence"), [(sx * (XT - 0.62), y0), (sx * (XT - 0.62), y1)])
 
 
 # ------------------------------------------------------------------------------------------------ Pylone
@@ -528,15 +590,18 @@ def pylon(sx, sy):
         box(g, STEEL, (px, py, z0), (px, py, z1), 0.14, 0.14, side=XA, caps=False)
     for (ax_, ay_), (bx_, by_) in (((cx - c, cy - c), (cx + c, cy - c)), ((cx + c, cy - c), (cx + c, cy + c)),
                                    ((cx + c, cy + c), (cx - c, cy + c)), ((cx - c, cy + c), (cx - c, cy - c))):
-        box(g, STEEL, (ax_, ay_, z0 + 0.45), (bx_, by_, z0 + 0.45), 0.9, 0.06, side=ZA, caps=False)   # Brüstung
-        box(g, MATS["glass"], (ax_, ay_, z0 + 1.22), (bx_, by_, z0 + 1.22), 0.62, 0.03, side=ZA, caps=False)
-        box(g, STEEL, (ax_, ay_, z1 - 0.05), (bx_, by_, z1 - 0.05), 0.1, 0.1, side=ZA, caps=False)
-    aabb(g, STEEL, (cx - 1.45, cy - 1.45, z1), (cx + 1.45, cy + 1.45, z1 + 0.12))
-    rz = z1 + 0.12
-    vs = [(cx + 1.45, cy + 1.45, rz), (cx - 1.45, cy + 1.45, rz), (cx - 1.45, cy - 1.45, rz), (cx + 1.45, cy - 1.45, rz),
-          (cx, cy, rz + 0.4)]
-    g.add(vs, [[0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]], MATS["dark"])
-    box(g, MATS["dark"], (cx, cy, rz + 0.35), (cx, cy, rz + 4.6), 0.07, 0.07, side=XA)        # Mast/Fahnenstange
+        for zr, hh in ((z0 + 0.10, 0.05), (z0 + 0.92, 0.06), (z1 - 0.10, 0.18)):
+            box(g, STEEL, (ax_, ay_, zr), (bx_, by_, zr), hh, 0.05, side=ZA, caps=False)
+        for i in range(1, 12):
+            f = i / 12.0
+            qx, qy = ax_ + (bx_ - ax_) * f, ay_ + (by_ - ay_) * f
+            box(g, STEEL, (qx, qy, z0 + 0.10), (qx, qy, z0 + (0.92 if i % 6 else 1.5)), 0.025, 0.025, side=XA, caps=False)
+    # flaches Blechdach mit Überstand, darauf der Mast mit dickem Fuß
+    aabb(g, MATS["dark"], (cx - 1.55, cy - 1.55, z1), (cx + 1.55, cy + 1.55, z1 + 0.09))
+    aabb(g, MATS["dark"], (cx - 1.35, cy - 1.35, z1 + 0.09), (cx + 1.35, cy + 1.35, z1 + 0.16))
+    rz = z1 + 0.16
+    box(g, STEEL, (cx, cy, rz), (cx, cy, rz + 1.3), 0.13, 0.13, side=XA)
+    box(g, MATS["dark"], (cx, cy, rz + 1.3), (cx, cy, rz + 4.7), 0.05, 0.05, side=XA)
     # Wendeltreppe (vorgesetzt, außen am Pylon) mit Gitterkäfig
     tx, ty, r = sx * (XT + 2.0), cy, 1.05
     frustum(geo("StairCages"), MATS["mesh"], (tx, ty), r, r, SW_Z, ztop, n=12, caps=(False, False))
@@ -579,8 +644,7 @@ def pylon_portal(sy):
     aabb(g, STEEL, (-XT + 1.2, cy - 0.65, zt - 0.1), (XT - 1.2, cy + 0.65, zt + 0.05))
     gr = geo("Railings")
     for fy in (cy - 0.62, cy + 0.62):
-        railing(gr, MATS["rail"], [(-XT + 1.5, fy), (XT - 1.5, fy)], zt + 0.05, 1.0, 0.5, 1.6,
-                [(0.98, 0.05, 0.06), (0.55, 0.04, 0.04), (0.1, 0.04, 0.04)])
+        railing(gr, MATS["rail"], [(-XT + 1.5, fy), (XT - 1.5, fy)], zt + 0.05, 1.0, 1.6, 0.22)
 
 
 # ------------------------------------------------------------------------------------------------ Pfeiler & Widerlager
@@ -626,22 +690,47 @@ def abutment(sy):
 LAMP_POS = []
 
 
+def lantern(g, x, y, z):
+    """Sechseckige Laterne nach Foto (2025): Kelch, sich nach oben weitendes Glas mit sechs Sprossen, Kranz, geschweiftes
+    Dach mit Rauchhut und Knauf. z = Unterkante des Kelchs, Gesamthöhe rund 1 m."""
+    m = MATS["rail"]
+    for r0, r1, z0, z1 in ((0.035, 0.05, 0.0, 0.07), (0.05, 0.085, 0.07, 0.11), (0.085, 0.115, 0.11, 0.15), (0.115, 0.115, 0.15, 0.17)):
+        frustum(g, m, (x, y), r0, r1, z + z0, z + z1, n=6, caps=(z0 == 0.0, z1 == 0.17))
+    frustum(g, MATS["lamp"], (x, y), 0.098, 0.218, z + 0.17, z + 0.60, n=6, caps=(False, False))
+    for i in range(6):
+        t = 2 * math.pi * i / 6
+        c, s_ = math.cos(t), math.sin(t)
+        box(g, m, (x + 0.103 * c, y + 0.103 * s_, z + 0.16), (x + 0.224 * c, y + 0.224 * s_, z + 0.61), 0.024, 0.02, side=(-s_, c, 0), caps=False)
+        frustum(g, m, (x + 0.245 * c, y + 0.245 * s_), 0.018, 0.0, z + 0.65, z + 0.71, n=4, caps=(False, False))   # Eckspitzen
+    for r0, r1, z0, z1 in ((0.225, 0.262, 0.595, 0.615), (0.262, 0.262, 0.615, 0.65), (0.262, 0.20, 0.65, 0.685), (0.20, 0.135, 0.685, 0.755),
+                           (0.105, 0.105, 0.755, 0.80), (0.145, 0.14, 0.80, 0.825), (0.14, 0.085, 0.825, 0.885), (0.085, 0.03, 0.885, 0.915),
+                           (0.022, 0.034, 0.915, 0.95), (0.034, 0.012, 0.95, 0.985), (0.012, 0.022, 0.985, 1.01), (0.022, 0.0, 1.01, 1.07)):
+        frustum(g, m, (x, y), r0, r1, z + z0, z + z1, n=6 if r0 > 0.1 else 8, caps=(z0 in (0.595, 0.80), False))
+    LAMP_POS.append((x, y, z + 0.40))
+
+
 def lamps():
+    """Doppellaternen: an hohen Ständern auf einer Konsole über dem Gehweg, sonst auf einem kurzen Mast auf dem Obergurt."""
     g = geo("Lamps")
+    m = MATS["rail"]
     pos = [YP - PC * k for k in (1, 3, 5, 7, 9)] + [LOW_NODES[3]] + [YP + PS * k for k in (2, 4, 6, 8)]
     for sy in SIGNS:
         for a in pos:
             for sx in SIGNS:
-                x, y = sx * (XT + 0.92), sy * a
-                aabb(g, MATS["rail"], (x - 0.13, y - 0.13, SW_Z), (x + 0.13, y + 0.13, SW_Z + 0.55))
-                frustum(g, MATS["rail"], (x, y), 0.075, 0.055, SW_Z + 0.55, 3.95, n=8, caps=(False, True))
-                box(g, MATS["rail"], (x, y - 0.5, 3.95), (x, y + 0.5, 3.95), 0.07, 0.07, side=XA)
-                for dy in (-0.42, 0.42):
-                    frustum(g, MATS["dark"], (x, y + dy), 0.06, 0.1, 3.99, 4.06, n=6, caps=(True, False))
-                    frustum(g, MATS["lamp"], (x, y + dy), 0.12, 0.17, 4.06, 4.46, n=6, caps=(False, False))
-                    frustum(g, MATS["dark"], (x, y + dy), 0.22, 0.0, 4.46, 4.7, n=6, caps=(True, False))
-                    box(g, MATS["dark"], (x, y + dy, 4.68), (x, y + dy, 4.82), 0.04, 0.04, side=XA)
-                    LAMP_POS.append((x, y + dy, 4.26))
+                y = sy * a
+                top = top_h(a)
+                if top < 4.7:                                       # Vierkantmast, nach oben verjüngt
+                    x, z = sx * XT, top + 1.55
+                    frustum(g, m, (x, y), 0.19, 0.115, top - 0.05, z, n=4, caps=(False, True), rot=math.pi / 4)
+                    aabb(g, m, (x - 0.19, y - 0.19, top - 0.02), (x + 0.19, y + 0.19, top + 0.05))
+                else:                                               # Konsole am Ständer
+                    x, z = sx * (XT + 0.62), 4.25
+                    box(g, m, (sx * (XT + 0.2), y, z + 0.03), (x + sx * 0.03, y, z + 0.03), 0.06, 0.07, side=YA)
+                    box(g, m, (sx * (XT + 0.25), y, z - 0.42), (x - sx * 0.06, y, z), 0.045, 0.045, side=YA)
+                    aabb(g, m, (min(sx * (XT + 0.21), sx * (XT + 0.29)), y - 0.10, z - 0.55), (max(sx * (XT + 0.21), sx * (XT + 0.29)), y + 0.10, z + 0.12))
+                sweep(g, m, [(x, y - 0.50, z + 0.10), (x, y - 0.42, z + 0.03), (x, y, z + 0.03), (x, y + 0.42, z + 0.03), (x, y + 0.50, z + 0.10)], 0.07, 0.05, side=ZA)
+                for dy in (-0.50, 0.50):
+                    lantern(g, x, y + dy, z + 0.12)
 
 
 # ------------------------------------------------------------------------------------------------ Aufbau
@@ -656,9 +745,65 @@ for sy in SIGNS:
     abutment(sy)
 aabb(geo(S), STEEL, (-XT - 0.45, -0.7, TOP_LOW), (-XT + 0.45, 0.7, TOP_LOW + 0.1))              # Gelenk-Laschen
 aabb(geo(S), STEEL, (XT - 0.45, -0.7, TOP_LOW), (XT + 0.45, 0.7, TOP_LOW + 0.1))
+deck_underside()
 walkways()
 railings()
 lamps()
+
+# Bauart je Material für shaders/bridge_steel.gdshader (COLOR.g * 16)
+KIND = {"BridgeSteelBlue": 1, "BridgeSteelPlate": 4, "BridgeRail": 3}
+
+
+def plate_coords(me, used):
+    """Blechkoordinaten je Fläche: UV = Meter entlang der längsten Kante / Meter quer ab Blechrand,
+    UV2 = Meter unter der Oberkante / Höhe, Farbe = (Verdeckung, Bauart / 16, Blechbreite / 2 m, 0).
+    Damit sitzen Nietreihen, Kantenrost und Schmutzläufer an jedem einzelnen Blech richtig."""
+    me.uv_layers.new(name="UVMap")
+    me.uv_layers.new(name="UV2")
+    me.color_attributes.new(name="Col", type="FLOAT_COLOR", domain="CORNER")
+    # erst nach dem Anlegen aller Ebenen greifen: jede neue Ebene verschiebt die vorhandenen im Speicher
+    uv, uv2, col_at = me.uv_layers["UVMap"], me.uv_layers["UV2"], me.color_attributes["Col"]
+    me.color_attributes.active_color = col_at
+    me.uv_layers.active = uv
+    uv.active_render = True
+    for poly in me.polygons:
+        ps = [me.vertices[me.loops[i].vertex_index].co for i in poly.loop_indices]
+        n = poly.normal
+        best, t = 0.0, XA
+        for i in range(len(ps)):
+            e = ps[(i + 1) % len(ps)] - ps[i]
+            if e.length > best:
+                best, t = e.length, e.normalized()
+        b = n.cross(t)
+        if b.z < -0.01:
+            b = -b
+        us = [p.dot(t) for p in ps]
+        vs = [p.dot(b) for p in ps]
+        v0, wd = min(vs), max(vs) - min(vs)
+        zt = max(p.z for p in ps) if abs(n.z) < 0.6 else ps[0].z + 1.0
+        kind = KIND.get(used[poly.material_index].name, 0)
+        ao = 0.6 if n.z < -0.5 else 1.0
+        for i, p, uu, vv in zip(poly.loop_indices, ps, us, vs):
+            uv.data[i].uv = (uu, 1.0 - (vv - v0))                 # glTF spiegelt V
+            uv2.data[i].uv = (zt - p.z, 1.0 - (p.z + 12.0))
+            # Laternen, Holz und Glas nutzen die Standardmaterialien des Imports: dort färbt die Eckenfarbe, also Weiß
+            steel = used[poly.material_index].name in KIND
+            col_at.data[i].color = (ao, kind / 16.0, min(wd, 2.0) / 2.0, 0.0) if steel else (1.0, 1.0, 1.0, 1.0)
+
+
+def bend(me):
+    """Bauteile an den Knicken der Fahrbahn schneiden und dem Fahrbahnverlauf nachführen (lange Gurte sind sonst ein einziges Viereck)."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    for y, _z in DECK[1:-1]:
+        geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        bmesh.ops.bisect_plane(bm, geom=geom, dist=1e-4, plane_co=(0, y, 0), plane_no=(0, 1, 0))
+    for v in bm.verts:
+        v.co.z += camber(v.co.y)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+
 
 col = bpy.context.scene.collection
 root = bpy.data.objects.new("BlauesWunder", None)
@@ -677,6 +822,8 @@ for name, gg in GEOS.items():
     for poly, mm in zip(me.polygons, gg.m):
         poly.material_index = idx[mm.name]
         poly.use_smooth = False
+    bend(me)
+    plate_coords(me, used)
     me.validate(clean_customdata=False)
     me.update()
     ob = bpy.data.objects.new(name, me)
@@ -688,9 +835,30 @@ for name, gg in GEOS.items():
     print("  %-16s %7d Dreiecke  %s" % (name, tris, ", ".join(mm.name for mm in used)))
 for i, p in enumerate(LAMP_POS):
     e = bpy.data.objects.new("LampLight_%03d" % i, None)
-    e.location = p
+    e.location = (p[0], p[1], p[2] + camber(p[1]))
     e.parent = root
     col.objects.link(e)
 print("BLAUES WUNDER: %d Dreiecke, %d Laternen" % (total, len(LAMP_POS)))
-bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", export_yup=True, export_apply=True)
+opt = {"export_vertex_color": "ACTIVE", "export_all_vertex_colors": True, "export_active_vertex_color_when_no_material": True}
+known = bpy.ops.export_scene.gltf.get_rna_type().properties.keys()
+bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", export_yup=True, export_apply=True,
+                          **{k: v for k, v in opt.items() if k in known})
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import schlank
+schlank.run(OUT)
+# Linien der Füllstäbe in Modellkoordinaten des Spiels (x, Höhe, -y), an den Knicken der Fahrbahn unterteilt
+lights = [[round(p[0], 3), round(SW_Z + camber(p[1]), 3), round(-p[1], 3)] for p in LAMP_POS]
+lines = []
+for pts, lo, hi in RAIL_LINES:
+    out = []
+    for (x0, y0, z0), (x1, y1, z1) in zip(pts[:-1], pts[1:]):
+        cut = [0.0] + sorted((yk - y0) / (y1 - y0) for yk, _z in DECK if y1 != y0 and 0.0 < (yk - y0) / (y1 - y0) < 1.0) + [1.0]
+        for f in cut:
+            p = (x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, z0 + (z1 - z0) * f)
+            q = [round(p[0], 3), round(p[2] + camber(p[1]), 3), round(-p[1], 3)]
+            if not out or q != out[-1]:
+                out.append(q)
+    lines.append({"lo": lo, "hi": round(hi, 3), "pts": out})
+with open(OUT.replace(".glb", "_rails.json"), "w") as f:
+    json.dump({"tris": total, "bars": lines, "lights": lights}, f)
 print("exportiert:", OUT)

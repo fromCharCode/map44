@@ -68,9 +68,12 @@ def main():
         files.append(fn)
     wf = OUT / "walls.json"
     walls = json.loads(wf.read_text(encoding="utf-8")) if wf.exists() else []
+    old = next((x for x in walls if x.get("name") == a.name), {})
     walls = [x for x in walls if x.get("name") != a.name]
+    # "top" (Höhe der Traufe) wird von Hand gepflegt und geht dem Abstand vom Boden vor
+    pos = {"top": old["top"]} if "top" in old else {"y0": a.y0}
     walls.append({"name": a.name, "a": [round(wa[0], 2), round(wa[1], 2)], "b": [round(wb[0], 2), round(wb[1], 2)],
-                  "h": a.h, "y0": a.y0, "rough": a.rough, "tex": files})
+                  "h": a.h, **pos, "rough": a.rough, "tex": files})
     wf.write_text(json.dumps(walls, ensure_ascii=False, indent=1), encoding="utf-8")
     if a.credit:
         cf = OUT / "CREDITS.md"

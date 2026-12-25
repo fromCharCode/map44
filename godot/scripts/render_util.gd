@@ -20,6 +20,31 @@ static func gi_off(root: Node) -> void:
 			stack.append(c)
 
 
+## Sichtweite für ein Netz, das viele Dinge einer Zelle zusammenfasst. Godot misst visibility_range ab der Mitte der Hülle:
+## In einer Zelle von 125 m verschwand ein Papierkorb am Rand mit 120 m Sichtweite schon 32 m vor der Kamera.
+## half = halbe Ausdehnung der Hülle in der Ebene. Das nächste Teil bleibt so mindestens auf 65 % der Sichtweite sichtbar.
+static func cell_range(want: float, half: float) -> float:
+	return maxf(want, want * 0.65 + half)
+
+
+static func half_extent(xfs: Array) -> float:
+	if xfs.is_empty():
+		return 0.0
+	var o: Vector3 = (xfs[0] as Transform3D).origin
+	var lo := Vector2(o.x, o.z)
+	var hi := lo
+	for x: Transform3D in xfs:
+		var p := Vector2(x.origin.x, x.origin.z)
+		lo = lo.min(p)
+		hi = hi.max(p)
+	return lo.distance_to(hi) * 0.5
+
+
+static func mesh_half(mesh: Mesh) -> float:
+	var s := mesh.get_aabb().size
+	return Vector2(s.x, s.z).length() * 0.5
+
+
 ## Füllt ein MultiMesh mit EINEM RenderingServer-Aufruf (Puffer) statt je Instanz einem.
 ## Aufrufe aus dem Kachel-Thread landen in Godots Befehlswarteschlange und werden im Haupt-Thread abgearbeitet:
 ## 50 000–100 000 Einzelaufrufe je Kachel ergaben Ruckler von 100–200 ms.
@@ -35,8 +60,12 @@ static func fill_multimesh(mm: MultiMesh, xfs: Array, part_xf: Transform3D = Tra
 	# Ohne Pause kommen dort Hunderte auf einmal an und das Bild stockt (gemessen 80–100 ms je Kachel).
 	if OS.get_thread_caller_id() != OS.get_main_thread_id():
 		OS.delay_usec(350)
-	var uc := mm.use_colors
-	var ud := mm.use_custom_data
+	mm.buffer = puffer(xfs, part_xf, mm.use_colors, colors, mm.use_custom_data, custom)
+
+
+## Instanzdaten als Zahlenfeld in der Anordnung, die MultiMesh.buffer erwartet
+static func puffer(xfs: Array, part_xf: Transform3D, uc: bool, colors: Array, ud: bool, custom: Array) -> PackedFloat32Array:
+	var n := xfs.size()
 	var stride := 12 + (4 if uc else 0) + (4 if ud else 0)
 	var buf := PackedFloat32Array()
 	buf.resize(n * stride)
@@ -74,4 +103,4 @@ static func fill_multimesh(mm: MultiMesh, xfs: Array, part_xf: Transform3D = Tra
 			buf[j + 2] = cd.b
 			buf[j + 3] = cd.a
 			j += 4
-	mm.buffer = buf
+	return buf

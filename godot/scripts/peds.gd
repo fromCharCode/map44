@@ -13,17 +13,18 @@ extends Node3D
 ##    kein Fahrzeug die Querungslinie in Querungszeit + 2,5 s erreicht; an Ampelknoten zusätzlich nur, wenn alle
 ##    Zufahrten längs der gequerten Fahrbahn Rot zeigen (SignalCtl). Sonst am Rand warten und schauen ("Look").
 ##  - Wege: am Wegende weiter auf dem Anschlussweg, an Ecken auf den Gehweg der Querstraße, an Überwegen
-##    (city["crossings"]) auf die andere Straßenseite; nur wenn nichts anschließt, umkehren.
+##    (city["crossings"]) auf die andere Straßenseite; nur wenn nichts anschließt, umkehren. Hauptstraßen (MAIN) quert
+##    niemand außerhalb von Ampel und Überweg. Gehwege enden vor fremden Fahrbahnen und Gleisen, siehe side_walks().
 ##  - Aufenthalt: vor Schaufenstern stehen bleiben, an Haltestellen warten, aufs Handy schauen, in Gruppen reden;
 ##    etwa jeder Fünfte ist zu zweit unterwegs (Kinder meist mit Erwachsenen).
 ##  - Autos: fährt ein Fahrzeug auf jemanden zu, springt er seitlich weg; mitten auf der Fahrbahn rennt er hinüber.
 ##    Für den Verkehr stehen Peds.on_road_pts / Peds.zebra_waits bereit (Autos halten davor, siehe ai_car.gd).
-##  - Anzahl: target_count x Tageszeit (DAY_CURVE) x Wetter (Regen 0,4) x Lage (Läden im Umkreis 160 m: 0,3 .. 1,3).
+##  - Anzahl: target_count x Tageszeit (DAY_CURVE) x Wetter (Regen 0,4) x Lage (Läden und Plätze im Umkreis: 0,22 .. 1,4).
 ##  - Entfernungsstufen: bis 50 m jedes Bild, bis 100 m jedes zweite, darüber jedes vierte; Schatten bis 60 m;
 ##    Straßen- und Autoprüfungen nur bis 110 m; ab 170 m entfernt.
 ##
 ## Figuren: tools/blender/peds_build.py (je Figur ein Mesh, eine Oberfläche; Teilnummer und Helligkeit in der UV,
-## Farben je Figur über Instanz-Uniforms des Shaders unten). Sichtprüfung: tools/blender/peds_check.gd.
+## Farben je Figur über Instanz-Uniforms von ped.gdshader). Sichtprüfung: tools/blender/peds_check.gd.
 ## Entwickler-Optionen (nach "--"): --pedparade  alle Figuren in einer Reihe vor der Kamera,
 ##                                  --peddebug   alle 2 s Zustände und Rechenzeit, jede Querung mit Ampelstand,
 ##                                  --peddump=<datei>  alle 0,5 s Lagen aller Figuren und Fahrzeuge als JSON-Zeilen.
@@ -55,72 +56,67 @@ const PCELL := 3.0           # Raster der Fußgänger
 const CCELL := 24.0          # Raster der Fahrzeuge
 const SCELL := 60.0          # Raster der Ampelknoten
 const FAR := 170.0           # ab hier wird entfernt
+const MAIN := ["primary", "secondary"]         # queren nur an Ampel oder Überweg
+const WALKED := ["residential", "tertiary", "secondary", "primary", "unclassified", "living_street"]     # mit errechneten Gehwegen
+## Gesperrte Gehwegseiten: Straßen-ID -> Seiten (0 rechts, 1 links in Richtung der Straßenpunkte). Die errechneten Gehwege kennen
+## keine Bauteile. Wo einer durch ein Hindernis läuft, das sich nicht versetzen lässt, kommt er hier hinein.
+const NO_WALK := {
+	727302180: [1],          # Nossener Brücke, Ostende: Nordseite liegt hinter der Mittelwand der gesperrten Fahrbahn
+}
+const CARRIAGE := ["primary", "secondary", "tertiary", "residential", "unclassified", "primary_link", "secondary_link", "tertiary_link"]
 const PAIR_GAP := 0.72       # Abstand zweier nebeneinander Gehender
 const MAX_PEDS := 110
+const LONELY := 0.22         # Lage in einer Wohnstraße ohne Läden und Plätze, siehe _update_target()
+const TURN_R := 0.3          # Radius des Wendebogens (m)
+const BLIND := 120.0         # kürzere Wegreste ohne Anschluss gelten als Sackgasse
+const MEDIAN := 1.6          # so viel Platz muss hinter der Gehwegmitte noch sein, bevor die Gegenfahrbahn beginnt
+const SEEK := 150.0          # so weit geht jemand bis zum nächsten Überweg
+const SLICE_US := 1000       # Rechenzeit je Bild für neue Kacheln, beim Laden und nach Sprüngen SLICE_WARM
+const SLICE_WARM := 8000
+const SLICE_HERE := 4000     # während der Fahrt, solange die Wege unter dem Spieler noch fehlen
 var skipped_steep := 0       # Diagnose: wegen Böschung/Mauer ausgelassene Gehwege
 
 enum { WALK, STAND, DODGE }
 
-const SKIN := [Color(0.94, 0.78, 0.67), Color(0.90, 0.72, 0.60), Color(0.84, 0.65, 0.52), Color(0.96, 0.83, 0.74),
-	Color(0.74, 0.55, 0.42), Color(0.58, 0.41, 0.30), Color(0.40, 0.27, 0.20), Color(0.88, 0.70, 0.56)]
+const SKIN := [Color(0.80, 0.62, 0.52), Color(0.77, 0.58, 0.47), Color(0.72, 0.54, 0.43), Color(0.83, 0.66, 0.57), Color(0.75, 0.56, 0.45),
+	Color(0.79, 0.60, 0.50), Color(0.81, 0.64, 0.54), Color(0.66, 0.48, 0.36), Color(0.54, 0.38, 0.28), Color(0.40, 0.27, 0.20)]
 const HAIR := [Color(0.07, 0.06, 0.05), Color(0.16, 0.11, 0.08), Color(0.27, 0.18, 0.11), Color(0.40, 0.27, 0.15),
-	Color(0.58, 0.44, 0.26), Color(0.76, 0.64, 0.42), Color(0.45, 0.17, 0.09), Color(0.33, 0.31, 0.30)]
+	Color(0.58, 0.44, 0.26), Color(0.76, 0.64, 0.42), Color(0.36, 0.19, 0.12), Color(0.33, 0.31, 0.30)]
 const HAIR_OLD := [Color(0.62, 0.61, 0.60), Color(0.80, 0.79, 0.77), Color(0.48, 0.47, 0.46), Color(0.88, 0.87, 0.84), Color(0.40, 0.35, 0.30)]
-# gedeckte Stadtfarben; wenige kräftige Töne dazwischen
-const TOP := [Color(0.09, 0.10, 0.13), Color(0.14, 0.17, 0.25), Color(0.22, 0.24, 0.27), Color(0.36, 0.37, 0.38), Color(0.55, 0.55, 0.53),
-	Color(0.78, 0.76, 0.70), Color(0.87, 0.86, 0.83), Color(0.24, 0.30, 0.22), Color(0.36, 0.38, 0.26), Color(0.45, 0.33, 0.22),
-	Color(0.62, 0.50, 0.36), Color(0.20, 0.32, 0.46), Color(0.38, 0.50, 0.62), Color(0.50, 0.14, 0.14), Color(0.66, 0.30, 0.16),
-	Color(0.74, 0.60, 0.22), Color(0.30, 0.16, 0.24), Color(0.16, 0.36, 0.36), Color(0.70, 0.52, 0.56), Color(0.12, 0.22, 0.34)]
+# Oberteile: überwiegend Schwarz, Grau, Marine, Oliv, Beige; kräftige Töne (TOP_VIV) trägt nur etwa jeder Sechste
+const TOP := [Color(0.09, 0.10, 0.12), Color(0.11, 0.11, 0.12), Color(0.14, 0.17, 0.24), Color(0.13, 0.16, 0.21), Color(0.22, 0.23, 0.25),
+	Color(0.35, 0.36, 0.37), Color(0.52, 0.52, 0.50), Color(0.64, 0.62, 0.57), Color(0.70, 0.69, 0.66), Color(0.25, 0.28, 0.22),
+	Color(0.34, 0.34, 0.27), Color(0.38, 0.31, 0.24), Color(0.56, 0.48, 0.38), Color(0.24, 0.31, 0.40), Color(0.40, 0.47, 0.55)]
+const TOP_VIV := [Color(0.42, 0.16, 0.16), Color(0.55, 0.31, 0.20), Color(0.62, 0.52, 0.27), Color(0.30, 0.19, 0.25), Color(0.18, 0.33, 0.33),
+	Color(0.60, 0.48, 0.50), Color(0.17, 0.28, 0.44)]
 const BOTTOM := [Color(0.07, 0.07, 0.09), Color(0.11, 0.12, 0.16), Color(0.15, 0.20, 0.32), Color(0.24, 0.32, 0.46), Color(0.30, 0.30, 0.32),
 	Color(0.44, 0.44, 0.44), Color(0.36, 0.30, 0.22), Color(0.58, 0.52, 0.40), Color(0.20, 0.23, 0.18), Color(0.42, 0.50, 0.60)]
-const SKIRT := [Color(0.08, 0.08, 0.10), Color(0.16, 0.18, 0.28), Color(0.40, 0.12, 0.14), Color(0.52, 0.46, 0.36), Color(0.26, 0.30, 0.24),
-	Color(0.62, 0.36, 0.30), Color(0.34, 0.34, 0.37), Color(0.70, 0.66, 0.56)]
-const SHOES := [Color(0.05, 0.05, 0.05), Color(0.10, 0.09, 0.09), Color(0.26, 0.16, 0.10), Color(0.38, 0.26, 0.16), Color(0.82, 0.82, 0.80),
-	Color(0.55, 0.55, 0.55), Color(0.16, 0.18, 0.26), Color(0.45, 0.10, 0.10)]
-const ACC := [Color(0.07, 0.07, 0.08), Color(0.25, 0.16, 0.10), Color(0.42, 0.29, 0.17), Color(0.14, 0.18, 0.28), Color(0.50, 0.12, 0.12),
-	Color(0.30, 0.34, 0.26), Color(0.62, 0.56, 0.46), Color(0.20, 0.36, 0.40), Color(0.72, 0.55, 0.18), Color(0.36, 0.36, 0.38)]
-const TOP2 := [Color(0.90, 0.90, 0.88), Color(0.80, 0.84, 0.90), Color(0.62, 0.72, 0.84), Color(0.12, 0.12, 0.14), Color(0.55, 0.55, 0.55),
-	Color(0.84, 0.78, 0.66), Color(0.50, 0.16, 0.16), Color(0.22, 0.28, 0.40)]
+const SKIRT := [Color(0.08, 0.08, 0.10), Color(0.16, 0.18, 0.28), Color(0.33, 0.15, 0.16), Color(0.50, 0.45, 0.37), Color(0.26, 0.29, 0.24),
+	Color(0.48, 0.33, 0.28), Color(0.34, 0.34, 0.37), Color(0.70, 0.66, 0.56)]
+const SHOES := [Color(0.05, 0.05, 0.05), Color(0.10, 0.09, 0.09), Color(0.26, 0.16, 0.10), Color(0.38, 0.26, 0.16), Color(0.62, 0.62, 0.60),
+	Color(0.50, 0.50, 0.50), Color(0.16, 0.18, 0.26), Color(0.12, 0.11, 0.11)]
+const ACC := [Color(0.07, 0.07, 0.08), Color(0.25, 0.16, 0.10), Color(0.42, 0.29, 0.17), Color(0.14, 0.18, 0.28), Color(0.38, 0.14, 0.14),
+	Color(0.30, 0.33, 0.27), Color(0.56, 0.51, 0.43), Color(0.21, 0.31, 0.34), Color(0.55, 0.44, 0.24), Color(0.36, 0.36, 0.38)]
+const TOP2 := [Color(0.74, 0.74, 0.72), Color(0.66, 0.70, 0.76), Color(0.62, 0.72, 0.84), Color(0.12, 0.12, 0.14), Color(0.55, 0.55, 0.55),
+	Color(0.70, 0.65, 0.55), Color(0.44, 0.17, 0.17), Color(0.22, 0.28, 0.40)]
 const TIGHTS := [Color(0.07, 0.07, 0.08), Color(0.14, 0.13, 0.14), Color(0.30, 0.22, 0.18), Color(0.20, 0.20, 0.24)]
 ## Menschen auf der Straße nach Uhrzeit (0..23 Uhr), 1 = Nachmittagsspitze
 const DAY_CURVE := [0.10, 0.06, 0.04, 0.04, 0.05, 0.10, 0.25, 0.50, 0.65, 0.70, 0.78, 0.90, 1.0, 0.95, 0.92, 0.98,
 	1.0, 1.0, 0.92, 0.78, 0.60, 0.42, 0.28, 0.16]
 
-const SHADER := "
-shader_type spatial;
-render_mode cull_disabled, diffuse_burley;
-// Teilfarben je Figur (linear); Teilnummer steckt in UV.x, Helligkeit in UV.y (siehe tools/blender/peds_build.py)
-instance uniform vec3 c_skin = vec3(0.7, 0.5, 0.4);
-instance uniform vec3 c_hair = vec3(0.05, 0.04, 0.03);
-instance uniform vec3 c_top = vec3(0.1, 0.1, 0.15);
-instance uniform vec3 c_bottom = vec3(0.05, 0.05, 0.08);
-instance uniform vec3 c_shoes = vec3(0.02, 0.02, 0.02);
-instance uniform vec3 c_acc = vec3(0.1, 0.06, 0.04);
-instance uniform vec3 c_top2 = vec3(0.7, 0.7, 0.7);
-void fragment() {
-	int part = int(floor(UV.x * 8.0));
-	float sh = (1.0 - UV.y) * 2.0;
-	vec3 c = vec3(0.5);
-	float rough = 0.92;
-	if (part == 0) { c = c_skin; rough = 0.62; }
-	else if (part == 1) { c = c_hair; rough = 0.55; }
-	else if (part == 2) { c = c_top; }
-	else if (part == 3) { c = c_bottom; }
-	else if (part == 4) { c = c_shoes; rough = 0.6; }
-	else if (part == 5) { c = c_acc; rough = 0.8; }
-	else if (part == 7) { c = c_top2; }
-	c = mix(vec3(dot(c, vec3(0.3, 0.55, 0.15))), c, 0.86);       // Stoffe im Sonnenlicht nicht bunter als die Stadt
-	ALBEDO = c * sh * 0.92;
-	ROUGHNESS = rough;
-	SPECULAR = 0.3;
-	if (!FRONT_FACING) { NORMAL = -NORMAL; }
-}
-"
+const SHADER := "res://shaders/ped.gdshader"
+const SHADER_REAL := "res://shaders/ped_real.gdshader"
+const SHADER_HAIR := "res://shaders/ped_hair.gdshader"
+## Figuren aus tools/peds/build.py bringen vier Netze an einer Armatur mit (Namensende -> sichtbar von, bis in m, 0 = unbegrenzt).
+## Die Sichtweiten schalten um: So verformt die Grafikkarte je Figur nur das Netz, das gerade zu sehen ist
+const STAGES := {"_mid": Vector2(6.0, 25.0), "_far": Vector2(25.0, 60.0), "_min": Vector2(60.0, 0.0)}
+const STAGE_NEAR := Vector2(0.0, 6.0)
 
 
 class Ped:
 	var node: Node3D
 	var mesh: MeshInstance3D
+	var stages: Array[MeshInstance3D] = []      # alle Netze der Figur (alte Figuren: genau eines)
 	var anim: AnimationPlayer
 	var mi := 0                  # Modellnummer
 	var kind := "m"
@@ -136,6 +132,7 @@ class Ped:
 	var lat := 0.0               # Seitenversatz rechts der Gehrichtung
 	var lat0 := 0.3              # bevorzugte Spur
 	var lat_t := 0.3
+	var rt := Vector2.ZERO       # Seite rechts des Weges im letzten Bild
 	var off := Vector2.ZERO      # freier Versatz zum Wegpunkt (Ausweichen, Schaufenster, Übergang auf anderen Weg)
 	var off_t := Vector2.ZERO
 	var pos := Vector2.ZERO
@@ -172,14 +169,22 @@ class Ped:
 	var hot_kind := -1
 	var zebra := Vector2.INF     # Fahrbahnpunkt des Überwegs, den die Person gerade nimmt
 	var along_t := 0.0
+	var turns := 0               # Kehrtwenden im Umkreis von 60 m um turn_p
+	var turn_p := Vector2.INF
+	var leave := false           # findet keinen Weg weiter: verschwindet, sobald niemand hinsieht
+	var back := false            # kehrt nach dem Umsehen um
+	var arc := 0.0               # Winkel im Wendebogen (0 = wendet nicht)
+	var arc_side := 1.0          # Bogen nach rechts (1) oder links (-1)
+	var arc_off := Vector2.ZERO  # Versatz zu Beginn des Bogens
+	var want := 0.0              # will über die Hauptstraße: so viele Meter sucht die Person noch nach einem Überweg
 
 
 var world: World
 var focus := Vector3.ZERO
 var target_count := 55       # Obergrenze für eine belebte Innenstadtlage am Nachmittag (main.gd: --peds)
-var cells := {}              # Vector2i -> Array of paths {pts, cum, len, tile, rid, side, w, bad, dead, nx, xings}
+var cells := {}              # Vector2i -> Array of paths {pts, cum, len, tile, rid, side, w, bad, dead, nx, xings, cut, over}
 var ends := {}               # Vector2i -> Array of [path, 0|1]
-var hots := {}               # Vector2i -> Array of {p, yaw, tile, k}  (k: 0 Laden, 1 Haltestelle, 2 sonstiges)
+var hots := {}               # Vector2i -> Array of {p, yaw, tile, k}  (k: 0 Laden, 1 Haltestelle, 2 sonstiges, 3 Platz)
 var sigs := {}               # Vector2i -> Array of {p, tile, apps: [[ang, ph, ctl], ...]}
 var peds: Array = []         # Ped
 var rng := RandomNumberGenerator.new()
@@ -188,6 +193,7 @@ var models: Array = []       # {scene, kind, walk, run, walk_T, run_T}
 var by_kind := {}
 var _has_models := false
 var _spawn_t := 0.0
+var _now := 0.0               # Spielzeit seit dem Start, für vorgemerkte Stehplätze
 var _trim_t := 0.0
 var _dens_t := 0.0
 var _snap_t := 0.0
@@ -195,10 +201,15 @@ var _target := 0
 var _frame := 0
 var _warm := 3.0
 var _last_focus := Vector3.ZERO
-var _rid := {}               # Kachel -> {Straßen-ID: [Weg rechts, Weg links]}
+var _rid := {}               # Kachel -> {Straßen-ID: [Wege rechts, Wege links]}, der längste jeweils zuerst
 var _obst := {}              # Vector2i -> Array[Vector3(x, z, Radius)]
 var _obst_cells := {}        # Kachel -> Array[Vector2i]
 var _obst_jobs: Array = []   # [Kachel, Liste, Art, Index]
+signal _slice                # je Bild einmal: Kacheln rechnen weiter (add_tile)
+var _slice_end := 0          # bis dahin (µs) darf in diesem Bild an Kacheln gerechnet werden
+var _loading := {}           # Kachel -> Nummer des Ladevorgangs, solange ihre Wege unvollständig sind
+var _here := ""              # Kachel unter dem Spieler
+var _load_no := 0
 var _pgrid := {}
 var _cars: Array = []        # [pos, vel, speed, halbe Breite, halbe Länge, Sicherheitsabstand seitlich]
 var _cgrid := {}
@@ -234,12 +245,69 @@ static func crossing_near(pos: Vector3, r: float) -> bool:
 static func material() -> ShaderMaterial:
 	var m: ShaderMaterial = _tint_cache.get("mat")
 	if m == null:
-		var sh := Shader.new()
-		sh.code = SHADER
 		m = ShaderMaterial.new()
-		m.shader = sh
+		m.shader = load(SHADER)
 		_tint_cache["mat"] = m
 	return m
+
+
+## Werkstoffe der Figuren mit Texturen: [Haut und Kleidung, Haar]. Die Dateinamen stehen als "extras" an der Armatur
+static func real_materials(ex: Dictionary) -> Array:
+	var out := []
+	for d in [[SHADER_REAL, {"skin_tex": ex["skin"], "cloth_tex": ex["cloth"]}], [SHADER_HAIR, {"hair_tex": ex["hair"]}]]:
+		var key := str(d)
+		var m: ShaderMaterial = _tint_cache.get(key)
+		if m == null:
+			m = ShaderMaterial.new()
+			m.shader = load(d[0])
+			for k: String in d[1]:
+				m.set_shader_parameter(k, load(DIR + String(d[1][k]) + ".png"))
+			_tint_cache[key] = m
+		out.append(m)
+	return out
+
+
+## Werkstoffe einer geladenen Figur, leer bei den Figuren ohne Texturen
+static func mats_of(node: Node) -> Array:
+	var arm := node.find_child("Armature", true, false)
+	var ex: Dictionary = arm.get_meta("extras", {}) if arm else {}
+	return real_materials(ex) if ex.has("skin") else []
+
+
+## Ein Netz einer Figur einrichten: Werkstoffe und, bei Figuren mit Stufen, die Sichtweite (auch für den Fahrgast in taxi_game.gd)
+static func fit(q: MeshInstance3D, mats: Array) -> void:
+	if mats.is_empty():
+		q.set_surface_override_material(0, material())
+		return
+	var span := STAGE_NEAR
+	for k: String in STAGES:
+		if String(q.name).ends_with(k):
+			span = STAGES[k]
+	q.visibility_range_begin = span.x
+	q.visibility_range_end = span.y
+	q.visibility_range_begin_margin = span.x * 0.05
+	q.visibility_range_end_margin = span.y * 0.05
+	# gleicher Hüllkörper für alle Stufen: Gemessen wird bis zu seiner Mitte, sonst wäre beim Wechsel kurz keine Stufe zu sehen
+	q.custom_aabb = AABB(Vector3(-0.9, -0.1, -0.9), Vector3(1.8, 2.2, 1.8))
+	for i in q.mesh.get_surface_count():
+		q.set_surface_override_material(i, mats[mini(i, 1)])
+
+
+## Netze einer frisch erzeugten Figur einsammeln und einrichten
+func _adopt(p: Ped) -> void:
+	p.stages.clear()
+	for x: MeshInstance3D in p.node.find_children("*", "MeshInstance3D", true, false):
+		p.stages.append(x)
+	p.mesh = p.stages[0] if not p.stages.is_empty() else null
+	for q in p.stages:
+		q.lod_bias = 2.2                  # sonst werden Schultern, Hutkrempe und Kragen schon aus 2 m eckig
+		fit(q, models[p.mi].get("mats", []))
+
+
+func _set_shadow(p: Ped, on: bool) -> void:
+	p.shadow = on
+	for q in p.stages:
+		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if on else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func setup(w: World) -> void:
@@ -269,6 +337,9 @@ func setup(w: World) -> void:
 			var ex: Dictionary = armn.get_meta("extras")
 			m["walk"] = float(ex.get("walk_len", m["walk"]))
 			m["run"] = float(ex.get("run_len", m["run"]))
+			m["height"] = float(ex.get("height", 1.75))
+			m["cut"] = float(ex.get("cut", 1))
+			m["mats"] = mats_of(inst)
 		if ap:
 			for nm in ap.get_animation_list():
 				ap.get_animation(nm).loop_mode = Animation.LOOP_LINEAR
@@ -282,73 +353,99 @@ func setup(w: World) -> void:
 		(by_kind[m["kind"]] as Array).append(models.size())
 		models.append(m)
 	_has_models = models.size() > 0
+	# Von jedem Modell eine Figur auf Vorrat: Der erste Zugriff kostet einmalig rund 9 ms, die gehören in den Start und nicht ins Spiel
+	for i in models.size():
+		var spare := _make(models[i]["kind"], i)
+		peds.clear()
+		spare.node.visible = false
+		_pool[i] = [spare.node]
 
 
 # --- Kacheln -------------------------------------------------------------------------------------
+## Trägt eine Kachel ein. Am Stück dauert das über 10 ms, deshalb rechnet jedes Bild nur bis _slice_end weiter. Erst wenn alles
+## fertig ist, betritt jemand die Wege: Vorher fehlten Anschlüsse, und halbe Netze sähen wie Sackgassen aus.
 func add_tile(tile: Tile) -> void:
-	var life: Dictionary = tile.city.get("life", {})
-	for sh in life.get("shops", []):
-		var mid := Vector2((float(sh[1]) + float(sh[3])) * 0.5, (float(sh[2]) + float(sh[4])) * 0.5)
-		var n := Vector2(sh[5], sh[6])
-		if sh.size() > 9 and String(sh[9]) == "vacant":
-			continue
-		_add_hot(tile.key, mid + n * 1.3, atan2(n.x, n.y), 0)      # schaut zum Schaufenster
-	for f in life.get("furniture", []):
-		var kind: String = f[0]
-		if kind in ["stop_pole", "bus_stop"]:
-			_add_hot(tile.key, Vector2(f[1], f[2]) + Vector2(0.9, 0.6), float(f[3]), 1)
-		elif kind in ["cafe_set", "bench", "litfass"]:
-			_add_hot(tile.key, Vector2(f[1], f[2]) + Vector2(0.9, 0.6), float(f[3]), 2)
+	_load_no += 1
+	var no := _load_no
+	var tkey := tile.key
+	var city := tile.city
+	_loading[tkey] = no
+	if not await _turn_of(tkey, no):
+		return
+	var life: Dictionary = city.get("life", {})
+	var walks: Array = city.get("walks", [])
+	if walks.is_empty():
+		walks = side_walks(tile.city, tile.road_index)      # im Spiel hat das schon der Ladefaden erledigt (tile.gd)
+	var plaza: Dictionary = city.get("plaza", {})
+	for h: Array in city.get("hots", []) + plaza.get("spots", []):
+		if Time.get_ticks_usec() > _slice_end and not await _turn_of(tkey, no):
+			return
+		_add_hot(tile.key, h[0], h[1], h[2] if h.size() > 2 else 3)
 	var rid := {}
-	_rid[tile.key] = rid
-	for r in tile.city["roads"]:
+	_rid[tkey] = rid
+	var wi := -1
+	var fresh := []
+	for r in city["roads"]:
+		wi += 1
+		if Time.get_ticks_usec() > _slice_end and not await _turn_of(tkey, no):
+			return
 		if r["bridge"]:
 			continue
-		var cls: String = r.get("cls", "")
 		var pts: Array = r["pts"]
 		if pts.size() < 2:
 			continue
-		var w: float = r["width"]
-		if cls in ["footway", "pedestrian", "path"]:
-			_add_path(tile.key, _pts2(pts, 0.0), r, 0)
-		elif cls in ["residential", "tertiary", "secondary", "primary", "unclassified", "living_street"]:
-			var off: float = w * 0.5 + 1.4
-			var a = _add_path(tile.key, _pts2(pts, off), r, 1)
-			var b = _add_path(tile.key, _pts2(pts, -off), r, -1)
-			if a != null and b != null:
-				rid[int(r["id"])] = [a, b]
-	# Überwege (Zebrastreifen, Furten): Wechsel auf die andere Straßenseite
-	if tile.road_index:
-		for c in tile.city.get("crossings", []):
-			var hit: Dictionary = tile.road_index.nearest(c[0], c[1], 2.0)
-			if hit.is_empty():
-				continue
-			var pair = rid.get(int(hit["road"]["id"]))
-			if pair == null:
-				continue
-			var q := Vector2(hit["px"], hit["pz"])
-			var sa := _project(pair[0], q)
-			var sb := _project(pair[1], q)
-			(pair[0]["xings"] as Array).append([sa, pair[1], sb, 0, 0.18, q])
-			(pair[1]["xings"] as Array).append([sb, pair[0], sa, 0, 0.18, q])
+		if String(r.get("cls", "")) in ["footway", "pedestrian", "path"]:
+			var fw = _add_path(tkey, _pts2(pts, 0.0), r, 0)
+			if fw != null:
+				fresh.append(fw)
+			continue
+		if walks[wi] == null:
+			continue
+		var id := int(r["id"])
+		for side in 2:
+			for part: Array in walks[wi][side]:
+				var a = _add_path(tile.key, part[0], r, 1 - side * 2)
+				if a == null:
+					continue
+				a["cut"] = [part[1], part[2]]
+				a["over"] = part[3]
+				fresh.append(a)
+				if not rid.has(id):
+					rid[id] = [[], []]
+				var list: Array = rid[id][side]
+				if not list.is_empty() and float(a["len"]) > float(list[0]["len"]):
+					list.push_front(a)
+				else:
+					list.append(a)
+	for e: Array in plaza.get("paths", []):
+		if Time.get_ticks_usec() > _slice_end and not await _turn_of(tkey, no):
+			return
+		var a: Vector2 = e[0]
+		var b: Vector2 = e[1]
+		var pw = _add_path(tkey, [a, b], {"id": -1, "pts": [[a.x, a.y, 0.0], [b.x, b.y, 0.0]], "width": 3.0, "cls": "pedestrian", "bridge": false}, 0)
+		if pw != null:
+			pw["cut"] = [false, e[2]]
+			pw["plaza"] = true
+			fresh.append(pw)
+	if tile.road_index != null:
+		var at := []
+		for c in city.get("crossings", []):
+			if Time.get_ticks_usec() > _slice_end and not await _turn_of(tkey, no):
+				return
+			_land(tile.road_index, c, rid, at)
+		for i in at.size():
+			if Time.get_ticks_usec() > _slice_end and not await _turn_of(tkey, no):
+				return
+			_cross_over(at, i)
+	if not await _turn_of(tkey, no):
+		return
 	# Ampelknoten: Zufahrten mit Richtung, Phase und Steuerung
-	var graph: Dictionary = tile.city.get("graph", {})
-	var ctls: Array = graph.get("ctls", [])
-	for nd in graph.get("nodes", []):
-		if not nd.get("signal", false) or not nd.has("app"):
-			continue
-		var apps: Array = []
-		for a in nd["app"]:
-			var ci := int(a[7])
-			if int(a[5]) >= 0 and ci >= 0 and ci < ctls.size():
-				apps.append([float(a[2]), int(a[5]), ctls[ci]])
-		if apps.is_empty():
-			continue
-		var p := Vector2(nd["pos"][0], nd["pos"][2])
-		var key := Vector2i(floori(p.x / SCELL), floori(p.y / SCELL))
+	for sg in _signals(city):
+		var key := Vector2i(floori(sg["p"].x / SCELL), floori(sg["p"].y / SCELL))
 		if not sigs.has(key):
 			sigs[key] = []
-		(sigs[key] as Array).append({"p": p, "tile": tile.key, "apps": apps})
+		sg["tile"] = tile.key
+		(sigs[key] as Array).append(sg)
 	# feste Hindernisse nach und nach einsortieren (viele tausend je Kachel)
 	_obst_cells[tile.key] = []
 	_obst_jobs.append([tile.key, tile.city.get("trees", []), 0, 0])
@@ -356,6 +453,90 @@ func add_tile(tile: Tile) -> void:
 	_obst_jobs.append([tile.key, life.get("furniture", []), 2, 0])
 	_obst_jobs.append([tile.key, tile.city.get("parked", []), 3, 0])
 	_obst_jobs.append([tile.key, tile.city.get("signal_heads", []), 1, 0])
+	for a: Dictionary in fresh:
+		if Time.get_ticks_usec() > _slice_end and not await _turn_of(tkey, no):
+			return
+		_ensure(a)
+	_loading.erase(tkey)
+
+
+## Auf Rechenzeit warten. false: Die Kachel ist inzwischen weg oder wird neu geladen
+func _turn_of(tkey: String, no: int) -> bool:
+	# Die Kachel unter dem Spieler geht vor. Reihum bekäme sie neben ladenden Nachbarn nur einen Teil der Zeit
+	while Time.get_ticks_usec() > _slice_end or (tkey != _here and _loading.has(_here) and _loading.has(tkey)):
+		await _slice
+	return _loading.get(tkey, -1) == no
+
+
+static func _signals(city: Dictionary) -> Array:
+	var graph: Dictionary = city.get("graph", {})
+	var ctls: Array = graph.get("ctls", [])
+	var out := []
+	for nd in graph.get("nodes", []):
+		if not nd.get("signal", false) or not nd.has("app"):
+			continue
+		var apps: Array = []
+		for a in nd["app"]:
+			a = SignalCtl.for_walkers(a)           # VERKEHR: Überwege behalten ihre Ampel, wo die Haltelinie im Platz entfällt
+			var ci := int(a[7])
+			if int(a[5]) >= 0 and ci >= 0 and ci < ctls.size():
+				apps.append([float(a[2]), int(a[5]), ctls[ci]])
+		if not apps.is_empty():
+			out.append({"p": Vector2(nd["pos"][0], nd["pos"][2]), "apps": apps})
+	return out
+
+
+## Landepunkte eines Überwegs (Zebrastreifen, Furt) auf den Gehwegen: [Fahrbahnpunkt, Straße, [Weg, s, Punkt] je Seite oder leer]
+func _land(ri: RoadIndex, c: Array, rid: Dictionary, at: Array) -> void:
+	var hit: Dictionary = ri.nearest(c[0], c[1], 2.0)
+	if hit.is_empty() or not rid.has(int(hit["road"]["id"])):
+		return
+	var q := Vector2(hit["px"], hit["pz"])
+	var land := []
+	for list: Array in rid[int(hit["road"]["id"])]:
+		land.append(_nearest_of(list, q, float(hit["road"]["width"]) * 0.5 + 5.5))
+	at.append([q, int(hit["road"]["id"]), land])
+
+
+## Überweg i: Wechsel auf die andere Straßenseite. Bei getrennten Richtungsfahrbahnen fehlt innen der Gehweg, dann führt der Weg
+## über beide Fahrbahnen, sofern die zweite gegenüber auch einen Überweg hat
+func _cross_over(at: Array, i: int) -> void:
+	var q: Vector2 = at[i][0]
+	var land: Array = at[i][2]
+	if not land[0].is_empty() and not land[1].is_empty():
+		_link(land[0], land[1], q)
+		return
+	var from: Array = land[0] if not land[0].is_empty() else land[1]
+	if from.is_empty():
+		return
+	var n := (q - (from[2] as Vector2)).normalized()
+	for j in range(i + 1, at.size()):
+		var v: Vector2 = (at[j][0] as Vector2) - q
+		if at[j][1] == at[i][1] or v.dot(n) < 3.0 or v.dot(n) > 25.0 or absf(v.cross(n)) > 6.0:
+			continue
+		for to: Array in at[j][2]:
+			if not to.is_empty() and ((to[2] as Vector2) - (at[j][0] as Vector2)).dot(n) > 0.0:
+				_link(from, to, q)
+				break
+
+
+static func _link(a: Array, b: Array, q: Vector2) -> void:
+	(a[0]["xings"] as Array).append([a[1], b[0], b[1], 0, 0.18, q])
+	(b[0]["xings"] as Array).append([b[1], a[0], a[1], 0, 0.18, q])
+
+
+## Nächster Weg der Liste an q: [Weg, Bogenlänge, Punkt], leer jenseits von reach
+func _nearest_of(list: Array, q: Vector2, reach: float) -> Array:
+	var best := []
+	var bd := reach
+	for o: Dictionary in list:
+		var s := _project(o, q)
+		_sample(o, s)
+		var d := _sp.distance_to(q)
+		if d < bd:
+			bd = d
+			best = [o, s, _sp]
+	return best
 
 
 func _add_hot(tkey: String, p: Vector2, yaw: float, k: int) -> void:
@@ -366,6 +547,7 @@ func _add_hot(tkey: String, p: Vector2, yaw: float, k: int) -> void:
 
 
 func remove_tile(tile: Tile) -> void:
+	_loading.erase(tile.key)
 	for grid in [hots, sigs]:
 		for k in grid.keys():
 			var arr2: Array = grid[k]
@@ -405,7 +587,7 @@ func remove_tile(tile: Tile) -> void:
 
 
 ## Linie um off nach rechts versetzen (Ecken auf Gehrung, damit der Gehweg in Kurven nicht in die Fahrbahn schneidet)
-func _pts2(pts: Array, off: float) -> Array:
+static func _pts2(pts: Array, off: float) -> Array:
 	var res: Array = []
 	var n := pts.size()
 	for i in n:
@@ -430,7 +612,620 @@ func _pts2(pts: Array, off: float) -> Array:
 	return res
 
 
+## Gehwege beider Seiten je Eintrag von city["roads"]: [rechts, links] oder null, je Seite eine Liste von Stücken
+## [Punkte, Anfang gekürzt, Ende gekürzt, erlaubte Querungen einer Hauptstraße [von s, bis s, Mitte, Richtung]]. Rechnet nur mit eigenen Daten und läuft im Ladefaden.
+## Die Gehwege sind nur aus der Fahrbahnbreite errechnet. An Plätzen und getrennten Richtungsfahrbahnen liegen Teile davon
+## längs auf der Nachbarfahrbahn oder im Gleis, sie entfallen. Quer über eine Einmündung läuft der Weg durch. Über eine
+## Hauptstraße nur, wo Ampel oder Überweg sind, sonst endet er am Bordstein und geht um die Ecke weiter (_connect_end).
+## Liegt neben der Fahrbahn ein Bahnkörper, verläuft der Gehweg außen daneben (_beside). Steht ein Haus auf der Linie, rückt sie
+## an die Fahrbahn heran, und wo auch das nicht reicht, endet der Weg dort.
+## Hauptstraßen haben nur dort einen Weg, wo im Bodenbild Gehweg oder Pflaster liegt, und in Tunnelrampen gibt es keinen (_bare).
+## Bei dieser Gelegenheit entstehen auch die Wege über Plätze und durch Fußgängerzonen (city["plaza"], siehe PlazaWalks).
+static func side_walks(city: Dictionary, ri: RoadIndex, terrain: Terrain = null) -> Array:
+	var block := {NOTHING: _new_cell()}
+	_block_rails(city.get("rails", []), block)
+	_block_roads(ri, block)
+	block[HOUSES] = _houses(city)
+	var marks := PackedVector2Array()
+	for c in city.get("crossings", []):
+		marks.append(Vector2(c[0], c[1]))
+	var lights := _signals(city)
+	var lines := []                            # je Straße [rechts, links] aus _scan() oder null
+	var ramps := _ramps(city)
+	var open := {}                             # Zelle (2 m) -> Rohenden [Punkt, Straße, begehbar]
+	for r in city["roads"]:
+		if r["bridge"] or (r["pts"] as Array).size() < 2 or not String(r.get("cls", "")) in WALKED:
+			lines.append(null)
+			continue
+		var both := []
+		var shut: Array = NO_WALK.get(int(r["id"]), [])
+		for sg: float in [1.0, -1.0]:
+			if int(sg < 0.0) in shut:
+				both.append({})
+				continue
+			# Liegt zwischen Bord und Gehweg ein Baumstreifen, steht der Abstand der Gehwegmitte zum Bord an der Straße (walk_l, walk_r)
+			var off := float(r["width"]) * 0.5 + float(r.get("walk_r" if sg > 0.0 else "walk_l", 1.4))
+			both.append(_scan(_pts2(r["pts"], off * sg), int(r["id"]), block, marks, lights, sg))
+		for side in 2:
+			var l: Dictionary = both[side]
+			if l.is_empty():
+				continue
+			_bare(l, r, terrain, ramps)
+			if int(r.get("oneway", 0)) != 0 and String(r["cls"]) in MAIN:
+				_median(l, 1.0 if side == 0 else -1.0, int(r["id"]), block)
+			var q: PackedVector2Array = l["q"]
+			var ok: PackedByteArray = l["ok"]
+			for e in 2:
+				var i := 0 if e == 0 else q.size() - 1
+				var key := Vector2i((q[i] * 0.5).floor())
+				if not open.has(key):
+					open[key] = []
+				(open[key] as Array).append([q[i], lines.size(), ok[i] != CUT])
+		lines.append(both)
+	var out := []
+	for i in lines.size():
+		out.append(null if lines[i] == null else [_parts(lines[i][0], i, open), _parts(lines[i][1], i, open)])
+	city["hots"] = _hang_outs(city, block)
+	city["plaza"] = PlazaWalks.make(city, terrain, block, out)
+	return out
+
+
+## Wo Leute an Läden, Haltestellen, Bänken und Freisitzen stehen: [Punkt, Blickrichtung, Art]. Möbel stehen oft dicht an der Wand,
+## deshalb wird rundum die erste Stelle gesucht, an der auch eine kleine Gruppe nicht im Haus steht.
+static func _hang_outs(city: Dictionary, block: Dictionary) -> Array:
+	var out := []
+	var life: Dictionary = city.get("life", {})
+	for sh: Array in life.get("shops", []):
+		if sh.size() > 9 and String(sh[9]) == "vacant":
+			continue
+		var n := Vector2(sh[5], sh[6])
+		var at := Vector2((float(sh[1]) + float(sh[3])) * 0.5, (float(sh[2]) + float(sh[4])) * 0.5) + n * 1.3
+		if not _in_house(block, at):
+			out.append([at, atan2(n.x, n.y), 0])             # schaut zum Schaufenster
+	for f: Array in life.get("furniture", []):
+		var k: int = {"stop_pole": 1, "bus_stop": 1, "cafe_set": 2, "bench": 2, "litfass": 2}.get(f[0], 0)
+		if k == 0:
+			continue
+		for off: Vector2 in [Vector2(0.9, 0.6), Vector2(-0.6, 0.9), Vector2(0.6, -0.9), Vector2(-0.9, -0.6)]:
+			var at := Vector2(f[1], f[2]) + off
+			if not (_in_house(block, at) or _in_house(block, at + Vector2(0.8, 0.0)) or _in_house(block, at - Vector2(0.8, 0.0)) or _in_house(block, at + Vector2(0.0, 0.8)) or _in_house(block, at - Vector2(0.0, 0.8))):
+				out.append([at, float(f[3]), k])
+				break
+	return out
+
+
+const DEEP := 6.0              # Raster der Tunnel- und Trogachsen
+
+
+## Achsen der Tunnel und Rampen: Zelle -> Array[Vector3(x, Höhe, z)]
+static func _ramps(city: Dictionary) -> Dictionary:
+	var res := {}
+	for kind: String in ["tunnels", "troughs"]:
+		for t: Dictionary in city.get(kind, []):
+			for p: Array in t["pts"]:
+				var key := Vector2i(floori(float(p[0]) / DEEP), floori(float(p[1]) / DEEP))
+				if not res.has(key):
+					res[key] = []
+				(res[key] as Array).append(Vector3(p[0], p[2], p[1]))
+	return res
+
+
+## Punkte streichen, neben denen kein Gehweg liegt. Neben Rampen, Zubringern und Mittelstreifen ist im Bodenbild nur Böschung oder
+## Rasen, die Leute liefen dort im Hang. Einzelne leere Punkte bleiben, erst ab vier in Folge (gut 6 m) fehlt der Weg wirklich.
+## Nebenstraßen am Stadtrand haben oft keinen Gehweg, dort geht man am Rand und niemanden stört es.
+static func _bare(l: Dictionary, r: Dictionary, terrain: Terrain, ramps: Dictionary) -> void:
+	var q: PackedVector2Array = l["q"]
+	var ok: PackedByteArray = l["ok"]
+	if terrain != null and terrain._s0 != null and String(r["cls"]) in ["primary", "secondary", "tertiary"]:
+		var img := terrain._s0
+		var f := float(img.get_width()) / terrain.world_size
+		var org := terrain.center - Vector2.ONE * terrain.world_size * 0.5
+		var m := img.get_width() - 1
+		var from := 0
+		for i in q.size() + 1:
+			if i < q.size():
+				var c := img.get_pixel(clampi(int((q[i].x - org.x) * f), 0, m), clampi(int((q[i].y - org.y) * f), 0, m))
+				if maxf(maxf(c.r, c.g), maxf(c.b, c.a)) < 0.4:
+					continue
+			if i - from >= 4:
+				for k in range(from, i):
+					ok[k] = CUT
+			from = i + 1
+	l["ok"] = ok
+	if ramps.is_empty():
+		return
+	var pts: Array = r["pts"]
+	var low := []                              # Straßenpunkte, die im Tunnel oder Trog liegen, nicht darüber
+	for p: Array in pts:
+		var key := Vector2i(floori(float(p[0]) / DEEP), floori(float(p[1]) / DEEP))
+		for x in range(key.x - 1, key.x + 2):
+			for z in range(key.y - 1, key.y + 2):
+				for t: Vector3 in ramps.get(Vector2i(x, z), []):
+					if absf(t.x - float(p[0])) < 4.0 and absf(t.z - float(p[1])) < 4.0 and absf(t.y - float(p[2])) < 1.5:
+						low.append(p)
+	if low.is_empty():
+		return
+	var reach := float(r["width"]) * 0.5 + 5.0
+	for i in q.size():
+		var best := INF
+		var y := 0.0
+		for p: Array in pts:
+			var d := Vector2(p[0], p[1]).distance_squared_to(q[i])
+			if d < best:
+				best = d
+				y = p[2]
+		var key := Vector2i(floori(q[i].x / DEEP), floori(q[i].y / DEEP))
+		for x in range(key.x - 2, key.x + 3):
+			for z in range(key.y - 2, key.y + 3):
+				for t: Vector3 in ramps.get(Vector2i(x, z), []):
+					if Vector2(t.x, t.z).distance_squared_to(q[i]) < reach * reach and absf(t.y - y) < 2.5:
+						ok[i] = CUT
+	l["ok"] = ok
+
+
+enum { FREE, OVER, CUT }                       # Punkt eines errechneten Gehwegs: frei, quert erlaubt eine Fahrbahn, gehört weg
+
+
+## Gehweglinie alle 2 m prüfen: {q: Punkte, ok: FREE|OVER|CUT je Punkt, v: 1 = Eckpunkt der Linie, x: erlaubte Querungen einer
+## Hauptstraße [erster Punkt, letzter Punkt, Mitte, Richtung]}. sg: 1 = rechts der Straße, -1 = links
+static func _scan(pts: Array, own: int, block: Dictionary, marks: PackedVector2Array, lights: Array, sg: float) -> Dictionary:
+	var q := PackedVector2Array([pts[0]])
+	var ok := PackedByteArray()
+	var v := PackedByteArray([1])
+	var hit := []                              # je Punkt [Art, Richtung der gequerten Hauptstraße]
+	var dirs := PackedVector2Array()
+	var out := PackedFloat32Array()            # je Punkt Versatz nach außen
+	var inn := PackedFloat32Array()            # und Versatz zur Fahrbahn hin
+	var moved := false
+	var drawn := false
+	var by := []                               # je Punkt die Häuser, die sein Wegstück berührt, meist keine
+	var close := false
+	for i in pts.size() - 1:
+		var a: Vector2 = pts[i]
+		var b: Vector2 = pts[i + 1]
+		var d := (b - a).normalized()
+		var roads := _roads_by(block, a, b, own)
+		if i == 0:
+			hit.append(Vector2.ZERO if roads.is_empty() else _state_of(roads, a, d))
+			dirs.append(d)
+		var near := _houses_by(block, a, b)
+		if i == 0:
+			by.append(near)
+		if not near.is_empty():
+			close = true
+			if i == 0 and _hits_house(near, a):
+				hit[0] = Vector2(IN_HOUSE, 0.0)
+				drawn = true
+		var n := maxi(int(a.distance_to(b) / 2.0), 1)
+		for k in range(1, n + 1):
+			var p := a.lerp(b, float(k) / float(n))
+			q.append(p)
+			v.append(int(k == n))
+			dirs.append(d)
+			by.append(near)
+			if not near.is_empty() and _hits_house(near, p):
+				hit.append(Vector2(IN_HOUSE, 0.0))
+				drawn = true
+			else:
+				hit.append(Vector2.ZERO if roads.is_empty() else _state_of(roads, p, d))
+	ok.resize(q.size())
+	out.resize(q.size())
+	for i in range(0, q.size(), 2):            # jeder zweite Punkt genügt, dazwischen gilt der größere Nachbarwert
+		if hit[i].x == 3.0:
+			out[i] = _beside(block, q[i], Vector2(-dirs[i].y, dirs[i].x) * sg, own)
+			moved = moved or out[i] > 0.0
+	if moved:
+		for i in range(1, q.size(), 2):
+			out[i] = maxf(out[i - 1], out[i + 1] if i + 1 < q.size() else 0.0)
+		_ramp(out, q)
+	if drawn:
+		inn.resize(q.size())
+		for i in q.size():
+			if hit[i].x == IN_HOUSE:
+				for e: float in PULL:
+					if not _in_house(block, q[i] - Vector2(-dirs[i].y, dirs[i].x) * sg * e):
+						inn[i] = e
+						break
+		_ramp(inn, q)
+	if moved or drawn:
+		for i in q.size():
+			var e := out[i] - (inn[i] if drawn else 0.0)
+			if e != 0.0:
+				q[i] += Vector2(-dirs[i].y, dirs[i].x) * sg * e
+				v[i] = 1
+				hit[i] = Vector2(IN_HOUSE, 0.0) if _in_house(block, q[i]) else _state(block, q[i], dirs[i], own)
+				by[i] = _houses_by(block, q[i], q[i - 1]) if i > 0 else []
+				if i + 1 < q.size():
+					by[i + 1] = _houses_by(block, q[i], q[i + 1])
+	if close or moved:
+		# Auch zwischen zwei freien Punkten kann eine Hausecke im Weg stehen
+		for i in range(1, q.size()):
+			if not (by[i] as Array).is_empty() and hit[i].x != IN_HOUSE and hit[i - 1].x != IN_HOUSE and (_hits_house(by[i], q[i].lerp(q[i - 1], 0.33)) or _hits_house(by[i], q[i].lerp(q[i - 1], 0.67))):
+				hit[i] = Vector2(IN_HOUSE, 0.0)
+	var over := []
+	var i0 := 0
+	while i0 < q.size():
+		if hit[i0].x < 0.5:
+			i0 += 1
+			continue
+		var i1 := i0
+		var worst := 0.0
+		var ang := 0.0
+		while i1 < q.size() and hit[i1].x > 0.5:
+			worst = maxf(worst, hit[i1].x)
+			if hit[i1].x == 2.0:
+				ang = hit[i1].y
+			i1 += 1
+		var use := worst < 2.5 and (i1 - i0) <= 15          # länger als 30 m quert niemand am Stück
+		if use and worst == 2.0:
+			var mid := q[(i0 + i1 - 1) / 2]
+			use = _signal_in(lights, mid, ang) != null
+			for m in marks:
+				use = use or m.distance_squared_to(mid) < 81.0
+			if use:
+				over.append([i0, i1 - 1, mid, ang])
+		for k in range(i0, i1):
+			ok[k] = OVER if use else CUT
+		i0 = i1
+	return {"q": q, "ok": ok, "v": v, "x": over}
+
+
+## Schmaler Mittelstreifen einer geteilten Hauptstraße: Liegt dicht hinter der Weglinie schon die andere Fahrbahn, geht dort niemand
+## entlang. Der Streifen ist kaum breiter als zwei Personen, wer jemandem ausweicht, stünde sonst auf der Straße.
+static func _median(l: Dictionary, sg: float, own: int, block: Dictionary) -> void:
+	var q: PackedVector2Array = l["q"]
+	var ok: PackedByteArray = l["ok"]
+	for i in q.size():
+		if ok[i] != FREE:
+			continue
+		var d := (q[mini(i + 1, q.size() - 1)] - q[maxi(i - 1, 0)]).normalized()
+		var p := q[i] + Vector2(-d.y, d.x) * sg * MEDIAN
+		var c := _cell_at(block, p)
+		var ax: PackedVector2Array = c[0]
+		for k in (c[1] as PackedFloat32Array).size():
+			if c[3][k] == 1 and c[2][k] != own and absf(d.cross((ax[k * 2 + 1] - ax[k * 2]).normalized())) < 0.5 \
+					and Geometry2D.get_closest_point_to_segment(p, ax[k * 2], ax[k * 2 + 1]).distance_squared_to(p) < c[1][k]:
+				ok[i] = CUT
+				break
+	l["ok"] = ok
+
+
+## Weiche Rampe statt Versprung: höchstens 35 cm Versatz je Meter
+static func _ramp(by: PackedFloat32Array, q: PackedVector2Array) -> void:
+	for i in range(1, q.size()):
+		by[i] = maxf(by[i], by[i - 1] - 0.35 * q[i].distance_to(q[i - 1]))
+	for i in range(q.size() - 2, -1, -1):
+		by[i] = maxf(by[i], by[i + 1] - 0.35 * q[i].distance_to(q[i + 1]))
+
+
+## Weg q liegt längs im Gleis: Wie weit muss er nach außen (Richtung n), um neben dem Bahnkörper zu liegen? 0 = geht nicht.
+## Folgt dahinter wieder eine Fahrbahn oder ein Gleis, ist es der Mittelstreifen einer geteilten Straße. Dort geht niemand,
+## der Gehweg liegt auf der anderen Seite der Richtungsfahrbahn.
+static func _beside(block: Dictionary, q: Vector2, n: Vector2, own: int) -> float:
+	if _touch(block, q, own) != 1:
+		return 0.0
+	var e := 0.0
+	while e < 8.0:
+		e += 0.5
+		var t := _touch(block, q + n * e, own)
+		if t == 2 or _in_house(block, q + n * e):
+			return 0.0
+		if t == 1:
+			continue
+		for k in range(1, 17):
+			var m := q + n * (e + float(k))
+			if _in_house(block, m):
+				return e
+			if _touch(block, m, own) != 0:
+				return 0.0
+		return e
+	return 0.0
+
+
+## 0 frei, 1 Gleis, 2 Fahrbahn
+static func _touch(block: Dictionary, q: Vector2, own: int) -> int:
+	var c := _cell_at(block, q)
+	var ax: PackedVector2Array = c[0]
+	var w2: PackedFloat32Array = c[1]
+	var ids: PackedInt64Array = c[2]
+	var res := 0
+	for i in w2.size():
+		if ids[i] != own and Geometry2D.get_closest_point_to_segment(q, ax[i * 2], ax[i * 2 + 1]).distance_squared_to(q) < w2[i]:
+			if ids[i] != -1:
+				return 2
+			res = 1
+	return res
+
+
+const NOTHING := Vector2i.MIN                  # Schlüssel in block: leere Zelle
+const HOUSES := Vector2i.MAX                   # Schlüssel in block: Häuser der Kachel, siehe _houses()
+const IN_HOUSE := 4.0                          # Zustand eines Punkts in _scan() neben denen aus _state(): im Haus oder dicht davor
+const WALL_GAP := 0.4                          # so viel Abstand (m) hält die Weglinie zur Hauswand
+const PULL := [0.3, 0.6, 0.9]                  # so weit darf sie an die Fahrbahn rücken, dann bleiben 0,5 m bis zum Bordstein
+
+
+## Häuser je Zelle (RoadIndex.CELL): [Umriss als Rechteck samt WALL_GAP, Ringe aus den Kartendaten, vergrößerte Ringe oder
+## null, Richtung der ersten Wand, Ausdehnung längs und quer dazu]. Vergrößert wird erst, wenn wirklich ein Weg vorbeiführt, die meisten Häuser stehen an keinem Gehweg.
+## "boden" sind die Umrisse der ergänzten Häuser (facade_parts.gd), auch derer, die zur Nachbarkachel gehören. Bauteile, die erst
+## über Kopfhöhe beginnen, lassen den Weg darunter frei.
+static func _houses(city: Dictionary) -> Dictionary:
+	var cells := {}
+	for b: Dictionary in city.get("buildings", []):
+		var rings: Array = b.get("rings", [])
+		if not rings.is_empty() and (rings[0] as Array).size() > 2 and not (bool(b.get("elev", false)) or float(b.get("min_h", 0.0)) > 2.2):
+			_house_cells(cells, rings)
+	for rings: Array in city.get("boden", []):
+		if not rings.is_empty() and (rings[0] as Array).size() > 2:
+			_house_cells(cells, rings)
+	return cells
+
+
+static func _house_cells(cells: Dictionary, rings: Array) -> void:
+	var x0 := INF
+	var x1 := -INF
+	var z0 := INF
+	var z1 := -INF
+	for p: Array in rings[0]:
+		var x: float = p[0]
+		var z: float = p[1]
+		if x < x0: x0 = x
+		if x > x1: x1 = x
+		if z < z0: z0 = z
+		if z > z1: z1 = z
+	var h := [Rect2(x0 - WALL_GAP, z0 - WALL_GAP, x1 - x0 + 2.0 * WALL_GAP, z1 - z0 + 2.0 * WALL_GAP), rings, null, Vector2.RIGHT, Rect2()]
+	for cx in range(floori((x0 - WALL_GAP) / RoadIndex.CELL), floori((x1 + WALL_GAP) / RoadIndex.CELL) + 1):
+		for cz in range(floori((z0 - WALL_GAP) / RoadIndex.CELL), floori((z1 + WALL_GAP) / RoadIndex.CELL) + 1):
+			var key := Vector2i(cx, cz)
+			if cells.has(key):
+				(cells[key] as Array).append(h)
+			else:
+				cells[key] = [h]
+
+
+## Ringe eines Hauses um WALL_GAP vergrößern, Höfe entsprechend kleiner. Dazu das Rechteck in Richtung seiner Wände: Ein Gehweg
+## läuft meist gleichlaufend davor entlang und berührt nur das nach Norden ausgerichtete Rechteck.
+static func _grow(h: Array) -> void:
+	h[2] = _grown(h[1])
+	var p: PackedVector2Array = h[2][0]
+	var u := (p[1] - p[0]).normalized()
+	var u0 := INF
+	var u1 := -INF
+	var v0 := INF
+	var v1 := -INF
+	for q in p:
+		var x := u.dot(q)
+		var y := u.cross(q)
+		if x < u0: u0 = x
+		if x > u1: u1 = x
+		if y < v0: v0 = y
+		if y > v1: v1 = y
+	h[3] = u
+	h[4] = Rect2(u0, v0, u1 - u0, v1 - v0)
+
+
+static func _grown(rings: Array) -> Array:
+	var res := []
+	for k in rings.size():
+		var poly := PackedVector2Array()
+		for p: Array in rings[k]:
+			poly.append(Vector2(p[0], p[1]))
+		if Geometry2D.is_polygon_clockwise(poly):
+			poly.reverse()
+		var big := Geometry2D.offset_polygon(poly, WALL_GAP if k == 0 else -WALL_GAP, Geometry2D.JOIN_MITER)
+		if not big.is_empty():
+			res.append(big[0])
+		elif k == 0:
+			res.append(poly)
+	return res
+
+
+## Steht an q ein Gebäude (oder ist seine Wand näher als WALL_GAP)?
+static func _in_house(block: Dictionary, q: Vector2) -> bool:
+	return _hits_house(block[HOUSES].get(Vector2i(floori(q.x / RoadIndex.CELL), floori(q.y / RoadIndex.CELL)), []), q)
+
+
+static func _hits_house(list: Array, q: Vector2) -> bool:
+	for h: Array in list:
+		if not (h[0] as Rect2).has_point(q):
+			continue
+		if h[2] == null:
+			_grow(h)
+		if Geometry2D.is_point_in_polygon(q, h[2][0]):
+			var yard := false
+			for k in range(1, h[2].size()):
+				yard = yard or Geometry2D.is_point_in_polygon(q, h[2][k])
+			if not yard:
+				return true
+	return false
+
+
+## Häuser, deren Rechteck das Wegstück a-b berührt. Meist keins, dann entfällt die Prüfung Punkt für Punkt
+static func _houses_by(block: Dictionary, a: Vector2, b: Vector2) -> Array:
+	var m := (a + b) * 0.5
+	var e := (b - a).abs() * 0.5
+	var n := (b - a).orthogonal()
+	var na := n.abs()
+	var res := []
+	var houses: Dictionary = block[HOUSES]
+	for cx in range(floori((m.x - e.x) / RoadIndex.CELL), floori((m.x + e.x) / RoadIndex.CELL) + 1):
+		for cz in range(floori((m.y - e.y) / RoadIndex.CELL), floori((m.y + e.y) / RoadIndex.CELL) + 1):
+			for h: Array in houses.get(Vector2i(cx, cz), []):
+				var bb: Rect2 = h[0]
+				var c := m - bb.get_center()
+				var g := bb.size * 0.5
+				# Trennende Achsen: die beiden des Rechtecks und die Senkrechte auf das Wegstück
+				if absf(c.x) > e.x + g.x or absf(c.y) > e.y + g.y or absf(c.dot(n)) > na.dot(g):
+					continue
+				if h[2] == null:
+					_grow(h)
+				var u: Vector2 = h[3]
+				var bu: Rect2 = h[4]
+				var ya := u.cross(a) - bu.position.y
+				var yb := u.cross(b) - bu.position.y
+				if (ya < 0.0 and yb < 0.0) or (ya > bu.size.y and yb > bu.size.y):
+					continue
+				var xa := u.dot(a) - bu.position.x
+				var xb := u.dot(b) - bu.position.x
+				if (xa < 0.0 and xb < 0.0) or (xa > bu.size.x and xb > bu.size.x):
+					continue
+				res.append(h)
+	return res
+
+
+## Stücke einer geprüften Linie. Endet sie auf einer Fahrbahn (Straßen sind in den Daten mitten in der Kreuzung geteilt),
+## bleibt das Ende nur stehen, wenn dort ein anderer Gehweg weiterführt, sonst endet das Stück am Bordstein
+static func _parts(l: Dictionary, road: int, open: Dictionary) -> Array:
+	if l.is_empty():
+		return []                                   # gesperrte Seite, siehe NO_WALK
+	var q: PackedVector2Array = l["q"]
+	var ok: PackedByteArray = l["ok"]
+	var v: PackedByteArray = l["v"]
+	for e in 2:
+		var i := 0 if e == 0 else q.size() - 1
+		if ok[i] != OVER:
+			continue
+		var on := false
+		var ck := Vector2i((q[i] * 0.5).floor())
+		for cx in range(ck.x - 1, ck.x + 2):
+			for cz in range(ck.y - 1, ck.y + 2):
+				for o: Array in open.get(Vector2i(cx, cz), []):
+					on = on or (o[1] != road and o[2] and (o[0] as Vector2).distance_squared_to(q[i]) < 2.25)
+		while not on and i >= 0 and i < q.size() and ok[i] == OVER:
+			ok[i] = CUT
+			i += 1 if e == 0 else -1
+	var out := []
+	var run: Array = []
+	var first := 0
+	var cum := PackedFloat32Array([0.0])
+	for i in range(1, q.size()):
+		cum.append(cum[i - 1] + q[i].distance_to(q[i - 1]))
+	for i in q.size() + 1:
+		if i < q.size() and ok[i] != CUT:
+			if run.is_empty():
+				first = i
+			if run.is_empty() or v[i] == 1:
+				run.append(q[i])
+			continue
+		if not run.is_empty() and v[i - 1] == 0 and i - 1 > first:
+			run.append(q[i - 1])
+		if run.size() > 1:
+			var over := []
+			for x: Array in l["x"]:
+				if x[0] >= first and x[1] < i and ok[x[0]] == OVER and ok[x[1]] == OVER:
+					over.append([cum[x[0]] - cum[first], cum[x[1]] - cum[first], x[2], x[3]])
+			out.append([run, first > 0, i < q.size(), over])
+		run = []
+	return out
+
+
+## Was liegt am Punkt q eines Gehwegs mit Richtung d? x: 0 nichts, 1 quer Nebenstraße oder Gleis, 2 quer Hauptstraße (y: deren
+## Richtung), 3 längs auf Fahrbahn oder Gleis. nearest() reicht nicht, die eigene Achse kann näher liegen.
+## block sammelt je Zelle (RoadIndex.CELL) alles, was hineinragt: Achsen, Quadrat der halben Breite, Straßen-ID, Hauptstraße.
+static func _state(block: Dictionary, q: Vector2, d: Vector2, own: int) -> Vector2:
+	var c := _cell_at(block, q)
+	var ax: PackedVector2Array = c[0]
+	var w2: PackedFloat32Array = c[1]
+	var ids: PackedInt64Array = c[2]
+	var res := Vector2.ZERO
+	for i in w2.size():
+		if ids[i] == own or Geometry2D.get_closest_point_to_segment(q, ax[i * 2], ax[i * 2 + 1]).distance_squared_to(q) >= w2[i]:
+			continue
+		var t := (ax[i * 2 + 1] - ax[i * 2]).normalized()
+		if absf(d.cross(t)) < 0.5:
+			return Vector2(3.0, 0.0)
+		if c[3][i] == 1:
+			res = Vector2(2.0, t.angle())
+		elif res.x == 0.0:
+			res.x = 1.0
+	return res
+
+
+## Fahrbahnen und Gleise, die das Wegstück a-b berühren: [Achse von, bis, Quadrat der halben Breite, Hauptstraße]. Die meisten Stücke
+## berühren keine, dann entfällt _state() für alle ihre Punkte.
+static func _roads_by(block: Dictionary, a: Vector2, b: Vector2, own: int) -> Array:
+	var res := []
+	for cx in range(floori(minf(a.x, b.x) / RoadIndex.CELL), floori(maxf(a.x, b.x) / RoadIndex.CELL) + 1):
+		for cz in range(floori(minf(a.y, b.y) / RoadIndex.CELL), floori(maxf(a.y, b.y) / RoadIndex.CELL) + 1):
+			var c: Array = block.get(Vector2i(cx, cz), [])
+			if c.is_empty():
+				continue
+			var ax: PackedVector2Array = c[0]
+			var w2: PackedFloat32Array = c[1]
+			var ids: PackedInt64Array = c[2]
+			for i in w2.size():
+				if ids[i] == own:
+					continue
+				var near := Geometry2D.get_closest_points_between_segments(a, b, ax[i * 2], ax[i * 2 + 1])
+				if near[0].distance_squared_to(near[1]) < w2[i]:
+					res.append([ax[i * 2], ax[i * 2 + 1], w2[i], c[3][i]])
+	return res
+
+
+## Wie _state(), aber nur für die Fahrbahnen aus _roads_by()
+static func _state_of(roads: Array, q: Vector2, d: Vector2) -> Vector2:
+	var res := Vector2.ZERO
+	for o: Array in roads:
+		if Geometry2D.get_closest_point_to_segment(q, o[0], o[1]).distance_squared_to(q) >= o[2]:
+			continue
+		var t: Vector2 = (o[1] - o[0]).normalized()
+		if absf(d.cross(t)) < 0.5:
+			return Vector2(3.0, 0.0)
+		if o[3] == 1:
+			res = Vector2(2.0, t.angle())
+		elif res.x == 0.0:
+			res.x = 1.0
+	return res
+
+
+static func _cell_at(block: Dictionary, q: Vector2) -> Array:
+	return block.get(Vector2i(floori(q.x / RoadIndex.CELL), floori(q.y / RoadIndex.CELL)), block[NOTHING])
+
+
+## Fahrbahnen einmal vorab in ihre Zellen eintragen. Für jede Zelle einzeln im Straßenindex nachzuschlagen kostete ein Vielfaches,
+## denn dort steht dasselbe Stück in mehreren Zellen, und Klasse und Breite wären jedes Mal neu zu lesen.
+static func _block_roads(ri: RoadIndex, block: Dictionary) -> void:
+	for o: Dictionary in ri.roads:
+		var cls := String(o["cls"])
+		if bool(o["bridge"]) or not cls in CARRIAGE:
+			continue
+		var hw := float(o["width"]) * 0.5 - 0.15
+		var id := int(o["id"])
+		var main := int(cls in MAIN)
+		var pts: Array = o["pts"]
+		for i in pts.size() - 1:
+			_enter(block, Vector2(pts[i][0], pts[i][1]), Vector2(pts[i + 1][0], pts[i + 1][1]), hw, id, main)
+
+
+static func _enter(block: Dictionary, a: Vector2, b: Vector2, hw: float, id: int, main: int) -> void:
+	for cx in range(floori((minf(a.x, b.x) - hw) / RoadIndex.CELL), floori((maxf(a.x, b.x) + hw) / RoadIndex.CELL) + 1):
+		for cz in range(floori((minf(a.y, b.y) - hw) / RoadIndex.CELL), floori((maxf(a.y, b.y) + hw) / RoadIndex.CELL) + 1):
+			var key := Vector2i(cx, cz)
+			var c: Array = block.get(key, [])
+			if c.is_empty():
+				c = _new_cell()
+				block[key] = c
+			c[0].append(a)
+			c[0].append(b)
+			c[1].append(hw * hw)
+			c[2].append(id)
+			c[3].append(main)
+
+
+static func _new_cell() -> Array:
+	return [PackedVector2Array(), PackedFloat32Array(), PackedInt64Array(), PackedByteArray()]
+
+
+## Gleise ebenso. 1,6 m neben der Achse ist frei: Die Wagen sind 2,65 m breit
+static func _block_rails(rails: Array, block: Dictionary) -> void:
+	for g in rails:
+		var gp: Array = g["pts"] if g is Dictionary else g
+		for i in gp.size() - 1:
+			_enter(block, Vector2(gp[i][0], gp[i][1]), Vector2(gp[i + 1][0], gp[i + 1][1]), 1.6, -1, 0)
+
+
 func _add_path(tkey: String, pts: Array, r: Dictionary, side: int):
+	if pts.size() < 2:
+		return null
 	var cum := PackedFloat32Array()
 	cum.resize(pts.size())
 	var L := 0.0
@@ -438,7 +1233,7 @@ func _add_path(tkey: String, pts: Array, r: Dictionary, side: int):
 	for i in pts.size() - 1:
 		L += (pts[i + 1] as Vector2).distance_to(pts[i])
 		cum[i + 1] = L
-	if L < 18.0:
+	if L < 12.0:
 		return null
 	# Gehweg neben einer Straße, der auf einer Böschung oder Stützmauer landet (Unterführungen, Terrassen): Liegt das
 	# Gelände an mehr als einem Viertel der Punkte über 1,2 m neben der Fahrbahnhöhe, entfällt der Weg – sonst liefen
@@ -467,13 +1262,21 @@ func _add_path(tkey: String, pts: Array, r: Dictionary, side: int):
 	if not cells.has(key):
 		cells[key] = []
 	var path := {"pts": pts, "cum": cum, "len": L, "tile": tkey, "rid": int(r["id"]), "side": side, "w": float(r["width"]),
-			"bad": 0, "dead": false, "nx": [null, null], "xings": [], "r": r}
+			"bad": 0, "dead": false, "nx": [null, null], "xings": [], "cut": [false, false], "over": [], "r": r}
 	cells[key].append(path)
 	for e in 2:
 		var q: Vector2 = pts[0] if e == 0 else pts[pts.size() - 1]
 		var ek := Vector2i(floori(q.x / ECELL), floori(q.y / ECELL))
 		if not ends.has(ek):
 			ends[ek] = []
+		# An der Kachelgrenze ist der Nachbar oft schon angeschlossen, er erfährt hier von seiner Fortsetzung
+		for en: Array in ends[ek]:
+			var o: Dictionary = en[0]
+			if o["tile"] == tkey or o["nx"][en[1]] == null:
+				continue
+			var op: Array = o["pts"]
+			if (op[0] if en[1] == 0 else op[op.size() - 1] as Vector2).distance_squared_to(q) < 2.25:
+				(o["nx"][en[1]] as Array).append([path, 0.0 if e == 0 else L, 1 if e == 0 else -1])
 		(ends[ek] as Array).append([path, e])
 	return path
 
@@ -589,6 +1392,12 @@ func _obst_add(cl: Array, x: float, z: float, r: float) -> void:
 
 # --- Ablauf --------------------------------------------------------------------------------------
 func _process(delta: float) -> void:
+	_here = Tile.key_at(focus.x, focus.z)
+	if not _loading.is_empty():
+		var calm: bool = _warm <= 0.0 and (_main == null or _main.get("ready_to_play") != false)
+		_slice_end = Time.get_ticks_usec() + (SLICE_WARM if not calm else (SLICE_HERE if _loading.has(_here) else SLICE_US))
+		_slice.emit()
+		_slice_end = 0
 	if not enabled:
 		return
 	var t0 := Time.get_ticks_usec()
@@ -596,8 +1405,10 @@ func _process(delta: float) -> void:
 	if focus.distance_to(_last_focus) > 120.0:
 		_warm = 2.5                      # Sprung (Start, Teleport): sofort auffüllen, auch im Blickfeld
 	_last_focus = focus
+	_now += delta
 	var playing: bool = _main == null or _main.get("ready_to_play") != false
-	if playing and not cells.is_empty():
+	# Nach einem Sprung wird die Kachel am Ziel oft erst gebaut. Bis ihre Wege da sind, läuft die Zeit zum Auffüllen nicht ab
+	if playing and not cells.is_empty() and not _no_walks_here():
 		_warm = maxf(_warm - delta, 0.0)
 	_obst_step()
 	_snap_t -= delta
@@ -680,7 +1491,8 @@ func _process(delta: float) -> void:
 			_dbg_n = 0
 
 
-## Soll-Anzahl: Tageszeit x Wetter x Lage (Läden im Umkreis)
+## Soll-Anzahl: Tageszeit x Wetter x Lage. Die Lage zählt Läden im Umkreis und die Fläche der Plätze, sofern dort etwas los ist:
+## Neumarkt oder Prager Straße sind voll, ein gepflasterter Werkhof oder eine Wohnstraße nicht.
 func _update_target() -> void:
 	var hours := 15.0
 	var weather := 0
@@ -692,6 +1504,7 @@ func _update_target() -> void:
 	var day: float = lerpf(DAY_CURVE[h0], DAY_CURVE[(h0 + 1) % 24], hours - floor(hours))
 	var wet: float = [1.0, 0.95, 0.4, 0.8][clampi(weather, 0, 3)]
 	var shops := 0
+	var walks := 0.0             # Meter Wege über Plätze im Umkreis von 120 m
 	var f2 := Vector2(focus.x, focus.z)
 	var c0 := Vector2i(floori((f2.x - 160.0) / CELL), floori((f2.y - 160.0) / CELL))
 	var c1 := Vector2i(floori((f2.x + 160.0) / CELL), floori((f2.y + 160.0) / CELL))
@@ -700,12 +1513,24 @@ func _update_target() -> void:
 			for h in hots.get(Vector2i(cx, cz), []):
 				if h["k"] == 0 and (h["p"] as Vector2).distance_squared_to(f2) < 25600.0:
 					shops += 1
-	var area := clampf(0.30 + shops / 45.0, 0.30, 1.3)
+			for path: Dictionary in cells.get(Vector2i(cx, cz), []):
+				if path.has("plaza") and (path["pts"][0] as Vector2).distance_squared_to(f2) < 14400.0:
+					walks += float(path["len"])
+	var square := minf(walks / 1500.0, 1.0) * clampf(0.2 + shops / 8.0, 0.2, 1.0)
+	var area := clampf(LONELY + shops / 45.0 + square, LONELY, 1.4)
 	_target = clampi(roundi(target_count * day * wet * area), 2, MAX_PEDS)
 
 
 ## Zu viele (Abend, Regen, ruhige Gegend): ferne bzw. nicht sichtbare Menschen nach und nach entfernen
 func _trim() -> void:
+	for i in peds.size():
+		var p: Ped = peds[i]
+		if p.leave and p.d2 > 400.0 and (p.d2 > 10000.0 or not _in_view(p.pos, 120.0)):
+			var m := p.mate
+			_free_ped(i)
+			if m != null:
+				_free_ped(peds.find(m))
+			return
 	if peds.size() <= _target + 3:
 		return
 	for attempt in 6:
@@ -731,6 +1556,11 @@ func _in_view(q: Vector2, max_d: float) -> bool:
 		return false
 	var fw := -cam.global_transform.basis.z
 	return to.dot(Vector2(fw.x, fw.z)) > 0.35 * d
+
+
+## Fehlen unter dem Spieler noch die Wege? Wo es keine Kachel gibt (Rand der Karte), kommt auch keine mehr
+func _no_walks_here() -> bool:
+	return _loading.has(_here) or (world != null and world.available.has(_here) and not _rid.has(_here))
 
 
 ## Momentaufnahme alle 0,1 s: Fahrzeuge (Spieler, Verkehr, Bahnen) und Fußgänger-Raster
@@ -818,8 +1648,7 @@ func _think(p: Ped, td: float) -> void:
 	# Schatten nur in der Nähe
 	var sh := p.d2 < 3600.0
 	if sh != p.shadow and p.mesh != null:
-		p.shadow = sh
-		p.mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if sh else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_set_shadow(p, sh)
 	if near and not _cars.is_empty():
 		var th := _threat(p)
 		if not th.is_empty():
@@ -828,8 +1657,9 @@ func _think(p: Ped, td: float) -> void:
 			else:
 				_start_dodge(p, th)
 				return
-	if p.state != WALK:
+	if p.state != WALK or p.arc > 0.0:
 		return
+	p.want = maxf(p.want - p.v * td, 0.0)
 	if not near:
 		# weit weg: einfach gehen (dort hält auch kein Auto für sie an)
 		p.slow = 1.0
@@ -855,7 +1685,7 @@ func _think(p: Ped, td: float) -> void:
 				p.off_t = Vector2.ZERO
 		elif not hr.is_empty() and not _merging(p) and not p.path.is_empty():
 			# der Weg führt längs in einer Fahrbahn weiter (zweite Richtungsfahrbahn, Gleiskörper): umkehren
-			if absf(h.x * float(hr["tz"]) - h.y * float(hr["tx"])) < 0.3:
+			if absf(h.x * float(hr["tz"]) - h.y * float(hr["tx"])) < 0.3 and not _beside_walk(p, hr["road"]):
 				p.along_t += td
 				if p.along_t > 1.2:
 					p.along_t = -60.0                         # einmal umkehren und auf demselben Weg wieder hinaus
@@ -884,14 +1714,21 @@ func _think(p: Ped, td: float) -> void:
 		# Abzweige: Überweg auf die andere Straßenseite, Gehweg der Querstraße an der Ecke
 		for x in p.path["xings"]:
 			var ds: float = (float(x[0]) - p.s) * p.dir
-			if ds > 0.0 and ds < p.v * td + 0.25 and rng.randf() < float(x[4]) and not (x[1] as Dictionary)["dead"] and int((x[1] as Dictionary)["bad"]) < 2:
+			if ds <= 0.0 or ds >= p.v * td + 0.25 or not _usable(x[1]):
+				continue
+			# In eine Sackgasse biegt niemand ab, vor einer Sackgasse nimmt jeder den letzten Abzweig
+			if _blind(x[1], float(x[2]), 2):
+				continue
+			if rng.randf() < float(x[4]) or (p.want > 0.0 and x[5] != null) or _blind(p.path, float(x[0]), p.dir):
+				if x[5] != null:
+					p.want = 0.0
 				_switch_path(p, x[1], float(x[2]), int(x[3]))
 				p.zebra = x[5] if x[5] != null else Vector2.INF
 				return
 		p.shop_t -= td
 		if p.shop_t <= 0.0:
 			p.shop_t = rng.randf_range(4.0, 10.0)
-			if p.lead == null and _try_window(p, h):
+			if p.lead == null and (_try_spot(p, h) if p.path.has("plaza") else _try_window(p, h)):
 				p.shop_t = rng.randf_range(40.0, 120.0)
 		p.phone_t -= td
 		if p.phone_t <= 0.0:
@@ -920,17 +1757,28 @@ func _begin_cross(p: Ped, hit: Dictionary, h: Vector2) -> void:
 	var merging := _merging(p)
 	if sn < 0.3:
 		if not merging and not p.path.is_empty():
+			if _beside_walk(p, hit["road"]):
+				return
 			# der Weg läuft hier in einer Fahrbahn weiter (z. B. zweite Richtungsfahrbahn): umkehren
-			p.path["bad"] = int(p.path["bad"]) + 1
-			_turn(p)
+			if not _at_end(p):
+				p.path["bad"] = int(p.path["bad"]) + 1
+				_turn(p)
 			return
 		sn = 0.3
 	var L := minf(w / sn + 1.5, 26.0)
 	var ang := atan2(t.y, t.x)
 	var minor := String(hit["road"].get("cls", "")) == "service"      # Zufahrten, Parkplatzwege: nie ampelgeregelt
+	var sig = null if minor else _signal_for(p.pos + h * (L * 0.5), ang)
+	if not merging and not p.path.is_empty() and p.zebra == Vector2.INF:
+		var ov := _over_at(p)                       # hat side_walks() schon geprüft, samt Ampel
+		if ov.is_empty() and not _may_cross(p.pos, p.pos + h * L):
+			if not _at_end(p):                          # Hauptstraßen nur an der Ampel oder am Überweg queren
+				_turn(p)
+			return
+		if sig == null and not minor and not ov.is_empty():
+			sig = _signal_for(ov[2], ov[3])
 	p.wait_t = 0.0
-	p.cross = {"a": p.pos, "h": h, "L": L, "T": L / (p.v0 * 1.15), "sig": null if minor else _signal_for(p.pos + h * (L * 0.5), ang),
-			"minor": minor}
+	p.cross = {"a": p.pos, "h": h, "L": L, "T": L / (p.v0 * 1.15), "sig": sig, "minor": minor}
 	if _cross_clear(p):
 		p.on_road = true
 		p.road_t = 0.0
@@ -940,6 +1788,50 @@ func _begin_cross(p: Ped, hit: Dictionary, h: Vector2) -> void:
 		p.wait = true
 		p.wait_t = 0.0
 		p.wait_max = rng.randf_range(90.0, 130.0) if p.cross["sig"] != null else rng.randf_range(25.0, 45.0)
+
+
+## Der errechnete Gehweg gehört zu dieser Straße (wer gerade gequert hat, steht noch halb darauf) oder überdeckt nur eine
+## Zufahrt: weitergehen
+static func _beside_walk(p: Ped, road: Dictionary) -> bool:
+	return int(p.path["side"]) != 0 and (int(road["id"]) == int(p.path["rid"]) or String(road.get("cls", "")) == "service")
+
+
+## Die Fahrbahn voraus liegt am Ende des Weges: gleich hier den Anschluss nehmen, statt vor dem Bordstein umzukehren
+func _at_end(p: Ped) -> bool:
+	if (float(p.path["len"]) - p.s if p.dir > 0 else p.s) >= 4.0:
+		return false
+	_path_end(p)
+	return true
+
+
+## Erlaubte Querung, vor oder in der die Person auf ihrem Weg gerade ist, sonst leer
+func _over_at(p: Ped) -> Array:
+	for o: Array in p.path["over"]:
+		if p.s > float(o[0]) - 5.0 and p.s < float(o[1]) + 5.0:
+			return o
+	return []
+
+
+## Führt der Weg von a nach b höchstens dort über eine Hauptstraße, wo Ampel oder Überweg sind?
+func _may_cross(a: Vector2, b: Vector2) -> bool:
+	for f: float in [0.25, 0.5, 0.75]:
+		var hit := _road_hit(a.lerp(b, f))
+		if hit.is_empty() or not String(hit["road"].get("cls", "")) in MAIN:
+			continue
+		var q := Vector2(hit["px"], hit["pz"])
+		if not _marked(q) and _signal_for(q, atan2(hit["tz"], hit["tx"])) == null:
+			return false
+	return true
+
+
+func _marked(q: Vector2) -> bool:
+	var tile: Tile = world.tiles.get(Tile.key_at(q.x, q.y))
+	if tile == null:
+		return false
+	for c in tile.city.get("crossings", []):
+		if Vector2(c[0], c[1]).distance_squared_to(q) < 81.0:
+			return true
+	return false
 
 
 ## Wartende am Fahrbahnrand stellen sich nebeneinander statt ineinander (nur seitlich, nicht auf die Fahrbahn)
@@ -1010,17 +1902,23 @@ func _dbg_cross(p: Ped, how: String) -> void:
 
 
 func _signal_for(q: Vector2, ang: float):
-	var best = null
-	var bd := 484.0                     # Ampelknoten höchstens 22 m von der Querungsmitte
+	var near := []
 	var cx := floori(q.x / SCELL)
 	var cz := floori(q.y / SCELL)
 	for ix in range(cx - 1, cx + 2):
 		for iz in range(cz - 1, cz + 2):
-			for sg in sigs.get(Vector2i(ix, iz), []):
-				var d := (sg["p"] as Vector2).distance_squared_to(q)
-				if d < bd:
-					bd = d
-					best = sg
+			near.append_array(sigs.get(Vector2i(ix, iz), []))
+	return _signal_in(near, q, ang)
+
+
+static func _signal_in(lights: Array, q: Vector2, ang: float):
+	var best = null
+	var bd := 484.0                     # Ampelknoten höchstens 22 m von der Querungsmitte
+	for sg in lights:
+		var d := (sg["p"] as Vector2).distance_squared_to(q)
+		if d < bd:
+			bd = d
+			best = sg
 	if best == null:
 		return null
 	var res: Array = []
@@ -1107,6 +2005,8 @@ func _start_dodge(p: Ped, th: Array) -> void:
 	var side: float = th[1]
 	var vd: Vector2 = (c[1] as Vector2).normalized()
 	var perp := Vector2(-vd.y, vd.x) * (1.0 if side >= 0.0 else -1.0)
+	p.arc = 0.0
+	p.back = false
 	p.dodge_to = p.off + perp * (float(c[3]) + 1.4 - absf(side))
 	p.state = DODGE
 	p.t = 0.0
@@ -1267,11 +2167,97 @@ func _try_window(p: Ped, h: Vector2) -> bool:
 	return false
 
 
+## Auf einem Platz stehen bleiben: allein mit Blick auf Kirche oder Schloss, zu zweit im Gespräch
+func _try_spot(p: Ped, h: Vector2) -> bool:
+	if p.hurry or rng.randf() > 0.6:
+		return false
+	for hot: Dictionary in hots.get(Vector2i(floori(p.pos.x / CELL), floori(p.pos.y / CELL)), []):
+		if hot["k"] != 3 or float(hot.get("until", 0.0)) > _now:
+			continue
+		var d: Vector2 = (hot["p"] as Vector2) - p.pos
+		var l2 := d.length_squared()
+		if l2 > 64.0 or l2 < 3.0 or d.dot(h) < 0.0 or _obst_hit(hot["p"], 0.45):
+			continue
+		# Der Abstecher führt vom Weg herunter: weder das Ziel noch die Strecke dahin darf auf Fahrbahn oder Gleis liegen
+		if not _road_hit(hot["p"]).is_empty() or not _road_hit(p.pos + d * 0.5).is_empty():
+			continue
+		var taken := false
+		for q in _pgrid.get(Vector2i(floori(hot["p"].x / PCELL), floori(hot["p"].y / PCELL)), []):
+			taken = taken or (q as Ped).pos.distance_squared_to(hot["p"]) < 2.5
+		if taken:
+			continue
+		_sample(p.path, p.s)
+		var right := Vector2(-_st.y, _st.x) * float(p.dir)
+		p.off_t = (hot["p"] as Vector2) - (_sp + right * p.lat)
+		# Schaut ein Paar gemeinsam, muss die Blickrichtung zur Gehrichtung passen, sonst stünde einer hinter dem anderen
+		var ahead := Vector2(-sin(float(hot["yaw"])), -cos(float(hot["yaw"]))).dot(d.normalized())
+		var talk := p.mate != null and (rng.randf() < 0.7 or absf(ahead) < 0.7)
+		# Die Begleitung steht rechts, gemessen an der Richtung, aus der die beiden kommen
+		var yaw := atan2(d.y, -d.x) if talk else float(hot["yaw"])
+		var anim := "Talk"
+		if not talk:
+			anim = "Phone" if rng.randf() < 0.2 and p.kind != "k" else ("Look" if rng.randf() < 0.3 else "Idle")
+		var stay := rng.randf_range(12.0, 45.0)
+		p.arrive = {"yaw": yaw, "anim": anim, "t": stay}
+		# Vormerken, sonst laufen zwei auf denselben Fleck zu und stehen ineinander
+		hot["until"] = _now + stay + d.length() / maxf(p.v0, 0.5)
+		return true
+	return false
+
+
+## Umkehren: stehen bleiben, umsehen, dann im kleinen Bogen zurück. Auf der Fahrbahn und nach langem Warten ohne Pause
 func _turn(p: Ped) -> void:
-	p.dir = -p.dir
-	p.lat = -p.lat
-	p.lat_t = p.lat
+	# Wer im selben Umkreis zum dritten Mal kehrtmacht, sitzt fest: stehen bleiben, aufs Telefon sehen, bei Gelegenheit verschwinden
+	if p.pos.distance_squared_to(p.turn_p) > 3600.0:
+		p.turn_p = p.pos
+		p.turns = 0
+	p.turns += 1
+	var waited := p.wait
 	p.wait = false
+	if p.turns >= 3:
+		p.turns = 1
+		p.leave = true
+		p.stand_anim = "Phone" if p.kind != "k" else "Idle"
+		p.t = rng.randf_range(25.0, 60.0)
+	elif p.on_road or waited:
+		_start_arc(p)
+		return
+	else:
+		p.stand_anim = "Look"
+		p.t = rng.randf_range(1.8, 4.0)
+	p.state = STAND
+	p.back = true
+	p.face = NAN
+
+
+func _start_arc(p: Ped) -> void:
+	p.back = false
+	p.state = WALK
+	p.stand_anim = "Idle"
+	p.arc = 0.001
+	p.arc_side = -1.0 if p.lat > 0.0 else 1.0            # zur Wegmitte hin
+	p.arc_off = p.off
+
+
+## Halbkreis mit TURN_R um den Umkehrpunkt, danach gilt die Gegenrichtung
+func _step_arc(p: Ped, dt: float) -> void:
+	p.v = move_toward(p.v, 0.6, 1.6 * dt)
+	p.arc += p.v * dt / TURN_R
+	_sample(p.path, p.s)
+	var d := _st * float(p.dir)
+	var side := Vector2(-d.y, d.x) * p.arc_side
+	if p.arc < PI:
+		p.off = p.arc_off + d * TURN_R * sin(p.arc) + side * TURN_R * (1.0 - cos(p.arc))
+		p.hv = d * cos(p.arc) + side * sin(p.arc)
+		return
+	p.arc = 0.0
+	p.rt = Vector2.ZERO
+	p.dir = -p.dir
+	p.lat = -(p.lat + p.arc_side * 2.0 * TURN_R)
+	p.lat_t = clampf(p.lat0, -0.9, 0.9)
+	p.off = p.arc_off
+	p.off_t = Vector2.ZERO
+	p.hv = -d
 
 
 ## Auf einen anderen Weg wechseln: Lage bleibt, der Versatz zum neuen Wegpunkt wird im Gehen abgebaut
@@ -1282,7 +2268,11 @@ func _switch_path(p: Ped, path: Dictionary, s: float, dir: int) -> void:
 		dir = 1 if rng.randf() < 0.5 else -1
 	elif dir == 0:
 		dir = 1 if _st.dot(p.hv) >= 0.0 else -1
+	if _blind(path, s, dir) and not _blind(path, s, -dir):
+		dir = -dir
 	var right := Vector2(-_st.y, _st.x) * float(dir)
+	p.arc = 0.0
+	p.rt = Vector2.ZERO
 	p.path = path
 	p.s = s
 	p.dir = dir
@@ -1299,6 +2289,37 @@ func _ensure(path: Dictionary) -> void:
 			_connect_end(path, e)
 
 
+## Endet der Weg in Richtung dir (2 = egal) nach weniger als BLIND Metern ohne Abzweig und ohne Anschluss? Führt der Anschluss
+## selbst nur in eine Sackgasse, zählt er nicht, deep begrenzt diese Suche
+func _blind(path: Dictionary, s: float, dir: int, deep := 2) -> bool:
+	if dir == 2 or dir == 0:
+		return _blind(path, s, 1, deep) and _blind(path, s, -1, deep)
+	if (float(path["len"]) - s if dir > 0 else s) > BLIND:
+		return false
+	for x: Array in path["xings"]:
+		if (float(x[0]) - s) * dir > 1.0 and _usable(x[1]):
+			return false
+	_ensure(path)
+	for c: Array in path["nx"][1 if dir > 0 else 0]:
+		if _usable(c[0]) and (deep <= 0 or not _blind(c[0], c[1], c[2], deep - 1)):
+			return false
+	return true
+
+
+static func _usable(path: Dictionary) -> bool:
+	return not path["dead"] and int(path["bad"]) < 2
+
+
+## Nächster Überweg auf diesem Weg ab s bis SEEK: [Entfernung, Richtung] oder leer
+func _seek(path: Dictionary, s: float) -> Array:
+	var best := []
+	for x: Array in path["xings"]:
+		var d := absf(float(x[0]) - s)
+		if x[5] != null and d > 1.0 and d < (SEEK if best.is_empty() else float(best[0])) and _usable(x[1]):
+			best = [d, 1 if float(x[0]) > s else -1]
+	return best
+
+
 func _add_xing(path: Dictionary, s: float, o: Dictionary, so: float, dcode: int, prob: float) -> void:
 	for x in path["xings"]:
 		if x[1] == o and absf(float(x[0]) - s) < 1.5:
@@ -1306,13 +2327,22 @@ func _add_xing(path: Dictionary, s: float, o: Dictionary, so: float, dcode: int,
 	(path["xings"] as Array).append([s, o, so, dcode, prob, null])
 
 
+## Gehrichtung nach dem Wechsel auf einen Weg der Länge l bei Bogenlänge s: vom nahen Ende weg, in der Mitte beliebig (2)
+static func _dcode(s: float, l: float) -> int:
+	var m := minf(18.0, l * 0.5)
+	return 1 if s < m else (-1 if s > l - m else 2)
+
+
 ## Anschlüsse eines Wegendes (einmal je Ende): Fortsetzung am selben Punkt, Gehwege der Querstraßen an der Ecke
-## (Schnittpunkt der Gehweglinien, noch vor der Fahrbahn), sonst gegenüberliegender Gehweg.
+## (Schnittpunkt der Gehweglinien, noch vor der Fahrbahn), sonst gegenüberliegender Gehweg. Ein gekürztes Ende liegt am
+## Bordstein der querenden Straße oder dort, wo die Linie in eine Nachbarfahrbahn einschwenkt: Weiter geht es auf jedem Gehweg
+## im Umkreis von 7 m, zu dem keine Fahrbahn dazwischenliegt.
 func _connect_end(path: Dictionary, e: int) -> void:
 	var nx: Array = []
 	path["nx"][e] = nx
 	var pts: Array = path["pts"]
 	var cum: PackedFloat32Array = path["cum"]
+	var short: bool = path["cut"][e]
 	var n := pts.size()
 	var E: Vector2 = pts[n - 1] if e == 1 else pts[0]
 	var s_end: float = float(path["len"]) if e == 1 else 0.0
@@ -1329,17 +2359,24 @@ func _connect_end(path: Dictionary, e: int) -> void:
 					nx.append([o, 0.0 if en[1] == 0 else float(o["len"]), 1 if en[1] == 0 else -1])
 	var cont := not nx.is_empty()
 	var tile: Tile = world.tiles.get(path["tile"])
-	var pairs: Dictionary = _rid.get(path["tile"], {})
+	var sides: Dictionary = _rid.get(path["tile"], {})
 	if tile != null and tile.road_index != null:
 		var rp: Array = path["r"]["pts"]
 		var N := Vector2(rp[rp.size() - 1][0], rp[rp.size() - 1][1]) if e == 1 else Vector2(rp[0][0], rp[0][1])
 		var rids := {}
 		var ri: RoadIndex = tile.road_index
-		for seg in ri.cells.get(Vector2i(floori(N.x / RoadIndex.CELL), floori(N.y / RoadIndex.CELL)), []):
-			var cp := Geometry2D.get_closest_point_to_segment(N, Vector2(seg[0], seg[1]), Vector2(seg[2], seg[3]))
-			if cp.distance_squared_to(N) < 1.5:
-				rids[int(ri.roads[seg[4]]["id"])] = true
-		rids.erase(int(path["rid"]))
+		var at := E if short else N
+		var c0 := Vector2i(((at - Vector2.ONE * 14.0) / RoadIndex.CELL).floor()) if short else Vector2i((at / RoadIndex.CELL).floor())
+		var c1 := Vector2i(((at + Vector2.ONE * 14.0) / RoadIndex.CELL).floor()) if short else c0
+		for cx in range(c0.x, c1.x + 1):
+			for cz in range(c0.y, c1.y + 1):
+				for seg in ri.cells.get(Vector2i(cx, cz), []):
+					var cp := Geometry2D.get_closest_point_to_segment(at, Vector2(seg[0], seg[1]), Vector2(seg[2], seg[3]))
+					var reach := float(ri.roads[seg[4]]["width"]) * 0.5 + 8.0 if short else 1.22
+					if cp.distance_squared_to(at) < reach * reach:
+						rids[int(ri.roads[seg[4]]["id"])] = true
+		if not short:
+			rids.erase(int(path["rid"]))
 		# Endstück (18 m), ohne Fortsetzung um 14 m über das Ende hinaus verlängert (Gehweg gegenüber)
 		var tail: Array = []            # [Punkt, s]
 		var i := n - 1 if e == 1 else 0
@@ -1350,46 +2387,88 @@ func _connect_end(path: Dictionary, e: int) -> void:
 				break
 			i += stp
 		var ext := Vector2.ZERO
-		if not cont and tail.size() > 1:
+		if not cont and not short and tail.size() > 1:
 			ext = E + ((E - (tail[1][0] as Vector2)).normalized()) * 14.0
 		for rid in rids:
-			var pair = pairs.get(rid)
-			if pair == null:
-				continue
-			for o2 in pair:
-				var o: Dictionary = o2
-				var op: Array = o["pts"]
-				var oc: PackedFloat32Array = o["cum"]
-				var found := false
-				for j in op.size() - 1:
-					var a: Vector2 = op[j]
-					var b: Vector2 = op[j + 1]
-					if a.distance_squared_to(E) > 3600.0 and b.distance_squared_to(E) > 3600.0:
-						continue
-					for k in tail.size() - 1:
-						var X = Geometry2D.segment_intersects_segment(tail[k][0], tail[k + 1][0], a, b)
-						if X == null:
-							continue
-						var so: float = oc[j] + a.distance_to(X)
-						var ms: float = float(tail[k][1]) + (float(tail[k + 1][1]) - float(tail[k][1])) * ((tail[k][0] as Vector2).distance_to(X) / maxf((tail[k][0] as Vector2).distance_to(tail[k + 1][0]), 0.001))
-						var dcode := 1 if so < 18.0 else (-1 if so > float(o["len"]) - 18.0 else 2)
-						_add_xing(path, ms, o, so, dcode, 0.3 if cont else 0.8)
-						_add_xing(o, so, path, ms, -1 if e == 1 else 1, 0.25)
-						found = true
-						break
-					if found:
-						break
-					if ext != Vector2.ZERO:
-						var X2 = Geometry2D.segment_intersects_segment(E, ext, a, b)
-						if X2 != null:
-							var so2: float = oc[j] + a.distance_to(X2)
-							nx.append([o, so2, 1 if so2 < 18.0 else (-1 if so2 > float(o["len"]) - 18.0 else 2)])
-							break
+			for list: Array in sides.get(rid, []):
+				for o: Dictionary in list:
+					if o != path:
+						_connect_to(path, e, o, tail, E, ext, cont, short)
+	if nx.is_empty() and tile != null and tile.road_index != null:
+		_connect_near(path, e, E, tile.road_index, sides)
 	if nx.is_empty():
-		var own = pairs.get(int(path["rid"]))
-		if own != null:
-			var o3: Dictionary = own[1] if own[0] == path else own[0]
-			nx.append([o3, 0.0 if e == 0 else float(o3["len"]), 1 if e == 0 else -1])
+		# Gegenüberliegender Gehweg derselben Straße. Gekürzte Seiten enden an verschiedenen Stellen, deshalb zählt der
+		# nächste Punkt, und nur in Straßenbreite
+		var own: Array = sides.get(int(path["rid"]), [])
+		if own.size() == 2 and int(path["side"]) != 0:
+			var to := _nearest_of(own[1 if int(path["side"]) > 0 else 0], E, float(path["w"]) + 6.0)
+			if not to.is_empty() and _may_cross(E, to[2]):
+				nx.append([to[0], to[1], _dcode(to[1], float(to[0]["len"]))])
+
+
+## Kein Anschluss in Laufrichtung (Fahrbahn wechselt die Breite, Fortsetzung liegt im Gleis): die zwei nächsten Gehwege bis 15 m,
+## notfalls über eine Nebenstraße
+func _connect_near(path: Dictionary, e: int, E: Vector2, ri: RoadIndex, sides: Dictionary) -> void:
+	var c0 := Vector2i(((E - Vector2.ONE * 24.0) / RoadIndex.CELL).floor())
+	var c1 := Vector2i(((E + Vector2.ONE * 24.0) / RoadIndex.CELL).floor())
+	var seen := {}
+	var found := []
+	for cx in range(c0.x, c1.x + 1):
+		for cz in range(c0.y, c1.y + 1):
+			for seg in ri.cells.get(Vector2i(cx, cz), []):
+				var id := int(ri.roads[seg[4]]["id"])
+				if seen.has(id):
+					continue
+				seen[id] = true
+				for list: Array in sides.get(id, []):
+					for o: Dictionary in list:
+						if o == path:
+							continue
+						var to := _nearest_of([o], E, 15.0)
+						if not to.is_empty() and _may_cross(E, to[2]):
+							found.append([(to[2] as Vector2).distance_to(E), o, to[1]])
+	found.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	for f: Array in found.slice(0, 2):
+		var dc := _dcode(f[2], float(f[1]["len"]))
+		(path["nx"][e] as Array).append([f[1], f[2], dc])
+		_add_xing(f[1], f[2], path, float(path["len"]) if e == 1 else 0.0, -1 if e == 1 else 1, 0.15)
+
+
+## Anschluss eines Wegendes E an den Weg o einer Querstraße: Schnittpunkt mit dem Endstück oder mit dessen Verlängerung ext
+func _connect_to(path: Dictionary, e: int, o: Dictionary, tail: Array, E: Vector2, ext: Vector2, cont: bool, short: bool) -> void:
+	var nx: Array = path["nx"][e]
+	var op: Array = o["pts"]
+	var oc: PackedFloat32Array = o["cum"]
+	var ol := float(o["len"])
+	for j in op.size() - 1:
+		var a: Vector2 = op[j]
+		var b: Vector2 = op[j + 1]
+		if a.distance_squared_to(E) > 3600.0 and b.distance_squared_to(E) > 3600.0:
+			continue
+		for k in tail.size() - 1:
+			var X = Geometry2D.segment_intersects_segment(tail[k][0], tail[k + 1][0], a, b)
+			if X == null:
+				continue
+			var so: float = oc[j] + a.distance_to(X)
+			var ms: float = float(tail[k][1]) + (float(tail[k + 1][1]) - float(tail[k][1])) * ((tail[k][0] as Vector2).distance_to(X) / maxf((tail[k][0] as Vector2).distance_to(tail[k + 1][0]), 0.001))
+			_add_xing(path, ms, o, so, _dcode(so, ol), 0.3 if cont else 0.8)
+			_add_xing(o, so, path, ms, -1 if e == 1 else 1, 0.25)
+			if not short:
+				return
+			break
+		if ext != Vector2.ZERO:
+			var X2 = Geometry2D.segment_intersects_segment(E, ext, a, b)
+			if X2 != null and _may_cross(E, X2):
+				var so2: float = oc[j] + a.distance_to(X2)
+				nx.append([o, so2, _dcode(so2, ol)])
+				return
+	if short:
+		var to := _nearest_of([o], E, 7.0)
+		if to.is_empty() or not _road_hit(E.lerp(to[2], 0.5)).is_empty():
+			return
+		nx.append([o, to[1], _dcode(to[1], ol)])
+		# Auch der andere Weg soll hierher abzweigen können, sonst betritt das Stück nie wieder jemand
+		_add_xing(o, to[1], path, float(path["len"]) if e == 1 else 0.0, -1 if e == 1 else 1, 0.25)
 
 
 ## Wegende: auf den anschließenden Weg übergehen (Fortsetzung, andere Straßenseite), sonst umkehren
@@ -1398,20 +2477,64 @@ func _path_end(p: Ped) -> void:
 	var e := 1 if p.dir > 0 else 0
 	if path["nx"][e] == null:
 		_connect_end(path, e)
-	var opts: Array = []
-	for c in path["nx"][e]:
-		if not (c[0] as Dictionary)["dead"] and int((c[0] as Dictionary)["bad"]) < 2:
-			opts.append(c)
 	p.s = clampf(p.s, 0.0, float(path["len"]))
-	if opts.is_empty():
+	var go := (path["nx"][e] as Array).filter(func(c: Array) -> bool: return _usable(c[0]) and not _blind(c[0], c[1], 2))
+	if path.has("plaza") and go.size() > 1:
+		go = _onward(p, go)
+	if go.is_empty():
 		_turn(p)
-		p.state = STAND                                     # kurz stehen bleiben, umsehen, zurück
-		p.stand_anim = "Look"
-		p.t = rng.randf_range(2.0, 5.0)
-		p.face = NAN
 		return
-	var c2: Array = opts[rng.randi_range(0, opts.size() - 1)]
+	var c2: Array = go[rng.randi_range(0, go.size() - 1)]
+	# Endet der Weg am Bordstein, wollen viele hinüber: Sie gehen den Quergehweg bis zum nächsten Überweg entlang
+	if p.want > 0.0 or (path["cut"][e] and rng.randf() < 0.6):
+		var near := []
+		for c: Array in go:
+			var to := _seek(c[0], c[1])
+			if not to.is_empty() and (near.is_empty() or to[0] < near[0]) and (p.want <= 0.0 or to[0] < p.want):
+				near = to
+				c2 = [c[0], c[1], to[1]]
+		if not near.is_empty() and p.want <= 0.0:
+			p.want = float(near[0]) + 10.0
 	_switch_path(p, c2[0], float(c2[1]), int(c2[2]))
+
+
+## Wer einen Platz überquert, geht an den Knoten ungefähr geradeaus weiter und schlägt keine Haken
+func _onward(p: Ped, go: Array) -> Array:
+	_sample(p.path, p.s)
+	var d := _st * float(p.dir)
+	go = go.filter(func(c: Array) -> bool: return _open(c[0]))
+	for least: float in [0.55, 0.0]:
+		var res := go.filter(func(c: Array) -> bool:
+			if absi(int(c[2])) != 1:
+				return true
+			_sample(c[0], c[1])
+			return (_st * float(c[2])).dot(d) > least)
+		if not res.is_empty():
+			return res
+	return go
+
+
+## Steht auf dem Weg über den Platz etwas, das nur als Modell da ist (Denkmalsockel, Brunnenrand, Bude)? Einmal je Weg mit einem
+## Strahl in Hüfthöhe geprüft, sobald ihn jemand betreten will. Vorher sind die Körper der Kachel womöglich noch nicht da.
+func _open(path: Dictionary) -> bool:
+	if not path.has("plaza"):
+		return true
+	if not path.has("open"):
+		var pts: Array = path["pts"]
+		var a: Vector2 = pts[0]
+		var b: Vector2 = pts[pts.size() - 1]
+		var side := (b - a).normalized().orthogonal() * 0.5
+		var free := true
+		for sg: float in [-1.0, 1.0]:
+			var from := a + side * sg
+			var to := b + side * sg
+			var q := PhysicsRayQueryParameters3D.create(Vector3(from.x, world.height_at(from.x, from.y) + 0.9, from.y),
+					Vector3(to.x, world.height_at(to.x, to.y) + 0.9, to.y), 1)
+			free = free and get_world_3d().direct_space_state.intersect_ray(q).is_empty()
+		path["open"] = free
+		if not free:
+			path["bad"] = 2
+	return path["open"]
 
 
 func _step(p: Ped, dt: float) -> void:
@@ -1442,12 +2565,16 @@ func _step(p: Ped, dt: float) -> void:
 						p.t = rng.randf_range(5.0, 20.0)
 					else:
 						p.state = WALK
+		_ when p.arc > 0.0:
+			_step_arc(p, dt)
 		_:
 			var vt := p.v0 * p.slow
 			if p.wait:
 				vt = 0.0
 			elif p.on_road:
 				vt = p.v0 * 1.15
+			if p.v < 0.5 and not p.on_road and absf(angle_difference(p.yaw, atan2(-p.hv.x, -p.hv.y))) > 0.8:
+				vt = minf(vt, 0.25)                     # erst in Gehrichtung drehen, dann losgehen
 			if p.run_t > 0.0:
 				p.run_t -= dt
 				vt = maxf(vt, 3.0)
@@ -1479,8 +2606,12 @@ func _step(p: Ped, dt: float) -> void:
 		_sample(p.path, p.s)
 		var d := _st * float(p.dir)
 		var right := Vector2(-d.y, d.x)
+		# An einer Ecke dreht sich die Seite schlagartig. Der Unterschied geht in den Versatz und wird im Gehen abgebaut
+		if p.rt != Vector2.ZERO:
+			p.off += (p.rt - right) * p.lat
+		p.rt = right
 		p.pos = _sp + right * p.lat + p.off
-		if p.state == WALK and not _merging(p):
+		if p.state == WALK and p.arc <= 0.0 and not _merging(p):
 			var dl := p.lat_t - p.lat
 			var ov := p.off_t - p.off
 			var side_v := right * clampf(dl, -0.75, 0.75)
@@ -1491,35 +2622,42 @@ func _step(p: Ped, dt: float) -> void:
 
 ## Nach dem Stehen: zurück auf den Weg bzw. (frisch Gesetzte) zum nächsten Gehweg gehen
 func _leave_stand(p: Ped) -> void:
+	if p.back and not p.path.is_empty():
+		_start_arc(p)
+		return
+	p.back = false
 	if p.path.is_empty():
 		var hit := world.nearest(p.pos.x, p.pos.y, 30.0)
-		var pair = null
+		var best := []
 		if not hit.is_empty():
-			pair = (_rid.get(Tile.key_at(float(hit["px"]), float(hit["pz"])), {}) as Dictionary).get(int(hit["road"]["id"]))
-		if pair == null:
-			p.t = rng.randf_range(15.0, 40.0)
-			return
-		var best: Dictionary = pair[0]
-		var bs := _project(pair[0], p.pos)
-		_sample(pair[0], bs)
-		var bd := _sp.distance_squared_to(p.pos)
-		var s2 := _project(pair[1], p.pos)
-		_sample(pair[1], s2)
-		if _sp.distance_squared_to(p.pos) < bd:
-			best = pair[1]
-			bs = s2
-			bd = _sp.distance_squared_to(p.pos)
-		if bd > 400.0 or best["dead"]:
+			for list: Array in (_rid.get(Tile.key_at(float(hit["px"]), float(hit["pz"])), {}) as Dictionary).get(int(hit["road"]["id"]), []):
+				var to := _nearest_of(list, p.pos, 20.0)
+				if not to.is_empty() and (best.is_empty() or (to[2] as Vector2).distance_to(p.pos) < (best[2] as Vector2).distance_to(p.pos)):
+					best = to
+		if best.is_empty():
+			best = _nearest_plaza(p.pos, 25.0)
+		if best.is_empty() or best[0]["dead"]:
 			p.t = rng.randf_range(15.0, 40.0)
 			return
 		p.hv = Vector2(-sin(p.yaw), -cos(p.yaw))
-		_switch_path(p, best, bs, 1 if rng.randf() < 0.5 else -1)
+		_switch_path(p, best[0], float(best[1]), 1 if rng.randf() < 0.5 else -1)
 		p.off = p.pos - (_sp_for(p))
 	p.state = WALK
 	p.off_t = Vector2.ZERO
 	p.face = NAN
 	p.stand_anim = "Idle"
 	p.hot_kind = -1
+
+
+## Nächster Weg über einen Platz: [Weg, s, Punkt] oder leer
+func _nearest_plaza(q: Vector2, r: float) -> Array:
+	var list := []
+	for cx in range(floori((q.x - 50.0) / CELL), floori((q.x + 50.0) / CELL) + 1):
+		for cz in range(floori((q.y - 50.0) / CELL), floori((q.y + 50.0) / CELL) + 1):
+			for path: Dictionary in cells.get(Vector2i(cx, cz), []):
+				if path.has("plaza") and _usable(path) and _open(path):
+					list.append(path)
+	return _nearest_of(list, q, r)
 
 
 func _sp_for(p: Ped) -> Vector2:
@@ -1535,7 +2673,8 @@ func _follow(p: Ped, dt: float) -> void:
 		p.lead = null
 		return
 	var right := Vector2(-L.hv.y, L.hv.x)
-	var tgt := L.pos + right * PAIR_GAP
+	var talk := L.state == STAND and L.stand_anim == "Talk"
+	var tgt := L.pos + right * (PAIR_GAP + (0.35 if talk else 0.0))
 	var d := tgt - p.pos
 	var l := d.length()
 	if l > 3.0:
@@ -1548,6 +2687,8 @@ func _follow(p: Ped, dt: float) -> void:
 	p.on_road = L.on_road
 	p.path = L.path
 	p.face = L.face
+	if talk:
+		p.face = atan2(right.x, right.y)              # im Gespräch der führenden Person zugewandt
 	if L.state == STAND or L.wait:
 		p.stand_anim = L.stand_anim if L.stand_anim != "Phone" else "Idle"
 	if L.state == DODGE:
@@ -1557,8 +2698,7 @@ func _follow(p: Ped, dt: float) -> void:
 		p.think_t = 0.5
 		var sh := p.d2 < 3600.0
 		if sh != p.shadow and p.mesh != null:
-			p.shadow = sh
-			p.mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if sh else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_set_shadow(p, sh)
 
 
 func _apply(p: Ped, dt: float) -> void:
@@ -1571,8 +2711,10 @@ func _apply(p: Ped, dt: float) -> void:
 		want = atan2(-p.hv.x, -p.hv.y)
 	var moved := p.v > 0.01 or absf(angle_difference(p.yaw, want)) > 0.01 or p.state == DODGE or p.lead != null
 	if moved:
-		p.yaw = lerp_angle(p.yaw, want, 1.0 - exp(-(7.0 if p.v > 0.12 else 4.0) * dt))
-		var y := world.height_at(p.pos.x, p.pos.y)
+		# Ein Mensch dreht sich mit gut 200 Grad je Sekunde, beim Ausweichen doppelt so schnell
+		var most := (8.0 if p.state == DODGE or p.run_t > 0.0 else 3.8) * dt
+		p.yaw += clampf(angle_difference(p.yaw, want) * (1.0 - exp(-(7.0 if p.v > 0.12 else 4.0) * dt)), -most, most)
+		var y := Carola.steg(p.path, p.s, world.height_at(p.pos.x, p.pos.y))    # carola: Gehwege und Treppen der Königin-Carola-Brücke
 		p.node.transform = Transform3D(Basis(Vector3.UP, p.yaw).scaled(Vector3(p.hs, p.hs, p.hs)), Vector3(p.pos.x, y, p.pos.y))
 	if p.anim == null:
 		return
@@ -1612,7 +2754,7 @@ func _pick_kind(alone: bool) -> String:
 	return "f" if (rng.randf() < 0.5 and by_kind.has("f")) or not by_kind.has("m") else "m"
 
 
-func _make(kind: String) -> Ped:
+func _make(kind: String, only := -1) -> Ped:
 	var p := Ped.new()
 	p.kind = kind
 	p.fo = rng.randi() % 4
@@ -1626,12 +2768,14 @@ func _make(kind: String) -> Ped:
 		mi.position.y = 0.88
 		p.node = Node3D.new()
 		p.node.add_child(mi)
-		RenderUtil.gi_off(p.node)
+		CarModel.gi_receive(p.node)
 		add_child(p.node)
 	else:
 		var list: Array = by_kind.get(kind, [])
 		if list.is_empty():
 			list = range(models.size())
+		if only >= 0:
+			list = [only]
 		p.mi = list[rng.randi() % list.size()]
 		var m: Dictionary = models[p.mi]
 		var pool: Array = _pool.get(p.mi, [])
@@ -1640,25 +2784,17 @@ func _make(kind: String) -> Ped:
 			p.node.visible = true
 		else:
 			p.node = (m["scene"] as PackedScene).instantiate() as Node3D
-			RenderUtil.gi_off(p.node)
+			CarModel.gi_receive(p.node)
 			add_child(p.node)
 		p.anim = p.node.find_child("AnimationPlayer", true, false) as AnimationPlayer
 		if p.anim:
 			p.anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-		var stack: Array = [p.node]
-		while not stack.is_empty():
-			var x: Node = stack.pop_back()
-			if x is MeshInstance3D:
-				p.mesh = x
-				break
-			for c in x.get_children():
-				stack.append(c)
+		_adopt(p)
 		p.hs = rng.randf_range(0.955, 1.045)
 		p.walk_v = float(m["walk"]) * p.hs / float(m["walk_T"])
 		p.run_v = float(m["run"]) * p.hs / float(m["run_T"])
 		_dress(p)
-		if p.mesh:
-			p.mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		_set_shadow(p, true)
 	# Gehgeschwindigkeit: Erwachsene um 1,34 m/s, Kinder und Ältere langsamer, etwa jeder Achte eilig
 	match kind:
 		"k":
@@ -1690,22 +2826,19 @@ func _pick(pal: Array) -> Color:
 
 ## Haut, Haar und Kleidung auswürfeln (Instanz-Uniforms: ein gemeinsames Material für alle Figuren)
 func _dress(p: Ped) -> void:
-	var mi := p.mesh
-	if mi == null:
+	if p.mesh == null:
 		return
-	if mi.get_surface_override_material(0) != material():
-		mi.set_surface_override_material(0, material())
 	var name: String = MODELS[p.mi][0] if p.mi < MODELS.size() else ""
-	var top := _pick(TOP)
+	var top := _pick(TOP_VIV) if rng.randf() < 0.17 else _pick(TOP)
 	var bottom := _pick(BOTTOM)
 	if name in ["ped_frau2", "ped_kind2", "ped_seniorin"]:
 		bottom = _pick(SKIRT)
 	if name == "ped_frau4" and rng.randf() < 0.6:
-		top = [Color(0.62, 0.20, 0.22), Color(0.20, 0.30, 0.46), Color(0.80, 0.72, 0.52), Color(0.25, 0.42, 0.34), Color(0.10, 0.10, 0.12),
-				Color(0.78, 0.50, 0.42)][rng.randi() % 6]
-	if p.kind == "k" and rng.randf() < 0.6:
-		top = [Color(0.72, 0.18, 0.16), Color(0.16, 0.38, 0.66), Color(0.86, 0.68, 0.14), Color(0.22, 0.52, 0.32), Color(0.80, 0.36, 0.52),
-				Color(0.36, 0.62, 0.74)][rng.randi() % 6]
+		top = [Color(0.48, 0.20, 0.21), Color(0.20, 0.28, 0.40), Color(0.70, 0.64, 0.50), Color(0.27, 0.37, 0.32), Color(0.10, 0.10, 0.12),
+				Color(0.62, 0.45, 0.39)][rng.randi() % 6]
+	if p.kind == "k" and rng.randf() < 0.5:
+		top = [Color(0.58, 0.20, 0.18), Color(0.19, 0.34, 0.54), Color(0.70, 0.57, 0.24), Color(0.25, 0.42, 0.30), Color(0.62, 0.38, 0.46),
+				Color(0.40, 0.55, 0.62)][rng.randi() % 6]
 	var hair := _pick(HAIR_OLD) if p.kind == "a" else _pick(HAIR)
 	if p.kind == "m" and rng.randf() < 0.12:
 		hair = _pick(HAIR_OLD)
@@ -1713,13 +2846,13 @@ func _dress(p: Ped) -> void:
 	var acc := _pick(ACC)
 	if (acc.r - top.r) * (acc.r - top.r) + (acc.g - top.g) * (acc.g - top.g) + (acc.b - top.b) * (acc.b - top.b) < 0.006:
 		acc = _pick(ACC)
-	mi.set_instance_shader_parameter("c_skin", _lin(_pick(SKIN)))
-	mi.set_instance_shader_parameter("c_hair", _lin(hair))
-	mi.set_instance_shader_parameter("c_top", _lin(top))
-	mi.set_instance_shader_parameter("c_bottom", _lin(bottom))
-	mi.set_instance_shader_parameter("c_shoes", _lin(_pick(SHOES)))
-	mi.set_instance_shader_parameter("c_acc", _lin(acc))
-	mi.set_instance_shader_parameter("c_top2", _lin(top2))
+	var md: Dictionary = models[p.mi]
+	var look := {"c_skin": _lin(_pick(SKIN)), "c_hair": _lin(hair), "c_top": _lin(top), "c_bottom": _lin(bottom), "c_shoes": _lin(_pick(SHOES)),
+			"c_acc": _lin(acc), "c_top2": _lin(top2), "c_look": Vector4(float(md.get("height", 1.75)), rng.randf(), float(md.get("cut", 1.0)),
+			float({"f": 0, "m": 1, "k": 2, "a": 3}[p.kind]))}
+	for q in p.stages:
+		for k: String in look:
+			q.set_instance_shader_parameter(k, look[k])
 
 
 func _place(p: Ped) -> void:
@@ -1748,7 +2881,7 @@ func _try_spawn() -> void:
 		if arr.is_empty():
 			continue
 		var path: Dictionary = arr[rng.randi_range(0, arr.size() - 1)]
-		if int(path["bad"]) >= 2:
+		if int(path["bad"]) >= 2 or _loading.has(path["tile"]) or not _open(path):
 			continue
 		var s := rng.randf_range(0.0, float(path["len"]))
 		_sample(path, s)
@@ -1759,7 +2892,9 @@ func _try_spawn() -> void:
 		if _warm <= 0.0 and _in_view(pos2, 55.0):
 			continue                                        # nicht vor den Augen des Spielers erscheinen
 		if not _road_hit(pos2).is_empty():
-			path["bad"] = int(path["bad"]) + 1
+			# Errechnete Gehwege queren Einmündungen zu Recht. Nur kartierte Fußwege können ganz auf einer Fahrbahn liegen
+			if int(path["side"]) == 0:
+				path["bad"] = int(path["bad"]) + 1
 			continue
 		var alone := rng.randf() > 0.22
 		var kind := _pick_kind(alone)
@@ -1768,11 +2903,15 @@ func _try_spawn() -> void:
 		var lead_kind := kind
 		if not alone and kind == "k":
 			lead_kind = "f" if rng.randf() < 0.6 else "m"   # Kinder meist in Begleitung
-		_ensure(path)
+		var blind := [_blind(path, s, -1), _blind(path, s, 1)]
+		if blind[0] and blind[1]:
+			if (path["xings"] as Array).is_empty():
+				path["bad"] = 2                             # Insel ohne Anschluss: Dort liefe man nur hin und her
+			continue
 		var p := _make(lead_kind)
 		p.path = path
 		p.s = s
-		p.dir = 1 if rng.randf() < 0.5 else -1
+		p.dir = 1 if blind[0] or (not blind[1] and rng.randf() < 0.5) else -1
 		p.state = WALK
 		p.v = p.v0
 		_sample(path, s)
@@ -1809,9 +2948,13 @@ func _try_spawn_standing() -> bool:
 		if arr.is_empty():
 			continue
 		var h: Dictionary = arr[rng.randi_range(0, arr.size() - 1)]
+		if h["k"] != 1:
+			var h2: Dictionary = arr[rng.randi_range(0, arr.size() - 1)]
+			if h2["k"] == 1:
+				h = h2                                      # an Haltestellen stehen mehr Leute als vor Läden
 		var base: Vector2 = h["p"]
 		var bd := Vector2(base.x - focus.x, base.y - focus.z).length_squared()
-		if bd < 100.0 or bd > 150.0 * 150.0:
+		if bd < 100.0 or bd > 150.0 * 150.0 or float(h.get("until", 0.0)) > _now:
 			continue
 		if _warm <= 0.0 and _in_view(base, 55.0):
 			continue
@@ -1828,14 +2971,19 @@ func _try_spawn_standing() -> bool:
 		var k: int = h["k"]
 		var n := 1
 		if rng.randf() < (0.6 if k == 1 else 0.4):
-			n = 2 + rng.randi() % 2
+			n = 2 + rng.randi() % (3 if k == 3 else 2)
 		var yaw0: float = h["yaw"]
+		var turn := rng.randf() * TAU
 		var stay := rng.randf_range(40.0, 150.0) if k == 1 else rng.randf_range(12.0, 60.0)
+		h["until"] = _now + stay
+		var group := []
 		for i in n:
 			if peds.size() >= MAX_PEDS:
 				break
-			var off := Vector2(cos(float(i) * 2.1 + yaw0), sin(float(i) * 2.1 + yaw0)) * (0.0 if i == 0 else 0.8)
-			var spot := base + off
+			# Wer miteinander redet, steht im Kreis, zu zweit gut einen Meter auseinander
+			var spot := base
+			if n > 1:
+				spot += Vector2.from_angle(turn + TAU * float(i) / float(n) + rng.randf_range(-0.2, 0.2)) * (0.36 + 0.1 * float(n))
 			if k == 1:
 				spot = base + Vector2(cos(yaw0), -sin(yaw0)) * (float(i) * 0.9 - 0.4 * float(n - 1)) + Vector2(rng.randf_range(-0.2, 0.2), rng.randf_range(-0.2, 0.2))
 			# nicht in Bank, Mülleimer, Mast oder Baum stellen: ein Stück weiterrücken, sonst weglassen
@@ -1843,7 +2991,7 @@ func _try_spawn_standing() -> bool:
 			while _obst_hit(spot, 0.3) and tries < 5:
 				tries += 1
 				spot += Vector2(cos(float(tries) * 2.4 + yaw0), sin(float(tries) * 2.4 + yaw0)) * 0.55
-			if tries >= 5 or not _road_hit(spot).is_empty():
+			if tries >= 5 or not _road_hit(spot).is_empty() or group.any(func(m: Ped) -> bool: return m.pos.distance_squared_to(spot) < 0.36):
 				continue
 			var p := _make(_pick_kind(n == 1))
 			p.pos = spot
@@ -1851,15 +2999,19 @@ func _try_spawn_standing() -> bool:
 			p.state = STAND
 			p.hot_kind = k
 			p.t = stay + rng.randf_range(0.0, 2.5) * float(i)
-			if n > 1 and k != 1:
-				var c := base + Vector2(0.27, 0.27)
-				p.yaw = atan2(-(c.x - p.pos.x), -(c.y - p.pos.y))      # einander zugewandt
+			var r := rng.randf()
+			p.stand_anim = "Phone" if r < (0.4 if k == 1 else 0.25) and p.kind != "k" else ("Look" if r > 0.9 else "Idle")
+			if k == 1:
+				p.yaw = yaw0 + rng.randf_range(-0.5, 0.5)
+			group.append(p)
+		# Erst wenn alle stehen, ist klar, wo die anderen sind: Hindernisse können jemanden verschoben oder verhindert haben
+		var mid := Vector2.ZERO
+		for p: Ped in group:
+			mid += p.pos / group.size()
+		for p: Ped in group:
+			if group.size() > 1 and k != 1:
+				p.yaw = atan2(p.pos.x - mid.x, p.pos.y - mid.y) + rng.randf_range(-0.25, 0.25)      # einander zugewandt
 				p.stand_anim = "Talk" if rng.randf() < 0.7 else "Idle"
-			else:
-				var r := rng.randf()
-				p.stand_anim = "Phone" if r < (0.4 if k == 1 else 0.25) and p.kind != "k" else ("Look" if r > 0.9 else "Idle")
-				if k == 1:
-					p.yaw = yaw0 + rng.randf_range(-0.5, 0.5)
 			p.face = p.yaw
 			p.hv = Vector2(-sin(p.yaw), -cos(p.yaw))
 			_place(p)
@@ -1884,14 +3036,11 @@ func _make_parade() -> void:
 			p.node.queue_free()
 			p.mi = i
 			p.node = (models[i]["scene"] as PackedScene).instantiate() as Node3D
-			RenderUtil.gi_off(p.node)
+			CarModel.gi_receive(p.node)
 			add_child(p.node)
 			p.anim = p.node.find_child("AnimationPlayer", true, false) as AnimationPlayer
 			p.anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-			p.mesh = null
-			for x in p.node.find_children("*", "MeshInstance3D", true, false):
-				p.mesh = x
-				break
+			_adopt(p)
 			_dress(p)
 		p.hs = 1.0
 		var row := i / 8

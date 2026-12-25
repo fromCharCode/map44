@@ -7,6 +7,10 @@ var day_of_year := 150.0       # Ende Mai
 var hours := 15.0
 var time_scale := 1.0 / 3600.0 # Spielstunden pro Sekunde: die Uhr läuft in Echtzeit (0 = Zeit steht)
 var _lit_hours := -99.0        # Uhrzeit, für die Licht und Himmel zuletzt berechnet wurden
+var _gi_lag := 0.0             # Stunden, die das indirekte Licht nach einem Zeitsprung oder Vorspulen hinterherhängt
+var _sky_age := 0.0            # Sekunden, seit das Umgebungslicht den Himmel zuletzt abgetastet hat
+var _sky_busy := 0.0           # so lange entstehen nach Wetterwechsel oder Zeitsprung noch neue Wolken
+var _gi_still := 0.0           # Sekunden seit der letzten Änderung der Uhrzeit
 
 var sun: DirectionalLight3D
 var moon: DirectionalLight3D
@@ -15,12 +19,15 @@ var env: Environment
 var sky_mat: ShaderMaterial
 var cam_attr: CameraAttributesPractical
 var night_value := 0.0
-# Abstimmwerte (für Versuche überschreibbar: DRESDEN_GFX="amb=2.0,sun=4.4,expo=0.3,contrast=1.05,ssao=1.5,fog=1.0")
-# Himmelslicht 2,2 statt 1,1: Schattenseiten waren fast schwarz (Sonne zu Himmel etwa 5:1 wie draußen, vorher 10:1);
-# Belichtung 0,28 statt 0,35: besonnter Boden brannte weiß aus
-# Kontrast 1,11 / Sättigung 1,08 / Dunst 0,55 (vorher 1,04 / 0,9 / 1,0): das Bild wirkte flau und bläulich verschleiert
-var tune := {"amb": 1.6, "sun": 4.6, "expo": 0.28, "contrast": 1.11, "ssao": 1.5, "fog": 0.55, "sat": 1.08, "lut": 1.0,
-	"sdfgi": 1.0, "vfog": 0.55, "occ": 0.0, "ssil": 0.9, "cell": 0.3, "gi": 0.0}
+var _moon_e := 0.0             # Mondlicht ohne Wolken
+var _moon_free := 1.0          # 0 = Mond hinter dichter Wolke, 1 = frei
+# Abstimmwerte (für Versuche überschreibbar: DRESDEN_GFX="expo=0.3,contrast=1.05,ssao=1.5,fog=1.0,gi=0")
+# Himmel und Sonne stehen im physikalischen Verhältnis zueinander (shaders/sky.gdshader, sun_light()): keine
+# künstliche Aufhellung des Himmelslichts und keine Farb-LUT mehr – die färbte alle Schatten blaugrün.
+var tune := {"iso": 260.0, "amb": 1.0, "sun": 1.0, "expo": 0.42, "contrast": 1.0, "ssao": 2.2, "fog": 1.0, "sat": 1.10, "lut": 0.0,
+	"sdfgi": 1.0, "vfog": 1.0, "occ": 1.0, "ssil": 0.8, "cell": 0.25, "gi": 1.0}
+# Bestrahlungsstärke der Sonne oberhalb der Atmosphäre; am Boden bleibt bei hoher Sonne light_energy ≈ 4,6
+const SUN_E0 := 17.5
 
 
 func _read_tune() -> void:
@@ -28,15 +35,38 @@ func _read_tune() -> void:
 		var a := kv.split("=")
 		if a.size() == 2 and tune.has(a[0]):
 			tune[a[0]] = float(a[1])
-var quality := 2               # 0 niedrig, 1 mittel, 2 hoch
+const QUALITY_NAMES := ["Niedrig", "Mittel", "Hoch", "Ultra"]
+var quality := 2               # Index in QUALITY_NAMES
 var render_scale := -1.0       # 3D-Auflösung; < 1 = FSR2-Hochskalierung (ersetzt TAA); -1 = automatisch
-const WEATHER_NAMES := ["Klar", "Bewölkt", "Regen", "Nach dem Regen"]
-# je Wetter: [Nässe, Wolkendecke, Wolkendunkel, Sonne, Umgebungslicht, Dunst]
-const WEATHER := [[0.0, 0.42, 0.0, 1.0, 1.0, 1.0], [0.0, 0.82, 0.35, 0.45, 0.9, 1.6],
-	[1.0, 0.96, 0.78, 0.18, 0.75, 3.2], [0.75, 0.6, 0.25, 0.75, 0.95, 1.8]]
+const WEATHER_NAMES := ["Klar", "Bewölkt", "Regen", "Nach dem Regen", "Nebel"]
+# je Wetter: [Nässe, Wolkendecke, Wolkendunkel, Sonne, Umgebungslicht, Dunst, Trübung der Luft]
+const WEATHER := [[0.0, 0.27, 0.0, 1.0, 1.0, 1.0, 2.2], [0.0, 0.62, 0.16, 0.50, 1.0, 1.8, 3.0],
+	[1.0, 0.98, 0.78, 0.03, 1.0, 2.8, 5.0], [0.75, 0.56, 0.10, 0.90, 1.0, 1.7, 2.4], [0.3, 0.92, 0.45, 0.10, 1.0, 38.0, 8.0]]
+const WEATHER_BLEND := 14.0    # Sekunden für einen Wetterwechsel
 var weather := 0
 var _wet := 0.0                # aktuelle Nässe (blendet weich)
+var _wx: Array = (WEATHER[0] as Array).duplicate()   # aktueller Wetterzustand (gleitet zum Ziel)
+var _wx_from: Array = (WEATHER[0] as Array).duplicate()
+var _wx_t := 1.0
+var _wx_tick := 0.0
+var _cloud_time := 400.0
+var _sun_dir := Vector3.UP
+var _moon_dir := Vector3.DOWN
+var clouds := CloudMap.new()   # Wolken, über viele Bilder verteilt gerechnet
 var rain: GPUParticles3D
+# Unter Metal kommt in SDFGI kein Sonnenlicht an (Godot 4.7.1, gemessen: Untersicht 0,1 % der besonnten Wand, mit Vulkan 42 %, im Foto
+# 38 %). Schattenseiten und Decken waren dadurch fast schwarz. Dort ersetzen es das Himmelslicht, ein Licht vom Boden und die Abdeckung
+var boden: DirectionalLight3D  # Sonnenlicht, das der Boden zurückwirft: von unten, ohne Schatten
+const BODEN_ANTEIL := 0.05     # vom Sonnenlicht auf dem Boden: Albedo 0,2, davon erreicht rund ein Viertel eine Decke
+const DECKE_REST := 0.2        # so viel Himmelslicht bleibt im Tunnel
+const ENGE_REST := 0.66        # so viel Himmelslicht bleibt zwischen hohen Häusern beiderseits
+var _decke := 0.0              # 0 = freier Himmel über der Kamera, 1 = Tunnel
+var _enge := 0.0               # Anteil des Horizonts, den Häuser bis 35 m Entfernung verdecken
+var _strahl := 0
+var _treffer := PackedFloat32Array()      # Strahl 0 nach oben, 1 bis 6 steil, 7 bis 12 flach
+var _ambient := 1.0            # Himmelslicht nach Wetter, ohne Abdeckung
+var _boden_e := 0.0
+var _frage := PhysicsRayQueryParameters3D.new()
 
 
 static func register_globals() -> void:
@@ -44,12 +74,16 @@ static func register_globals() -> void:
 	RenderingServer.global_shader_parameter_add("lit_frac", RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 0.3)
 	RenderingServer.global_shader_parameter_add("wetness", RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	RenderingServer.global_shader_parameter_add("signal_clock", RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 0.0)
+	CloudMap.register_globals()
 
 
 func setup(noise: ImageTexture) -> void:
 	sky_mat = ShaderMaterial.new()
 	sky_mat.shader = load("res://shaders/sky.gdshader")
 	sky_mat.set_shader_parameter("cloud_noise", noise)
+	clouds.setup(noise, TexLib.cloud_noise(64, 5.0, 11), TexLib.cloud_noise(32, 6.0, 23))
+	sky_mat.set_shader_parameter("cloud_map", clouds.tex)
+	sky_mat.set_shader_parameter("sun_e0", SUN_E0)
 	var sky := Sky.new()
 	sky.sky_material = sky_mat
 	sky.radiance_size = Sky.RADIANCE_SIZE_256
@@ -63,13 +97,16 @@ func setup(noise: ImageTexture) -> void:
 	env.ambient_light_energy = 1.0
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
-	env.tonemap_white = 6.0
+	env.tonemap_agx_contrast = 1.5
+	env.tonemap_agx_white = 12.0
 	env.glow_enabled = true
-	env.glow_intensity = 0.8
+	env.glow_normalized = true
+	env.glow_intensity = 0.42
 	env.glow_strength = 1.0
-	env.glow_bloom = 0.14
-	env.glow_hdr_threshold = 0.95
-	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
+	env.glow_bloom = 0.03
+	env.glow_hdr_threshold = 1.6
+	env.glow_hdr_scale = 2.0
+	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
 	env.adjustment_enabled = true
 	env.adjustment_contrast = float(tune["contrast"])
 	env.adjustment_saturation = float(tune["sat"])
@@ -77,32 +114,38 @@ func setup(noise: ImageTexture) -> void:
 		env.adjustment_color_correction = _grade_lut()
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
-	env.fog_density = 0.0005
-	env.fog_aerial_perspective = 0.55
-	env.fog_sky_affect = 0.12
-	env.fog_sun_scatter = 0.25
+	env.fog_density = 0.0002
+	env.fog_aerial_perspective = 0.85       # Dunstfarbe aus dem Himmel in Blickrichtung
+	env.fog_sky_affect = 0.0                # der Himmel enthält seinen Dunst schon
+	env.fog_sun_scatter = 0.12
 	env.volumetric_fog_enabled = true
-	env.volumetric_fog_density = 0.0009 * float(tune["vfog"])
-	env.volumetric_fog_length = 120.0
-	env.volumetric_fog_gi_inject = 0.5
-	env.volumetric_fog_anisotropy = 0.55
+	env.volumetric_fog_density = 0.0006 * float(tune["vfog"])
+	env.volumetric_fog_length = 160.0
+	env.volumetric_fog_gi_inject = 0.8
+	env.volumetric_fog_anisotropy = 0.6
+	env.volumetric_fog_sky_affect = 0.0
 	env.ssao_enabled = true
-	env.ssao_radius = 1.6
+	env.ssao_radius = 3.0                   # reicht unter Baumkronen, Balkone und Fahrzeuge; ohne SDFGI verdeckt dort sonst nichts
 	env.ssao_intensity = float(tune["ssao"])
-	env.ssao_power = 1.6
+	env.ssao_power = 1.5
+	env.ssao_detail = 0.6
+	env.ssao_light_affect = 0.12            # etwas Kontaktschatten auch im direkten Licht
 	env.ssil_enabled = true
+	env.ssil_radius = 4.0
 	env.ssil_intensity = float(tune["ssil"])
 	env.ssr_enabled = true
 	env.ssr_max_steps = 96
 	env.ssr_fade_in = 0.15
 	env.ssr_fade_out = 2.0
 	env.ssr_depth_tolerance = 0.3
+	# Globale Beleuchtung: Straßenschluchten bekommen echte Himmelsverdeckung und Bodenlicht. Früher abgeschaltet
+	# („Schatten schwarz“) – das lag am zu dunklen Himmel und an der LUT, nicht an SDFGI.
 	env.sdfgi_enabled = false
-	env.sdfgi_cascades = 4
+	env.sdfgi_cascades = 6
 	env.sdfgi_min_cell_size = float(tune["cell"])
-	# Verdeckung aus: sie schluckte in Gassen und an Hauswänden fast das gesamte Himmelslicht (Schatten schwarz)
+	env.sdfgi_y_scale = Environment.SDFGI_Y_SCALE_75_PERCENT
 	env.sdfgi_use_occlusion = float(tune["occ"]) > 0.5
-	env.sdfgi_bounce_feedback = 0.5
+	env.sdfgi_bounce_feedback = 0.6
 	env.sdfgi_energy = float(tune["sdfgi"])
 	env.sdfgi_read_sky_light = true
 
@@ -126,11 +169,8 @@ func setup(noise: ImageTexture) -> void:
 	# alle Werfer erneut zeichnet. Über 450 m fallen Schatten kaum auf -> kürzere Reichweite, feinere Nahstufen.
 	sun.directional_shadow_max_distance = 450.0
 	sun.directional_shadow_blend_splits = true
-	sun.directional_shadow_split_1 = 0.07
-	sun.directional_shadow_split_2 = 0.2
-	sun.directional_shadow_split_3 = 0.48
 	sun.shadow_bias = 0.04
-	sun.shadow_normal_bias = 1.6
+	sun.shadow_normal_bias = 3.2        # mit 1,6 lagen bei streifender Sonne schräge Streifen auf Autotüren (Suchradius größer als der Versatz)
 	sun.shadow_blur = 1.2
 	sun.light_angular_distance = 0.45
 	sun.light_specular = 1.0
@@ -138,9 +178,30 @@ func setup(noise: ImageTexture) -> void:
 
 	moon = DirectionalLight3D.new()
 	moon.name = "Moon"
-	moon.light_color = Color(0.55, 0.68, 1.0)
+	moon.light_color = Color(0.80, 0.87, 1.0)
 	moon.light_energy = 0.0
+	# Mondschatten nur bei Nacht (set_time): zwei Stufen und kurze Reichweite, weiter hinten sieht man sie nicht
 	moon.shadow_enabled = false
+	moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	moon.directional_shadow_max_distance = 140.0
+	moon.directional_shadow_split_1 = 0.2
+	moon.directional_shadow_fade_start = 0.7
+	_treffer.resize(13)
+	_frage.collision_mask = 1
+	boden = DirectionalLight3D.new()
+	boden.name = "Bodenlicht"
+	boden.rotation_degrees = Vector3(90, 0, 0)
+	boden.light_specular = 0.0
+	boden.light_volumetric_fog_energy = 0.0
+	boden.light_bake_mode = Light3D.BAKE_DISABLED
+	boden.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+	boden.visible = false
+	add_child(boden)
+	moon.directional_shadow_blend_splits = true
+	moon.directional_shadow_pancake_size = 300.0
+	moon.shadow_bias = 0.05
+	moon.shadow_normal_bias = 1.8
+	moon.light_angular_distance = 0.5
 	add_child(moon)
 	_add_post_fx()
 	apply_quality(quality)
@@ -173,21 +234,92 @@ func _add_post_fx() -> void:
 
 
 func apply_quality(q: int) -> void:
+	q = clampi(q, 0, QUALITY_NAMES.size() - 1)
 	quality = q
-	# SDFGI aus (gi=1 schaltet es für Versuche ein): in Straßenschluchten lieferte es fast kein Himmelslicht, Schatten
-	# wurden schwarz. Ohne SDFGI beleuchtet der Himmel die Schattenseiten direkt (wie auf Stufe „Mittel“).
-	env.sdfgi_enabled = q >= 2 and float(tune["gi"]) > 0.5
+	env.sdfgi_enabled = _gi_an()
+	_umgebung()
 	env.ssao_enabled = q >= 1
 	env.ssil_enabled = q >= 2
 	env.ssr_enabled = q >= 1
+	env.ssr_max_steps = [32, 48, 96, 160][q]
 	env.volumetric_fog_enabled = q >= 2
 	_apply_viewport()
-	RenderingServer.directional_shadow_atlas_set_size(4096 if q >= 2 else 2048, true)
-	RenderingServer.directional_soft_shadow_filter_set_quality(
-		RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM if q >= 2 else (RenderingServer.SHADOW_QUALITY_SOFT_VERY_LOW if q == 1 else RenderingServer.SHADOW_QUALITY_HARD))
-	sun.directional_shadow_max_distance = [220.0, 330.0, 450.0][q]
+	var rs := RenderingServer
+	rs.environment_set_ssao_quality([rs.ENV_SSAO_QUALITY_LOW, rs.ENV_SSAO_QUALITY_LOW, rs.ENV_SSAO_QUALITY_MEDIUM, rs.ENV_SSAO_QUALITY_HIGH][q],
+		q < 3, 0.5, 2, 60.0, 300.0)
+	rs.environment_set_ssil_quality(rs.ENV_SSIL_QUALITY_HIGH if q >= 3 else rs.ENV_SSIL_QUALITY_MEDIUM, true, 0.5, 4, 60.0, 300.0)
+	rs.environment_set_ssr_half_size(q < 3)
+	rs.environment_set_sdfgi_ray_count(rs.ENV_SDFGI_RAY_COUNT_32 if q >= 3 else rs.ENV_SDFGI_RAY_COUNT_16)
+	# schnell einschwingen: beim Fahren rücken die Kaskaden ständig nach
+	rs.environment_set_sdfgi_frames_to_converge(rs.ENV_SDFGI_CONVERGE_IN_15_FRAMES)
+	rs.directional_shadow_atlas_set_size([2048, 2048, 4096, 8192][q], true)
+	rs.directional_soft_shadow_filter_set_quality([rs.SHADOW_QUALITY_HARD, rs.SHADOW_QUALITY_SOFT_VERY_LOW,
+		rs.SHADOW_QUALITY_SOFT_MEDIUM, rs.SHADOW_QUALITY_SOFT_HIGH][q])
+	var reach: float = [220.0, 330.0, 450.0, 600.0][q]
+	sun.directional_shadow_max_distance = reach
+	# Grenzen der Schattenstufen in Metern. Die erste reicht nur über das eigene Auto hinaus: Bei 31 m war ein Schattenpunkt
+	# dort 3 bis 5 cm groß, breiter als der Halbschatten der Sonne, und auf Türen und Schattenrändern stand ein Zackenmuster
+	sun.directional_shadow_split_1 = (9.0 if q >= 1 else 22.0) / reach
+	sun.directional_shadow_split_2 = 36.0 / reach
+	sun.directional_shadow_split_3 = 135.0 / reach
+	# So weit zur Sonne hin werden Schattenwerfer berücksichtigt. Mit der Vorgabe (20 m) fehlte in der kurzen ersten Stufe der
+	# Schatten hoher Häuser, abends auch in den anderen: Bei 7° Sonnenhöhe steht ein 25 m hohes Haus 200 m weit weg
+	sun.directional_shadow_pancake_size = 300.0
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if q >= 1 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.shadow_enabled = true
+	clouds.set_quality(q)
+
+
+func _gi_an() -> bool:
+	## SDFGI ab „Hoch“, unter Metal nur auf Wunsch (gi=2); „Mittel“ und „Niedrig“ nehmen das Himmelslicht direkt (gi=0 für alle)
+	return quality >= 2 and float(tune["gi"]) > (1.5 if _is_metal() else 0.5)
+
+
+func _umgebung() -> void:
+	## Himmels- und Bodenlicht setzen. Mit SDFGI verdeckt schon das Sondengitter, dann gilt keine Abdeckung
+	var zu := 0.0 if env.sdfgi_enabled else _decke
+	var enge := 0.0 if env.sdfgi_enabled else _enge
+	env.ambient_light_energy = _ambient * minf(lerpf(1.0, DECKE_REST, zu), lerpf(1.0, ENGE_REST, enge))
+	boden.light_energy = _boden_e * (1.0 - zu)
+	boden.visible = not env.sdfgi_enabled and boden.light_energy > 0.002
+
+
+func _physics_process(delta: float) -> void:
+	## Abdeckung über der Kamera: zwei Strahlen je Schritt, nach einer Zehntelsekunde sind alle 13 Richtungen einmal herum
+	if env == null or env.sdfgi_enabled:
+		return
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var welt := cam.get_world_3d().direct_space_state
+	for i in 2:
+		_strahl = (_strahl + 1) % 13
+		var hoch := deg_to_rad(90.0 if _strahl == 0 else (55.0 if _strahl < 7 else 15.0))
+		var az := TAU * float((_strahl - 1) % 6) / 6.0 + 0.3
+		_frage.from = cam.global_position
+		_frage.to = _frage.from + Vector3(sin(az) * cos(hoch), sin(hoch), cos(az) * cos(hoch)) * (30.0 if _strahl < 7 else 35.0)
+		var t := welt.intersect_ray(_frage)
+		# Fahrzeuge und Personen zählen nicht, sonst läge das eigene Autodach als Decke über der Kamera
+		_treffer[_strahl] = 1.0 if not t.is_empty() and t["collider"] is StaticBody3D and not t["collider"] is AnimatableBody3D else 0.0
+	var oben := _treffer[0] * 2.0
+	var seite := 0.0
+	for k in 6:
+		oben += _treffer[1 + k]
+		seite += _treffer[7 + k]
+	var ziel := smoothstep(0.45, 0.95, oben / 8.0) * lerpf(0.3, 1.0, seite / 6.0)
+	if absf(ziel - _decke) > 0.002 or absf(seite / 6.0 - _enge) > 0.01:
+		_decke = move_toward(_decke, ziel, delta * 2.5)
+		_enge = lerpf(_enge, seite / 6.0, minf(delta * 1.2, 1.0))      # träge, damit Querstraßen beim Fahren nicht flackern
+		_umgebung()
+
+
+static func _is_metal() -> bool:
+	return RenderingServer.get_current_rendering_driver_name() == "metal"
+
+
+static func upscaler_name() -> String:
+	## Auf dem Mac skaliert MetalFX (zeitlich) hoch, sonst FSR2
+	return "MetalFX" if _is_metal() else "FSR2"
 
 
 func set_render_scale(sc: float) -> void:
@@ -196,13 +328,12 @@ func set_render_scale(sc: float) -> void:
 
 
 static func auto_scale_for(out_h: float) -> float:
-	## Automatische 3D-Auflösung: intern etwa 1300 Zeilen, Rest skaliert FSR2 hoch
-	## (4K: 60 % ≈ 2300×1300, 1440p: 85 %, bis 1200 Zeilen nativ). 4K nativ kostete ~10 ms GPU je Bild mehr.
-	if out_h >= 2000.0:
-		return 0.6
-	if out_h >= 1350.0:
-		return 0.85
-	return 1.0
+	## Automatische 3D-Auflösung: intern etwa 1180 Zeilen, den Rest rechnet die zeitliche Hochskalierung dazu (4K 55 %,
+	## MacBook mit 1964 Zeilen 60 %, 1440p 82 %, bis 1200 Zeilen nativ). Die früheren festen Stufen gaben 1964 Zeilen
+	## 85 %: doppelt so viele Bildpunkte wie bei 1080p und damit etwa die halbe Bildrate.
+	if out_h <= 1200.0:
+		return 1.0
+	return clampf(1180.0 / out_h, 0.5, 1.0)
 
 
 func effective_scale() -> float:
@@ -225,7 +356,8 @@ func _apply_viewport() -> void:
 		vp.size_changed.connect(func(): if render_scale <= 0.0: _apply_viewport())
 	var sc := effective_scale()
 	var fsr := sc < 0.99
-	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR2 if fsr else Viewport.SCALING_3D_MODE_BILINEAR
+	var up := Viewport.SCALING_3D_MODE_METALFX_TEMPORAL if _is_metal() else Viewport.SCALING_3D_MODE_FSR2
+	vp.scaling_3d_mode = up if fsr else Viewport.SCALING_3D_MODE_BILINEAR
 	vp.scaling_3d_scale = sc
 	vp.msaa_3d = Viewport.MSAA_2X if quality == 1 and not fsr else Viewport.MSAA_DISABLED
 	vp.use_taa = quality >= 2 and not fsr
@@ -253,6 +385,9 @@ func sun_vector(h: float) -> Vector3:
 
 func set_time(h: float) -> void:
 	hours = fposmod(h, 24.0)
+	if _lit_hours >= 0.0:
+		_gi_lag += absf(fposmod(hours - _lit_hours + 12.0, 24.0) - 12.0)
+		_gi_still = 0.0
 	_lit_hours = hours
 	var sv := sun_vector(hours)
 	var mv := sun_vector(hours + 12.0 + 4.0)
@@ -263,18 +398,19 @@ func set_time(h: float) -> void:
 	sun.look_at_from_position(Vector3.ZERO, -sv, Vector3.UP if absf(sv.y) < 0.99 else Vector3.RIGHT)
 	moon.look_at_from_position(Vector3.ZERO, -mv, Vector3.UP if absf(mv.y) < 0.99 else Vector3.RIGHT)
 	var day := smoothstep(-0.06, 0.12, elev)
-	var warm := 1.0 - smoothstep(0.0, 0.42, elev)
-	sun.light_color = Color(1.0, 0.97, 0.92).lerp(Color(1.0, 0.55, 0.28), warm)
-	var wcfg: Array = WEATHER[weather]
-	# Tiefe Sonne ist schwach (langer Weg durch die Luft: bei 5° Höhe rund ein Viertel): vorher strahlten senkrechte
-	# Flächen im Gegenlicht – Grasbüschel, Baumkronen – bei Sonnenaufgang überbelichtet weiß.
-	# Direktes Sonnenlicht erst, wenn die Sonne über dem Horizont steht: von unten kommendes Licht wirft keinen
-	# Schatten (das Gelände ist einseitig) und ließ Gras und Büsche in der Dämmerung weiß aufleuchten
-	sun.light_energy = lerpf(0.0, float(tune["sun"]), day) * lerpf(0.14, 1.0, smoothstep(0.0, 0.36, elev)) * float(wcfg[3]) \
-		* smoothstep(0.0, 0.07, elev)
-	sun.visible = elev > 0.0
-	moon.light_energy = lerpf(0.09, 0.0, day) * (1.0 if mv.y > 0.0 else 0.0)     # Mondlicht schwach: die Stadt leuchtet selbst
-	moon.visible = mv.y > 0.0
+	# Sonnenlicht nach dem Weg durch die Luft (gleiche Konstanten wie im Himmel-Shader): tief stehend schwach und
+	# orange, mittags fast weiß. Direktes Licht erst über dem Horizont: von unten kommendes Licht wirft keinen
+	# Schatten (das Gelände ist einseitig) und ließ Gras und Büsche in der Dämmerung aufleuchten.
+	var tr := sun_transmittance(elev, float(_wx[6]))
+	var tmax := maxf(tr.x, maxf(tr.y, tr.z))
+	sun.light_color = Color(tr.x / maxf(tmax, 1e-4), tr.y / maxf(tmax, 1e-4), tr.z / maxf(tmax, 1e-4)).linear_to_srgb()
+	sun.light_energy = SUN_E0 / PI * tmax * float(tune["sun"]) * float(_wx[3]) * smoothstep(0.0, 0.05, elev)
+	sun.visible = elev > 0.0 and sun.light_energy > 0.003
+	# reicht, um Wiesen und Wege abseits der Laternen zu erkennen; hinter Wolken bleibt gut ein Viertel (_process)
+	_moon_e = lerpf(0.065 if quality >= 2 else 0.03, 0.0, day) * (1.0 if mv.y > 0.0 else 0.0) * float(_wx[3])
+	moon.light_energy = _moon_e * lerpf(0.28, 1.0, _moon_free)
+	moon.visible = mv.y > 0.0 and moon.light_energy > 0.0005
+	moon.shadow_enabled = quality >= 2 and not sun.visible       # rund 3,6 ms, dafür fehlen nachts die Sonnenschatten
 	var night := 1.0 - smoothstep(-0.12, 0.08, elev)
 	night_value = night
 	RenderingServer.global_shader_parameter_set("night", night)
@@ -286,44 +422,119 @@ func set_time(h: float) -> void:
 			lf = float(kv[1])
 	RenderingServer.global_shader_parameter_set("lit_frac", lf)
 	# nachts die Belichtungsautomatik begrenzen: sie hellte die dunkle Stadt sonst auf Tageshelligkeit auf
-	cam_attr.auto_exposure_max_sensitivity = lerpf(2500.0, 130.0, night)
+	cam_attr.auto_exposure_max_sensitivity = lerpf(1600.0, float(tune["iso"]), night)
+	# Untere Grenze der Belichtungsmessung: Unter Bäumen und in Gassen zog die Automatik sonst so weit auf, dass alles daneben
+	# ausbrannte. Bei tiefer Sonne und Regen ist weniger Licht da, die Grenze liegt dann tiefer
+	var high := smoothstep(0.05, 0.4, elev)
+	var rainy := float(_wx[2])
+	cam_attr.auto_exposure_min_sensitivity = lerpf(lerpf(200.0, 80.0, rainy) * lerpf(0.55, 1.0, high), 60.0, night)
+	# Nacht wirkt dunkler als der Tag, sonst zieht die Automatik enge, hell beleuchtete Straßen auf Tageshelligkeit
+	# Unter Regenwolken bleibt der Tag gedämpft, sonst zieht die Automatik ihn auf Sonnenhelligkeit
+	cam_attr.auto_exposure_scale = float(tune["expo"]) * lerpf(lerpf(1.0, 0.55, float(_wx[2])), 1.0, night)
+	env.adjustment_saturation = float(tune["sat"]) * lerpf(0.84, 1.0, smoothstep(0.05, 0.40, elev))
+	_sun_dir = sv
+	_moon_dir = mv
+	_sky_age = 0.0
 	sky_mat.set_shader_parameter("sun_dir", sv)
 	sky_mat.set_shader_parameter("moon_dir", mv)
-	# nachts wenig Himmelslicht (vorher 0,5: die ganze Stadt war gleichmäßig blau aufgehellt, Laternen wirkungslos)
-	env.ambient_light_energy = lerpf(0.18, float(tune["amb"]), day) * float(wcfg[4])
-	env.fog_light_color = Color(0.70, 0.74, 0.80).lerp(Color(0.02, 0.03, 0.06), night)
-	env.fog_density = lerpf(0.0007, 0.0005, day) * float(wcfg[5]) * float(tune["fog"])
-	sky_mat.set_shader_parameter("cloud_cover", float(wcfg[1]))
-	sky_mat.set_shader_parameter("cloud_dark", float(wcfg[2]))
-	env.volumetric_fog_albedo = Color(0.85, 0.9, 1.0).lerp(Color(0.12, 0.16, 0.3), night)
+	_ambient = float(tune["amb"]) * float(_wx[4])
+	boden.light_color = Color(1.0, 0.96, 0.9) * sun.light_color
+	_boden_e = BODEN_ANTEIL * sun.light_energy * maxf(elev, 0.0) if sun.visible else 0.0
+	_umgebung()
+	# nachts trägt der Himmel über der Stadt mehr Streulicht, als die Sonden aus dem dunklen Himmelsbild holen (vor allem unter Wolken)
+	# Bei Regen und tiefer Sonne kommt das meiste Licht vom Himmel, die Sonden geben davon zu wenig an Wiesen und Baumkronen weiter
+	env.sdfgi_energy = float(tune["sdfgi"]) * lerpf(lerpf(lerpf(1.6, 1.0, high), 1.8, rainy), 2.4, night)
+	var haze := float(_wx[5]) * float(tune["fog"])
+	env.fog_light_color = Color(0.70, 0.76, 0.84).lerp(Color(0.02, 0.022, 0.03), night)
+	env.fog_light_energy = lerpf(0.55, 1.0, night)
+	# dichter Nebel verschluckt auch den Himmel: sonst stünden dunkle Umrisse vor hellem Grund
+	var thick := smoothstep(6.0, 26.0, haze)
+	env.fog_sky_affect = thick
+	env.fog_aerial_perspective = lerpf(0.85, 1.0, thick)
+	env.tonemap_agx_contrast = lerpf(1.5, 1.22, night)
+	env.fog_density = lerpf(0.00017, 0.00022, night) * haze
+	# klare Luft fast ohne Volumennebel: gegen die tiefe Sonne lagen sonst schon Häuser in 40 m Entfernung im Dunst
+	env.volumetric_fog_density = float(tune["vfog"]) * (0.00018 + 0.00034 * (haze - 1.0))
+	env.volumetric_fog_albedo = Color(0.92, 0.94, 1.0)
 	env.volumetric_fog_emission = Color(0, 0, 0)
+	# Bewölkung rechnet clouds; hier nur abgelegt, weil water.gd daran erkennt, wann es den Himmel neu abtasten muss
+	sky_mat.set_shader_parameter("cloud_cover", float(_wx[1]))
+	sky_mat.set_shader_parameter("cloud_dark", float(_wx[2]))
+	sky_mat.set_shader_parameter("turbidity", float(_wx[6]))
+
+
+static func sun_transmittance(sin_el: float, turbidity: float) -> Vector3:
+	## Durchlässigkeit der Atmosphäre für das Sonnenlicht (Rayleigh, Mie, Ozon; Konstanten wie sky.gdshader)
+	var r := 6371.12
+	var rt := 6451.0
+	var mu := maxf(sin_el, -0.02)
+	var length := -r * mu + sqrt(maxf(r * r * (mu * mu - 1.0) + rt * rt, 0.0))
+	var od := Vector3.ZERO
+	var t0 := 0.0
+	const N := 24
+	for i in N:
+		var t1 := length * pow(float(i + 1) / N, 2.2)
+		var tm := 0.5 * (t0 + t1)
+		var h := maxf(sqrt(r * r + tm * tm + 2.0 * r * tm * mu) - 6371.0, 0.0)
+		od += Vector3(exp(-h / 8.0), exp(-h / 1.2), maxf(0.0, 1.0 - absf(h - 25.0) / 15.0)) * (t1 - t0)
+		t0 = t1
+	var mie := 3.996e-3 * 1.11 * turbidity * od.y
+	return Vector3(exp(-(5.802e-3 * od.x + mie + 0.650e-3 * od.z)), exp(-(13.558e-3 * od.x + mie + 1.881e-3 * od.z)),
+		exp(-(33.1e-3 * od.x + mie + 0.085e-3 * od.z)))
 
 
 func set_weather(w: int) -> void:
 	weather = posmod(w, WEATHER.size())
 	if rain == null:
 		_make_rain()
-	rain.emitting = weather == 2
+	_wx_from = _wx.duplicate()
+	_wx_t = 0.0
+
+
+func snap_weather() -> void:
+	## Wetterzustand sofort übernehmen (Start, Entwicklerwerkzeuge) statt weich überzublenden
+	_wx = (WEATHER[weather] as Array).duplicate()
+	_wx_t = 1.0
+	_wet = float(_wx[0])
+	if rain:
+		rain.emitting = weather == 2
 	set_time(hours)
+
+
+func _blend_weather(delta: float) -> void:
+	if _wx_t >= 1.0:
+		return
+	_wx_t = minf(_wx_t + delta / WEATHER_BLEND, 1.0)
+	var k := smoothstep(0.0, 1.0, _wx_t)
+	var to: Array = WEATHER[weather]
+	for i in _wx.size():
+		_wx[i] = lerpf(float(_wx_from[i]), float(to[i]), k)
+	# Regen setzt erst ein, wenn die Wolken da sind, und hört auf, bevor sie aufreißen
+	if rain:
+		rain.emitting = (weather == 2 and _wx_t > 0.55) or (weather != 2 and float(_wx_from[0]) > 0.95 and _wx_t < 0.25)
+	_wx_tick -= delta
+	if _wx_tick <= 0.0 or _wx_t >= 1.0:
+		_wx_tick = 0.12
+		set_time(hours)
 
 
 func _make_rain() -> void:
 	rain = GPUParticles3D.new()
 	rain.name = "Rain"
-	rain.amount = 9000
-	rain.lifetime = 1.6
+	rain.amount = 14000
+	rain.lifetime = 1.75
 	rain.preprocess = 1.0
 	rain.local_coords = false
 	rain.emitting = false
 	rain.visibility_aabb = AABB(Vector3(-40, -40, -40), Vector3(80, 80, 80))
 	var pm := ParticleProcessMaterial.new()
 	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	pm.emission_box_extents = Vector3(28, 2, 28)
+	pm.emission_box_extents = Vector3(20, 2, 20)
 	pm.direction = Vector3(0.08, -1, 0.04)
 	pm.spread = 3.0
-	pm.initial_velocity_min = 11.0
-	pm.initial_velocity_max = 14.0
-	pm.gravity = Vector3(0, -2, 0)
+	pm.initial_velocity_min = 8.5        # Fallgeschwindigkeit großer Tropfen
+	pm.initial_velocity_max = 10.5
+	pm.gravity = Vector3.ZERO
 	rain.process_material = pm
 	var q := QuadMesh.new()
 	q.size = Vector2(0.01, 0.5)
@@ -335,10 +546,30 @@ func _make_rain() -> void:
 	add_child(rain)
 
 
+## Das indirekte Licht (SDFGI) baut altes Licht nur langsam ab. Nach einem Zeitsprung vom Tag in die Nacht blieb die Stadt sonst
+## sekundenlang taghell unter schwarzem Himmel. Steht die Uhr wieder, wird der Speicher einmal geleert.
+func _refresh_gi(delta: float) -> void:
+	_gi_still += delta
+	_gi_lag = maxf(0.0, _gi_lag - delta * 0.1)      # der normale Tageslauf holt sich selbst ein
+	if _gi_lag > 0.5 and _gi_still > 0.1:
+		_gi_lag = 0.0
+		_sky_busy = 12.0
+		if env.sdfgi_enabled:
+			env.sdfgi_enabled = false
+			await get_tree().process_frame
+			env.sdfgi_enabled = _gi_an()
+
+
 func _process(delta: float) -> void:
+	_refresh_gi(delta)
+	_cloud_time = fmod(_cloud_time + delta * 2.5, 86400.0)
+	_blend_weather(delta)
 	# Nässe weich nachführen (Straßen trocknen langsam ab), Regen folgt der Kamera
-	var target_wet := float(WEATHER[weather][0])
-	_wet = move_toward(_wet, target_wet, delta * (0.25 if target_wet > _wet else 0.04))
+	# Erst fällt Regen, dann wird der Boden nass (etwa 15 s bis zu vollen Pfützen)
+	var target_wet := float(_wx[0])
+	if weather == 2 and _wx_t < 0.55:
+		target_wet = minf(_wet, target_wet)
+	_wet = move_toward(_wet, target_wet, delta * (0.065 if target_wet > _wet else 0.04))
 	RenderingServer.global_shader_parameter_set("wetness", _wet)
 	if rain != null and rain.emitting:
 		var cam := get_viewport().get_camera_3d()
@@ -350,3 +581,22 @@ func _process(delta: float) -> void:
 		hours = fposmod(hours + delta * time_scale, 24.0)
 		if absf(hours - _lit_hours) > 20.0 / 3600.0:
 			set_time(hours)
+	# Glitzern auf dem Wasser nur, wenn der Mond nicht hinter einer Wolke steht
+	if moon.visible:
+		clouds.probe(_moon_dir, _cloud_time)
+		_moon_free = move_toward(_moon_free, clouds.clear_at, delta * 0.25)
+		moon.light_energy = _moon_e * lerpf(0.28, 1.0, _moon_free)
+		moon.light_specular = 0.03 * _moon_free
+	# Wolkenkarte ein Stück weiterrechnen; entsteht sie nach einem Zeitsprung ganz neu, auch das Himmelslicht erneuern
+	if clouds.update(_cloud_time, _sun_dir, SUN_E0, _moon_dir, float(_wx[6]), float(_wx[1]), float(_wx[2])):
+		_sky_busy = 12.0
+		_sky_age = INF
+	# Die Karte braucht nach einem Wechsel zwei Durchgänge (4 bis 8 s), bis alle Wolken stehen. Wer den Himmel nur beim Wechsel
+	# abtastet, behält das Licht eines Himmels ohne diese Wolken: Schattenseiten und Gassen blieben dunkel und bläulich
+	if _wx_t < 1.0:
+		_sky_busy = 12.0
+	_sky_busy = maxf(0.0, _sky_busy - delta)
+	_sky_age += delta
+	if _sky_age > (2.0 if _sky_busy > 0.0 else 20.0):
+		_sky_age = 0.0
+		sky_mat.set_shader_parameter("sun_dir", _sun_dir)

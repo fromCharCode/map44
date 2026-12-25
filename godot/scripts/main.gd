@@ -7,7 +7,7 @@ extends Node3D
 ##   --cam=x,z,yaw,pitch,h    freie Kamera statt Spiel (Spielkoordinaten, Grad, Höhe über Boden)
 ##   --drive=x,z              Spielerstart an Position (nächste Straße)
 ##   --autodrive=<gas>        Gas-Test ohne Eingabe (nur mit --shot)
-##   --time=<h>               Tageszeit, --quality=<0..2>, --traffic=<n>
+##   --time=<h>               Tageszeit, --quality=<0..3>, --traffic=<n>
 ##   --drivebench=<s>         Fahr-Leistungstest (scripts/dev/drive_bench.gd; --benchspeed, --benchabl, --attachtrace,
 ##                            --nostream, --nosdfgi), z. B. mit --resolution 3840x2160
 ##   --tunneltest=<kachel>:<i> Durchfahrt Tunnelkette i (scripts/dev/tunnel_test.gd; --tunnelgas)
@@ -15,6 +15,8 @@ extends Node3D
 ##   --routetest=<kachel>:<weg>[:-1]  Durchfahrt eines Weges mit Fahrphysik (scripts/dev/route_test.gd; mit --drive=x,z)
 ##   --vehshot=<ordner>      Nahaufnahmen von Bussen/Bahnen (scripts/dev/veh_shot.gd; --vehkind=bus|tram)
 ##   --skidtest               Reifenspuren-Test (Vollgas, dann Handbremse + Einschlag), mit --shot/--street
+##   --live=<ordner>          Grafik-Labor: Shader neu laden, Kameras, Bilder, Messungen per Befehlsdatei
+##                            (scripts/dev/live_shot.gd; --loadr=<m> verkleinert den Laderadius)
 ##   --scale=<0.5..1>         3D-Auflösung (FSR2); ohne Angabe automatisch nach Bildschirmgröße
 
 var world: World
@@ -56,7 +58,7 @@ var pause_sliders := {}
 var paused_menu := false
 var auto_lights := true
 var _was_night := false
-var traffic_levels := [0, 25, 55, 90]
+var traffic_levels := [0, 35, 100, 150]        # Verkehr: Prozent der gezählten Verkehrsmenge (Traffic.target_count)
 var traffic_i := 2
 var test_t := 0.0
 var ft: PackedFloat32Array = PackedFloat32Array()
@@ -118,6 +120,9 @@ func _build() -> void:
 	EnvManager.register_globals()
 	noise = TexLib.noise_texture(512, 0.02, 3)
 
+	if args.has("loadr"):
+		World.LOAD_R = float(args["loadr"])
+
 	await _stage("Himmel und Licht ...", 12)
 	env_mgr = EnvManager.new()
 	env_mgr.name = "Env"
@@ -128,13 +133,13 @@ func _build() -> void:
 		# ohne Vorgabe: Ortszeit des Rechners beim Start
 		var now := Time.get_time_dict_from_system()
 		env_mgr.hours = float(now.hour) + float(now.minute) / 60.0 + float(now.second) / 3600.0
-	env_mgr.quality = int(args.get("quality", 2))
 	GameSettings.load_settings()
+	env_mgr.quality = clampi(int(args.get("quality", GameSettings.quality)), 0, EnvManager.QUALITY_NAMES.size() - 1)
 	env_mgr.render_scale = float(args.get("scale", GameSettings.render_scale))
 	env_mgr.setup(noise)
 	if args.has("weather"):
 		env_mgr.set_weather(int(args["weather"]))
-		env_mgr._wet = float(EnvManager.WEATHER[env_mgr.weather][0])
+		env_mgr.snap_weather()
 
 	await _stage("Modelle vorbereiten ...", 8)
 	TexLib.prewarm()              # gemeinsame, komprimierte Texturen (Plattencache user://texcache)
@@ -206,6 +211,11 @@ func _build() -> void:
 			pr.name = "PerfRun"
 			add_child(pr)
 			pr.call_deferred("start", self, fly_cam, env_mgr, args)
+		if args.has("live"):
+			var ls := LiveShot.new()
+			ls.name = "LiveShot"
+			add_child(ls)
+			ls.start(self, fly_cam, env_mgr, String(args["live"]))
 	else:
 		await _stage("Taxi und Verkehr bereitstellen ...", 92)
 		_setup_game()
@@ -270,9 +280,19 @@ func _build() -> void:
 		ba.start(self, args)
 		ba.call_deferred("run")
 	await _stage("Fertig", 100)
+	await _nahbau_abwarten()
 	print("Aufbau gesamt: %d ms" % (Time.get_ticks_msec() - t0))
 	loading_layer.queue_free()
 	ready_to_play = true
+
+
+func _nahbau_abwarten() -> void:
+	## Die Feinteile der Bauwerke ringsum sollen stehen, bevor das Bild aufgeht (nahbau.gd)
+	var t1 := Time.get_ticks_msec()
+	for i in 12:
+		await get_tree().process_frame
+	while Nahbau.offen() > 0 and Time.get_ticks_msec() - t1 < 4000:
+		await get_tree().process_frame
 
 
 func _setup_fly() -> void:
@@ -298,7 +318,7 @@ func _setup_fly() -> void:
 		fly_cam.global_position = hp + ahead * 16.0 + side * 9.0 + Vector3(0, 2.4, 0)
 		fly_cam.look_at(hp - ahead * 14.0 + Vector3(0, 1.8, 0), Vector3.UP)
 		print("Tram bei ", hp, " Abschnitte: ", tu.bodies.size(), " Offsets: ", tu.offsets)
-	if not args.has("shot") and not args.has("perf"):
+	if not args.has("shot") and not args.has("perf") and not args.has("live"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
@@ -353,6 +373,7 @@ func _teleport_to(x: float, z: float, label: String) -> void:
 	last_safe = player.global_position
 	cam_rig._started = false
 	world.enabled = true
+	await _nahbau_abwarten()
 	cl.queue_free()
 	_teleporting = false
 	if hud:
@@ -684,13 +705,19 @@ func _on_volume(v: float, id: String, save: bool = true) -> void:
 
 func _refresh_pause_labels() -> void:
 	pause_buttons["time"].text = "Tageszeit: %02d:%02d  (+3 Std.)" % [int(env_mgr.hours), int(fposmod(env_mgr.hours, 1.0) * 60.0)]
-	pause_buttons["quality"].text = "Grafik: " + ["Niedrig", "Mittel", "Hoch"][env_mgr.quality]
+	pause_buttons["quality"].text = "Grafik: " + EnvManager.QUALITY_NAMES[env_mgr.quality]
 	pause_buttons["weather"].text = "Wetter: " + EnvManager.WEATHER_NAMES[env_mgr.weather] + " (F6)"
 	var esc := env_mgr.effective_scale()
-	pause_buttons["scale"].text = "Auflösung: %s%d %%%s" % ["Auto " if env_mgr.render_scale <= 0.0 else "", int(round(esc * 100.0)), " (FSR2)" if esc < 0.99 else " (nativ)"]
+	pause_buttons["scale"].text = "Auflösung: %s%d %%%s" % ["Auto " if env_mgr.render_scale <= 0.0 else "", int(round(esc * 100.0)), " (%s)" % EnvManager.upscaler_name() if esc < 0.99 else " (nativ)"]
 	pause_buttons["traffic"].text = "Verkehr: " + ["Leer", "Wenig", "Normal", "Dicht"][traffic_i]
 	pause_buttons["damage"].text = "Schaden: " + ("An" if player.damage_enabled else "Aus") + " (F4)"
 	pause_buttons["route"].text = "Routenspur: " + ("An" if route_guide and route_guide.enabled else "Aus") + " (F7)"
+
+
+func _cycle_quality() -> void:
+	env_mgr.apply_quality((env_mgr.quality + 1) % EnvManager.QUALITY_NAMES.size())
+	GameSettings.quality = env_mgr.quality
+	GameSettings.save_settings()
 
 
 func _on_pause_button(id: String) -> void:
@@ -700,7 +727,7 @@ func _on_pause_button(id: String) -> void:
 		"time":
 			env_mgr.set_time(env_mgr.hours + 3.0)
 		"quality":
-			env_mgr.apply_quality((env_mgr.quality + 1) % 3)
+			_cycle_quality()
 		"weather":
 			env_mgr.set_weather(env_mgr.weather + 1)
 		"scale":
@@ -761,6 +788,8 @@ func _process(delta: float) -> void:
 		street_picker.toggle()
 	world.focus = focus
 	world.update_lights(focus, delta)
+	if world.street_lights._quality != env_mgr.quality:
+		world.street_lights.set_quality(env_mgr.quality)
 	trams.focus = focus
 	boats.focus = focus
 	peds.focus = focus
@@ -771,6 +800,7 @@ func _process(delta: float) -> void:
 		ahead = focus + hv.limit_length(45.0)
 	tree_lod.focus = ahead
 	tree_lod.set_quality(env_mgr.quality)
+	Buildings.set_quality(get_tree(), env_mgr.quality)
 	ground_cover.focus = ahead
 	ground_cover.enabled = env_mgr.quality >= 1
 
@@ -805,6 +835,14 @@ func _process(delta: float) -> void:
 	if args.has("coltest"):
 		_collision_test()
 		return
+	# --- Verkehr: Anfang --- Flug- und Bildmodus haben kein Spielerauto, die Zuweisungen am Ende dieser Funktion erreichen sie nie.
+	# Ohne diesen Block führen nachts alle Wagen und Bahnen ohne Licht, und bei Regen bremste niemand früher.
+	if player == null:
+		if traffic:
+			traffic.set_night(env_mgr.night_value)
+			traffic.rain = env_mgr._wet
+		trams.set_night(env_mgr.night_value)
+	# --- Verkehr: Ende ---
 	if fly_cam:
 		_fly(delta)
 		return
@@ -855,8 +893,8 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed("time_back") and not cruising:
 		env_mgr.set_time(env_mgr.hours - delta * 1.2)
 	if Input.is_action_just_pressed("quality"):
-		env_mgr.apply_quality((env_mgr.quality + 1) % 3)
-		hud.message("Grafik: " + ["Niedrig", "Mittel", "Hoch"][env_mgr.quality], 1.5)
+		_cycle_quality()
+		hud.message("Grafik: " + EnvManager.QUALITY_NAMES[env_mgr.quality], 1.5)
 	var night := env_mgr.night_value > 0.35
 	if night != _was_night:
 		_was_night = night
@@ -1039,16 +1077,16 @@ static func _release_statics() -> void:
 	## (im exportierten Spiel beobachtet). Kindknoten (World samt Worker-Thread) sind hier schon raus.
 	TexLib._tex.clear()
 	TexLib._mats.clear()
+	DamageFx.release()                 # SCHADEN: Netze, Shader und Klänge des Schadensmodells
 	Terrain._arrays_cache.clear()
 	Terrain._grid_cache.clear()
 	Trams.emit_mats.clear()
 	TramUnit._glass = null
 	Dressing._part_cache.clear()
 	Dressing._sig_parts.clear()
-	Dressing._blob_cache.clear()
-	Dressing._blob_mat = null
 	Dressing._lamp_mats.clear()
-	Landmarks._shared_mats.clear()
+	FarLights.release()
+	Landmarks.freigeben()
 	Peds._tint_cache.clear()
 	SkidFX._dot = null
 	Boats._puff = null

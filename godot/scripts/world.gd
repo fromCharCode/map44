@@ -7,7 +7,7 @@ signal tile_added(tile: Tile)
 signal tile_removed(tile: Tile)
 
 static var quitting := false
-const LOAD_R := 1500.0      # Abstand Fokus -> Kachelrand, ab dem geladen wird
+static var LOAD_R := 1500.0 # Abstand Fokus -> Kachelrand, ab dem geladen wird (Grafik-Labor: --loadr verkleinert)
 const UNLOAD_R := 2700.0
 var ATTACH_PER_FRAME := int(OS.get_environment("DRESDEN_ATTACH_N")) if OS.has_environment("DRESDEN_ATTACH_N") else 120
 
@@ -208,7 +208,7 @@ func _job(key: String) -> void:
 
 
 func all_loaded() -> bool:
-	if _thread != null or not _attaching.is_empty():
+	if _thread != null or not _attaching.is_empty() or Nahbau.offen() > 0:
 		return false
 	for k in available:
 		if not tiles.has(k) and _dist_to_tile(k, focus) < LOAD_R:
@@ -284,9 +284,16 @@ func set_night(n: float) -> void:
 		(tiles[k] as Tile).dressing.set_night(n)
 
 
+var street_lights: StreetLights
+
+
 func update_lights(f: Vector3, delta: float) -> void:
-	for k in tiles:
-		(tiles[k] as Tile).dressing.update_lights(f, delta)
+	if street_lights == null:
+		street_lights = StreetLights.new()
+		street_lights.name = "StreetLights"
+		add_child(street_lights)
+		street_lights.set_quality(2)
+	street_lights.update(tiles, f, night, delta)
 
 
 func _unload(t: Tile) -> void:

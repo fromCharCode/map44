@@ -10,6 +10,7 @@ var focus := Vector3.ZERO
 var ways: Array = []                # {pts: Array[Vector3], a: Vector2i, b: Vector2i, len: float}
 var node_ways := {}                 # Vector2i -> Array [way_idx, end(0|1)]
 var trams: Array = []               # TramUnit
+var traffic: Traffic                # setzt Traffic: Ampeln und Fahrzeuge auf dem Gleis
 var rng := RandomNumberGenerator.new()
 var target_count := 4
 var section_offsets: Array[float] = [22.25]
@@ -473,6 +474,11 @@ func _spawn_scheduled() -> void:
 			seen[key] = true
 			if _served.has(key) or dist < 70.0 or trams.size() >= 24:
 				continue
+			# Nicht vor den Augen des Spielers auftauchen und nicht in einer Bahn, die dort schon steht. Die Fahrt kommt dann später.
+			if traffic != null and dist < 450.0 and not traffic.flow.hidden(q.x, q.y):
+				continue
+			if trams.any(func(o): return Vector2(o.head_pos.x, o.head_pos.z).distance_to(q) < 60.0):
+				continue
 			var dirv := (route_point(ri, s + 6.0) - q).normalized()
 			# passendes Gleis: nächste Probe mit Fahrtrichtung der Linie, bevorzugt das Richtungsgleis
 			var best: Array = []
@@ -568,7 +574,7 @@ func _process(_delta: float) -> void:
 		if t.dead or (t.bodies.size() > 0 and (t.bodies[0] as Node3D).global_position.distance_to(focus) > 1500.0):
 			t.queue_free()
 			trams.remove_at(i)
-	if not enabled or ways.is_empty():
+	if not enabled or ways.is_empty() or target_count <= 0:
 		return
 	if _has_tt:
 		_tt_timer -= _delta
@@ -594,12 +600,44 @@ func set_night(n: float) -> void:
 					sm.emission_energy_multiplier = 3.0 * n            # LED-Leiste unter dem Hallendach
 
 
+## Fahrweg einer Bahn auf den nächsten Metern vor dem Kopf: [[x, z, Richtung x, Richtung z], ...] im Abstand step. Der
+## Autoverkehr hält diese Stellen frei.
+func path_ahead(t: TramUnit, reach: float, step: float) -> Array:
+	var res: Array = []
+	var w := t.way
+	var d := t.dir
+	var at := t.s
+	var gone := 0.0
+	var hops := 0
+	while gone < reach:
+		at += step * d
+		gone += step
+		var L := float(ways[w]["len"])
+		if at > L or at < 0.0:
+			var over := at - L if at > L else -at
+			var nxt := next_way(w, 1 if at > L else 0, way_dir(w, clampf(at, 0.0, L), d), t.route, t.route_s)
+			hops += 1
+			if nxt.is_empty() or hops > 3:
+				break
+			w = nxt[0]
+			d = 1 if int(nxt[1]) == 0 else -1
+			at = over if d == 1 else float(ways[w]["len"]) - over
+		var p := _way_point(ways[w], at)
+		var q := way_dir(w, at, d)
+		res.append([p.x, p.z, q.x, q.y, p.y])
+	return res
+
+
 func section_bodies() -> Array:
 	var res: Array = []
 	for t in trams:
 		for b in (t as TramUnit).bodies:
 			res.append(b)
 	return res
+
+
+static func _wire_cell(p: Vector3) -> Vector2i:
+	return Vector2i(floori(p.x / 250.0), floori(p.z / 250.0))
 
 
 func _build_wires_and_poles(terr: Terrain, first: int, container: Node3D, poles: Array = []) -> void:
@@ -642,20 +680,29 @@ func _build_wires_and_poles(terr: Terrain, first: int, container: Node3D, poles:
 			pole_xf.append(Transform3D(Basis(Vector3.UP, yaw), Vector3(pos.x, terr.height_at(pos.x, pos.y), pos.y)))
 			s += step
 			side = -side
-	if not wire_v.is_empty():
+	# je 250-m-Zelle ein Netz: Die Sichtweite zählt ab der Mitte des Netzes, mit einem Netz je Kachel fehlten Draht und
+	# Masten, sobald die Kachelmitte weiter weg war
+	var wires := {}
+	for i in range(0, wire_v.size() - 1, 2):
+		var ck := _wire_cell((wire_v[i] + wire_v[i + 1]) * 0.5)
+		if not wires.has(ck):
+			wires[ck] = []
+		wires[ck].append(wire_v[i])
+		wires[ck].append(wire_v[i + 1])
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color(0.06, 0.06, 0.07)
+	for ck in wires:
 		var arr := []
 		arr.resize(Mesh.ARRAY_MAX)
-		arr[Mesh.ARRAY_VERTEX] = wire_v
+		arr[Mesh.ARRAY_VERTEX] = PackedVector3Array(wires[ck])
 		var mesh := ArrayMesh.new()
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_LINES, arr)
-		var mat := StandardMaterial3D.new()
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mat.albedo_color = Color(0.06, 0.06, 0.07)
 		mesh.surface_set_material(0, mat)
 		var mi := MeshInstance3D.new()
 		mi.mesh = mesh
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mi.visibility_range_end = 450.0
+		mi.visibility_range_end = RenderUtil.cell_range(450.0, RenderUtil.mesh_half(mesh))
 		container.add_child(mi)
 	var ps := load(PROPS + "tram_pole.glb") as PackedScene
 	if ps and not pole_xf.is_empty():
@@ -673,13 +720,21 @@ func _build_wires_and_poles(terr: Terrain, first: int, container: Node3D, poles:
 			for c in n.get_children():
 				stack.append([c, xf])
 		root.free()
-		for part in parts:
-			var mm := MultiMesh.new()
-			mm.transform_format = MultiMesh.TRANSFORM_3D
-			mm.mesh = part["mesh"]
-			RenderUtil.fill_multimesh(mm, pole_xf, part["xf"])
-			var inst := MultiMeshInstance3D.new()
-			inst.multimesh = mm
-			inst.visibility_range_end = 350.0
-			inst.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-			container.add_child(inst)
+		var by_cell := {}
+		for x: Transform3D in pole_xf:
+			var ck := _wire_cell(x.origin)
+			if not by_cell.has(ck):
+				by_cell[ck] = []
+			by_cell[ck].append(x)
+		for ck in by_cell:
+			var reach := RenderUtil.cell_range(350.0, RenderUtil.half_extent(by_cell[ck]))
+			for part in parts:
+				var mm := MultiMesh.new()
+				mm.transform_format = MultiMesh.TRANSFORM_3D
+				mm.mesh = part["mesh"]
+				RenderUtil.fill_multimesh(mm, by_cell[ck], part["xf"])
+				var inst := MultiMeshInstance3D.new()
+				inst.multimesh = mm
+				inst.visibility_range_end = reach
+				inst.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+				container.add_child(inst)

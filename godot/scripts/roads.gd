@@ -7,8 +7,9 @@ const CELL := 250.0
 var terrain: Terrain
 var city: Dictionary
 var index: RoadIndex
-var mark_mat: StandardMaterial3D
-var rail_mat: StandardMaterial3D
+var mark_mat: ShaderMaterial
+var rail_mat: ShaderMaterial
+var wear_mat: ShaderMaterial
 var deck_mat: StandardMaterial3D
 var stone_mat: StandardMaterial3D
 var concrete_mat: StandardMaterial3D
@@ -20,19 +21,47 @@ var _slab_rails: Array = []      # Geländer der OSM-Plattenbrücken (gleiche Da
 # Sammler je Zelle
 var _mk: Dictionary = {}
 var _rl: Dictionary = {}
+var _wr: Dictionary = {}         # Fahrspuren (Reifenabrieb, Öl)
+var _sleepers: Dictionary = {}   # Zelle -> Array[Transform3D]
+var _plates: BridgePlates        # Brückenplatten, auf denen Striche und Schienen aufliegen
 
 
 func build(t: Terrain, c: Dictionary, idx: RoadIndex) -> void:
 	terrain = t
 	city = c
 	index = idx
+	terrain.raise_decks(c)           # Brücken (bruecken): verschiebt kurze Decks samt Geländer, deshalb vor dem Einpassen
+	city = Terrain.ShortDecks.street(c, terrain.short_decks)     # auf kurzen Brücken gelten die Regeln der gewöhnlichen Straße
+	# Geländer an die Decks anpassen braucht nur die Kartendaten, das kann neben dem Gelände laufen
+	var fit: Array = []
+	var fit_job := Terrain.Parallel.start(1, func build_1(_k: int) -> void: fit.append(BridgeCache.rails(terrain.data_dir.trim_suffix("/").get_file(), _fit_inputs(), _fit_rails.bind(city.get("bridge_rails", [])))))
+	terrain.set_roads(c)             # Bordsteinlinien und angepasstes Gelände vor allem, was auf der Straße liegt
+	Terrain.trace("")
 	_materials()
 	_find_junctions()
-	for r in city["roads"]:
-		_markings(r)
-	_crossings()
-	for rl in city["rails"]:
-		_rail(rl)
+	_near_junction(0.0, 0.0, 0.0)    # legt das Kreuzungsraster an, danach wird es nur noch gelesen
+	Terrain.trace("material")
+	_plates = BridgePlates.new(city.get("bridge_meshes", []))         # danach nur noch gelesen
+	# Markierungen, Gleise und Straßenbett sammeln nur Punkte in eigene Listen: Das läuft neben dem Bau der Brücken her.
+	# Netze und Körper legt danach allein dieser Thread an.
+	var bed := {}
+	var teile := Terrain.Parallel.start(3, func build_2(k: int) -> void:
+		if k == 0:
+			_find_halts()
+			for r in city["roads"]:
+				_markings(r)
+			_crossings()
+			_stop_lines()
+		elif k == 1:
+			for rl in city["rails"]:
+				_rail(rl)
+		else:
+			_street_bed(terrain.curbs, bed))
+	_bridges(fit, fit_job)
+	Terrain.trace("brücken")
+	Terrain.Parallel.wait(teile)
+	Terrain.trace("warten_auf_straßen")
+	_flush(_wr, wear_mat, 130.0)
 	_flush(_mk, mark_mat, 230.0)
 	if not _gr.is_empty():
 		var gm := StandardMaterial3D.new()
@@ -47,14 +76,32 @@ func build(t: Terrain, c: Dictionary, idx: RoadIndex) -> void:
 		pm.roughness = 0.6
 		_flush3d(_gp, pm, 260.0, false)
 	_flush(_rl, rail_mat, 260.0)
+	_flush_sleepers()
+	_flush_bed(bed)
+	Terrain.trace("netze")
+	# terrain.mask bleibt noch stehen: Mauern, Bäume, Baumscheiben und Straßenleben fragen danach, tile.gd gibt sie frei
+	terrain.belag = null
+	# Baupuffer freigeben: Nach dem Bau liest sie niemand mehr, sie blieben sonst, solange die Kachel steht (rund 30 MB je Kachel)
+	for d: Dictionary in [_mk, _rl, _wr, _gr, _gp, _jgrid]:
+		d.clear()
+	_halts.clear()
+	_slab_rails.clear()
+	_plates = null
+
+
+func _bridges(fit: Array, fit_job: int) -> void:
 	for b in city["bridges"]:
 		_bridge(b)
+	Terrain.trace("brücken_platten")
 	var arches: Dictionary = city.get("bridge_arches", {})
 	var stone_parts := {}
 	for pid in arches.get("lod2", []):
 		stone_parts[String(pid)] = true
 	for bm in city.get("bridge_meshes", []):
 		_lod2_bridge(bm, stone_parts.has(String(bm.get("id", ""))))
+	for d in terrain.short_decks:
+		_static_faces(d.build(self, terrain), "kurzdeck")
+	Terrain.trace("brücken_lod2")
 	var slab_ids := {}
 	for b in city["bridges"]:
 		slab_ids[int(b["id"])] = true
@@ -65,25 +112,34 @@ func build(t: Terrain, c: Dictionary, idx: RoadIndex) -> void:
 	for r in city["roads"]:
 		if _gen_piers and r["bridge"] and not slab_ids.has(int(r["id"])):    # JSON-Zahlen sind float -> int vergleichen
 			_piers(r["pts"], float(r["width"]) + 2.0, 1.0, "road:%d" % int(r["id"]))
-	_bridge_rails(city.get("bridge_rails", []) + _slab_rails)
-	_curbs(city.get("curbs", []))
+	Terrain.trace("standardpfeiler")
+	Terrain.Parallel.wait(fit_job)
+	var fitted: Array = fit[0]
+	Terrain.trace("geländer_einpassen")
+	_bridge_rails(fitted + _slab_rails)
+	Terrain.trace("geländer")
 	_bridge_arches(city.get("bridge_arches", {}))
+	Terrain.trace("bögen")
 
 
 func _materials() -> void:
-	mark_mat = StandardMaterial3D.new()
-	mark_mat.albedo_color = Color(0.9, 0.9, 0.87)
-	mark_mat.roughness = 0.5
-	mark_mat.specular_mode = BaseMaterial3D.SPECULAR_SCHLICK_GGX
-	mark_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
-	rail_mat = StandardMaterial3D.new()
-	rail_mat.albedo_color = Color(0.42, 0.42, 0.44)
-	rail_mat.metallic = 0.85
-	rail_mat.roughness = 0.35
-	deck_mat = _tri_mat("asphalt_new", 4.0, 1.4)
+	# Markierung, Schienen und Fahrspuren lesen dieselben Bodentexturen wie das Gelände: Splitt und Nässe laufen durch
+	mark_mat = _ground_mat("res://shaders/road_marks.gdshader")
+	mark_mat.render_priority = 1
+	rail_mat = _ground_mat("res://shaders/rail.gdshader")
+	wear_mat = _ground_mat("res://shaders/road_wear.gdshader")
+	deck_mat = _tri_mat("asphalt_worn", 4.0, 1.1)
 	stone_mat = _tri_mat("sandstone", 2.0, 1.0)
 	concrete_mat = _tri_mat("concrete", 2.0, 1.1)
 	concrete_dark_mat = _tri_mat("concrete", 2.0, 0.6)
+
+
+func _ground_mat(path: String) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load(path)
+	for k: String in ["albedo_arr", "normal_arr", "rh_arr", "noise_tex"]:
+		m.set_shader_parameter(k, terrain.material.get_shader_parameter(k))
+	return m
 
 
 func _tri_mat(name: String, _tile: float, boost: float) -> StandardMaterial3D:
@@ -153,24 +209,44 @@ func _quad(b: Dictionary, p0: Vector3, p1: Vector3, p2: Vector3, p3: Vector3) ->
 func _deck_mark_y(p: Vector2, t: Vector2, y: float) -> float:
 	## Markierungshöhe auf einer Brücke: Profil + 5 cm. Liegt das Gelände dort auf dem Deck (kurze Brücken,
 	## Widerlager – dann ist es asphaltiert und Plattenbrücken liegen 10 cm darüber), kommt die Linie darüber,
-	## sonst verschwand die Mittellinie auf dem Deck.
+	## sonst verschwand die Mittellinie auf dem Deck. Auf den Elbbrücken gilt die Oberfläche des Modells
+	var d := ElbBridges.deck_y(p, y)
+	if d > -INF:
+		return d + 0.008
 	var g := -INF
 	for off: float in [-2.5, -1.2, 0.0, 1.2, 2.5]:
-		g = maxf(g, terrain.height_at(p.x - t.y * off, p.y + t.x * off))
-	if g > y - 0.1 and g < y + 0.65:
-		return g + 0.15
-	return y + 0.05
+		g = maxf(g, terrain.ground_at(p.x - t.y * off, p.y + t.x * off))
+	var h := g + 0.15 if g > y - 0.1 and g < y + 0.65 else y + 0.05
+	return maxf(h, _plates.top(p.x, p.y, y) + 0.01)         # am Rampenansatz liegt die Platte bis 7 cm über der Straßenachse
 
 
-func _gy(x: float, z: float) -> float:
-	return terrain.height_at(x, z) + 0.05
+func _gy(x: float, z: float, y := NAN) -> float:
+	## Fahrbahnoberfläche; den Abstand zum Gelände hält der Shader (Verschiebung zum Auge), die Farbe liegt also auf.
+	## y: Höhe der Straßenachse, falls bekannt. Vor einem Widerlager liegt der Boden unter der Brückenplatte Meter tiefer
+	var g := terrain.road_at(x, z)
+	return maxf(g, _plates.top(x, z, g if is_nan(y) else y)) + 0.008
 
 
-func _line_strip(bucket_map: Dictionary, pts: Array, offset: float, width: float, dash_on: float, dash_off: float, skip_junction: float, on_deck: bool = false) -> void:
+func _quad_uv(b: Dictionary, p0: Vector3, p1: Vector3, p2: Vector3, p3: Vector3, u0: Vector2, u1: Vector2, u2: Vector2, u3: Vector2, w: Vector2) -> void:
+	## wie _quad, mit Lage im Streifen: UV = (quer, längs) in m, UV2 = Breite und Art
+	if not b.has("uv"):
+		b["uv"] = PackedVector2Array()
+		b["uv2"] = PackedVector2Array()
+	_quad(b, p0, p1, p2, p3)
+	b["uv"].append(u0)
+	b["uv"].append(u1)
+	b["uv"].append(u2)
+	b["uv"].append(u3)
+	for _k in 4:
+		b["uv2"].append(w)
+
+
+func _line_strip(bucket_map: Dictionary, pts: Array, offset: float, width: float, dash_on: float, dash_off: float, skip_junction: float, on_deck: bool = false, step: float = 1.0, kind: float = 0.0) -> void:
 	## Streifen entlang einer Polylinie (seitlich versetzt), optional gestrichelt.
-	var samples: Array = []   # [x, z]
-	var tan_list: Array = []
-	var y_list: Array = []
+	var samples := PackedVector2Array()
+	var tan_list := PackedVector2Array()
+	var y_list := PackedFloat32Array()
+	var s_list := PackedFloat32Array()
 	var total := 0.0
 	for i in pts.size() - 1:
 		total += Vector2(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]).length()
@@ -178,7 +254,8 @@ func _line_strip(bucket_map: Dictionary, pts: Array, offset: float, width: float
 	# auf dem Deck aus
 	if total < (2.0 if on_deck else 8.0):
 		return
-	var step := 1.0
+	var s0 := 0.0
+	var next := 0.0
 	for i in pts.size() - 1:
 		var a := Vector2(pts[i][0], pts[i][1])
 		var b := Vector2(pts[i + 1][0], pts[i + 1][1])
@@ -187,54 +264,183 @@ func _line_strip(bucket_map: Dictionary, pts: Array, offset: float, width: float
 			continue
 		var t := (b - a) / l
 		var n := Vector2(-t.y, t.x)
-		var d := 0.0
-		while d < l:
-			var p := a + t * d + n * offset
-			samples.append(p)
+		# Knick: Stützpunkt genau auf der Ecke, in Richtung der Winkelhalbierenden
+		if i > 0 and not tan_list.is_empty():
+			var tm := (tan_list[tan_list.size() - 1] + t).normalized()
+			samples.append(a + Vector2(-tm.y, tm.x) * offset)
+			tan_list.append(tm)
+			y_list.append(float(pts[i][2]))
+			s_list.append(s0)
+			next = maxf(next, s0 + step * 0.35)
+		while next < s0 + l:
+			var d := next - s0
+			samples.append(a + t * d + n * offset)
 			tan_list.append(t)
 			y_list.append(lerpf(float(pts[i][2]), float(pts[i + 1][2]), d / l))
-			d += step
+			s_list.append(next)
+			next += step
+		s0 += l
+	if dash_off <= 0.0 and not samples.is_empty() and s0 - s_list[s_list.size() - 1] > 0.2:
+		# durchgehende Streifen reichen bis ans Ende, sonst klafft an jeder Abschnittsgrenze eine Lücke
+		var tl := tan_list[tan_list.size() - 1]
+		var e: Array = pts[pts.size() - 1]
+		samples.append(Vector2(e[0], e[1]) + Vector2(-tl.y, tl.x) * offset)
+		tan_list.append(tl)
+		y_list.append(float(e[2]))
+		s_list.append(s0)
 	if samples.size() < 3:
 		return
 	var period := dash_on + dash_off
+	var w2 := Vector2(width, kind)
+	var hw := width * 0.5
+	var key := Vector2i(1 << 30, 0)
+	var v: PackedVector3Array
+	var ix: PackedInt32Array
+	var uv: PackedVector2Array
+	var uv2: PackedVector2Array
+	var prev := -1                    # Knoten des vorigen Querschnitts; Nachbarstücke teilen sich ihn
 	for i in samples.size() - 1:
-		var p0: Vector2 = samples[i]
-		var p1: Vector2 = samples[i + 1]
-		if dash_off > 0.0:
-			var ph := fposmod(float(i) * step, period)
-			if ph > dash_on:
-				continue
-		if skip_junction > 0.0 and _near_junction(p0.x, p0.y, skip_junction):
+		var p0 := samples[i]
+		if (dash_off > 0.0 and fposmod(s_list[i] + 0.01, period) >= dash_on) \
+				or (skip_junction > 0.0 and _near_junction(p0.x, p0.y, skip_junction)):
+			prev = -1
 			continue
-		var t0: Vector2 = tan_list[i]
-		var t1: Vector2 = tan_list[i + 1]
-		var n0 := Vector2(-t0.y, t0.x) * width * 0.5
-		var n1 := Vector2(-t1.y, t1.x) * width * 0.5
-		var b := _bucket(bucket_map, _cell(p0.x, p0.y))
-		if on_deck:
-			var y0 := _deck_mark_y(p0, t0, float(y_list[i]))
-			var y1 := _deck_mark_y(p1, t1, float(y_list[i + 1]))
-			_quad(b, Vector3(p0.x - n0.x, y0, p0.y - n0.y), Vector3(p1.x - n1.x, y1, p1.y - n1.y),
-				Vector3(p1.x + n1.x, y1, p1.y + n1.y), Vector3(p0.x + n0.x, y0, p0.y + n0.y))
+		var ck := _cell(p0.x, p0.y)
+		if ck != key:
+			key = ck
+			prev = -1
+			var b := _bucket(bucket_map, ck)
+			if not b.has("uv"):
+				b["uv"] = PackedVector2Array()
+				b["uv2"] = PackedVector2Array()
+			v = b["v"]                    # gepackte Felder sind Verweise: Anhängen wirkt im Sammler
+			ix = b["i"]
+			uv = b["uv"]
+			uv2 = b["uv2"]
+		for j in range(i if prev < 0 else i + 1, i + 2):
+			var q := samples[j]
+			var nx := -tan_list[j].y * hw
+			var nz := tan_list[j].x * hw
+			var ya: float
+			var yb: float
+			if on_deck:
+				ya = _deck_mark_y(q, tan_list[j], y_list[j])
+				yb = ya
+			else:
+				ya = _gy(q.x - nx, q.y - nz, y_list[j])
+				yb = _gy(q.x + nx, q.y + nz, y_list[j])
+				var d := ElbBridges.deck_y(q, y_list[j])          # Rampen und Widerlager der Elbbrücken liegen über dem Gelände
+				if d > -INF:
+					ya = d + 0.008
+					yb = ya
+			var k := v.size()
+			v.append(Vector3(q.x - nx, ya, q.y - nz))
+			v.append(Vector3(q.x + nx, yb, q.y + nz))
+			uv.append(Vector2(0.0, s_list[j]))
+			uv.append(Vector2(width, s_list[j]))
+			uv2.append(w2)
+			uv2.append(w2)
+			if prev >= 0:
+				ix.append_array([prev, k, k + 1, prev, k + 1, prev + 1])
+			prev = k
+
+
+const SIDE_STREET := ["residential", "living_street", "unclassified", "service"]
+const HALT_KEEP := 18.0          # so weit vor einer Haltlinie bleibt die Trennung der Richtungen stehen, sofern Autos fahren dürfen
+var _halts: Array = []           # Haltlinien an Ampeln: [Punkt auf der Achse, Straße]
+
+
+func _find_halts() -> void:
+	for h in city.get("signal_heads", []):
+		if int(h[4]) < 0:                    # Mast im Inneren großer Plätze, dort hält niemand (SignalCtl.BLINK)
 			continue
-		_quad(b,
-			Vector3(p0.x - n0.x, _gy(p0.x - n0.x, p0.y - n0.y), p0.y - n0.y),
-			Vector3(p1.x - n1.x, _gy(p1.x - n1.x, p1.y - n1.y), p1.y - n1.y),
-			Vector3(p1.x + n1.x, _gy(p1.x + n1.x, p1.y + n1.y), p1.y + n1.y),
-			Vector3(p0.x + n0.x, _gy(p0.x + n0.x, p0.y + n0.y), p0.y + n0.y))
+		var hit := index.nearest(float(h[0]), float(h[1]), 14.0)
+		if not hit.is_empty() and no_centre_line(hit["road"]):
+			_halts.append([Vector2(hit["px"], hit["pz"]), hit["road"]])
+
+
+static func no_centre_line(r: Dictionary) -> bool:
+	## Straßen ohne Linie zwischen den Richtungen. Auf allen Klassen: für Kfz gesperrt (Augustusbrücke) oder höchstens Tempo 20.
+	## Nur auf Nebenstraßen: höchstens Tempo 30 (in Tempo-30-Zonen sind Leitlinien nicht vorgesehen, StVO § 45 Abs. 1c), ein
+	## Streifen oder gepflastert. Vier und mehr Streifen bleiben, außer bei Sperrung.
+	if int(r["oneway"]) != 0:
+		return false
+	if bool(r.get("nomv", false)):
+		return true
+	var lanes := int(r.get("lanes", 2))
+	if lanes >= 4:
+		return false
+	var speed := float(r.get("speed", 50.0))
+	if speed <= 20.0:
+		return true
+	return String(r["cls"]) in SIDE_STREET and (speed <= 30.0 or lanes <= 1 or String(r.get("surf", "")) != "")
+
+
+func _halt_parts(r: Dictionary) -> Array:
+	## Stücke der Achse im Umkreis der Haltlinien dieser Straße. Eine Straße besteht aus mehreren Einträgen, deshalb zählt auch
+	## die Haltlinie des gleichnamigen Nachbarstücks
+	var pts: Array = r["pts"]
+	var ivs: Array = []
+	for h in _halts:
+		var o: Dictionary = h[1]
+		if not is_same(o, r) and (String(r.get("name", "")) == "" or o.get("name", "") != r["name"]):
+			continue
+		var best := HALT_KEEP
+		var at := 0.0
+		var s := 0.0
+		for i in pts.size() - 1:
+			var a := Vector2(pts[i][0], pts[i][1])
+			var b := Vector2(pts[i + 1][0], pts[i + 1][1])
+			var q := Geometry2D.get_closest_point_to_segment(h[0], a, b)
+			var e := q.distance_to(h[0])
+			if e < best:
+				best = e
+				at = s + a.distance_to(q)
+			s += a.distance_to(b)
+		if best < HALT_KEEP:
+			ivs.append(Vector2(at - HALT_KEEP + best, at + HALT_KEEP - best))
+	ivs.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.x < b.x)
+	var res: Array = []
+	for k in ivs.size():
+		var iv: Vector2 = ivs[k]
+		if k > 0 and iv.x <= ivs[k - 1].y:           # überlappende Bereiche zusammenfassen
+			ivs[k] = Vector2(ivs[k - 1].x, maxf(iv.y, ivs[k - 1].y))
+			res.pop_back()
+			iv = ivs[k]
+		var teil: Array = []
+		var s := 0.0
+		for i in pts.size() - 1:
+			var a := Vector3(pts[i][0], pts[i][1], pts[i][2])
+			var b := Vector3(pts[i + 1][0], pts[i + 1][1], pts[i + 1][2])
+			var l := Vector2(a.x, a.y).distance_to(Vector2(b.x, b.y))
+			var f0 := clampf((iv.x - s) / maxf(l, 0.001), 0.0, 1.0)
+			var f1 := clampf((iv.y - s) / maxf(l, 0.001), 0.0, 1.0)
+			if f1 > f0:
+				var p := a.lerp(b, f0)
+				var q := a.lerp(b, f1)
+				if teil.is_empty():
+					teil.append([p.x, p.y, p.z])
+				teil.append([q.x, q.y, q.z])
+			s += l
+		res.append(teil)
+	return res
 
 
 func _markings(r: Dictionary) -> void:
 	## Fahrstreifen nach StVO-Markierung: Leitlinien (3 m Strich / 6 m Lücke, Autobahn 6/12) zwischen gleichgerichteten
-	## Streifen, Mittellinie zwischen den Richtungen (ab 4 Streifen durchgezogen), Randlinien an Hauptstraßen.
-	## Fahrbahnband ohne Parkstreifen (pl/pr); Straßenbahn in der Mitte (tram_mid): keine Linie über den Gleisen,
-	## sondern Begrenzung des Gleisbereichs.
+	## Streifen, Mittellinie zwischen den Richtungen (ab 4 Streifen durchgezogen), Randlinien nur an schnellen Straßen ohne Bord.
+	## Fahrbahnband ohne Parkstreifen (pl/pr). Die Aufteilung kommt aus LaneLayout, dieselbe nutzt der Verkehr.
+	## Gleise in der Fahrbahn (tracks, siehe LaneLayout.lay_tracks) bekommen keine Linie neben sich: In den Luftbildern von Schäferstraße, Königsbrücker
+	## Landstraße, Reicker und Blasewitzer Straße trennt dort nur der Belag. Striche liegen zwischen den beiden Gleisen.
 	var cls: String = r["cls"]
 	var w: float = r["width"]
-	if cls in ["service", "living_street"] or w < 5.0:
-		return
 	var pts: Array = r["pts"]
 	var deck: bool = bool(r["bridge"])
+	_wear(r, deck)
+	if BridgeMasonry.unmarked(r):                       # Augustusbrücke: Pflaster ohne Markierung
+		return
+	if cls in ["service", "living_street"] or w < 5.0:
+		return
 	var a := -w * 0.5 + float(r.get("pl", 0.0))         # linker Rand des Fahrbands (Versatz rechts positiv)
 	var b := w * 0.5 - float(r.get("pr", 0.0))
 	var dw := b - a
@@ -244,10 +450,6 @@ func _markings(r: Dictionary) -> void:
 	var dash_on := 6.0 if mw else 3.0
 	var dash_off := 12.0 if mw else 6.0
 	var skip := w * 0.5 + 3.0
-	var tm := float(r.get("tram_mid", 0.0))
-	if tm > 0.0 and (dw * 0.5 - tm) < 2.75:
-		tm = 0.0                                        # Gleise liegen im Fahrstreifen (zu schmal für eigenen Bereich)
-	var m := (a + b) * 0.5
 	var mwl := Traffic.mw_layout(r)
 	if mwl.y > 0.0:
 		# Autobahn-Richtungsfahrbahn: Fahrstreifen 3,75 m, Leitlinie 6/12 m, Breitstriche (0,30 m) als Fahrbahn-
@@ -262,31 +464,119 @@ func _markings(r: Dictionary) -> void:
 	if mw and not two_way:
 		_motorway_furniture(r, a, b)
 	if two_way:
-		var per := maxi(lanes / 2, 1)
+		var m := LaneLayout.axis(r, 1)
+		var middle := LaneLayout.middle_free(r)         # nicht auf eine Schiene oder ein einzelnes Gleis
+		var rails := false                              # Gleise beiderseits der Trennung oder dicht daneben, nicht am Fahrbahnrand
+		for q: float in r.get("tracks", PackedFloat32Array()):
+			rails = rails or absf(q - m) < 2.5
+		var split := true
 		if dw < 5.4:
 			pass                                        # zu schmal für Mittellinie
-		elif tm > 0.0:
-			_line_strip(_mk, pts, m - tm, 0.15, 0.0, 0.0, skip, deck)
-			_line_strip(_mk, pts, m + tm, 0.15, 0.0, 0.0, skip, deck)
+		elif no_centre_line(r):
+			split = false
+			for teil: Array in _halt_parts(r) if middle and not bool(r.get("nomv", false)) else []:
+				_line_strip(_mk, teil, m, 0.12, dash_on, dash_off, skip, deck)
+		elif rails or not middle:
+			if middle:
+				_line_strip(_mk, pts, m, 0.12, dash_on, dash_off, skip, deck)
 		elif lanes >= 4:
 			_line_strip(_mk, pts, m - 0.1, 0.12, 0.0, 0.0, skip, deck)     # doppelte durchgezogene Mittellinie
 			_line_strip(_mk, pts, m + 0.1, 0.12, 0.0, 0.0, skip, deck)
 		else:
 			_line_strip(_mk, pts, m, 0.12, dash_on, dash_off, skip, deck)
-		if per >= 2:
-			var inner := tm if tm > 0.0 else 0.0
-			var half := (b - m) - inner
-			for k in range(1, per):
-				var off := inner + half * float(k) / float(per)
-				_line_strip(_mk, pts, m + off, 0.12, dash_on, dash_off, skip, deck)
-				_line_strip(_mk, pts, m - off, 0.12, dash_on, dash_off, skip, deck)
+		for dir: int in [1, -1] if split else []:
+			for x in LaneLayout.lines(r, dir):
+				_line_strip(_mk, pts, x * dir, 0.12, dash_on, dash_off, skip, deck)
 	else:
-		for k in range(1, lanes):
-			_line_strip(_mk, pts, a + dw * float(k) / float(lanes), 0.12, dash_on, dash_off, skip, deck)
-	var edge := cls in ["primary", "secondary", "tertiary", "trunk", "motorway", "motorway_link", "trunk_link"] and dw >= 6.5
+		for x in LaneLayout.lines(r, 1):
+			_line_strip(_mk, pts, x, 0.12, dash_on, dash_off, skip, deck)
+	# Städtisches Luftbild vom März 2026: Am Bordstein liegt keine Randlinie (Flügelwegbrücke, Bautzner, Magdeburger, Schlüter-, Dohnaer und
+	# St. Petersburger Straße, Zellescher Weg, Käthe-Kollwitz-Ufer). Die Innsbrucker Straße mit 70 km/h und ohne Bord hat eine
+	var edge := (cls in ["trunk", "motorway", "motorway_link", "trunk_link"] or (cls in ["primary", "secondary", "tertiary"] and float(r["speed"]) >= 70.0)) and dw >= 6.5
 	if edge:
 		_line_strip(_mk, pts, b - 0.3, 0.13 if not mw else 0.2, 0.0, 0.0, w * 0.5 + 2.5, deck)
 		_line_strip(_mk, pts, a + 0.3, 0.13 if not mw else 0.2, 0.0, 0.0, w * 0.5 + 2.5, deck)
+
+
+func _wear(r: Dictionary, deck: bool) -> void:
+	## Fahrspuren je Fahrstreifen: zwei blank gefahrene, dunklere Rollspuren und der Ölstreifen dazwischen. Sie liegen dort, wo
+	## der Verkehr fährt (LaneLayout)
+	var cls: String = r["cls"]
+	var w: float = r["width"]
+	if deck or cls in ["service", "living_street", "pedestrian"] or w < 3.4 or String(r.get("surf", "")) != "":
+		return
+	var pts: Array = r["pts"]
+	var a := -w * 0.5 + float(r.get("pl", 0.0))
+	var b := w * 0.5 - float(r.get("pr", 0.0))
+	var dw := b - a
+	var offs: Array[float] = []
+	if int(r["oneway"]) == 0 and dw < 5.2:
+		offs.append((a + b) * 0.5)                      # beide Richtungen fahren in derselben Spur
+	else:
+		for o in LaneLayout.centers(r, 1):
+			offs.append(o)
+		if int(r["oneway"]) == 0:
+			for o in LaneLayout.centers(r, -1):
+				offs.append(-o)
+	var amt := 1.0 if cls in ["primary", "secondary", "motorway", "trunk"] else (0.8 if cls == "tertiary" else 0.5)
+	for o in offs:
+		_line_strip(_wr, pts, o, 2.7, 0.0, 0.0, 0.0, false, 3.0, amt)
+
+
+func _stop_lines() -> void:
+	## Haltlinien (Zeichen 294, 0,50 m) an den Ampeln: je Mast quer über die Streifen seiner Zufahrt
+	for h in city.get("signal_heads", []):
+		if int(h[4]) < 0: continue                 # VERKEHR: Mast ohne Haltelinie (SignalCtl.BLINK, SignalCtl.OWN)
+		var q := Vector2(float(h[0]), float(h[1]))
+		var hit := index.nearest(q.x, q.y, 14.0)
+		if hit.is_empty():
+			continue
+		var r: Dictionary = hit["road"]
+		if bool(r["bridge"]) or String(r["cls"]) in ["service", "living_street"]:
+			continue
+		var w := float(r["width"])
+		var t := Vector2(hit["tx"], hit["tz"]).normalized()
+		var ctr := Vector2(hit["px"], hit["pz"])
+		var right := Vector2(-t.y, t.x)
+		var a := -w * 0.5 + float(r.get("pl", 0.0))
+		var b := w * 0.5 - float(r.get("pr", 0.0))
+		var side := (q - ctr).dot(right)
+		if absf(side) > w * 0.5 + 4.0:
+			continue
+		var o0 := a
+		var o1 := b
+		var dir := 1.0
+		if int(r["oneway"]) == 0:
+			dir = 1.0 if side > 0.0 else -1.0
+			if dir > 0.0:
+				o0 = (a + b) * 0.5
+			else:
+				o1 = (a + b) * 0.5
+		else:
+			dir = float(int(r["oneway"]))
+		o0 += 0.15
+		o1 -= 0.25
+		if o1 - o0 < 1.5:
+			continue
+		var c := ctr - t * dir * 1.0
+		var mc := c + right * ((o0 + o1) * 0.5)
+		if terrain.mask_at(mc.x, mc.y).r < 0.6:
+			continue
+		var k := maxi(1, int(ceil((o1 - o0) / 1.5)))
+		for i in k:
+			_mark_rect(c + right * lerpf(o0, o1, (float(i) + 0.5) / float(k)), right, (o1 - o0) / float(k), 0.5, lerpf(o0, o1, float(i) / float(k)))
+
+
+func _mark_rect(c: Vector2, along: Vector2, length: float, width: float, u0: float = 0.0) -> void:
+	## Markierungsrechteck: length in Richtung along, width quer dazu
+	var hl := along * length * 0.5
+	var hw := Vector2(-along.y, along.x) * width * 0.5
+	var p: Array[Vector2] = [c - hl - hw, c + hl - hw, c + hl + hw, c - hl + hw]
+	var v: Array[Vector3] = []
+	for q in p:
+		v.append(Vector3(q.x, _gy(q.x, q.y), q.y))
+	_quad_uv(_bucket(_mk, _cell(c.x, c.y)), v[0], v[1], v[2], v[3], Vector2(0, u0), Vector2(0, u0 + length),
+		Vector2(width, u0 + length), Vector2(width, u0), Vector2(width, 0.0))
 
 
 var _gr := {}        # Schutzplanken (Zellen)
@@ -376,6 +666,11 @@ func _post(p: Vector3, t: Vector3) -> void:
 
 
 func _crossings() -> void:
+	## Fußgängerüberwege als Zebrastreifen (0,50 m Strich und Lücke, 4 m breit); an Ampeln stattdessen die Furt aus zwei
+	## unterbrochenen Schmalstrichen
+	var sig := {}
+	for h in city.get("signal_heads", []):
+		sig[Vector2i(floori(float(h[0]) / 24.0), floori(float(h[1]) / 24.0))] = true
 	for c in city["crossings"]:
 		var hit := index.nearest(c[0], c[1], 2.0)
 		if hit.is_empty():
@@ -387,32 +682,283 @@ func _crossings() -> void:
 		var t := Vector2(hit["tx"], hit["tz"])
 		var n := Vector2(-t.y, t.x)
 		var ctr := Vector2(hit["px"], hit["pz"])
+		var signalled := false
+		var k := Vector2i(floori(ctr.x / 24.0), floori(ctr.y / 24.0))
+		for dz in range(-1, 2):
+			for dx in range(-1, 2):
+				signalled = signalled or sig.has(k + Vector2i(dx, dz))
+		if signalled:
+			for side: float in [-2.0, 2.0]:
+				var s1 := -w * 0.5 + 0.35
+				while s1 < w * 0.5 - 0.3:
+					_mark_rect(ctr + n * (s1 + 0.25) + t * side, n, 0.5, 0.12, s1)
+					s1 += 0.7
+			continue
 		var s := -w * 0.5 + 0.5
 		while s < w * 0.5 - 0.3:
-			var q := ctr + n * s
-			var h := t * 1.6
-			var hw := n * 0.25
-			var b := _bucket(_mk, _cell(q.x, q.y))
-			var corners: Array = [q - h - hw, q + h - hw, q + h + hw, q - h + hw]
-			var vs: Array[Vector3] = []
-			for cc in corners:
-				vs.append(Vector3(cc.x, _gy(cc.x, cc.y) + 0.005, cc.y))
-			_quad(b, vs[0], vs[1], vs[2], vs[3])
+			for half: float in [-1.0, 1.0]:
+				_mark_rect(ctr + n * s + t * half, t, 2.0, 0.5, half + 1.0)
 			s += 1.0
 
 
 func _rail(rl: Dictionary) -> void:
-	## Schienen (Spurweite 1435 mm); auf Brücken in Deckhöhe (Schotterbett: Schienenkopf 0,17 m über Deck)
+	## Schienen, Spurweite 1435 mm. Im Straßenraum Rillenschienen bündig im Belag (Kopf, Rille, Leitlippe im Shader),
+	## auf eigenem Bahnkörper Vignolschienen auf Betonschwellen im Schotter. Auf Brücken in Deckhöhe.
 	var pts: Array = rl["pts"]
 	var deck := bool(rl["bridge"])
-	var lift: Array = pts
-	if deck:
-		var dy := 0.12 if String(rl.get("kind", "")) != "tram" else 0.0
-		lift = []
-		for p in pts:
-			lift.append([p[0], p[1], float(p[2]) + dy])
-	for off in [-0.7175, 0.7175]:
-		_line_strip(_rl, lift, off, 0.075, 0.0, 0.0, 0.0, deck)
+	var tram := String(rl.get("kind", "")) == "tram"
+	if pts.size() < 2:
+		return
+	# Abtastung alle 1,5 m; Belagsart je Punkt aus der Bodenmaske
+	var P := PackedVector2Array()
+	var T := PackedVector2Array()
+	var Y := PackedFloat32Array()
+	var S := PackedFloat32Array()
+	var s0 := 0.0
+	for i in pts.size() - 1:
+		var a := Vector2(pts[i][0], pts[i][1])
+		var b := Vector2(pts[i + 1][0], pts[i + 1][1])
+		var l := a.distance_to(b)
+		if l < 0.01:
+			continue
+		var t := (b - a) / l
+		if not T.is_empty():
+			T[T.size() - 1] = (T[T.size() - 1] + t).normalized()
+		var k := maxi(1, int(ceil(l / 1.5)))
+		for j in range(0 if P.is_empty() else 1, k + 1):
+			var f := float(j) / float(k)
+			P.append(a.lerp(b, f))
+			T.append(t)
+			Y.append(lerpf(float(pts[i][2]), float(pts[i + 1][2]), f))
+			S.append(s0 + l * f)
+		s0 += l
+	var platte := _rail_plates(P, T, Y) if tram else PackedVector2Array()
+	if deck and tram and platte.has(LOSE):
+		# Deck eines Modells: die Höhe steht nur im Gleis selbst
+		_line_strip(_rl, pts, -0.72, 0.14, 0.0, 0.0, 0.0, true, 1.0, 1.0)
+		_line_strip(_rl, pts, 0.72, 0.14, 0.0, 0.0, 0.0, true, 1.0, 0.0)
+		return
+	var eben := PackedVector2Array()
+	if tram:
+		eben = _rail_level(P, T, Y, platte)
+	else:
+		eben.resize(P.size())
+		eben.fill(Vector2(-INF, -INF))
+	var next_sl := 0.3
+	# Oberkante über Gelände/Deck: Straßenbahnwagen stehen 6 cm über dem Profil, die Eisenbahn liegt höher
+	var up := 0.055 if tram else 0.17
+	var sl_up := 0.012 if tram else 0.03
+	# Aufeinanderfolgende Stücke teilen sich den Querschnitt dazwischen. Neu gesetzt wird er nur, wenn die Bauart
+	# (1 Rillenschiene, 2 aus dem Profil, 3 auf dem Gelände) oder die Zelle wechselt.
+	var last_mode := 0
+	var last_key := Vector2i(1 << 30, 0)
+	var q0 := 0                              # erster Punkt des letzten Querschnitts
+	var bk := {}
+	var ix := PackedInt32Array()
+	var sl_key := Vector2i(1 << 30, 0)
+	var sl: Array = []
+	for i in P.size() - 1:
+		var m := (P[i] + P[i + 1]) * 0.5
+		var c := terrain.mask_at(m.x, m.y)
+		# Gleis deutlich über dem Gelände (Dammstück, Widerlager ohne Brückenkennung): Höhe aus dem Profil
+		var high := deck or (Y[i] + Y[i + 1]) * 0.5 > terrain.road_at(m.x, m.y) + 0.9
+		var mode := 2 if high else (1 if c.r > 0.5 or c.g > 0.5 or c.b > 0.5 else 3)
+		if tram and (deck or platte[i] != LOSE and platte[i + 1] != LOSE):
+			mode = 1                         # Belag der Brückenplatte, auch wo sie vor dem Widerlager über der Böschung liegt
+		var key := _cell(P[i].x, P[i].y)
+		if mode != last_mode or key != last_key:
+			bk = _bucket(_rl, key)
+			if not bk.has("uv"):
+				bk["uv"] = PackedVector2Array()
+				bk["uv2"] = PackedVector2Array()
+			ix = bk["i"]
+			last_mode = mode
+			last_key = key
+			q0 = _rail_section(bk, mode, P[i], T[i], Y[i], S[i], up, eben[i])
+		var q1 := _rail_section(bk, mode, P[i + 1], T[i + 1], Y[i + 1], S[i + 1], up, eben[i + 1])
+		var v: PackedVector3Array = bk["v"]
+		var w := 2 if mode == 1 else 6           # Punkte je Schiene
+		for sd in 2:
+			var a := q0 + sd * w
+			var b := q1 + sd * w
+			var ab := v[b] - v[a]
+			var ac := v[a + 1] - v[a]
+			if ab.z * ac.x - ab.x * ac.z > 0.0:       # Vorderseite nach oben, wie _quad
+				ix.append_array([a, b + 1, b, a, a + 1, b + 1])
+			else:
+				ix.append_array([a, b, b + 1, a, b + 1, a + 1])
+			if mode != 1:
+				ix.append_array([a + 2, b + 2, b + 3, a + 2, b + 3, a + 3, b + 4, a + 4, a + 5, b + 4, a + 5, b + 5])
+		if mode != 1:
+			var y0 := v[q0].y - up + sl_up
+			var y1 := v[q1].y - up + sl_up
+			var turn := Basis(Vector3.UP, atan2(-T[i].y, T[i].x))
+			var sl_len := maxf(S[i + 1] - S[i], 0.01)
+			while next_sl < S[i + 1]:
+				if next_sl >= S[i]:
+					var f := (next_sl - S[i]) / sl_len
+					var q := P[i].lerp(P[i + 1], f)
+					var k2 := _cell2(q.x, q.y)
+					if k2 != sl_key:
+						sl_key = k2
+						if not _sleepers.has(k2):
+							_sleepers[k2] = []
+						sl = _sleepers[k2]
+					sl.append(Transform3D(turn, Vector3(q.x, lerpf(y0, y1, f), q.y)))
+				next_sl += 0.6
+		q0 = q1
+
+
+const SCHWEBE := 0.01
+const ABSTURZ := 0.5
+
+
+const LOSE := Vector2(-INF, -INF)
+
+
+func _rail_plates(P: PackedVector2Array, T: PackedVector2Array, Y: PackedFloat32Array) -> PackedVector2Array:
+	## Oberkante der Brückenplatte unter der linken und rechten Schiene, LOSE neben der Platte
+	var m := P.size()
+	var top := PackedVector2Array()
+	top.resize(m)
+	for i in m:
+		var n := Vector2(-T[i].y, T[i].x) * 0.72
+		var v := Vector2(_plates.top(P[i].x - n.x, P[i].y - n.y, Y[i]), _plates.top(P[i].x + n.x, P[i].y + n.y, Y[i]))
+		top[i] = v if is_finite(v.x) and is_finite(v.y) else LOSE
+	# Der nächste Querschnitt hinter der Plattenkante behält ihre Höhe, sonst tauchte die Schiene schon davor unter den Belag
+	var res := top.duplicate()
+	for i in m:
+		if top[i] != LOSE:
+			continue
+		for j: int in [i - 1, i + 1]:
+			if j >= 0 and j < m and top[j] != LOSE:
+				res[i] = res[i].max(top[j] + Vector2.ONE * (Y[i] - Y[j]))
+	return res
+
+
+func _rail_level(P: PackedVector2Array, T: PackedVector2Array, Y: PackedFloat32Array, platte: PackedVector2Array) -> PackedVector2Array:
+	## Höhe der linken und rechten Schiene auf dem sichtbaren Belag (Gelände, Gehwegstreifen, Brückenplatte). Mulden bis 6 m Länge
+	## überbrückt sie nur um SCHWEBE: Eine Schiene, die aus dem Pflaster ragt, fällt mehr auf als eine leicht versenkte.
+	var m := P.size()
+	var g := PackedVector2Array()
+	g.resize(m)
+	for i in m:
+		var n := Vector2(-T[i].y, T[i].x) * 0.72
+		g[i] = platte[i].max(Vector2(terrain.height_at(P[i].x - n.x, P[i].y - n.y), terrain.height_at(P[i].x + n.x, P[i].y + n.y)))
+	# An Widerlagern und Stützmauern greift eine Schiene über die Kante, das Gelände daneben liegt Meter tiefer. Dort gilt die
+	# Gleishöhe der Karte, verschoben um ihren Abstand zum Belag am letzten Punkt vor der Kante
+	for s in 2:
+		var off := 0.0
+		var lose := PackedInt32Array()
+		var fest := false
+		for i in m:
+			if g[i][s] > Y[i] - ABSTURZ:
+				off = g[i][s] - Y[i]
+				if not fest:
+					for j in lose:
+						g[j][s] = Y[j] + off
+				fest = true
+			elif fest:
+				g[i][s] = Y[i] + off
+			else:
+				lose.append(i)
+	var hoch := PackedVector2Array()
+	hoch.resize(m)
+	for i in m:
+		var v := g[i]
+		for j in range(maxi(i - 2, 0), mini(i + 3, m)):
+			v = v.max(g[j])
+		hoch[i] = v
+	for i in m:
+		var v := hoch[i]
+		for j in range(maxi(i - 2, 0), mini(i + 3, m)):
+			v = v.min(hoch[j])
+		g[i] = v.min(g[i] + Vector2(SCHWEBE, SCHWEBE))
+	return g
+
+
+func _rail_section(b: Dictionary, mode: int, p: Vector2, t: Vector2, y: float, s: float, up: float, eben: Vector2) -> int:
+	## Querschnitt beider Schienen. Rillenschiene: innen, außen. Vignolschiene: Kopf innen/außen, Innenflanke oben/unten,
+	## Außenflanke oben/unten (Vorderseite bestimmt der Shader: beidseitig gezeichnet).
+	var v: PackedVector3Array = b["v"]
+	var uv: PackedVector2Array = b["uv"]
+	var uv2: PackedVector2Array = b["uv2"]
+	var k := v.size()
+	var n := Vector2(-t.y, t.x)
+	if mode == 1:
+		for sd: float in [-1.0, 1.0]:
+			var a := p + n * sd * 0.65
+			var o := p + n * sd * 0.79
+			var g := (eben.x if sd < 0.0 else eben.y) + 0.008
+			if g < -1e6:                         # Bahngleis im Übergang
+				g = _gy(p.x + n.x * sd * 0.72, p.y + n.y * sd * 0.72)
+			v.append(Vector3(a.x, g, a.y))
+			v.append(Vector3(o.x, g, o.y))
+			uv.append(Vector2(0, s))
+			uv.append(Vector2(0.14, s))
+			uv2.append(Vector2(0.14, 0.0))
+			uv2.append(Vector2(0.14, 0.0))
+		return k
+	var top := (y if mode == 2 else terrain.road_at(p.x, p.y)) + up
+	var dn := Vector3(0, -0.15, 0)
+	for sd: float in [-1.0, 1.0]:
+		var a := p + n * sd * 0.7175
+		var o := p + n * sd * 0.7875
+		var va := Vector3(a.x, top, a.y)
+		var vo := Vector3(o.x, top, o.y)
+		v.append(va)
+		v.append(vo)
+		v.append(va)
+		v.append(va + dn)
+		v.append(vo)
+		v.append(vo + dn)
+		uv.append(Vector2(0, s))
+		uv.append(Vector2(0.07, s))
+		uv.append(Vector2(0, s))
+		uv.append(Vector2(0.15, s))
+		uv.append(Vector2(0, s))
+		uv.append(Vector2(0.15, s))
+		uv2.append(Vector2(0.07, 2.0))
+		uv2.append(Vector2(0.07, 2.0))
+		for _q in 4:
+			uv2.append(Vector2(0.15, 3.0))
+	return k
+
+
+func _cell2(x: float, z: float) -> Vector2i:
+	return Vector2i(floori(x / 125.0), floori(z / 125.0))
+
+
+static var _sleeper_mesh: BoxMesh
+
+
+func _flush_sleepers() -> void:
+	if _sleeper_mesh == null:
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.26, 0.2, 2.6)            # Betonschwelle B 70: Oberkante liegt im Ursprung
+		_sleeper_mesh = bm
+	for key in _sleepers:
+		var xfs: Array = _sleepers[key]
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = _sleeper_mesh
+		RenderUtil.fill_multimesh(mm, xfs, Transform3D(Basis(), Vector3(0, -0.1, 0)))
+		var mi := MultiMeshInstance3D.new()
+		mi.multimesh = mm
+		mi.material_override = _sleeper_mat()
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		mi.visibility_range_end = RenderUtil.cell_range(170.0, RenderUtil.half_extent(xfs))
+		mi.visibility_range_end_margin = 25.0
+		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		add_child(mi)
+	_sleepers.clear()
+
+
+static func _sleeper_mat() -> Material:
+	if not _rail_mats.has("sleeper"):
+		_rail_mats["sleeper"] = TexLib.tri_material("concrete", 0.72)
+	return _rail_mats["sleeper"]
 
 
 func _flush(buckets: Dictionary, mat: Material, range_end: float) -> void:
@@ -428,13 +974,16 @@ func _flush(buckets: Dictionary, mat: Material, range_end: float) -> void:
 		arr[Mesh.ARRAY_VERTEX] = b["v"]
 		arr[Mesh.ARRAY_NORMAL] = norms
 		arr[Mesh.ARRAY_INDEX] = b["i"]
+		if b.has("uv"):
+			arr[Mesh.ARRAY_TEX_UV] = b["uv"]
+			arr[Mesh.ARRAY_TEX_UV2] = b["uv2"]
 		var mesh := ArrayMesh.new()
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 		var mi := MeshInstance3D.new()
 		mi.mesh = mesh
 		mi.material_override = mat
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		mi.visibility_range_end = range_end
+		mi.visibility_range_end = RenderUtil.cell_range(range_end, RenderUtil.mesh_half(mesh))
 		mi.visibility_range_end_margin = 30.0
 		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		add_child(mi)
@@ -457,7 +1006,7 @@ func _flush3d(buckets: Dictionary, mat: Material, range_end: float, solid: bool)
 		var mi := MeshInstance3D.new()
 		mi.mesh = mesh
 		mi.material_override = mat
-		mi.visibility_range_end = range_end
+		mi.visibility_range_end = RenderUtil.cell_range(range_end, RenderUtil.mesh_half(mesh))
 		mi.visibility_range_end_margin = 30.0
 		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		add_child(mi)
@@ -493,7 +1042,6 @@ func _tris_to_surface(flat: Array, uv_mode: int) -> Dictionary:
 	return {"v": v, "n": n, "uv": uv, "faces": faces}
 
 
-static var _masonry: Material
 static var _walk: Material
 static var _ballast: Material
 static var _kappe: Material
@@ -521,295 +1069,241 @@ static func _kappe_mat() -> Material:
 
 
 static func masonry_mat() -> Material:
-	## patinierter Elbsandstein der historischen Brücken (#7a6a5c, dunkler als Fassaden-Sandstein)
-	if _masonry == null:
-		var sm := ShaderMaterial.new()
-		sm.shader = load("res://shaders/bridge_stone.gdshader")
-		sm.set_shader_parameter("stone_albedo", TexLib.texture("sandstone", "albedo"))
-		sm.set_shader_parameter("stone_normal", TexLib.texture("sandstone", "normal"))
-		sm.set_shader_parameter("stone_rough", TexLib.texture("sandstone", "rough"))
-		sm.set_shader_parameter("tile_m", TexLib.tile_size("sandstone"))
-		_masonry = TexLib.shared_material("bridge_stone", sm)
-	return _masonry
+	## patinierter Elbsandstein für Netze ohne Bauteilkoordinaten (scripts/bridge_masonry.gd)
+	return BridgeMasonry.material(true)
+
+
+const AUGUSTUS_DECK := ["DESNATPU100015tJ", "DESNATP1gB0001DD"]      # Granitpflaster und Granitplatten statt Asphalt
+const STREET_DECK := ["DESNATPU10001ukh"]      # Löbtauer Straße über die Weißeritz: Asphalt und Gehwegplatten wie auf der Straße davor
+
+
+const PATH_DECK := {"DESNATPU10003eof": ["mud_bank", 0.8], "DESNATPU10003zJV": ["cobble", 0.9]}      # Kuhschwanzbrücke: Sandweg, Grundmühle: Pflaster
 
 
 func _lod2_bridge(bm: Dictionary, stone := false) -> void:
 	var mesh := ArrayMesh.new()
 	var all_faces := PackedVector3Array()
-	var mats: Array = [deck_mat, concrete_mat, concrete_dark_mat, _walk_mat(), _ballast_mat(), _kappe_mat(), _kappe_mat()]
-	if stone:
-		mats = [deck_mat, masonry_mat(), masonry_mat(), _walk_mat(), _ballast_mat(), masonry_mat(), masonry_mat()]
-	if String(bm.get("id", "")).begins_with("fill:"):
-		# ergänzte Deckfläche unter einer Fahrbahn ohne LoD2-Deck (bridge_decks.py): das ist die Fahrbahn selbst –
-		# als Betonfläche fehlten dort Asphalt und Fahrstreifen (A 17, zweite Richtungsfahrbahn)
-		mats[5] = deck_mat
+	var mats := {"top": deck_mat, "top_walk": _walk_mat(), "top_ballast": _ballast_mat()}
+	mats.merge(ElbBridges.deck_mats(bm), true)         # Elbbrücken: Belag wie auf der Straße davor (elb_bridges.gd)
+	if STREET_DECK.has(String(bm.get("id", ""))) and bm.has("eb_yaw"):
+		var lane := _ground_mat("res://shaders/eb_belag.gdshader")
+		lane.set_shader_parameter("detail", Terrain._detail)         # Regenringe nur auf den hohen Grafikstufen
+		mats["top"] = lane
+		var walk := _ground_mat("res://shaders/eb_belag.gdshader")
+		walk.set_shader_parameter("detail", Terrain._detail)
+		walk.set_shader_parameter("stone", 10)                       # Betonplatten, längs zur Brücke
+		walk.set_shader_parameter("stone_m", 2.0)
+		walk.set_shader_parameter("stone_dir", Vector2(cos(float(bm["eb_yaw"])), -sin(float(bm["eb_yaw"]))))
+		mats["top_walk"] = walk
+	var path: Array = PATH_DECK.get(String(bm.get("id", "")), [])
+	if not path.is_empty():
+		mats["top"] = TexLib.tri_material(path[0], path[1])
+	var fill_deck := String(bm.get("id", "")).begins_with("fill:")
+	var wonder := String(bm.get("id", "")) == BridgeParts.WONDER_ID
+	var street: bool = bm.get("street", false)      # kurze Brücke: Fahrbahn, Gehweg und Bordstein kommen vom Straßenkörper (short_decks.gd)
 	# Deckaufbau (tools/bridge_decks.py): Asphalt nur in Fahrbahnbreite, Gehweg +15 cm, Schotterbett, Betonkappe
-	var keys := ["top", "side", "bot", "top_walk", "top_ballast", "top_conc", "curb"]
-	for i in keys.size():
-		var flat: Array = bm.get(keys[i], [])
-		if flat.size() < 9:
+	for key: String in ["top", "side", "bot", "top_walk", "top_ballast", "top_conc", "curb"]:
+		var flat: Array = bm.get(key, [])
+		if flat.size() < 9 or (street and (key in ["top", "top_walk", "curb"] or (fill_deck and key == "top_conc"))):
 			continue
-		var sf := _tris_to_surface(flat, 1 if i in [1, 2, 6] else 0)
+		# ergänzte Deckfläche unter einer Fahrbahn ohne LoD2-Deck (bridge_decks.py "fill:"): das ist die Fahrbahn
+		# selbst – als Betonfläche fehlten dort Asphalt und Fahrstreifen (A 17, zweite Richtungsfahrbahn)
+		var visible_here := mats.has(key) or (fill_deck and key == "top_conc")
+		var sf := _tris_to_surface(flat, 1 if key in ["side", "bot", "curb"] else 0)
 		if (sf["v"] as PackedVector3Array).is_empty():
 			continue
+		all_faces.append_array(sf["faces"])
+		if not visible_here:
+			continue
+		var mat: Material = mats.get(key, deck_mat)
+		if wonder and key == "top_walk":
+			sf = _tris_to_surface(BridgeParts.outside_wonder(flat, 6.7), 0)
+			if (sf["v"] as PackedVector3Array).is_empty():
+				continue
+			mat = deck_mat                                       # Rand bis zur Bohlenschranke: Asphalt wie die Fahrbahn
+		elif AUGUSTUS_DECK.has(String(bm.get("id", ""))) and key in ["top", "top_walk"]:
+			mat = load("res://assets/materials/bridge_paving_%s.tres" % ("setts" if key == "top" else "slabs"))
 		var arr := []
 		arr.resize(Mesh.ARRAY_MAX)
 		arr[Mesh.ARRAY_VERTEX] = sf["v"]
 		arr[Mesh.ARRAY_NORMAL] = sf["n"]
 		arr[Mesh.ARRAY_TEX_UV] = sf["uv"]
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-		mesh.surface_set_material(mesh.get_surface_count() - 1, mats[i])
-		all_faces.append_array(sf["faces"])
-	if mesh.get_surface_count() == 0:
+		mesh.surface_set_material(mesh.get_surface_count() - 1, mat)
+	if all_faces.is_empty():
 		return
-	var mi := MeshInstance3D.new()
-	mi.mesh = mesh
-	add_child(mi)
-	var body := StaticBody3D.new()
-	body.collision_layer = 1
-	body.set_meta("kind", "lod2:" + String(bm.get("id", "")))
-	var cs := CollisionShape3D.new()
-	var sh := ConcavePolygonShape3D.new()
-	sh.backface_collision = true
-	sh.set_faces(all_faces)
-	cs.shape = sh
-	body.add_child(cs)
-	mi.add_child(body)
+	# Stirn, Untersicht, Kappe und Bordstein mit Bauteilkoordinaten (Schalbretter bzw. Quaderlagen laufen längs)
+	var conc := {}
+	if wonder:
+		# Blaues Wunder: Randträger, Bohlenbelag und Untersicht bringt das Modell mit, die Platte bliebe davor stehen
+		for part: Array in [["side", BridgeParts.C_SIDE, 0.0], ["bot", BridgeParts.C_SOFFIT, 0.0], ["curb", BridgeParts.C_CURB, 6.7], ["top_conc", BridgeParts.C_KAPPE, 0.0]]:
+			BridgeParts.soup(conc, BridgeParts.outside_wonder(bm.get(part[0], []), part[2]), part[1])
+		bm = {"id": bm["id"]}
+		BridgeParts.wonder_fill(self)
+	if not street:
+		BridgeParts.soup(conc, bm.get("curb", []), BridgeParts.C_CURB)
+	if stone:
+		var ms := {}
+		BridgeMasonry.soup(ms, bm.get("side", []))
+		BridgeMasonry.soup(ms, bm.get("bot", []))
+		BridgeMasonry.soup(ms, bm.get("top_conc", []))
+		BridgePen.flush(ms, self, BridgeMasonry.material(), 0.0)
+	else:
+		BridgeParts.soup(conc, bm.get("side", []), BridgeParts.C_SIDE)
+		BridgeParts.soup(conc, bm.get("bot", []), BridgeParts.C_SOFFIT)
+		if not fill_deck:
+			BridgeParts.soup(conc, bm.get("top_conc", []), BridgeParts.C_KAPPE)
+	BridgePen.flush(conc, self, BridgeParts.concrete(), 0.0)
+	if mesh.get_surface_count() > 0:
+		var mi := MeshInstance3D.new()
+		mi.mesh = mesh
+		add_child(mi)
+	_static_faces(all_faces, "lod2:" + String(bm.get("id", "")))
+
+
+const BridgeCache := preload("res://scripts/bridge_cache.gd")
+const BridgePlates := preload("res://scripts/bridge_plates.gd")
+
+
+func _fit_inputs() -> Array:
+	## alles, was _fit_rails aus den Kacheldaten liest (Schlüssel des Zwischenspeichers)
+	var res: Array = [city.get("bridge_rails", []), (city.get("bridge_arches", {}) as Dictionary).get("tris", [])]
+	for bm: Dictionary in city.get("bridge_meshes", []):
+		for key in ["top", "top_walk", "top_conc", "top_ballast", "curb"]:
+			res.append(bm.get(key, []))
+	return res
+
+
+func _fit_rails(rails: Array) -> Array:
+	## Die Kartendaten speichern je Geländerstück nur eine Höhe. Auf geneigten Rampen schwebten deshalb bis zu 90 m
+	## lange Stücke mehr als zwei Meter über dem Deck (Albert-, Augustus-, Flügelwegbrücke). Solche Stücke werden
+	## geteilt und auf den Deckrand gesetzt, alle übrigen bleiben unverändert.
+	const CELL := 0.8
+	var tops := {}
+	# Albert- und Augustusbrücke: nur der Gehweg zählt. Die Pfeilerköpfe der Kartendaten ragen auf den Rampen darüber hinaus,
+	# und auf den Rampen steckten Geländer und Brüstung bis zu 1,1 m tief im Gehweg
+	var walks := {}
+	var on_walk := func(r: Array) -> bool: return BridgeParts._is_alb(r) or BridgeMasonry.style_at(Vector3(r[0], 0, r[1])) == BridgeMasonry.ST_AUGUSTUS
+	var has_alb := rails.any(on_walk)
+	var soups: Array = []
+	for bm in city.get("bridge_meshes", []):
+		for key in ["top", "top_walk", "top_conc", "top_ballast", "curb"]:
+			soups.append([bm.get(key, []), tops])
+		if has_alb:
+			soups.append([bm.get("top_walk", []), walks])
+	soups.append([(city.get("bridge_arches", {}) as Dictionary).get("tris", []), tops])
+	for sp: Array in soups:
+		var flat: Array = sp[0]
+		var into: Dictionary = sp[1]
+		for i in flat.size() / 9:
+			var o := i * 9
+			var p: Array[Vector3] = [Vector3(flat[o], flat[o + 1], flat[o + 2]), Vector3(flat[o + 3], flat[o + 4], flat[o + 5]), Vector3(flat[o + 6], flat[o + 7], flat[o + 8])]
+			for k in 3:
+				var a := p[k]
+				var b := p[(k + 1) % 3]
+				var n := mini(int(Vector2(b.x - a.x, b.z - a.z).length() / 0.7) + 1, 60)
+				for j in n:
+					var q := a.lerp(b, float(j) / float(n))
+					var c := Vector2i(floori(q.x / CELL), floori(q.z / CELL))
+					if not into.has(c):
+						into[c] = PackedFloat32Array()
+					var l: PackedFloat32Array = into[c]
+					if l.is_empty() or absf(l[-1] - q.y) > 0.02:
+						l.append(q.y)
+						into[c] = l
+	var out: Array = []
+	for r in rails:
+		var a := Vector2(r[0], r[1])
+		var b := Vector2(r[2], r[3])
+		var y: float = r[4]
+		var n := maxi(1, int(ceil(a.distance_to(b) / 3.0)))
+		var ys := PackedFloat32Array()
+		var worst := 0.0
+		var alb: bool = has_alb and on_walk.call(r)
+		for k in n:
+			var m := a.lerp(b, (float(k) + 0.5) / float(n))
+			var c := Vector2i(floori(m.x / CELL), floori(m.y / CELL))
+			var best := -1e9
+			for dx in range(-1, 2):
+				for dz in range(-1, 2):
+					for h: float in (walks if alb else tops).get(c + Vector2i(dx, dz), PackedFloat32Array()):
+						if h < y + (1.3 if alb else 0.4) and h > y - 4.0:
+							best = maxf(best, h)
+			ys.append(best)
+			if best > -1e8:
+				worst = maxf(worst, absf(y - best) if alb else y - best)
+		if worst < 0.35:
+			out.append(r)
+			continue
+		for k in n:
+			if ys[k] < -1e8:                      # keine Deckkante gefunden: Höhe des Nachbarstücks
+				ys[k] = ys[k - 1] if k > 0 else _first_height(ys, y)
+			var e := (r as Array).duplicate()
+			var p0 := a.lerp(b, float(k) / float(n))
+			var p1 := a.lerp(b, float(k + 1) / float(n))
+			e[0] = p0.x
+			e[1] = p0.y
+			e[2] = p1.x
+			e[3] = p1.y
+			e[4] = ys[k]
+			out.append(e)
+	return out
+
+
+static func _first_height(ys: PackedFloat32Array, fallback: float) -> float:
+	for h in ys:
+		if h > -1e8:
+			return h
+	return fallback
 
 
 func _bridge_rails(rails: Array) -> void:
 	## Brückengeländer entlang der Deckkanten, Bauart je Brücke (Pipeline tools/bridge_styles.py, Recherche
-	## data/research/bruecken.json): [ax, az, bx, bz, y, art, farbe]
+	## data/research/bruecken.json): [ax, az, bx, bz, y, art, farbe, höhe]
 	##   stone = Sandsteinbrüstung (1,05 m), concrete = Betonschutzwand (0,9 m),
-	##   steel = Betonkappe + Stahlgeländer (Pfosten alle 2 m, Handlauf, Füllstäbe) in der Farbe der Brücke.
+	##   steel = Kappe + Stahl- bzw. Gussgeländer in der Farbe der Brücke, glass = Schutzwand mit Glasfeldern.
 	if rails.is_empty():
 		return
-	var walls := {"stone": [], "concrete": []}
+	var stone: Array = []
+	var conc: Array = []
 	var steel: Array = []
 	for r in rails:
 		var art := String(r[5]) if r.size() > 5 else "stone"
 		if art == "steel" or art == "glass":
 			steel.append(r)
+		elif art == "concrete":
+			conc.append(r)
 		else:
-			walls["concrete" if art == "concrete" else "stone"].append(r)
+			stone.append(r)
 	var faces := PackedVector3Array()
-	for art in walls:
-		if not (walls[art] as Array).is_empty():
-			_rail_walls(walls[art], 1.05 if art == "stone" else 0.9, 0.18, masonry_mat() if art == "stone" else _concrete_mat(), faces)
+	if not stone.is_empty():
+		stone = BridgeMasonry.aug_rails(stone, (city.get("bridge_arches", {}) as Dictionary).get("kanzeln", []))
+		for r: Array in stone:
+			_wall_faces([r], BridgeMasonry.parapet_height(r), faces)
+		BridgeMasonry.parapets(self, stone, 1.05)
+	if not conc.is_empty():
+		_wall_faces(conc, 0.9, faces)
+		BridgeParts.barriers(self, conc, 0.9)
 	if not steel.is_empty():
-		_rail_steel(steel, faces)
-	if faces.is_empty():
-		return
-	var body := StaticBody3D.new()
-	body.collision_layer = 1
-	body.set_meta("kind", "rail")
-	var cs := CollisionShape3D.new()
-	var sh := ConcavePolygonShape3D.new()
-	sh.backface_collision = true
-	sh.set_faces(faces)
-	cs.shape = sh
-	body.add_child(cs)
-	add_child(body)
+		BridgeParts.railings(self, steel, faces)
+	_static_faces(faces, "rail")
 
 
-func _rail_walls(rails: Array, h: float, th: float, mat: Material, faces: PackedVector3Array) -> void:
-	var v := PackedVector3Array()
-	var n := PackedVector3Array()
-	var uv := PackedVector2Array()
+static func _wall_faces(rails: Array, h: float, faces: PackedVector3Array) -> void:
+	## Kollision der massiven Brüstungen: 0,36 m starke Wand
 	for r in rails:
-		var a := Vector2(r[0], r[1])
-		var b := Vector2(r[2], r[3])
-		var y: float = r[4]
-		var d := b - a
-		var L := d.length()
-		if L < 0.5:
+		var p0 := Vector3(r[0], r[4], r[1])
+		var p1 := Vector3(r[2], r[8] if r.size() > 8 else r[4], r[3])
+		if p0.distance_to(p1) < 0.5:
 			continue
-		var t := d / L
-		var nn := Vector2(-t.y, t.x)
-		var p0 := Vector3(a.x, y, a.y)
-		var p1 := Vector3(b.x, y, b.y)
-		var o := Vector3(nn.x, 0, nn.y) * th
+		var t := (p1 - p0).normalized()
+		var o := Vector3(-t.z, 0, t.x) * 0.18
 		var up := Vector3(0, h, 0)
-		var quads := [
-			[p0 + o, p1 + o, p1 + o + up, p0 + o + up, Vector3(nn.x, 0, nn.y)],
-			[p1 - o, p0 - o, p0 - o + up, p1 - o + up, Vector3(-nn.x, 0, -nn.y)],
-			[p0 - o + up, p1 - o + up, p1 + o + up, p0 + o + up, Vector3.UP],
-		]
-		for q in quads:
-			var qn: Vector3 = q[4]
-			var pts := [q[0], q[1], q[2], q[3]]
-			var order := [0, 1, 2, 0, 2, 3]
-			if -(pts[1] - pts[0]).cross(pts[2] - pts[0]).dot(qn) < 0.0:
-				order = [0, 2, 1, 0, 3, 2]
-			for k in order:
-				v.append(pts[k])
-				n.append(qn)
-				uv.append(Vector2(pts[k].x + pts[k].z, pts[k].y) * 0.4)
-				faces.append(pts[k])
-	if v.is_empty():
-		return
-	var arr := []
-	arr.resize(Mesh.ARRAY_MAX)
-	arr[Mesh.ARRAY_VERTEX] = v
-	arr[Mesh.ARRAY_NORMAL] = n
-	arr[Mesh.ARRAY_TEX_UV] = uv
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	mesh.surface_set_material(0, mat)
-	var mi := MeshInstance3D.new()
-	mi.mesh = mesh
-	add_child(mi)
+		for q in [[p0 + o, p1 + o, p1 + o + up, p0 + o + up], [p1 - o, p0 - o, p0 - o + up, p1 - o + up], [p0 - o + up, p1 - o + up, p1 + o + up, p0 + o + up]]:
+			faces.append_array([q[0], q[1], q[2], q[0], q[2], q[3]])
 
 
-static var _rail_mats := {}
-static var _bars_tex: ImageTexture
-
-
-static func _concrete_mat() -> Material:
-	if not _rail_mats.has("concrete"):
-		_rail_mats["concrete"] = TexLib.tri_material("concrete", 0.92)
-	return _rail_mats["concrete"]
-
-
-static func _steel_mats(col: Color) -> Array:
-	## [Rohre/Pfosten, Füllstäbe (Alpha-Schnitt)] in der Brückenfarbe, je Farbe geteilt
-	var key := col.to_html(false)
-	if _rail_mats.has(key):
-		return _rail_mats[key]
-	var m := StandardMaterial3D.new()
-	m.albedo_color = col
-	m.metallic = 0.55
-	m.roughness = 0.45
-	if _bars_tex == null:
-		# senkrechte Füllstäbe: 16 mm Stab je 12 cm (Textur 64 px breit = 0,12 m)
-		var img := Image.create_empty(64, 4, false, Image.FORMAT_RGBA8)
-		for x in 64:
-			var on := x < 10
-			for yy in 4:
-				img.set_pixel(x, yy, Color(1, 1, 1, 1.0 if on else 0.0))
-		img.generate_mipmaps()
-		_bars_tex = ImageTexture.create_from_image(img)
-	var f := StandardMaterial3D.new()
-	f.albedo_color = col
-	f.albedo_texture = _bars_tex
-	f.metallic = 0.5
-	f.roughness = 0.5
-	f.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-	f.alpha_scissor_threshold = 0.5
-	f.cull_mode = BaseMaterial3D.CULL_DISABLED
-	f.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_rail_mats[key] = [m, f]
-	return _rail_mats[key]
-
-
-func _rail_steel(rails: Array, faces: PackedVector3Array) -> void:
-	var by_col := {}
-	for r in rails:
-		var c := String(r[6]) if r.size() > 6 else "#6E7378"
-		if not by_col.has(c):
-			by_col[c] = []
-		by_col[c].append(r)
-	var kappe := SurfaceTool.new()
-	kappe.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for c in by_col:
-		var tube := SurfaceTool.new()
-		tube.begin(Mesh.PRIMITIVE_TRIANGLES)
-		var fill := SurfaceTool.new()
-		fill.begin(Mesh.PRIMITIVE_TRIANGLES)
-		var glass_st := SurfaceTool.new()
-		glass_st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		for r in by_col[c]:
-			var a := Vector2(r[0], r[1])
-			var b := Vector2(r[2], r[3])
-			var y: float = r[4]
-			var d := b - a
-			var L := d.length()
-			if L < 0.3:
-				continue
-			var t := d / L
-			var t3 := Vector3(t.x, 0, t.y)
-			var nn := Vector3(-t.y, 0, t.x)
-			var p0 := Vector3(a.x, y, a.y)
-			var p1 := Vector3(b.x, y, b.y)
-			var glass: bool = r.size() > 5 and String(r[5]) == "glass"
-			var top: float = clampf(float(r[7]) if r.size() > 7 else 1.1, 0.9, 4.5) + 0.22
-			# Betonkappe 0,22 m hoch, 0,30 m breit
-			_box_between(kappe, p0, p1, nn, 0.30, 0.0, 0.22)
-			var y0 := 0.22
-			# Handlauf/Oberholm und Untergurt
-			_box_between(tube, p0 + Vector3(0, top - 0.06, 0), p1 + Vector3(0, top - 0.06, 0), nn, 0.07, 0.0, 0.06)
-			_box_between(tube, p0 + Vector3(0, y0 + 0.08, 0), p1 + Vector3(0, y0 + 0.08, 0), nn, 0.05, 0.0, 0.05)
-			# Pfosten alle 2 m
-			var k := 0.0
-			while k <= L + 0.01:
-				var pp := p0 + t3 * minf(k, L)
-				_box_between(tube, pp - t3 * 0.035, pp + t3 * 0.035, nn, 0.06 if not glass else 0.10, y0, top - 0.06)
-				k += 2.0
-			# Füllung: Stäbe (Alpha-Schnitt, 0,12 m je Wiederholung) bzw. Glas
-			var q := [p0 + Vector3(0, y0 + 0.13, 0), p1 + Vector3(0, y0 + 0.13, 0), p1 + Vector3(0, top - 0.06, 0), p0 + Vector3(0, top - 0.06, 0)]
-			var u1 := L / 0.12
-			var uvs := [Vector2(0, 1), Vector2(u1, 1), Vector2(u1, 0), Vector2(0, 0)]
-			var target: SurfaceTool = glass_st if glass else fill
-			for idx in [0, 1, 2, 0, 2, 3]:
-				target.set_normal(nn)
-				target.set_uv(uvs[idx])
-				target.add_vertex(q[idx])
-			# Kollision: dünne Wand bis Oberkante
-			var hv := Vector3(0, top, 0)
-			for w in [p0, p1, p1 + hv, p0, p1 + hv, p0 + hv]:
-				faces.append(w)
-		var mats := _steel_mats(Color(c))
-		var m1 := tube.commit()
-		if m1.get_surface_count() > 0:
-			m1.surface_set_material(0, mats[0])
-			var mi := MeshInstance3D.new()
-			mi.mesh = m1
-			mi.visibility_range_end = 450.0
-			add_child(mi)
-		var mg := glass_st.commit()
-		if mg.get_surface_count() > 0:
-			if not _rail_mats.has("glass"):
-				var gm := StandardMaterial3D.new()
-				gm.albedo_color = Color(0.78, 0.86, 0.88, 0.22)
-				gm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-				gm.roughness = 0.05
-				gm.metallic_specular = 0.8
-				gm.cull_mode = BaseMaterial3D.CULL_DISABLED
-				_rail_mats["glass"] = gm
-			mg.surface_set_material(0, _rail_mats["glass"])
-			var mig := MeshInstance3D.new()
-			mig.mesh = mg
-			mig.visibility_range_end = 450.0
-			mig.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			add_child(mig)
-		var m2 := fill.commit()
-		if m2.get_surface_count() > 0:
-			m2.surface_set_material(0, mats[1])
-			var mi2 := MeshInstance3D.new()
-			mi2.mesh = m2
-			mi2.visibility_range_end = 300.0
-			mi2.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			add_child(mi2)
-	var mk := kappe.commit()
-	if mk.get_surface_count() > 0:
-		mk.surface_set_material(0, _concrete_mat())
-		var mi3 := MeshInstance3D.new()
-		mi3.mesh = mk
-		add_child(mi3)
-
-
-static func _box_between(st: SurfaceTool, a: Vector3, b: Vector3, side: Vector3, w: float, y0: float, y1: float) -> void:
-	## Quader von a nach b (horizontal), Breite w quer (side), Höhe y0..y1 über a/b
-	var o := side.normalized() * (w * 0.5)
-	var c := [a - o + Vector3(0, y0, 0), b - o + Vector3(0, y0, 0), b + o + Vector3(0, y0, 0), a + o + Vector3(0, y0, 0)]
-	var hv := Vector3(0, y1 - y0, 0)
-	var u := [c[0] + hv, c[1] + hv, c[2] + hv, c[3] + hv]
-	var quads := [[c[0], c[1], u[1], u[0]], [c[2], c[3], u[3], u[2]], [c[1], c[2], u[2], u[1]], [c[3], c[0], u[0], u[3]], [u[0], u[1], u[2], u[3]]]
-	for q in quads:
-		var nrm: Vector3 = (q[1] - q[0]).cross(q[2] - q[0]).normalized()
-		for idx in [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2]:
-			st.set_normal(nrm)
-			st.add_vertex(q[idx])
+static var _rail_mats := {}       # Bordsteine (_curbs)
 
 
 func _bridge(b: Dictionary) -> void:
@@ -920,13 +1414,9 @@ func _bridge(b: Dictionary) -> void:
 		mesh.surface_set_material(mesh.get_surface_count() - 1,
 			deck_mat if key == "road" else (_ballast_mat() if key == "ballast" else _walk_mat()))
 	if not sv.is_empty():
-		var arr2 := []
-		arr2.resize(Mesh.ARRAY_MAX)
-		arr2[Mesh.ARRAY_VERTEX] = sv
-		arr2[Mesh.ARRAY_NORMAL] = sn
-		arr2[Mesh.ARRAY_INDEX] = si
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr2)
-		mesh.surface_set_material(mesh.get_surface_count() - 1, _kappe_mat())
+		var sides := {}
+		BridgeParts.slab_sides(sides, sv, sn)
+		BridgePen.flush(sides, self, BridgeParts.concrete(), 0.0)
 	if mesh.get_surface_count() == 0:
 		return
 	var mi := MeshInstance3D.new()
@@ -985,7 +1475,7 @@ func _near_other_bridge(p: Vector3, self_b: Dictionary, only_drive := false) -> 
 
 
 func _piers(pts: Array, w: float, thick: float, src := "") -> void:
-	## Pfeiler alle ~30 m, wenn die Fahrbahn deutlich über dem Boden liegt.
+	## Pfeiler alle ~30 m, wenn die Fahrbahn deutlich über dem Boden liegt (nur alte Daten ohne "gpiers").
 	var total := 0.0
 	for i in pts.size() - 1:
 		total += Vector2(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]).length()
@@ -993,6 +1483,7 @@ func _piers(pts: Array, w: float, thick: float, src := "") -> void:
 		return
 	var n := int(total / 30.0)
 	var spacing := total / float(n + 1)
+	var list: Array = []
 	for k in range(1, n + 1):
 		var target := spacing * k
 		var acc := 0.0
@@ -1003,29 +1494,12 @@ func _piers(pts: Array, w: float, thick: float, src := "") -> void:
 			if acc + l >= target:
 				var p := a.lerp(b, (target - acc) / maxf(l, 0.001))
 				var gy := terrain.height_at(p.x, p.z)
-				var deck_bot := p.y - thick
-				if deck_bot - gy < 1.5:
-					break
-				var dir := Vector3(b.x - a.x, 0, b.z - a.z).normalized()
-				var h := deck_bot - (gy - 2.5)
-				var bm := BoxMesh.new()
-				bm.size = Vector3(w * 0.55, h, 2.4)
-				var inst := MeshInstance3D.new()
-				inst.mesh = bm
-				inst.material_override = stone_mat
-				inst.transform = Transform3D(Basis.looking_at(dir, Vector3.UP), Vector3(p.x, gy - 2.5 + h * 0.5, p.z))
-				add_child(inst)
-				var pb := StaticBody3D.new()
-				pb.collision_layer = 1
-				pb.set_meta("kind", "pier:" + src)
-				var pcs := CollisionShape3D.new()
-				var bs := BoxShape3D.new()
-				bs.size = bm.size
-				pcs.shape = bs
-				pb.add_child(pcs)
-				inst.add_child(pb)
+				if p.y - thick - gy >= 1.5:
+					list.append([p.x, p.z, atan2(b.x - a.x, b.z - a.z), w * 0.55, p.y - thick, gy - 2.5, 2.4])
 				break
 			acc += l
+	if not list.is_empty():
+		_static_faces(BridgeParts.piers(self, list, true, terrain), "pier:" + src)
 
 
 func _strip_quad(verts: PackedVector3Array, norms: PackedVector3Array, uvs: PackedVector2Array, idx: PackedInt32Array, faces: PackedVector3Array, a: Vector3, b: Vector3, c: Vector3, d: Vector3, n: Vector3) -> void:
@@ -1034,16 +1508,7 @@ func _strip_quad(verts: PackedVector3Array, norms: PackedVector3Array, uvs: Pack
 		verts.append(p)
 		norms.append(n)
 		uvs.append(Vector2(p.x, p.z) * 0.25)
-	var front := -(b - a).cross(c - a)
-	var tri1: Array = [k, k + 1, k + 2]
-	var tri2: Array = [k, k + 2, k + 3]
-	if front.dot(n) < 0.0:
-		tri1 = [k, k + 2, k + 1]
-		tri2 = [k, k + 3, k + 2]
-	idx.append_array(tri1)
-	idx.append_array(tri2)
-	for ii in tri1 + tri2:
-		faces.append(verts[ii])
+	_two_tris(verts, idx, faces, k, n)
 
 
 func _side_quad(sv: PackedVector3Array, sn: PackedVector3Array, si: PackedInt32Array, faces: PackedVector3Array, a: Vector3, b: Vector3, c: Vector3, d: Vector3, n: Vector3) -> void:
@@ -1051,248 +1516,336 @@ func _side_quad(sv: PackedVector3Array, sn: PackedVector3Array, si: PackedInt32A
 	for p in [a, b, c, d]:
 		sv.append(p)
 		sn.append(n)
-	var front := -(b - a).cross(c - a)
-	var tri1: Array = [k, k + 1, k + 2]
-	var tri2: Array = [k, k + 2, k + 3]
-	if front.dot(n) < 0.0:
-		tri1 = [k, k + 2, k + 1]
-		tri2 = [k, k + 3, k + 2]
-	si.append_array(tri1)
-	si.append_array(tri2)
-	for ii in tri1 + tri2:
-		faces.append(sv[ii])
+	_two_tris(sv, si, faces, k, n)
 
 
-func _curbs(curbs: Array) -> void:
-	## Granit-Bordsteine (tools/curbs.py): Gehweg links der Laufrichtung; Stirnfläche 14 cm über Fahrbahn, Oberseite
-	## 22 cm breit. Je 250-m-Zelle ein Mesh (Sichtweite 260 m), damit Entferntes nicht gezeichnet wird.
-	if curbs.is_empty():
-		return
-	var cells := {}
-	for c in curbs:
-		if c.size() < 2:
-			continue
-		var p0: Array = c[0]
-		var key := Vector2i(floori(float(p0[0]) / 250.0), floori(float(p0[1]) / 250.0))
-		if not cells.has(key):
-			var st := SurfaceTool.new()
-			st.begin(Mesh.PRIMITIVE_TRIANGLES)
-			cells[key] = st
-		var st: SurfaceTool = cells[key]
-		# Die Linien stammen aus einem Raster und schlängeln sich im Dezimeterbereich: glätten (Endpunkte bleiben),
-		# sonst wirkt der Bordstein wie eine gewellte Schlange
-		var sm: Array = []
-		for q in c:
-			sm.append(Vector3(float(q[0]), float(q[2]), float(q[1])))
-		for _it in 12:
-			var prev: Vector3 = sm[0]
-			for i in range(1, sm.size() - 1):
-				var cur: Vector3 = sm[i]
-				sm[i] = cur.lerp((prev + (sm[i + 1] as Vector3)) * 0.5, 0.5)
-				prev = cur
-		for i in sm.size() - 1:
-			var pa: Vector3 = sm[i]
-			var pb: Vector3 = sm[i + 1]
-			var d := Vector3(pb.x - pa.x, 0, pb.z - pa.z)
-			var L := d.length()
-			if L < 0.02 or L > 8.0 or absf(pb.y - pa.y) > 1.5:
-				continue
-			d /= L
-			var lft := Vector3(-d.z, 0, d.x)            # Gehwegseite wie in tools/curbs.py: (−dz, dx)
-			var lo := Vector3(0, -0.05, 0)
-			var hi := Vector3(0, 0.14, 0)
-			var w := lft * 0.22
-			# Stirnfläche (zur Fahrbahn), Oberseite, Rückseite
-			_curb_quad(st, pa + lo, pb + lo, pb + hi, pa + hi, -lft, L)
-			_curb_quad(st, pa + hi, pb + hi, pb + hi + w, pa + hi + w, Vector3.UP, L)
-			_curb_quad(st, pb + w + lo, pa + w + lo, pa + w + hi, pb + w + hi, lft, L)
-	if not _rail_mats.has("curb"):
-		var cm := (TexLib.tri_material("paving_sandstone", 0.72) as StandardMaterial3D).duplicate() as StandardMaterial3D
-		cm.cull_mode = BaseMaterial3D.CULL_DISABLED          # Bordsteinflächen beidseitig
-		_rail_mats["curb"] = cm
-	var mat: Material = _rail_mats["curb"]
-	for key in cells:
-		var st: SurfaceTool = cells[key]
-		var mesh := st.commit()
-		if mesh.get_surface_count() == 0:
-			continue
-		mesh.surface_set_material(0, mat)
+static func _two_tris(verts: PackedVector3Array, idx: PackedInt32Array, faces: PackedVector3Array, k: int, n: Vector3) -> void:
+	## Viereck aus den vier Punkten ab k. Jedes Dreieck wird für sich ausgerichtet: An engen Knicken von Stegen überschlägt
+	## sich der Querschnitt, dann liegt nur eines der beiden verkehrt und zöge das andere mit.
+	for t: Array in [[k, k + 1, k + 2], [k, k + 2, k + 3]]:
+		if (verts[t[1]] - verts[t[0]]).cross(verts[t[2]] - verts[t[0]]).dot(n) > 0.0:
+			t = [t[0], t[2], t[1]]
+		idx.append_array(t)
+		for i: int in t:
+			faces.append(verts[i])
+
+
+func _street_bed(curbs: Array, cells: Dictionary) -> void:
+	## Bordstein, Rinne, angehobener Gehwegstreifen und Asphaltflicken, gezeichnet mit dem Geländematerial
+	## (shaders/terrain.gdshader: COLOR.b = Bauteil, UV = längs/quer zur Straße), damit Belag, Schmutz und Nässe
+	## durchlaufen. Je 125-m-Zelle ein Netz.
+	_curbs(curbs, cells)
+	for r in city["roads"]:
+		_patches(r, cells)
+	for st: Dictionary in terrain.stairs:
+		_grand_stairs(st, cells)
+
+
+func _flush_bed(cells: Dictionary) -> void:
+	for key: Vector2i in cells:
+		var b: Dictionary = cells[key]
+		if (b["i"] as PackedInt32Array).is_empty():
+			continue                      # Linie endet genau hinter der Zellgrenze: nur ein einzelner Querschnitt
+		var arr := []
+		arr.resize(Mesh.ARRAY_MAX)
+		arr[Mesh.ARRAY_VERTEX] = b["v"]
+		arr[Mesh.ARRAY_NORMAL] = b["n"]
+		arr[Mesh.ARRAY_COLOR] = b["c"]
+		arr[Mesh.ARRAY_TEX_UV] = b["uv"]
+		arr[Mesh.ARRAY_TEX_UV2] = b["uv2"]
+		arr[Mesh.ARRAY_INDEX] = b["i"]
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		mesh.surface_set_material(0, terrain.material)
 		var mi := MeshInstance3D.new()
 		mi.mesh = mesh
-		mi.visibility_range_end = 260.0
+		mi.visibility_range_end = RenderUtil.cell_range(260.0, RenderUtil.mesh_half(mesh))
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 		add_child(mi)
 
 
-static func _curb_quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, n: Vector3, _L: float) -> void:
-	# beide Umlaufrichtungen prüfen: Vorderseite muss zu n zeigen (Godot: Vorderseite im Uhrzeigersinn)
-	var order := [0, 1, 2, 0, 2, 3]
-	var q := [a, b, c, d]
-	if (b - a).cross(c - a).dot(n) > 0.0:
-		order = [0, 2, 1, 0, 3, 2]
-	for k in order:
-		st.set_normal(n)
-		st.add_vertex(q[k])
+func _bed_cell(cells: Dictionary, x: float, z: float) -> Dictionary:
+	var key := _cell2(x, z)
+	if not cells.has(key):
+		cells[key] = {"v": PackedVector3Array(), "n": PackedVector3Array(), "c": PackedColorArray(),
+			"uv": PackedVector2Array(), "uv2": PackedVector2Array(), "i": PackedInt32Array()}
+	return cells[key]
+
+
+func _grand_stairs(st: Dictionary, cells: Dictionary) -> void:
+	## Freitreppe in voller Breite aus Granitblockstufen (Bauteil Bordstein: Stoßfugen, abgestoßene Kanten).
+	## walls.gd baut dieselbe Treppe höchstens 8 m breit: Die Linie wird dort zur Schleife (Anfang = Ende), damit
+	## überspringt es sie wegen fehlenden Höhenunterschieds, kennt aber weiterhin beide Endpunkte.
+	var a: Vector2 = st["a"]
+	var t: Vector2 = st["t"]
+	var L: float = st["l"]
+	var y0: float = st["y0"]
+	var dy := float(st["y1"]) - y0
+	if dy < 0.0:
+		a += t * L                          # immer von unten nach oben bauen
+		t = -t
+		y0 += dy
+		dy = -dy
+	for s0 in city.get("steps", []):
+		var sp: Array = s0["pts"]
+		if sp.size() == 2 and (Vector2(sp[0][0], sp[0][1]).distance_to(a) < 0.1 or Vector2(sp[1][0], sp[1][1]).distance_to(a) < 0.1):
+			sp.append(sp[0])
+	var n := clampi(int(round(dy / 0.155)), 2, 90)
+	var rise := dy / float(n)
+	var run := L / float(n)
+	var rt := Vector2(-t.y, t.x)
+	var hw: float = st["hw"]
+	var nv := maxi(1, int(ceil(hw * 2.0 / 4.0)))
+	var ang := atan2(rt.y, rt.x)
+	var back := Vector3(-t.x, 0.0, -t.y)
+	var b := _bed_cell(cells, a.x + t.x * L * 0.5, a.y + t.y * L * 0.5)
+	for i in n:
+		var top := y0 + rise * float(i + 1)
+		var q0 := a + t * (run * float(i))
+		var q1 := a + t * (run * float(i + 1) + 0.02)
+		# [Lage, Höhe, Normale, v, Höhe in der Ansichtsfläche]: Setzstufe, gefaste Kante, Auftritt
+		var rows := [[q0, top - rise - 0.02, back, -0.02, 0.15], [q0, top - 0.012, back, rise - 0.012, 0.9],
+			[q0 + t * 0.012, top, (back + Vector3.UP * 1.4).normalized(), rise, 1.0],
+			[q0 + t * 0.05, top, Vector3.UP, rise + 0.04, 1.0], [q1, top, Vector3.UP, rise + run, 0.55]]
+		var k: int = b["v"].size()
+		for j in nv + 1:
+			var o := lerpf(-hw, hw, float(j) / float(nv))
+			for rw: Array in rows:
+				var q: Vector2 = rw[0]
+				b["v"].append(Vector3(q.x + rt.x * o, rw[1], q.y + rt.y * o))
+				b["n"].append(rw[2])
+				b["c"].append(Color(0.0, 1.0, 1.0, 0.72))
+				b["uv"].append(Vector2((o + hw) / 1.6 + float(i % 3) * 0.37, float(rw[3])))    # Blöcke 1,6 m, versetzt
+				b["uv2"].append(Vector2(ang, float(rw[4])))
+		for j in nv:
+			for m: int in [0, 1, 2, 3]:
+				var p0 := k + j * 5 + m
+				var p1 := p0 + 5
+				b["i"].append_array([p0, p0 + 1, p1, p0 + 1, p1 + 1, p1])
+
+
+func _patches(r: Dictionary, cells: Dictionary) -> void:
+	## Aufbrüche: rechteckige Flicken, Leitungsgräben längs und quer, Arbeitsnaht nahe der Mitte. Echte Rechtecke in
+	## Straßenrichtung statt der Kleckse aus der Bodenmaske; Verteilung fest je Straße (Zufall aus der OSM-Nummer).
+	var cls := String(r["cls"])
+	var w := float(r["width"])
+	if bool(r["bridge"]) or w < 3.0 or String(r.get("surf", "")) != "" or cls in ["track", "motorway", "motorway_link", "trunk"]:
+		return
+	var pts: Array = r["pts"]
+	var P := PackedVector2Array()
+	for q in pts:
+		P.append(Vector2(q[0], q[1]))
+	var lens := PackedFloat32Array([0.0])
+	for i in range(1, P.size()):
+		lens.append(lens[i - 1] + P[i].distance_to(P[i - 1]))
+	var L := lens[lens.size() - 1]
+	if L < 14.0:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(int(r["id"]))
+	var hw := w * 0.5 - 0.35
+	var s := rng.randf_range(4.0, 40.0)
+	while s < L - 6.0:
+		var kind := rng.randf()
+		var tone := rng.randf_range(0.62, 0.92) if rng.randf() < 0.75 else rng.randf_range(1.02, 1.16)
+		if kind < 0.45:
+			var pw := rng.randf_range(0.9, minf(2.8, w * 0.4))
+			var o := rng.randf_range(-hw, hw - pw)
+			_ribbon(cells, P, lens, s, minf(s + rng.randf_range(1.0, 5.0), L - 1.0), o, o + pw, tone)
+		elif kind < 0.72:
+			# Leitungsgraben quer: von Bord zu Bord oder bis zur Mitte
+			var full := rng.randf() < 0.6
+			_ribbon(cells, P, lens, s, s + rng.randf_range(0.6, 1.1), -hw, hw if full else 0.0, tone)
+		else:
+			var pw := rng.randf_range(0.7, 1.2)
+			var o := rng.randf_range(-hw, hw - pw)
+			_ribbon(cells, P, lens, s, minf(s + rng.randf_range(10.0, 34.0), L - 1.0), o, o + pw, tone)
+		s += rng.randf_range(16.0, 75.0)
+	if w > 5.5 and rng.randf() < 0.7:
+		var a := rng.randf_range(0.0, L * 0.3)
+		var c := rng.randf_range(-0.35, 0.35)
+		_ribbon(cells, P, lens, a, minf(a + rng.randf_range(25.0, 120.0), L - 0.5), c - 0.03, c + 0.03, 1.0)
+
+
+func _ribbon(cells: Dictionary, P: PackedVector2Array, lens: PackedFloat32Array, s0: float, s1: float, o0: float, o1: float, tone: float) -> void:
+	## Flicken von s0 bis s1 längs und o0 bis o1 quer zur Achse, dem Geländeraster folgend (1 m)
+	var size := Vector2(s1 - s0, o1 - o0)
+	if size.x < 0.4:
+		return
+	var nu := maxi(1, int(ceil(size.x / 1.0)))
+	var nv := maxi(1, int(ceil(size.y / 1.0)))
+	var b := {}
+	var prev := -1
+	var seg := 0
+	for i in nu + 1:
+		var u := size.x * float(i) / float(nu)
+		while seg < P.size() - 2 and lens[seg + 1] < s0 + u:
+			seg += 1
+		var t := (P[seg + 1] - P[seg]).normalized()
+		var q := P[seg] + t * (s0 + u - lens[seg])
+		var rt := Vector2(-t.y, t.x)
+		var mid := q + rt * (o0 + o1) * 0.5
+		var a0 := q + rt * o0
+		var a1 := q + rt * o1
+		if not (terrain.asphalt_at(mid.x, mid.y) and terrain.asphalt_at(a0.x, a0.y) and terrain.asphalt_at(a1.x, a1.y)):
+			prev = -1                       # Einmündung, Insel, Gleis oder kreuzende Pflasterstraße: Flicken endet hier
+			continue
+		if i == 0 or prev < 0:
+			b = _bed_cell(cells, q.x, q.y)
+		var k: int = b["v"].size()
+		for j in nv + 1:
+			var v := size.y * float(j) / float(nv)
+			var x := q + rt * (o0 + v)
+			b["v"].append(Vector3(x.x, terrain.road_at(x.x, x.y) + 0.006, x.y))
+			b["n"].append(Vector3.UP)
+			b["c"].append(Color(0.0, 1.0, 0.25, tone))
+			b["uv"].append(Vector2(u, v))
+			b["uv2"].append(size)
+		if prev >= 0:
+			for j in nv:
+				b["i"].append_array([prev + j, k + j, prev + j + 1, prev + j + 1, k + j, k + j + 1])
+		prev = k
+
+
+func _curbs(curbs: Array, cells: Dictionary) -> void:
+	## Bordstein, Rinne und Gehwegstreifen aus den Linien von CurbLines. Querschnitt von der Fahrbahn aus: Rinne 30 cm,
+	## Ansichtsfläche mit Anlauf und gebrochener Kante, Oberseite 16 cm, Gehwegstreifen bis 3 m auf Geländehöhe auslaufend.
+	for c in curbs:
+		var p: PackedVector2Array = c["p"]
+		var n: PackedVector2Array = c["n"]
+		var y: PackedFloat32Array = c["y"]
+		var h: PackedFloat32Array = c["h"]
+		var d: PackedFloat32Array = c["d"]
+		var e: PackedFloat32Array = c["e"]
+		var isl: PackedByteArray = c["isl"]
+		var m := p.size()
+		var u := 0.0
+		var ang := 0.0
+		var prev := -1                    # erster Knotenindex des vorigen Querschnitts in der aktuellen Zelle
+		var last_key := Vector2i(1 << 30, 0)
+		var b := {}
+		for i in m:
+			var t := Vector2(-n[i].y, n[i].x)          # Laufrichtung: Gehweg liegt links
+			var a1 := atan2(t.y, t.x)
+			ang = a1 if i == 0 else ang + wrapf(a1 - ang, -PI, PI)
+			if i > 0:
+				u += p[i].distance_to(p[i - 1])
+			var key := _cell2(p[i].x, p[i].y)
+			if key != last_key:
+				if prev >= 0:
+					# Querschnitt noch in die alte Zelle, damit an der Zellgrenze keine Lücke bleibt
+					_curb_section(b, prev, p[i], n[i], y[i], h[i], d[i], e[i], isl[i] > 0, u, ang)
+				b = _bed_cell(cells, p[i].x, p[i].y)
+				last_key = key
+				prev = -1
+			prev = _curb_section(b, prev, p[i], n[i], y[i], h[i], d[i], e[i], isl[i] > 0, u, ang)
+
+
+const SEC := 11                # Knoten je Querschnitt
+# Bauteil je Knoten (COLOR.b: 0,5 Rinne, 1 Bordstein, 0 Gehwegstreifen), für alle Querschnitte gleich
+static var _sec_col := PackedColorArray([Color(0, 1, 0.5, 0.5), Color(0, 1, 0.5, 0.5), Color(0, 1, 1, 0.5), Color(0, 1, 1, 0.5),
+	Color(0, 1, 1, 0.5), Color(0, 1, 1, 0.5), Color(0, 1, 1, 0.5), Color(0, 1, 0, 1), Color(0, 1, 0, 1), Color(0, 1, 0, 1), Color(0, 1, 0, 1)])
+
+
+func _curb_section(b: Dictionary, prev: int, p: Vector2, n: Vector2, y: float, h: float, d: float, e: float, isl: bool, u: float, ang: float) -> int:
+	var v: PackedVector3Array = b["v"]
+	var k := v.size()
+	var nx := n.x
+	var nz := n.y
+	var px := p.x
+	var pz := p.y
+	var up := Vector3.UP
+	var out := Vector3(-nx, 0.0, -nz)
+	var top := y + h
+	var bev := minf(0.018, h * 0.4)
+	# quer ab Bordsteinkante: Rinne (−0,30 und 0), Ansichtsfläche mit Anlauf, gebrochene Kante, Oberseite bis 16 cm
+	# Die Rinne liegt knapp 2 cm über der Bordlinie: Das Gelände daneben kennt nur Rasterpunkte je Meter und kommt der Quer-
+	# neigung wegen am Bord bis zu 1 cm höher heraus, mit 6 mm Abstand fehlten auf Straßen mit Gefälle ganze Steinreihen
+	v.append(Vector3(px - nx * 0.30, y + 0.018, pz - nz * 0.30))
+	v.append(Vector3(px, y + 0.017, pz))
+	v.append(Vector3(px, y - 0.03, pz))
+	v.append(Vector3(px + nx * 0.008, top - bev, pz + nz * 0.008))
+	v.append(Vector3(px + nx * (0.008 + bev), top, pz + nz * (0.008 + bev)))
+	v.append(Vector3(px + nx * 0.05, top, pz + nz * 0.05))
+	v.append(Vector3(px + nx * 0.16, top, pz + nz * 0.16))
+	var q := terrain.apron_profile(p, n, top, d, e, isl)
+	var o1 := q[1]
+	var o2 := q[2]
+	var dd := q[3]
+	v.append(Vector3(px + nx * 0.16, q[4], pz + nz * 0.16))
+	v.append(Vector3(px + nx * o1, q[5], pz + nz * o1))
+	v.append(Vector3(px + nx * o2, q[6], pz + nz * o2))
+	v.append(Vector3(px + nx * dd, q[7], pz + nz * dd))
+	b["n"].append_array(PackedVector3Array([up, up, out, out, Vector3(-nx, 1.2, -nz).normalized(), up, up, up, up, up, up]))
+	b["c"].append_array(_sec_col)
+	b["uv"].append_array(PackedVector2Array([Vector2(u, -0.30), Vector2(u, 0.0), Vector2(u, -0.03), Vector2(u, h - bev), Vector2(u, h),
+		Vector2(u, h + 0.03), Vector2(u, h + 0.14), Vector2(u, 0.16), Vector2(u, o1), Vector2(u, o2), Vector2(u, dd)]))
+	var a0 := Vector2(ang, 0.0)
+	var a1 := Vector2(ang, 1.0)
+	b["uv2"].append_array(PackedVector2Array([a0, a0, a0, Vector2(ang, 0.9), a1, a1, a1, a0, a0, a0, a0]))
+	if prev >= 0:
+		var ix: PackedInt32Array = b["i"]
+		for s: int in [0, 2, 3, 4, 5, 7, 8, 9]:
+			var a := prev + s
+			var c := k + s
+			ix.append_array([a, a + 1, c, c, a + 1, c + 1])
+	return k
 
 
 func _bridge_arches(data: Dictionary) -> void:
-	## Steinbögen historischer Brücken (tools/bridge_arches.py): Stirnwände mit Bogenöffnungen, Laibungen, Pfeiler.
-	## Dazu Pfeiler der übrigen recherchierten Brücken an den echten Feldgrenzen ("piers").
-	var pst := SurfaceTool.new()
-	pst.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var npier := 0
+	## Bögen historischer Brücken, Pfeiler und Stahltragwerke (tools/bridge_arches.py). Die Kollision entsteht aus
+	## den Pipelinedaten, das Sichtbare bauen BridgeMasonry (Sandstein) und BridgeParts (Beton, Stahl) daraus neu auf.
 	# piers: recherchierte Feldgrenzen; gpiers: Standardpfeiler. [x, z, yaw, breite, oben, unten, (dicke)]
 	# Breite = sichtbare Breite (Pipeline spart Verkehrsbänder darunter aus; alte Daten: volle Brückenbreite × 0,85)
-	var new_fmt := data.has("gpiers")
-	for pr in data.get("piers", []) + data.get("gpiers", []):
-		var w := float(pr[3]) if new_fmt else float(pr[3]) * 0.85
-		var top := float(pr[4])
-		var bot := float(pr[5])
-		var th := float(pr[6]) * 0.5 if pr.size() > 6 else 1.1
-		if top - bot < 1.0:
-			continue
-		var b := Basis(Vector3.UP, float(pr[2]))
-		var c := Vector3(float(pr[0]), (top + bot) * 0.5, float(pr[1]))
-		var ax := b * Vector3(1, 0, 0)
-		var az := b * Vector3(0, 0, 1)
-		# Pfeilerscheibe quer zur Achse (Breite w), 2,2 m stark
-		_box_between(pst, c - az * th + Vector3(0, -(top - bot) * 0.5, 0), c + az * th + Vector3(0, -(top - bot) * 0.5, 0), ax, w, 0.0, top - bot)
-		npier += 1
-	if npier > 0:
-		var pm := pst.commit()
-		pm.surface_set_material(0, concrete_mat)
-		var pmi := MeshInstance3D.new()
-		pmi.mesh = pm
-		pmi.visibility_range_end = 1800.0
-		add_child(pmi)
-		_static_faces(pm.get_faces(), "arch_pier")
+	var list: Array = data.get("piers", []) + data.get("gpiers", [])
+	var rim := BridgeMasonry.rail_rim(city.get("bridge_meshes", []))
+	if not list.is_empty():
+		var rail := BridgeMasonry.rail_piers(self, list, rim)
+		if not rail.is_empty():
+			_static_faces(rail, "arch_pier_stone")
+		_static_faces(BridgeParts.piers(self, list, data.has("gpiers"), terrain), "arch_pier")
 	for gr in data.get("groups", []):
 		# Blechträger/Gussstützen (Stahl, Farbe je Brücke) und Betonstirn erneuerter Überbauten
 		if (gr.get("tris", []) as Array).size() < 9:
 			continue
-		var gm: Material
-		if String(gr.get("mat", "")) == "concrete":
-			# nach unten zeigende Flächen wie Deck-Unterseiten dunkel (sonst wirkten die Halbbögen der A17-Talbrücke
-			# von unten hell gelbgrün – heller Beton + Umgebungslicht vom Gras – unter dem dunklen Überbau)
-			var parts := _split_down(gr["tris"], gr.get("n", []))
-			if (parts[2] as Array).size() >= 9:
-				var dm := _tri_mesh(parts[2], parts[3], concrete_dark_mat, 1500.0)
-				_static_faces(dm.get_faces(), "girder")
-			if (parts[0] as Array).size() < 9:
-				continue
-			var cm := _tri_mesh(parts[0], parts[1], concrete_mat, 1500.0)
-			_static_faces(cm.get_faces(), "girder")
-			continue
-		else:
-			var smat := StandardMaterial3D.new()
-			smat.albedo_color = Color(String(gr.get("color", "#4a4846")))
-			smat.metallic = 0.55
-			smat.roughness = 0.55
-			if String(gr.get("mat", "")) == "steelbox":
-				smat.metallic = 0.15                          # lackierter Stahlkasten/-trog (gevouteter Hauptträger)
-				smat.roughness = 0.7
-			gm = smat
-		var gmesh := _tri_mesh(gr["tris"], gr.get("n", []), gm, 1500.0)
-		_static_faces(gmesh.get_faces(), "girder")
+		gr = BridgeMasonry.rail_girder(self, gr, rim)
+		BridgeParts.group(self, gr, terrain)
+		_static_faces(_faces_of(gr["tris"]), "girder")
 	var steel: Dictionary = data.get("steel", {})
 	if (steel.get("tris", []) as Array).size() >= 9:
-		var sm := StandardMaterial3D.new()
-		sm.albedo_color = Color(String(steel.get("color", "#c9ccd0")))
-		sm.metallic = 0.45
-		sm.roughness = 0.4
-		var stm := _tri_mesh(steel["tris"], steel.get("n", []), sm, 2500.0)
-		_static_faces(stm.get_faces(), "steel")
-	var t: Array = data.get("tris", []) + data.get("kz_tris", [])      # kz: Böden der Pfeilerkanzeln
-	var nn: Array = data.get("n", []) + data.get("kz_n", [])
-	if t.size() < 9:
-		return
-	var v := PackedVector3Array()
-	var n := PackedVector3Array()
-	var uv := PackedVector2Array()
-	var ntri := t.size() / 9
-	for i in ntri:
-		var a := Vector3(t[i * 9], t[i * 9 + 1], t[i * 9 + 2])
-		var b := Vector3(t[i * 9 + 3], t[i * 9 + 4], t[i * 9 + 5])
-		var c := Vector3(t[i * 9 + 6], t[i * 9 + 7], t[i * 9 + 8])
-		var fn := Vector3(nn[i * 3], nn[i * 3 + 1], nn[i * 3 + 2]) if nn.size() >= (i + 1) * 3 else (b - a).cross(c - a).normalized()
-		# Godot: Vorderseite im Uhrzeigersinn, von außen (Normale) gesehen
-		var pts := [a, b, c] if (b - a).cross(c - a).dot(fn) < 0.0 else [a, c, b]
-		for p in pts:
-			v.append(p)
-			n.append(fn)
-			uv.append(Vector2(p.x + p.z, p.y) * 0.25)
-	var arr := []
-	arr.resize(Mesh.ARRAY_MAX)
-	arr[Mesh.ARRAY_VERTEX] = v
-	arr[Mesh.ARRAY_NORMAL] = n
-	arr[Mesh.ARRAY_TEX_UV] = uv
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	mesh.surface_set_material(0, masonry_mat())
-	var mi := MeshInstance3D.new()
-	mi.mesh = mesh
-	mi.visibility_range_end = 1800.0
-	add_child(mi)
-	_static_faces(mesh.get_faces(), "arch")
+		BridgeParts.steel_group(self, steel)
+		_static_faces(_faces_of(steel["tris"]), "steel")
+	var t: Array = data.get("tris", [])
+	if t.size() >= 9:
+		BridgeMasonry.build(self, data, terrain.data_dir.trim_suffix("/").get_file())
+		_static_faces(BridgeMasonry.fit_faces(_faces_of(t)) + _faces_of(data.get("kz_tris", [])) + BridgeMasonry.aug_floor(data), "arch")
+	_static_faces(BridgeMasts.build(self, city) + BridgeMasts.catenary(self, city), "mast")
+
+
+const BODY_FACES := 3000                   # Dreiecke je Kollisionskörper
+
+
+static func _faces_of(t: Array) -> PackedVector3Array:
+	var f := PackedVector3Array()
+	f.resize(t.size() / 3)
+	for i in f.size():
+		f[i] = Vector3(t[i * 3], t[i * 3 + 1], t[i * 3 + 2])
+	return f
 
 
 func _static_faces(faces: PackedVector3Array, kind: String) -> void:
 	## Kollision für Brückenbauteile, die bisher nur sichtbar waren (Bögen, Pfeiler, Stahlüberbau)
-	if faces.size() < 3:
-		return
-	var body := StaticBody3D.new()
-	body.collision_layer = 1
-	body.set_meta("kind", kind)
-	var cs := CollisionShape3D.new()
-	var sh := ConcavePolygonShape3D.new()
-	sh.backface_collision = true
-	sh.set_faces(faces)
-	cs.shape = sh
-	body.add_child(cs)
-	add_child(body)
-
-
-static func _split_down(t: Array, nn: Array) -> Array:
-	## Dreiecksliste nach Normale teilen: [übrige, Normalen, nach unten zeigende (n.y < -0,35), Normalen]
-	var up_t := []
-	var up_n := []
-	var dn_t := []
-	var dn_n := []
-	for i in t.size() / 9:
-		var ny: float = float(nn[i * 3 + 1]) if nn.size() >= (i + 1) * 3 else 0.0
-		var dst_t: Array = dn_t if ny < -0.35 else up_t
-		var dst_n: Array = dn_n if ny < -0.35 else up_n
-		for k in 9:
-			dst_t.append(t[i * 9 + k])
-		if nn.size() >= (i + 1) * 3:
-			for k in 3:
-				dst_n.append(nn[i * 3 + k])
-	return [up_t, up_n, dn_t, dn_n]
-
-
-func _tri_mesh(t: Array, nn: Array, mat: Material, vis: float) -> ArrayMesh:
-	## Dreiecksliste [x, y, z, …] mit Normale je Dreieck -> Mesh (Umlaufsinn nach Normale korrigiert)
-	var v := PackedVector3Array()
-	var n := PackedVector3Array()
-	for i in t.size() / 9:
-		var a := Vector3(t[i * 9], t[i * 9 + 1], t[i * 9 + 2])
-		var b := Vector3(t[i * 9 + 3], t[i * 9 + 4], t[i * 9 + 5])
-		var c := Vector3(t[i * 9 + 6], t[i * 9 + 7], t[i * 9 + 8])
-		var fn := Vector3(nn[i * 3], nn[i * 3 + 1], nn[i * 3 + 2]) if nn.size() >= (i + 1) * 3 else (b - a).cross(c - a).normalized()
-		var pts := [a, b, c] if (b - a).cross(c - a).dot(fn) < 0.0 else [a, c, b]
-		for p in pts:
-			v.append(p)
-			n.append(fn)
-	var arr := []
-	arr.resize(Mesh.ARRAY_MAX)
-	arr[Mesh.ARRAY_VERTEX] = v
-	arr[Mesh.ARRAY_NORMAL] = n
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	mesh.surface_set_material(0, mat)
-	var mi := MeshInstance3D.new()
-	mi.mesh = mesh
-	mi.visibility_range_end = vis
-	add_child(mi)
-	return mesh
+	## Die Physik baut das Netz eines Körpers erst beim Einhängen im Hauptfaden: Ein einzelner Körper der Kachel 410_5656 hielt
+	## ein Bild 25 ms auf. In Stücken verteilt World._attach die Arbeit auf mehrere Bilder.
+	for at in range(0, faces.size() - 2, BODY_FACES * 3):
+		var body := StaticBody3D.new()
+		body.collision_layer = 1
+		body.set_meta("kind", kind)
+		var cs := CollisionShape3D.new()
+		var sh := ConcavePolygonShape3D.new()
+		sh.backface_collision = true
+		sh.set_faces(faces if faces.size() <= BODY_FACES * 3 else faces.slice(at, at + BODY_FACES * 3))
+		cs.shape = sh
+		body.add_child(cs)
+		add_child(body)

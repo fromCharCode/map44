@@ -111,7 +111,7 @@ func _run_tour() -> void:
 			env_mgr.set_time(float(st["time"]))
 		if st.has("weather"):
 			env_mgr.set_weather(int(st["weather"]))
-			env_mgr._wet = float(EnvManager.WEATHER[env_mgr.weather][0])
+			env_mgr.snap_weather()
 		w.focus = Vector3(x, 0.0, z)
 		await _wait(10)
 		var t0 := Time.get_ticks_msec()

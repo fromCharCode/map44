@@ -457,6 +457,16 @@ def roof_color(mosaic, poly):
     return roof_col
 
 
+def _rim_low(ring):
+    """Tiefster Geländepunkt entlang des Umrisses, lange Kanten alle 6 m (Mulden zwischen den Ecken), wie building_fix.gd."""
+    low = float("inf")
+    for (e0, n0), (e1, n1) in zip(ring, np.roll(ring, -1, axis=0)):
+        k = min(max(int(np.ceil(np.hypot(e1 - e0, n1 - n0) / 6.0)), 2), 40)
+        for t in np.arange(k) / k:
+            low = min(low, ground(e0 + (e1 - e0) * t, n0 + (n1 - n0) * t))
+    return low
+
+
 def build_buildings(mosaic: Image.Image) -> list[dict]:
     elements = load("buildings")
     items = []
@@ -506,7 +516,7 @@ def build_buildings(mosaic: Image.Image) -> list[dict]:
         # Höhenreferenz aus Gelände entlang des Randes
         ring = np.array(poly.exterior.coords)[:-1]
         gh = [ground(e, n) for e, n in ring[:: max(1, len(ring) // 12)]]
-        gmin, gmed = min(gh), float(np.median(gh))
+        gmin, gmed = min(min(gh), _rim_low(ring)), float(np.median(gh))
 
         # Dach
         flat_top = True
@@ -768,15 +778,20 @@ def build_buildings_lod2(mosaic: Image.Image) -> list[dict] | None:
         if not near:
             return []
         try:
-            nb = unary_union(near).buffer(0.6)
+            nb = unary_union(near).buffer(0.35)
         except Exception:
             return []
         res = []
         ext = list(foot.exterior.coords)
+        out_sign = 1.0 if foot.exterior.is_ccw else -1.0
         for i in range(len(ext) - 1):
             seg = LineString([ext[i][:2], ext[i + 1][:2]])
             if seg.length < 2.0:
                 continue
+            # 0,3 m vor der Wand suchen: Sonst zählt bei flachen Vorbauten das eigene Haus dahinter als Nachbar der Außenseite
+            ux = (ext[i + 1][0] - ext[i][0]) / seg.length * 0.3 * out_sign
+            uy = (ext[i + 1][1] - ext[i][1]) / seg.length * 0.3 * out_sign
+            seg = LineString([(ext[i][0] + uy, ext[i][1] - ux), (ext[i + 1][0] + uy, ext[i + 1][1] - ux)])
             try:
                 cov = seg.intersection(nb).length / seg.length
             except Exception:
@@ -866,7 +881,7 @@ def build_buildings_lod2(mosaic: Image.Image) -> list[dict] | None:
         gh = [ground(e, n) for e, n in ring[:: max(1, len(ring) // 12)]]
         cpt = foot.representative_point()
         gh.append(ground(cpt.x, cpt.y))
-        gmin, gmed = min(gh), float(np.median(gh))
+        gmin, gmed = min(min(gh), _rim_low(ring)), float(np.median(gh))
         # Hochliegendes Bauteil (Übergang, Durchfahrt-Überbau, Erker): LoD2-Unterkante überall > 2 m über dem
         # Gelände -> Wände beginnen dort (nicht am Boden), Unterseite wird geschlossen, darunter bleibt frei.
         ref_out, base_out = gmed, gmin - 0.4
@@ -880,7 +895,9 @@ def build_buildings_lod2(mosaic: Image.Image) -> list[dict] | None:
         if stacked:
             lr = _low_ref(low_id)
             if lr is not None:
-                ref_out = lr + lift
+                # Vermessene Höhe des Teils. Früher stand hier „Gelände am untersten Teil + Hub“: Lag dessen Unterkante unter
+                # dem Gelände (Keller, Böschung), rutschten alle Aufsätze um diese Differenz nach oben (Ständehaus: 2,2 m).
+                ref_out = zref - BASE_HEIGHT
                 base_out = ref_out
                 # nichts darunter (kein tieferes Teil desselben Gebäudes) -> echter Überbau: unten offen
                 cov = 0.0
@@ -892,15 +909,33 @@ def build_buildings_lod2(mosaic: Image.Image) -> list[dict] | None:
                         except Exception:
                             pass
                 elevated = cov < 0.5 * foot.area
+                if elevated:
+                    # Offen bleibt nur, worunter wirklich jemand hindurchgeht: Weg darunter und mindestens 2,6 m
+                    # lichte Höhe. Sonst hat LoD2 den Boden des Teils zu hoch angesetzt (Ständehaus, Semperoper,
+                    # Zwinger: 1 bis 4 m) und die Wände schwebten sichtbar über dem Pflaster -> bis zum Boden führen.
+                    core = foot.buffer(-0.3)
+                    way = under_tree is not None and not core.is_empty and any(
+                        under[int(i)].intersects(core) for i in under_tree.query(core))
+                    if not (way and ref_out - max(gh) >= 2.6):
+                        elevated = stacked = False
+                        base_out = gmin - 0.4
             else:
                 stacked = False
-        if not stacked and (zref - BASE_HEIGHT) > max(gh) + 2.0:
+        if not stacked and (zref - BASE_HEIGHT) >= max(gh) + 2.6:
             # einzelnes hochliegendes Teil, unter dem ein Weg hindurchführt
             core = foot.buffer(-0.3)
             elevated = under_tree is not None and not core.is_empty and any(
                 under[int(i)].intersects(core) for i in under_tree.query(core))
             if elevated:
                 ref_out = base_out = zref - BASE_HEIGHT
+
+        # Traufe, Dach und Giebel bleiben auf ihrer vermessenen Höhe über NHN. Die Bezugshöhe bodenstehender Teile ist das
+        # mittlere Gelände, die LoD2-Unterkante liegt am Hang oder mit Kellergeschoss tiefer; relativ zu ihr gespeichert, stand
+        # das ganze Haus um die Differenz zu hoch (Kachel 410_5656: 373 von 2530 Teilen mehr als 0,6 m).
+        zrel = ref_out + BASE_HEIGHT
+        if abs(zrel - zref) > 8.0 or eave + zref - zrel < 2.0:
+            zrel = zref                   # Datenfehler oder fast eingegrabenes Teil: wie bisher auf das Gelände stellen
+        eave += zref - zrel
 
         # Dachdreiecke (lokal, y relativ zur Referenz)
         tris = []
@@ -916,7 +951,7 @@ def build_buildings_lod2(mosaic: Image.Image) -> list[dict] | None:
                 loc = []
                 for e, n, z in t:
                     lx, lz = to_local(e, n)
-                    loc.append(np.array([lx, z - zref, lz]))
+                    loc.append(np.array([lx, z - zrel, lz]))
                 a, b, c = loc
                 if -np.cross(b - a, c - a).dot(nl) < 0:
                     b, c = c, b
@@ -938,7 +973,7 @@ def build_buildings_lod2(mosaic: Image.Image) -> list[dict] | None:
 
         # Giebel: Wandteile oberhalb der Traufe
         gables = []
-        zc = zref + eave + 0.05
+        zc = zrel + eave + 0.05
         for ext, holes in part["walls"]:
             if max(p[2] for p in ext) <= zc + 0.1:
                 continue
@@ -955,7 +990,7 @@ def build_buildings_lod2(mosaic: Image.Image) -> list[dict] | None:
                 gables += [round(float(nh[0]), 3), round(float(nh[1]), 3)]
                 for e, n, z in t:
                     lx, lz = to_local(e, n)
-                    gables += [round(lx, 2), round(float(z - zref), 2), round(lz, 2)]
+                    gables += [round(lx, 2), round(float(z - zrel), 2), round(lz, 2)]
 
         rings = ring_coords(foot)
         loc_rings = [[to_local(e, n) for e, n in r] for r in rings]
@@ -987,6 +1022,7 @@ def build_buildings_lod2(mosaic: Image.Image) -> list[dict] | None:
         out.append({
             "id": key, "rings": loc_rings,
             "base": round(base_out, 2), "ref": round(ref_out, 2), "elev": bool(elevated), "stacked": bool(stacked),
+            "open": bool(elevated),          # geprüfter Überbau: BuildingFix (Spiel) lässt ihn offen
             "gid": _gid(part["id"]),
             "eave": round(eave, 2), "min_h": 0.0,
             "levels": int(levels) if levels else max(1, int(round(eave / 3.2))),
@@ -1106,7 +1142,7 @@ def osm_elevated_buildings(existing):
             cpt = poly.representative_point()
             res.append({
                 "id": f"osm{el['id']}", "rings": [r_loc], "base": round(gmed + h0, 2), "ref": round(gmed + h0, 2),
-                "elev": True, "stacked": False, "gid": f"osm{el['id']}",
+                "elev": True, "stacked": False, "open": True, "gid": f"osm{el['id']}",
                 "eave": round(h1 - h0, 2), "min_h": 0.0, "levels": 1, "wall": o.get("colour", "#d2c5a6"),
                 "roof_col": o.get("roof_colour", "#6f7f88"), "roof": tris, "top": [], "kind": "bridge", "style": 1,
                 "rinfo": None, "lod2": True, "gables": [], "name": t.get("name", ""), "pos": list(to_local(cpt.x, cpt.y)),

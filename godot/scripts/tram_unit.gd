@@ -15,6 +15,8 @@ var bodies: Array = []         # AnimatableBody3D je Abschnitt
 var dead := false
 var dwell := 0.0
 var next_dwell_at := 0.0
+var doors: TramDoors
+var _at_stop := false          # hält an einer echten Haltestelle, nur dort gehen die Türen auf
 var _last_dir := Vector2(0, -1)
 var sec_half: Array[float] = []   # halbe Wagenkastenlänge je Abschnitt
 var sec_bogies: Array = []        # je Abschnitt: lokale z der Drehgestellmitten (vorn = kleineres z)
@@ -22,6 +24,101 @@ var labels: Array = []
 var route := -1                # Index in system.routes (echte Linie) oder -1
 var route_s := 0.0             # Bogenlänge des Kopfes auf der Linie
 var _route_t := 0.0
+var head_pos := Vector3.ZERO
+var bell := 0                  # zählt hoch, wenn der Fahrer klingelt (Anfahrt an der Haltestelle, Hindernis auf dem Gleis)
+var _look_t := 0.0
+
+
+## Einmal klingeln? WorldAudio fragt nach und spielt den Ton, sobald die Bahn rollt.
+func take_bell() -> bool:
+	if bell == 0 or speed < 2.0:
+		return false
+	bell = 0
+	return true
+
+
+var _free := INF               # so weit ist der Weg frei: rote Ampel oder Bahn davor
+var _wait_t := 0.0
+var _push_t := 0.0             # so lange wird die andere Bahn nicht beachtet (Patt gelöst)
+var island := -1.0             # Abstand der Insel an der jetzigen Haltestelle (Traffic), -1 = noch nicht bestimmt
+var _car_at := INF             # Streckenstand am Heck des nächsten Fahrzeugs auf dem Gleis (aus TrafficFlow) und dessen Tempo
+var _car_v := 0.0
+var _car_x := false            # es steht quer
+var _car_t := 0.0              # Alter dieser Meldung
+var _car_wait := 0.0           # so lange steht die Bahn schon dahinter
+var stands := 0.0              # so lange steht sie schon abseits einer Haltestelle (Prüfstand)
+var _hit_at := INF             # dasselbe für Spieler, Wracks und Einsatzwagen
+var _hit_v := 0.0
+var _hit_t := 0.0
+var _hit_q := false            # der Spieler wartet selbst in einer Schlange
+
+
+## Nächstes Fahrzeug auf dem Gleis voraus: [Streckenstand an seinem Heck, Tempo, steht quer] oder leer
+func sees(r: Array) -> void:
+	_car_at = float(r[0]) if not r.is_empty() else INF
+	_car_v = float(r[1]) if not r.is_empty() else 0.0
+	_car_x = not r.is_empty() and bool(r[2])
+	_car_t = 0.0
+
+
+## Wartet sie auf Querverkehr, der noch auf dem Gleis steht?
+func waits_cross() -> bool:
+	return _car_x and speed < 0.5 and dwell <= 0.0 and _car_at - dist < 6.0
+
+
+## Steigen gerade Fahrgäste ein und aus?
+func boarding() -> bool:
+	return _at_stop and dwell > 1.0 and speed < 0.3
+
+
+## Höchstes Tempo hinter einem Fahrzeug mit Tempo u, dessen Heck gap Meter vor der Front ist: Betriebsbremsung bis 2,5 m Abstand
+static func follow(gap: float, u: float) -> float:
+	return sqrt(maxf(u * u + 2.4 * (gap - 2.5 - u), 0.0))
+
+
+## Fünfmal je Sekunde vorausschauen. Bahnen halten an der Haltelinie der Fahrspuren neben ihrem Gleis und fahren mit deren Phase.
+func _look_ahead() -> void:
+	_free = INF
+	var tr := system.traffic
+	var by_tram := false
+	var pts := system.path_ahead(self, clampf(speed * speed / 2.0 + 25.0, 40.0, 110.0), 4.0)
+	for k in pts.size():
+		var f: Array = pts[k]
+		var at := Vector2(f[0], f[1])
+		var d := Vector2(f[2], f[3])
+		var gone := float(k + 1) * 4.0
+		if tr != null:
+			for sg in tr.signals_at(at):
+				var rel: Vector2 = sg[0] - at
+				var along := rel.dot(d)
+				# An großen Plätzen liegen die Gleise bis zu 18 m neben der Haltelinie, dann muss die Richtung genau stimmen
+				var same: float = d.dot(sg[1])
+				if absf(along) > 2.0 or same < 0.85 or absf(rel.cross(d)) > (20.0 if same > 0.95 else 14.0):
+					continue
+				var ds := gone + along - 1.0
+				var st := SignalCtl.state(sg[3], sg[2])
+				if ds < 0.3 or st == SignalCtl.GREEN or (st == SignalCtl.YELLOW and speed * speed / 2.6 > ds):
+					continue
+				_free = minf(_free, ds)
+		if _push_t <= 0.0:
+			for o in system.trams:
+				var u := o as TramUnit
+				if u == self or u.head_pos.distance_squared_to(head_pos) > 28000.0:
+					continue
+				for i in u.bodies.size():
+					var q := (u.bodies[i] as Node3D).global_position
+					var rel := Vector2(q.x, q.z) - at
+					if absf(rel.dot(d)) < 2.1 and absf(rel.cross(d)) < 2.2:
+						_free = minf(_free, maxf(gone + rel.dot(d) - u.sec_half[i] - 3.0, 0.0))
+						by_tram = true
+		if _free < INF:
+			break
+	_look_solids(pts)
+	# Zwei Bahnen, die sich an einer Kreuzung gegenseitig im Weg stehen: eine fährt nach einer halben Minute weiter
+	_wait_t = _wait_t + 0.2 if by_tram and speed < 0.1 and dwell <= 0.0 else 0.0
+	if _wait_t > 25.0 + float(system.trams.find(self)):
+		_wait_t = 0.0
+		_push_t = 10.0
 
 
 func setup(sys: Trams, scene: String, multi: bool, offs: Array[float], wi: int, d: int, start_s: float) -> void:
@@ -74,10 +171,11 @@ func setup(sys: Trams, scene: String, multi: bool, offs: Array[float], wi: int, 
 		add_child(body)
 		bodies.append(body)
 		_fix_materials(sec)
-		RenderUtil.gi_off(sec)
+		CarModel.gi_receive(sec)
 	if multi:
 		root.queue_free()
 	_make_displays()
+	doors = TramDoors.new(bodies)
 	# Anfangsspur: rückwärts entlang des Gleises auffüllen
 	var d0 := system.way_dir(way, s, dir)
 	_last_dir = d0
@@ -92,20 +190,22 @@ func setup(sys: Trams, scene: String, multi: bool, offs: Array[float], wi: int, 
 	_update_bodies()
 
 
-static var _glass: StandardMaterial3D
+static var _glass: ShaderMaterial        # Seitenscheiben (main.gd leert dieses Feld beim Beenden)
 
 
-static func _tram_glass() -> StandardMaterial3D:
-	## Bahnscheiben dunkler getönt als Autoglas: die großen Front-/Heckscheiben wirkten sonst wie offene Enden
+static func _window(windshield: bool) -> ShaderMaterial:
+	## Scheiben mit scheinbarem Innenraum (tram_window.gdshader); Front- und Heckscheibe dunkler
 	if _glass == null:
-		_glass = StandardMaterial3D.new()
-		_glass.albedo_color = Color(0.03, 0.04, 0.05, 0.7)
-		_glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		_glass.roughness = 0.04
-		_glass.metallic = 0.2
-		_glass.metallic_specular = 1.0
-		_glass.cull_mode = BaseMaterial3D.CULL_BACK
-	return _glass
+		_glass = ShaderMaterial.new()
+		_glass.shader = load("res://shaders/tram_window.gdshader")
+	if not windshield:
+		return _glass
+	if not CarModel._ai_light.has("tram_front"):
+		var m := _glass.duplicate() as ShaderMaterial
+		m.set_shader_parameter("windshield", 1.0)
+		m.set_shader_parameter("lit", 0.35)
+		CarModel._ai_light["tram_front"] = m
+	return CarModel._ai_light["tram_front"]
 
 
 func _fix_materials(n: Node) -> void:
@@ -116,33 +216,59 @@ func _fix_materials(n: Node) -> void:
 			stack.append(c)
 		if x is MeshInstance3D:
 			var mi := x as MeshInstance3D
+			if String(mi.name).begins_with("Lamps"):
+				mi.lod_bias = 40.0               # winzige Dreiecke: die Netzvereinfachung ließ sie schon aus 10 m verschwinden
+				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			elif String(mi.name).begins_with("Detail"):
+				# Den Schatten wirft der Wagenkasten. Anbauteile und Scheiben kosteten je Zug über hundert Zeichenaufrufe.
+				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			for i in mi.mesh.get_surface_count():
 				var m := mi.mesh.surface_get_material(i)
 				if m == null:
 					continue
 				var nm := String(m.resource_name)
-				if nm == "Glass":
-					mi.set_surface_override_material(i, _tram_glass())
-				elif nm == "LcdEmit":
-					var lm := m as StandardMaterial3D
-					lm.emission_enabled = true
-					lm.emission = Color(0.55, 0.8, 0.42)
-					lm.emission_energy_multiplier = 0.5
-				elif nm == "TramWindow":
-					# getönte Scheiben; nachts schimmert die Innenbeleuchtung durch (Trams.set_night)
-					var wm := m as StandardMaterial3D
-					wm.emission_enabled = true
-					wm.emission = Color(1.0, 0.9, 0.72)
-					wm.emission_energy_multiplier = 0.0
-					if not Trams.emit_mats.has(wm):
-						Trams.emit_mats.append(wm)
-				elif nm == "HeadlightEmit" or nm == "TaillightEmit":
-					var sm := m as StandardMaterial3D
-					sm.emission_enabled = true
-					sm.emission = Color(1.0, 0.95, 0.85) if nm == "HeadlightEmit" else Color(1.0, 0.1, 0.05)
-					sm.emission_energy_multiplier = 0.4
-					if not Trams.emit_mats.has(sm):
-						Trams.emit_mats.append(sm)
+				match nm:
+					"TramPaint":
+						mi.set_surface_override_material(i, _paint(m as StandardMaterial3D))
+					"TramWindow", "Glass":
+						mi.set_surface_override_material(i, _window(false))
+					"TramWindscreen":
+						mi.set_surface_override_material(i, _window(true))
+					"LcdEmit":
+						var lm := m as StandardMaterial3D
+						lm.emission_enabled = true
+						lm.emission = Color(0.55, 0.8, 0.42)
+						lm.emission_energy_multiplier = 0.5
+					"LampWell", "LampOff", "HeadlightEmit", "DaylightEmit", "TaillightEmit", "TailOff", "Blinker":
+						# gleiche Leuchten wie Busse und Pkw; Bahnen fahren auch am Tag mit Licht
+						mi.set_surface_override_material(i, _lamp(nm))
+						mi.set_instance_shader_parameter("lights_on", 1.0)
+						mi.set_instance_shader_parameter("run_on", 1.0)
+					_:
+						var pm := CarModel.part_material(m)
+						if pm != null:
+							mi.set_surface_override_material(i, pm)
+
+
+static func _lamp(nm: String) -> ShaderMaterial:
+	match nm:
+		"LampOff":
+			if not CarModel._ai_light.has("lamp_off"):
+				var m := CarModel._light_mat(7).duplicate() as ShaderMaterial
+				m.set_shader_parameter("dark", 1.0)
+				CarModel._ai_light["lamp_off"] = m
+			return CarModel._ai_light["lamp_off"]
+		"TailOff":
+			return CarModel._light_mat(3)
+		"Blinker":
+			return CarModel._light_mat(1)
+	return CarModel._light_mat(CarModel.LAMP_KIND[nm])
+
+
+static func _paint(src: StandardMaterial3D) -> ShaderMaterial:
+	if not CarModel._ai_paint.has("tram"):
+		CarModel._ai_paint["tram"] = CarModel.paint_material(src.albedo_color * Color(0.83, 0.80, 1.0) + Color(0.0, 0.0, 0.06, 0.0), 0.0, false)      # voller Gelbton überstrahlt in der Sonne
+	return CarModel._ai_paint["tram"]
 
 
 func _physics_process(delta: float) -> void:
@@ -156,8 +282,19 @@ func _physics_process(delta: float) -> void:
 	var turn := absf(here.angle_to(ahead))
 	var vt := lerpf(v_cruise, 4.0, clampf(turn / 0.5, 0.0, 1.0))
 	var stops: Array = w.get("stops", [])
+	_look_t -= delta
+	_push_t -= delta
+	if _look_t <= 0.0:
+		_look_t = 0.2
+		_look_ahead()
+	if _free < INF:
+		vt = minf(vt, sqrt(2.0 * 1.2 * maxf(_free - 0.3, 0.0)))
 	if dwell > 0.0:
-		dwell -= delta
+		dwell = doors.hold(dwell - delta)         # mit offener Tür fährt keine Bahn an
+		if dwell <= 0.0:
+			island = -1.0
+			if _free > 5.0:
+				bell += 1
 		vt = 0.0
 	elif not stops.is_empty():
 		# echte Haltestelle voraus: Front hält ~3 m hinter dem Mast (vordere Tür am Mast)
@@ -166,25 +303,43 @@ func _physics_process(delta: float) -> void:
 			vt = minf(vt, sqrt(2.0 * 1.0 * maxf(ds - 0.3, 0.0)))
 			if ds < 0.8 and speed < 0.4:
 				dwell = system.rng.randf_range(12.0, 22.0)
+				_at_stop = true
 				_served = "%d:%d" % [way, int(_stop_s)]
 	elif dist > next_dwell_at:
 		# keine Haltestellendaten: gelegentlich halten
 		dwell = system.rng.randf_range(6.0, 12.0)
+		_at_stop = false
 		next_dwell_at = dist + system.rng.randf_range(300.0, 600.0)
-	# Hindernis voraus (z.B. Auto/Spieler auf den Gleisen)
-	var head: Vector3 = system.way_point(way, s)
-	var fwd3 := Vector3(here.x, 0, here.y)
-	for o in _obstacles():
-		var rel: Vector3 = o.global_position - head
-		var f := rel.dot(fwd3)
-		var lat := absf(rel.dot(Vector3(-fwd3.z, 0, fwd3.x)))
-		if f > 1.0 and f < 28.0 and lat < 2.0:
-			vt = minf(vt, maxf(0.0, (f - 6.0) * 0.7))
+	head_pos = system.way_point(way, s)
+	# Fahrzeug voraus auf dem Gleis: mit Abstand folgen, vor einem stehenden anhalten
+	_car_t += delta
+	_hit_t += delta
+	var g_car := _car_at + _car_v * _car_t - dist
+	var g_hit := _hit_at + _hit_v * _hit_t - dist
+	if _push_t <= 0.0 and g_car < 90.0:
+		vt = minf(vt, follow(g_car, _car_v))
+	if g_hit < 90.0:
+		vt = minf(vt, follow(g_hit, _hit_v))
+	# Klingeln nur, wenn jemand im Weg steht, nicht hinter einer Schlange vor der Ampel
+	_bell_t -= delta
+	if _bell_t <= 0.0 and speed > 2.0 and ((g_hit < 28.0 and _hit_v < 1.5 and not _hit_q) or (g_car < 28.0 and _car_x)):
+		_bell_t = system.rng.randf_range(4.0, 8.0)
+		bell += 1
+	# Klemmt es vor der Bahn und sieht niemand hin, fährt sie nach einer Minute weiter, sonst steht die ganze Linie
+	stands = stands + delta if speed < 0.1 and dwell <= 0.0 else 0.0
+	_car_wait = _car_wait + delta if speed < 0.1 and dwell <= 0.0 and g_car < 4.0 else 0.0
+	if _car_wait > 60.0 and system.traffic != null and system.traffic.flow.hidden(head_pos.x, head_pos.z):
+		_car_wait = 0.0
+		_push_t = 10.0
 	if vt > speed:
 		speed = minf(speed + 1.1 * delta, vt)
 	else:
-		speed = maxf(speed - 2.2 * delta, vt)
+		# Reicht die Betriebsbremsung nicht mehr, hilft die Schienenbremse
+		var hard := speed * speed > 4.4 * maxf(minf(g_car, g_hit) - 1.0, 0.1)
+		speed = maxf(speed - (3.0 if hard else 2.2) * delta, vt)
 	var step := speed * delta
+	if _free < INF:
+		_free -= step
 	s += dir * step
 	dist += step
 	# Gleisende erreicht -> Folgegleis suchen
@@ -218,6 +373,7 @@ func _physics_process(delta: float) -> void:
 		trail.append([dist, p])
 		while trail.size() > 140:
 			trail.pop_front()
+	doors.step(delta, dwell if _at_stop else 0.0)
 	_update_bodies()
 
 
@@ -241,17 +397,46 @@ func _stop_ahead(stops: Array, L: float) -> float:
 	return best
 
 
-func _obstacles() -> Array:
-	var res: Array = []
-	var tr := system.get_parent().find_child("Taxi", false, false)
-	if tr:
-		res.append(tr)
-	var traffic := system.get_parent().find_child("Traffic", false, false)
-	if traffic:
-		for c in (traffic as Traffic).cars:
-			if (c as Node3D).global_position.distance_squared_to(global_position) < 3600.0:
-				res.append(c)
-	return res
+var _bell_t := 0.0
+
+
+## Spieler, Wracks und Einsatzwagen auf dem Gleis voraus. Der übrige Verkehr kommt über sees().
+func _look_solids(pts: Array) -> void:
+	_hit_at = INF
+	_hit_t = 0.0
+	var tr := system.traffic
+	if tr == null:
+		return
+	var near: Array = []
+	for o in tr.solids:
+		if not is_instance_valid(o[0]):
+			continue                                  # seit dem letzten Bild entfernt
+		var own: bool = o[0] is AnimatableBody3D and not (o[0] is AICar)      # Wagenteile von Bahnen, die sieht _look_ahead
+		if not own and Vector2(float(o[1]) - head_pos.x, float(o[2]) - head_pos.z).length_squared() < 8100.0:
+			near.append(o)
+	var p := tr.player as Node3D
+	if p != null and not (p is RigidBody3D) and p.global_position.distance_squared_to(head_pos) < 3600.0:
+		near.append([p, p.global_position.x, p.global_position.z, p.global_position.y, 1.0, 0.0, 0.3, 0.3, 0.0, 0.0])
+	if near.is_empty():
+		return
+	for k in pts.size():
+		var f: Array = pts[k]
+		var d := Vector2(f[2], f[3])
+		for o in near:
+			var rel := Vector2(float(o[1]) - float(f[0]), float(o[2]) - float(f[1]))
+			if absf(float(o[3]) - float(f[4])) > 3.5:
+				continue                              # auf der Brücke darüber, darunter oder in der Luft
+			var c := absf(d.dot(Vector2(o[4], o[5])))
+			var sn := sqrt(maxf(1.0 - c * c, 0.0))
+			var along := float(o[6]) * c + float(o[7]) * sn
+			var x := rel.dot(d)
+			if absf(x) - along > 2.0 or absf(rel.cross(d)) > float(o[6]) * sn + float(o[7]) * c + 1.45:
+				continue
+			var at := dist + float(k + 1) * 4.0 + x - along
+			if at < _hit_at:
+				_hit_at = at
+				_hit_v = maxf(Vector2(o[8], o[9]).dot(d), 0.0)
+				_hit_q = o[0] == tr.player and tr.flow.pl_queue
 
 
 func _sample(d_at: float) -> Vector3:

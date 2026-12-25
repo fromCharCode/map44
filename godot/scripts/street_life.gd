@@ -69,9 +69,16 @@ func build(t: Terrain, life: Dictionary) -> void:
 	if life.is_empty():
 		return
 	_load_sign_cells()
+	var iron: Array = []
 	for f in life.get("furniture", []):
 		var model := String(f[0])
 		var v := int(f[5])
+		if model == "hydrant" and posmod(v * 5 + int(absf(float(f[1])) * 1.7), 40) != 0:
+			# Dresden: Unterflurhydranten, ovale Kappe im Belag und Hinweisschild; nur wenige Überflurhydranten je Kachel
+			var yw := float(f[3])
+			iron.append([Dressing.ground_xf(terrain, float(f[1]), float(f[2]), yw), 2.0, 0.5, 0.42, 0.31])
+			_add("hydrant_sign", float(f[1]) + cos(yw) * 1.8 + sin(yw) * 0.4, float(f[2]) - sin(yw) * 1.8 + cos(yw) * 0.4, yw, v)
+			continue
 		# typische Dresdner Säule mit Laterne und Kugel: in Alt- und Neustadt etwa jede vierte
 		if model == "litfass" and Vector2(float(f[1]), float(f[2])).length() < 3200.0 and posmod(v * 7 + int(absf(float(f[1]))), 4) == 0:
 			model = "litfass_dresden"
@@ -83,6 +90,7 @@ func build(t: Terrain, life: Dictionary) -> void:
 		elif model in ["litfass", "litfass_dresden", "sandwich_board"]:
 			cell = float(posmod(v + int(absf(float(f[2])) * 0.29), 8))
 		_add(model, float(f[1]), float(f[2]), float(f[3]), v, 0.0, cell)
+	Dressing.spawn_iron(self, terrain, iron)
 	# Denkmäler, Standbilder, Brunnen (tools/monuments.py): [modell, x, z, gier, maßstab, name]
 	for m in life.get("monuments", []):
 		var sc := float(m[4])
@@ -99,11 +107,13 @@ func build(t: Terrain, life: Dictionary) -> void:
 	if OS.has_environment("DRESDEN_TRACE"): print("  T _flush")
 	_flush()
 	if OS.has_environment("DRESDEN_TRACE"): print("  T _shops")
-	_shops(life.get("shops", []))
+	# Aufrufzeile gebaeude: Schilder und Markisen der Läden sitzen jetzt an der Fassade (buildings.gd, FacadeSigns), _shops() entfällt
 	_boards(life.get("boards", []))
 	_fuel(life.get("fuel", []))
 	if OS.has_environment("DRESDEN_TRACE"): print("  T _litter")
 	_litter(life.get("litter", []))
+	if not _label_specs.is_empty():
+		Nahtexte.an(self, _label_specs, _schrift)
 
 
 # --- Modelle -----------------------------------------------------------------
@@ -202,6 +212,8 @@ static func _load_parts(name: String) -> Array:
 				var nm := String(m.resource_name)
 				if nm.begins_with("Paint"):
 					mesh.surface_set_material(i, _paint_mat(m))
+				elif nm == "Wood" and name == "bench":
+					mesh.surface_set_material(i, _bench_wood())
 				elif (nm == "Grass" or nm == "Leaves" or nm.begins_with("veg_")) and m is StandardMaterial3D:
 					mesh.surface_set_material(i, _veg_mat(m as StandardMaterial3D))
 				elif nm.begins_with("SignFace"):
@@ -235,6 +247,16 @@ static func _veg_mat(src: StandardMaterial3D) -> Material:
 	m.roughness = 1.0
 	m.metallic = 0.0
 	return _cache_put(k, m)
+
+
+static func _bench_wood() -> Material:
+	var c := _cache_get("bench_wood")
+	if c != null:
+		return c
+	var sm := ShaderMaterial.new()
+	sm.shader = load("res://shaders/bench_wood.gdshader")
+	sm.set_shader_parameter("noise_tex", TexLib.noise_texture(512, 0.02, 77))
+	return _cache_put("bench_wood", sm)
 
 
 static func _paint_mat(src: Material) -> Material:
@@ -312,31 +334,27 @@ func _flush() -> void:
 		var model: String = key[0]
 		var list: Array = _groups[key]
 		var range_end: float = RANGE.get(model, 120.0)
+		var shown := RenderUtil.cell_range(range_end, RenderUtil.half_extent(list.map(func(it: Array) -> Transform3D: return it[0])))
 		var mms: Array = []
 		for part in parts(model):
-			var mm := MultiMesh.new()
-			mms.append(mm)
-			mm.transform_format = MultiMesh.TRANSFORM_3D
-			mm.use_colors = true
-			mm.use_custom_data = part["special"] == "atlas"
-			mm.mesh = part["mesh"]
+			var teil := Nahteile.Teil.new()
+			mms.append(teil)
+			teil.netz = part["mesh"]
+			teil.farben = true
+			teil.eigen = part["special"] == "atlas"
+			teil.bis = shown
+			teil.rand = range_end * 0.12
+			if range_end >= 130.0:
+				teil.schatten = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 			var fx: Array = []
 			var fc: Array = []
 			var fd: Array = []
 			for it in list:
 				fx.append(it[0])
 				fc.append(it[1])
-				if mm.use_custom_data:
+				if teil.eigen:
 					fd.append(Color(float(it[2]), 0, 0, 0))
-			RenderUtil.fill_multimesh(mm, fx, part["xf"], fc, fd)
-			var inst := MultiMeshInstance3D.new()
-			inst.multimesh = mm
-			inst.visibility_range_end = range_end
-			inst.visibility_range_end_margin = range_end * 0.12
-			inst.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-			if range_end < 130.0:
-				inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			add_child(inst)
+			Nahteile.an(self).legen(teil, fx, part["xf"], fc, fd)
 		var kind: String = COLLIDE.get(model, "")
 		if kind != "":
 			_collide(model, kind, key[1], list, mms)
@@ -445,6 +463,7 @@ func _street_names(names: Array) -> void:
 				lb.font = _serif()
 				lb.font_size = 64
 				lb.pixel_size = 0.075 / 45.0 * fit    # Versalhöhe ~7,5 cm
+				lb.max_w = w - 0.16                   # Platz zwischen den Zierlinien, gemessen wird in _process
 				lb.modulate = Color(0.95, 0.95, 0.93)
 				lb.outline_size = 0
 				lb.double_sided = false
@@ -732,44 +751,55 @@ func _shops(shops: Array) -> void:
 
 
 # --- Müll ------------------------------------------------------------------------
+# Atlaszelle, Kantenlänge in m, Anteil: überwiegend Laub, Splitt und Staub, Unrat nur vereinzelt. Die Daten verteilen
+# alle 16 Zellen gleich häufig, das ergab zu viel und viel zu großen Müll (Getränkedose 50 cm).
+const LITTER := [[5, 1.1, 0.17], [6, 1.1, 0.15], [10, 0.7, 0.10], [14, 0.8, 0.21], [4, 0.8, 0.09], [3, 0.30, 0.06], [13, 0.35, 0.05],
+	[9, 1.0, 0.05], [0, 0.45, 0.04], [7, 0.4, 0.03], [15, 0.8, 0.02], [1, 0.15, 0.012], [11, 0.22, 0.008], [2, 0.15, 0.006], [12, 0.35, 0.004]]
+
 func _litter(items: Array) -> void:
 	if items.is_empty() or not ResourceLoader.exists("res://assets/textures/street/litter.png"):
 		return
 	var quad := PlaneMesh.new()
 	quad.size = Vector2(1, 1)
-	var mat := _atlas_mat("litter", "res://assets/textures/street/litter.png", Vector2(4, 4), true)
+	var mat := _cache_get("litter")
+	if mat == null:
+		var sm := ShaderMaterial.new()
+		sm.shader = load("res://shaders/litter.gdshader")
+		sm.set_shader_parameter("atlas", load("res://assets/textures/street/litter.png"))
+		mat = _cache_put("litter", sm)
 	quad.material = mat
 	var by_cell := {}
 	for it in items:
-		var x: float = it[1]
-		var z: float = it[2]
-		var c := _cell(x, z)
+		var c := _cell(it[1], it[2])
 		if not by_cell.has(c):
 			by_cell[c] = []
 		by_cell[c].append(it)
 	for c in by_cell:
-		var list: Array = by_cell[c]
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_custom_data = true
-		mm.mesh = quad
 		var dx: Array = []
 		var dd: Array = []
-		for i in list.size():
-			var it: Array = list[i]
+		for it: Array in by_cell[c]:
 			var x: float = it[1]
 			var z: float = it[2]
-			var sc: float = it[4]
-			dx.append(Transform3D(Basis(Vector3.UP, float(it[3])).scaled(Vector3(sc, 1, sc)), Vector3(x, terrain.height_at(x, z) + 0.018, z)))
-			dd.append(Color(float(it[0]), 0, 0, 0))
-		RenderUtil.fill_multimesh(mm, dx, Transform3D.IDENTITY, [], dd)
-		var inst := MultiMeshInstance3D.new()
-		inst.multimesh = mm
-		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		inst.visibility_range_end = 70.0
-		inst.visibility_range_end_margin = 10.0
-		inst.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
-		add_child(inst)
+			var q := fposmod(sin(x * 12.9898 + z * 78.233) * 43758.5453, 1.0)
+			var kind: Array = LITTER[0]
+			var sum := 0.0
+			for k: Array in LITTER:
+				sum += float(k[2])
+				kind = k
+				if q < sum:
+					break
+			if int(kind[0]) == 9 and terrain.mask_at(x, z).r < 0.6:
+				kind = LITTER[3]                 # Ölflecken nur auf der Fahrbahn
+			var sc := float(kind[1]) * (0.75 + 0.4 * float(it[4]))
+			var xf := Dressing.ground_xf(terrain, x, z, float(it[3]))
+			dx.append(Transform3D(xf.basis.scaled_local(Vector3(sc, 1.0, sc)), xf.origin))
+			dd.append(Color(float(kind[0]), fposmod(q * 17.0, 1.0), 0, 0))
+		var teil := Nahteile.Teil.new()
+		teil.netz = quad
+		teil.eigen = true
+		teil.bis = RenderUtil.cell_range(70.0, RenderUtil.half_extent(dx))
+		teil.rand = 10.0
+		Nahteile.an(self).legen(teil, dx, Transform3D.IDENTITY, [], dd)
 
 
 ## Einfacher Sammler für prozedurale Geometrie mit Vertexfarben (Tafeln, Markisen)
@@ -808,54 +838,63 @@ class Surf:
 			col2.a = 1.0
 			quad4(corners[f[0]], corners[f[1]], corners[f[2]], corners[f[3]], col2, (fc - center).normalized())
 
+	## Ein Netz je Zelle. Vorher lag alles einer Kachel in einem einzigen Netz: Godot misst die Sichtweite ab dessen Mitte,
+	## Schilder und Markisen waren deshalb nur nahe der Kachelmitte zu sehen.
 	func commit(parent: Node3D, range_end: float, double_sided := false) -> void:
-		if v.is_empty():
-			return
-		var arr := []
-		arr.resize(Mesh.ARRAY_MAX)
-		arr[Mesh.ARRAY_VERTEX] = v
-		arr[Mesh.ARRAY_NORMAL] = n
-		arr[Mesh.ARRAY_COLOR] = c
-		var mesh := ArrayMesh.new()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		var cells := {}
+		for i in range(0, v.size(), 6):              # quad4 legt je Fläche sechs Punkte an
+			var key := Vector2i(floori(v[i].x / CELL), floori(v[i].z / CELL))
+			if not cells.has(key):
+				cells[key] = PackedInt32Array()
+			cells[key].append(i)
 		var m := StandardMaterial3D.new()
 		m.vertex_color_use_as_albedo = true
 		m.roughness = 0.7
 		if double_sided:
 			m.cull_mode = BaseMaterial3D.CULL_DISABLED
-		mesh.surface_set_material(0, m)
-		var mi := MeshInstance3D.new()
-		mi.mesh = mesh
-		mi.visibility_range_end = range_end
-		parent.add_child(mi)
+		for key: Vector2i in cells:
+			var cv := PackedVector3Array()
+			var cn := PackedVector3Array()
+			var cc := PackedColorArray()
+			for i: int in cells[key]:
+				cv.append_array(v.slice(i, i + 6))
+				cn.append_array(n.slice(i, i + 6))
+				cc.append_array(c.slice(i, i + 6))
+			var arr := []
+			arr.resize(Mesh.ARRAY_MAX)
+			arr[Mesh.ARRAY_VERTEX] = cv
+			arr[Mesh.ARRAY_NORMAL] = cn
+			arr[Mesh.ARRAY_COLOR] = cc
+			var mesh := ArrayMesh.new()
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+			mesh.surface_set_material(0, m)
+			var box3 := mesh.get_aabb()
+			var mi := MeshInstance3D.new()
+			mi.mesh = mesh
+			mi.visibility_range_end = RenderUtil.cell_range(range_end, Vector2(box3.size.x, box3.size.z).length() * 0.5)
+			parent.add_child(mi)
 
 
-# --- Beschriftungen erst im Haupt-Thread erzeugen ---------------------------------------------
-# Label3D/Schriftarten im Kachel-Thread anzulegen ist nicht threadsicher (Text-Server/Theme-Signale laufen
-# über /root). Der Kachel-Thread sammelt daher nur Eigenschaften; erzeugt wird nach dem Einhängen.
+# --- Beschriftungen -------------------------------------------------------------------------------
+# Der Kachel-Thread sammelt nur Eigenschaften, gebaut wird im Haupt-Thread und erst in Kameranähe (nahtexte.gd)
 var _label_specs: Array = []
 
 
-func _ready() -> void:
-	set_process(not _label_specs.is_empty())
-
-
-static var label_ms := 0.0     # Diagnose: Zeit für Beschriftungen in diesem Bild (DriveBench liest/leert)
-
-
-func _process(_delta: float) -> void:
-	var n := 0
-	var t0 := Time.get_ticks_usec()
-	while n < 120 and not _label_specs.is_empty():
-		var spec: Dictionary = _label_specs.pop_back()
-		var lb := Label3D.new()
-		for k in spec:
+static func _schrift(spec: Dictionary) -> Label3D:
+	var lb := Label3D.new()
+	# max_w ist keine Eigenschaft der Beschriftung, sondern die Breite, die der Text höchstens einnehmen darf. Die Zeichenzahl
+	# schätzt ihn nur, breite Buchstaben liefen über den Schildrand. Schriften lassen sich erst hier im Hauptfaden sicher ausmessen
+	var room: float = spec.get("max_w", 0.0)
+	for k in spec:
+		if k != "max_w":
 			lb.set(k, spec[k])
-		add_child(lb)
-		n += 1
-	label_ms += (Time.get_ticks_usec() - t0) / 1000.0
-	if _label_specs.is_empty():
-		set_process(false)
+	if room > 0.0:
+		var wide := lb.font.get_string_size(lb.text, HORIZONTAL_ALIGNMENT_LEFT, -1, lb.font_size).x * lb.pixel_size
+		if wide > room:
+			lb.pixel_size *= room / wide
+		spec["pixel_size"] = lb.pixel_size       # beim nächsten Mal steht die Größe schon fest
+		spec["max_w"] = 0.0
+	return lb
 
 
 static var _jet_mat: StandardMaterial3D

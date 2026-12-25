@@ -33,7 +33,7 @@ func setup_bus(t: Traffic, model: String, ri: int, s_line: float, ei: int, dir: 
 	next_stop = 0
 	while next_stop < stops.size() and float(stops[next_stop][0]) < s_line + 20.0:
 		next_stop += 1
-	setup(t, model, Color(0.97, 0.76, 0.03), ei, dir, s_edge)
+	setup(t, model, Color(0.79, 0.575, 0.07), ei, dir, s_edge)
 	_find_parts()
 	_make_labels(String(r["ref"]), String(r["to"]))
 
@@ -90,17 +90,23 @@ func _make_shapes() -> void:
 func player_impact(_dv: Vector3, _w_y: float, _at: Vector3 = Vector3.INF, _n: Vector3 = Vector3.ZERO) -> void:
 	# 11 t: der Bus bleibt stehen (kein Wrack), Warnblinker, kurze Pause
 	hold_t = 5.0
+	_hazard_t = 5.0
 	speed = 0.0
+	hold_t = crash_hold(_at, _n, _dv.length())      # SCHADEN: Beule, Warnblinker; nach schwerem Aufprall bleibt er liegen (ai_car.gd)
 
 
-func _cruise_for(e: Dictionary) -> float:
-	## Linienbus: knapp unter dem Limit (Eigenart des Fahrers 0,90–0,98), in der Stadt höchstens 60 km/h,
-	## auf Autobahn/Kraftfahrstraße höchstens 80 km/h.
-	var limit := float(e["speed"]) / 3.6
-	var cls := String(e["cls"])
-	if cls == "service" or bool(e.get("bus", false)):
-		limit = maxf(limit, 30.0 / 3.6)          # Busspuren/-schleusen sind oft als service mit 15 km/h erfasst
-	return clampf(limit * drive_fac, 3.5, v_max if cls in ["motorway", "trunk"] else 16.7)
+func _fetch(f: TrafficFlow) -> void:
+	## Linienbus: knapp unter dem Limit (Eigenart des Fahrers 0,90–0,98), in der Stadt höchstens 60 km/h, auf
+	## Autobahn und Kraftfahrstraße höchstens 80 km/h. Busspuren sind oft als service mit 15 km/h erfasst: dort 30 km/h.
+	super(f)
+	var l := way[way_i]
+	var cls := ""
+	if cur_edge >= 0:
+		var de := f.net.l_de[l] if f.net.l_de[l] >= 0 else f.net.l_de[f.net.c_to[l]]
+		cls = String(traffic.edges[de >> 1]["cls"])
+	f.vmax[slot] = v_max if cls in ["motorway", "trunk"] else 16.7
+	f.fac[slot] = drive_fac * (maxf(8.3 / maxf(f.net.l_v[l], 1.0), 1.0) if cls == "service" else 1.0)
+	v_cruise = minf(f.net.l_v[l] * f.fac[slot], f.vmax[slot])
 
 
 func _find_parts() -> void:
@@ -173,7 +179,13 @@ func _choose_next() -> Array:
 	var nd: Dictionary = traffic.nodes[cur_node]
 	var np := Vector2(float(nd["pos"][0]), float(nd["pos"][2]))
 	var best: Array = []
-	var best_d := 14.0
+	# Führt nur eine Straße weiter, gibt es nichts zu wählen. Dann darf der Linienweg weiter weg liegen, etwa auf der
+	# abgesperrten Fahrbahn der Nossener Brücke, deren Verkehr auf der anderen Seite fährt.
+	var ways := 0
+	for o in opts:
+		if int(o[0]) != cur_edge:
+			ways += 1
+	var best_d := 14.0 if ways != 1 else 40.0
 	for o in opts:
 		var ei: int = o[0]
 		if ei == cur_edge and opts.size() > 1:
@@ -191,22 +203,26 @@ func _choose_next() -> Array:
 	return best
 
 
-func _on_edge_added(e: Dictionary) -> void:
+func _on_edge_added(de: int) -> void:
 	if line < 0:
 		return
-	var end := route[route.size() - 1] as Vector3
-	var pr := traffic.route_project(line, Vector2(end.x, end.z), route_line_s - 5.0, route_line_s + float(e["len"]) + 40.0)
+	var np: Array = traffic.nodes[traffic.flow.net.dir_node(de)]["pos"]
+	var pr := traffic.route_project(line, Vector2(float(np[0]), float(np[2])), route_line_s - 5.0, route_line_s + float(traffic.edges[de >> 1]["len"]) + 40.0)
 	route_line_s = float(pr[0])
+
+
+## Nach einem Unfall länger liegengeblieben: Dann gehört er nicht mehr zum Verkehrsfluss, sondern ist ein Hindernis, an dem
+## die anderen vorbeifahren. Kurz vor der Weiterfahrt reiht er sich wieder ein.
+func standing() -> bool:
+	return hold_t > 8.0
 
 
 # --- Haltestellen ---------------------------------------------------------------------------------
 func _special_limit(delta: float) -> float:
 	if hold_t > 0.0:
 		hold_t -= delta
-		_ind = 2
 		return 0.0
 	if line < 0:
-		_animate_doors(delta, false)
 		return INF
 	var pr := traffic.route_project(line, Vector2(pos.x, pos.z), line_s - 6.0, line_s + 30.0)
 	if float(pr[1]) < 12.0:
@@ -214,13 +230,10 @@ func _special_limit(delta: float) -> float:
 	var cap := INF
 	if at_stop:
 		dwell_t -= delta
-		var open := dwell_t > 1.2
-		_animate_doors(delta, open)
 		if dwell_t <= 0.0 and door_open < 0.02:
 			at_stop = false
 			next_stop += 1
 		return 0.0
-	_animate_doors(delta, false)
 	if next_stop < stops.size():
 		var st: Array = stops[next_stop]
 		# Fahrzeugfront an den Haltestellenmast
@@ -228,7 +241,7 @@ func _special_limit(delta: float) -> float:
 		if ds < -6.0:
 			next_stop += 1
 		elif ds < 95.0:
-			cap = 0.0 if ds < 0.8 else sqrt(2.0 * 1.6 * maxf(ds - 0.8, 0.0))
+			cap = 0.0 if ds < 0.8 else maxf(sqrt(2.0 * 1.1 * maxf(ds - 0.8, 0.0)), 0.6)
 			if ds < 1.5 and speed < 0.35:
 				at_stop = true
 				dwell_t = traffic.rng.randf_range(DWELL_MIN, DWELL_MAX)
@@ -251,8 +264,16 @@ func _animate_doors(delta: float, open: bool) -> void:
 
 
 func _drive(delta: float) -> void:
+	if slot < 0 and hold_t > 0.0 and not wrecked:
+		# steht außerhalb des Verkehrsflusses: Zeit läuft weiter, Warnblinker bleiben an (hold_t = INF: für immer)
+		hold_t -= delta
+		speed = 0.0
+		_hazard_t = maxf(_hazard_t - delta, 0.0)
+		_update_lights(delta)
+		return
 	var h0 := heading
 	super._drive(delta)
+	_animate_doors(delta, at_stop and dwell_t > 1.2)
 	if rear == null or delta <= 0.0 or wrecked:
 		return
 	# Nachläufer (Anhängermodell): Knickwinkel phi = Gier hinten - Gier vorn,

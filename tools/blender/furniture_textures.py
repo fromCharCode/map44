@@ -433,7 +433,33 @@ def postbox_plate():
     save("postbox_plate.png", rgb)
 
 
+def hydrant_sign():
+    """Hinweisschild für Unterflurhydranten nach DIN 4066: weiß, roter Rand, Nennweite und Abstandskreuz."""
+    from PIL import ImageFont
+    W, H = 205, 256
+    font = os.path.join(HERE, "..", "..", "godot", "assets", "fonts", "NotoSans-CondensedBold.ttf")
+    k = 4
+    im = Image.new("RGB", (W * k, H * k), (232, 231, 226))
+    d = ImageDraw.Draw(im)
+    b = 12 * k
+    red = (168, 28, 26)
+    d.rectangle([0, 0, W * k, H * k], outline=red, width=b)
+    ink = (22, 22, 22)
+    d.text((W * k / 2, 66 * k), "H 100", font=ImageFont.truetype(font, 62 * k), fill=ink, anchor="mm")
+    cy, cx = 128 * k, W * k // 2
+    d.rectangle([30 * k, cy - 2 * k, (W - 30) * k, cy + 2 * k], fill=ink)
+    d.rectangle([cx - 2 * k, cy, cx + 2 * k, 222 * k], fill=ink)
+    f2 = ImageFont.truetype(font, 46 * k)
+    d.text((62 * k, 160 * k), "1,8", font=f2, fill=ink, anchor="mm")
+    d.text((146 * k, 200 * k), "3,4", font=f2, fill=ink, anchor="mm")
+    rgb = np.asarray(im.resize((W, H), Image.LANCZOS)).astype(np.float32) / 255.0
+    g = grime(H, W, 5, bottom=0.3, streaks=0.35, amount=0.5)[..., None]
+    rgb = rgb * (1 - 0.45 * g) + np.array([0.30, 0.27, 0.22]) * 0.45 * g
+    save("hydrant_sign.png", rgb)
+
+
 if __name__ == "__main__":
+    hydrant_sign()
     cabinet()
     meter()
     rattan()

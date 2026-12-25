@@ -98,7 +98,7 @@ static func _mat(key: String) -> Material:
 	var m: Material
 	match key:
 		"road":
-			m = TexLib.tri_material("asphalt_new", 1.4)     # wie Brückendecks (roads.gd deck_mat)
+			m = TexLib.tri_material("asphalt_worn", 1.1)    # wie Brückendecks (roads.gd deck_mat)
 		"wall":
 			var sm := TexLib.tri_material("concrete", 1.15).duplicate() as StandardMaterial3D
 			sm.uv1_scale = Vector3(0.5, 0.5, 0.5)

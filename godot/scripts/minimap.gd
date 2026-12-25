@@ -55,10 +55,7 @@ func _draw() -> void:
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 	var me := center
 	if traffic:
-		for ac in traffic.cars:
-			var q: Vector3 = (ac as AICar).global_position
-			var v := center + (Vector2(q.x - cp.x, q.z - cp.z) * sc).rotated(rot)
-			draw_circle(v, 2.0, Color(1.0, 0.8, 0.2))
+		traffic.draw_dots(self, cp, sc, rot, center, Color(1.0, 0.8, 0.2))       # Verkehr: auch die fernen Fahrzeuge
 	var h := 0.0 if not big else yaw
 	var pts := PackedVector2Array([me + Vector2(0, -10).rotated(h), me + Vector2(7, 8).rotated(h), me + Vector2(0, 3).rotated(h), me + Vector2(-7, 8).rotated(h)])
 	draw_colored_polygon(pts, Color(0.2, 0.7, 1.0))

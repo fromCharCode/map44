@@ -11,6 +11,10 @@ var _st: SurfaceTool             # deckende Flächen (Vertexfarben)
 var _net: SurfaceTool            # Netze und Zäune (halb durchsichtig)
 var _col := PackedVector3Array()
 var _used_net := false
+var _posts := PackedVector2Array()   # gesetzte Pfosten der Geländer an Skateparks
+var _sk: SurfaceTool             # Betonflächen der Skateparks (Textur, UV in Metern)
+var _sk_o := Vector3.ZERO        # Ursprung und Längsrichtung der Anlage für die Fugen
+var _sk_x := Vector3.RIGHT
 
 static var _mats := {}
 
@@ -26,6 +30,19 @@ static func _mat(key: String) -> Material:
 		m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_mats[key] = m
 	return m
+
+
+## Beton der Skateparks. Mit einer einzigen Farbe ohne Textur wirkte die Fläche wie ein vergessenes weißes Brett
+static func _skate_mat() -> Material:
+	var got := TexLib.get_shared("skate_floor")
+	if got != null:
+		return got
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/skate_floor.gdshader")
+	for k: String in ["albedo", "normal", "rough"]:
+		m.set_shader_parameter(k + "_tex", TexLib.texture("concrete", k))
+	m.set_shader_parameter("tile", TexLib.tile_size("concrete"))
+	return TexLib.shared_material("skate_floor", m)
 
 
 func build(t: Terrain, data: Dictionary) -> void:
@@ -64,6 +81,15 @@ func build(t: Terrain, data: Dictionary) -> void:
 			mi.mesh = mesh
 			mi.visibility_range_end = VIS
 			add_child(mi)
+		if pair[3] != null:
+			var fm := (pair[3] as SurfaceTool).commit()
+			if fm != null and fm.get_surface_count() > 0:
+				fm.surface_set_material(0, _skate_mat())
+				var fi := MeshInstance3D.new()
+				fi.name = "Skate"
+				fi.mesh = fm
+				fi.visibility_range_end = VIS
+				add_child(fi)
 		if bool(pair[2]):
 			var nm := (pair[1] as SurfaceTool).commit()
 			if nm != null and nm.get_surface_count() > 0:
@@ -88,7 +114,7 @@ func build(t: Terrain, data: Dictionary) -> void:
 
 
 # --- Grundbausteine -------------------------------------------------------------------------------------
-var _cells := {}                 # Vector2i -> [SurfaceTool deckend, SurfaceTool Netz, Netz benutzt]
+var _cells := {}                 # Vector2i -> [SurfaceTool deckend, SurfaceTool Netz, Netz benutzt, SurfaceTool Beton oder null]
 var _cur: Array = []
 
 
@@ -101,7 +127,7 @@ func _begin(x: float, z: float) -> void:
 		a.begin(Mesh.PRIMITIVE_TRIANGLES)
 		var b := SurfaceTool.new()
 		b.begin(Mesh.PRIMITIVE_TRIANGLES)
-		_cells[key] = [a, b, false]
+		_cells[key] = [a, b, false, null]
 	_cur = _cells[key]
 	_st = _cur[0]
 	_net = _cur[1]
@@ -117,8 +143,15 @@ func _quad_w(s: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, col
 
 func _quad(s: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, col: Color, solid := false) -> void:
 	var n := (b - a).cross(c - a).normalized()      # sichtbare Seite (Godot: im Uhrzeigersinn)
-	for p in [a, c, b, a, d, c]:
+	var paved := s == _sk
+	# Fläche: längs und quer zur Anlage. Kante: Strecke und Tiefe
+	var u := _sk_x if absf(n.y) > 0.5 else Vector3(n.z, 0, -n.x).normalized()
+	var v := u.cross(n)
+	for p: Vector3 in [a, c, b, a, d, c]:
 		s.set_normal(n)
+		if paved:
+			s.set_tangent(Plane(u, 1.0))
+			s.set_uv(Vector2(u.dot(p - _sk_o), v.dot(p - _sk_o)))
 		s.set_color(col)
 		s.add_vertex(p)
 		if solid:
@@ -152,6 +185,8 @@ func _circle(c: Vector3, r: float, w: float, a0 := 0.0, a1 := TAU, ux := Vector3
 
 func _box(c: Vector3, ux: Vector3, uz: Vector3, hx: float, hz: float, h: float, col: Color, solid := false) -> void:
 	var p := [c - ux * hx - uz * hz, c + ux * hx - uz * hz, c + ux * hx + uz * hz, c - ux * hx + uz * hz]
+	if uz.cross(ux).y > 0.0:                       # sonst zeigen alle Flächen nach innen und der Kasten ist von außen offen
+		p.reverse()
 	var up := Vector3(0, h, 0)
 	for i in 4:
 		var a: Vector3 = p[i]
@@ -235,20 +270,248 @@ func _pitch(code: int, c: Vector3, ang: float, L: float, W: float) -> void:
 		7:
 			_flat(c, ux, uz, L * 0.5, W * 0.5, Color(0.62, 0.25, 0.20) if L > W * 2.5 else Color(0.84, 0.76, 0.58))
 		9:
-			_flat(c, ux, uz, L * 0.5, W * 0.5, Color(0.62, 0.62, 0.60))
-			if L > 12.0:
-				_ramp(c + ux * (L * 0.5 - 2.0), ux, uz, 2.0, minf(W * 0.35, 5.0), 1.5)
-				_ramp(c - ux * (L * 0.5 - 2.0), -ux, uz, 2.0, minf(W * 0.35, 5.0), 1.1)
+			_skate(c, ux, uz, L, W)
+
+
+## Skateanlagen ohne Aufbauten: Mitte (x, z). Columbusstraße unter der Löbtauer Brücke: neue Fläche seit August 2025 freigegeben,
+## große Elemente waren für 2026 nur geplant, falls Geld da ist (dresden.de, Skate- und Rollschuhanlagen). Im Luftbild verdeckt
+const SKATE_FLAT := [Vector2(-1732.18, 528.76)]
+## Anlagen mit eigenem Umriss nach dem städtischen Luftbild vom März 2026, Höhen aus dem Höhenraster. Mitte wie in den Kartendaten,
+## Rand der Betonfläche, im Norden eine geknickte Schräge (Fuß, Oberkante) vor einem Podest, im Süden eine Böschung (z von, z bis) mit
+## Treppe (x von, x bis) zur oberen Ebene. Drei hohe Gegenstände auf ihr sind im Luftbild nicht zu deuten und fehlen
+const SKATE_PLAN := [
+	{"mitte": Vector2(-1519.71, 512.1), "podest": 0.95, "stufe": 0.6,
+		"rand": [Vector2(-1520.3, 499.9), Vector2(-1517.5, 500.5), Vector2(-1515.4, 502.3), Vector2(-1513.8, 505.6), Vector2(-1512.5,
+			508.8), Vector2(-1511.9, 512.5), Vector2(-1512.1, 515.9), Vector2(-1513.0, 519.1), Vector2(-1514.4, 521.6),
+			Vector2(-1516.9, 523.8), Vector2(-1519.4, 524.5), Vector2(-1522.5, 523.1), Vector2(-1524.7, 520.3), Vector2(-1526.4,
+			516.9), Vector2(-1527.4, 513.1), Vector2(-1527.6, 510.0), Vector2(-1527.2, 506.9), Vector2(-1526.4, 504.2),
+			Vector2(-1525.3, 502.0), Vector2(-1523.4, 500.6)],
+		"fuss": [Vector2(-1526.5, 504.5), Vector2(-1522.5, 506.3), Vector2(-1518.3, 506.0), Vector2(-1514.7, 503.8)],
+		"kante": [Vector2(-1525.9, 503.2), Vector2(-1522.4, 504.5), Vector2(-1518.6, 504.4), Vector2(-1515.4, 502.3)],
+		"farben": [Color(0.40, 0.29, 0.23), Color(0.34, 0.38, 0.28), Color(0.20, 0.32, 0.40)],
+		"boeschung": [514.7, 516.7], "treppe": [-1520.3, -1518.0]},
+]
+const SKATE_TILT := 0.05        # stärker geneigt wird die Betonfläche nicht
+const SKATE_OVER := 0.3         # so weit liegt sie höchstens über dem Boden
+const SKATE_COL := Color(0.215, 0.208, 0.192)
+const SKATE_DRY := Color(0.150, 0.146, 0.136, 0.0)     # unter der Brücke: Staub und Abrieb wäscht kein Regen ab. Alpha 0 = bleibt trocken
+const SKATE_DROP := 0.9         # ab dieser Kantenhöhe steht ein Geländer
+const SKATE_RAIL := Color(0.33, 0.34, 0.35)
+
+
+func _skate(c: Vector3, ux: Vector3, uz: Vector3, L: float, W: float) -> void:
+	## Skatepark: glatte Betonfläche, als Ebene durch das Gelände gelegt. Nur an Rändern und Hängen, wo der Boden von ihr abweicht,
+	## folgt sie ihm. Eine waagrechte Platte auf der höchsten Ecke schwebte auf jedem Hang
+	for e: Dictionary in SKATE_PLAN:
+		if (e["mitte"] as Vector2).distance_to(Vector2(c.x, c.z)) < 1.0:
+			_skate_plan(e)
+			return
+	var roofed := SKATE_FLAT.any(func(q: Vector2) -> bool: return q.distance_to(Vector2(c.x, c.z)) < 1.0)
+	var tone := SKATE_DRY if roofed else SKATE_COL
+	_skate_begin(c, ux)
+	var step := maxf(2.0, L / 40.0)
+	var nx := maxi(2, ceili(L / step))
+	var nz := maxi(2, ceili(W / step))
+	var row := nx + 1
+	var ground := PackedFloat32Array()
+	var at := PackedVector3Array()
+	for k in nz + 1:
+		for i in row:
+			var p := c + ux * (float(i) / nx - 0.5) * L + uz * (float(k) / nz - 0.5) * W
+			var h := terrain.height_at(p.x, p.z)
+			for d: Vector3 in [ux, -ux, uz, -uz, ux + uz, ux - uz, uz - ux, -ux - uz]:      # das Geländenetz ist feiner als dieses Raster
+				h = maxf(h, terrain.height_at(p.x + d.x * step * 0.5, p.z + d.z * step * 0.5))
+			ground.append(h)
+			at.append(Vector3(p.x, 0.0, p.z))
+	# Neigung als Median über die halbe Anlage: Rampen und Podeste stecken im Höhenraster und dürfen die Ebene nicht kippen
+	var fall := [PackedFloat32Array(), PackedFloat32Array()]
+	for k in nz + 1:
+		for i in row:
+			if i + nx / 2 <= nx:
+				fall[0].append((ground[k * row + i + nx / 2] - ground[k * row + i]) / (float(nx / 2) / nx * L))
+			if k + nz / 2 <= nz:
+				fall[1].append((ground[(k + nz / 2) * row + i] - ground[k * row + i]) / (float(nz / 2) / nz * W))
+	var tilt := Vector2(clampf(_median(fall[0]), -SKATE_TILT, SKATE_TILT), clampf(_median(fall[1]), -SKATE_TILT, SKATE_TILT))
+	var plane := PackedFloat32Array()
+	var over := PackedFloat32Array()
+	for i in at.size():
+		plane.append(tilt.x * ux.dot(at[i] - c) + tilt.y * uz.dot(at[i] - c))
+		over.append(ground[i] - plane[i])
+	var lift := _skate_lift(over)
+	for i in at.size():
+		at[i].y = clampf(plane[i] + lift, ground[i] + 0.04, ground[i] + SKATE_OVER)
+	for k in nz:
+		for i in nx:
+			var o := k * row + i
+			_quad(_sk, at[o], at[o + row], at[o + row + 1], at[o + 1], tone, true)
+	for i in nx:
+		_skate_rim(at[i + 1], at[i], tone)
+		_skate_rim(at[nz * row + i], at[nz * row + i + 1], tone)
+	for k in nz:
+		_skate_rim(at[k * row], at[(k + 1) * row], tone)
+		_skate_rim(at[(k + 1) * row + nx], at[k * row + nx], tone)
+	if L <= 12.0 or roofed:
+		return
+	for sg: float in [1.0, -1.0]:
+		var p := c + ux * (L * 0.5 - 2.0) * sg
+		p.y = at[nz / 2 * row + (nx - 1 if sg > 0.0 else 1)].y
+		_ramp(p, ux * sg, uz * sg, 2.0, minf(W * 0.35, 5.0), 1.5 if sg > 0.0 else 1.1)
+
+
+func _skate_begin(o: Vector3, ux: Vector3) -> void:
+	if _cur[3] == null:
+		_cur[3] = SurfaceTool.new()
+		(_cur[3] as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
+	_sk = _cur[3]
+	_sk_o = Vector3(o.x, 0.0, o.z)
+	_sk_x = ux
+
+
+func _median(a: PackedFloat32Array) -> float:
+	var b := a.duplicate()
+	b.sort()
+	return b[b.size() / 2]
+
+
+func _skate_lift(over: PackedFloat32Array) -> float:
+	## Höhe der Ebene: Unebenheiten bis 10 cm deckt sie zu, größeren folgt sie
+	var mid := _median(over)
+	var lift := mid
+	for q in over:
+		if q < mid + 0.1:
+			lift = maxf(lift, q)
+	return lift + 0.04
+
+
+func _skate_rim(a: Vector3, b: Vector3, tone := SKATE_COL) -> void:
+	## Einfassung bis in den Boden, von außen sichtbar. Die Fläche liegt links der Strecke a-b (von oben gesehen)
+	var u := Vector3(a.x, minf(a.y, terrain.height_at(a.x, a.z)) - 0.15, a.z)
+	var v := Vector3(b.x, minf(b.y, terrain.height_at(b.x, b.z)) - 0.15, b.z)
+	_quad(_sk, b, a, u, v, tone.darkened(0.15), true)
+	# Ab SKATE_DROP über dem Boden ein Rohrgeländer mit zwei Holmen, sonst liefe und führe man ungesichert über die Kante
+	var d := Vector3(b.x - a.x, 0.0, b.z - a.z)
+	if d.length() < 0.1:
+		return
+	d = d.normalized()
+	var inner := Vector3.UP.cross(d)
+	var drop := 0.0
+	for f: float in [0.0, 0.5, 1.0]:
+		var q := a.lerp(b, f)
+		drop = maxf(drop, q.y - terrain.height_at(q.x - inner.x * 0.5, q.z - inner.z * 0.5))
+	if drop < SKATE_DROP:
+		return
+	a += inner * 0.08
+	b += inner * 0.08
+	for y: float in [0.5, 1.0]:
+		_box((a + b) * 0.5 + Vector3(0, y, 0), (b - a) / a.distance_to(b), inner, a.distance_to(b) * 0.5, 0.022, 0.044, SKATE_RAIL)
+	for q: Vector3 in [a, b]:
+		var at := Vector2(q.x, q.z)
+		if not Array(_posts).any(func(w: Vector2) -> bool: return w.distance_to(at) < 1.3):
+			_posts.append(at)
+			_box(q, d, inner, 0.022, 0.022, 1.03, SKATE_RAIL)
+	var up := Vector3(0, 1.0, 0)
+	_col.append_array(PackedVector3Array([a, b, b + up, a, b + up, a + up]))
+
+
+static func _line_z(line: Array, x: float) -> float:
+	for i in line.size() - 1:
+		if x < line[i + 1].x:
+			return lerpf(line[i].y, line[i + 1].y, clampf((x - line[i].x) / (line[i + 1].x - line[i].x), 0.0, 1.0))
+	return line[-1].y
+
+
+func _skate_plan(e: Dictionary) -> void:
+	## Anlage mit gemessenem Umriss: ein Netz über Rand, Knicklinien und inneren Punkten, Höhen aus up()
+	var mid: Vector2 = e["mitte"]
+	_skate_begin(Vector3(mid.x, 0.0, mid.y), Vector3.RIGHT)
+	var ring := PackedVector2Array()
+	var raw: Array = e["rand"]
+	for i in raw.size():
+		var b: Vector2 = raw[(i + 1) % raw.size()]
+		var n := ceili((raw[i] as Vector2).distance_to(b))
+		for k in n:
+			ring.append((raw[i] as Vector2).lerp(b, float(k) / n))
+	var foot: Array = e["fuss"]
+	var edge: Array = e["kante"]
+	var bank: Array = e["boeschung"]
+	var up := func(p: Vector2) -> float:
+		var zf := _line_z(foot, p.x)
+		var zk := _line_z(edge, p.x)
+		return clampf((zf - p.y) / (zf - zk), 0.0, 1.0) * float(e["podest"]) + clampf((p.y - bank[0]) / (bank[1] - bank[0]), 0.0, 1.0) * float(e["stufe"])
+	# Knicklinien dicht besetzt, damit die Dreiecke ihnen folgen
+	var pts := ring.duplicate()
+	var lines: Array = [foot, edge]
+	for z: float in bank:
+		lines.append([Vector2(-INF, z), Vector2(INF, z)])
+	var box := Rect2(ring[0], Vector2.ZERO)
+	for p in ring:
+		box = box.expand(p)
+	var inner := PackedVector2Array(Geometry2D.offset_polygon(ring, -0.35)[0])
+	var add := func(p: Vector2, gap: float) -> void:
+		if Geometry2D.is_point_in_polygon(p, inner):
+			for q in pts:
+				if q.distance_to(p) < gap:
+					return
+			pts.append(p)
+	for l: Array in lines:
+		var x := box.position.x
+		while x < box.end.x:
+			add.call(Vector2(x, l[0].y if is_inf(l[0].x) else _line_z(l, x)), 0.1)
+			x += 0.5
+	for p: Vector2 in foot + edge:
+		add.call(p, 0.05)
+	for p in PackedVector2Array(Geometry2D.offset_polygon(ring, -1.3)[0]):
+		add.call(p, 0.4)
+	var over := PackedFloat32Array()
+	for x in range(ceili(box.position.x), floori(box.end.x) + 1, 2):
+		for z in range(ceili(box.position.y), floori(box.end.y) + 1, 2):
+			var p := Vector2(x, z)
+			if Geometry2D.is_point_in_polygon(p, inner):
+				add.call(p, 0.7)
+				over.append(terrain.height_at(p.x, p.y) - up.call(p))
+	var base := _skate_lift(over)
+	var on := PackedVector3Array()
+	for i in pts.size():
+		var y: float = base + up.call(pts[i])
+		if i < ring.size():
+			y = maxf(y, terrain.height_at(pts[i].x, pts[i].y) + 0.04)
+		on.append(Vector3(pts[i].x, y, pts[i].y))
+	var ix := Geometry2D.triangulate_delaunay(pts)
+	for i in range(0, ix.size(), 3):
+		var a := on[ix[i]]
+		var b := on[ix[i + 1]]
+		var d := on[ix[i + 2]]
+		if (b - a).cross(d - a).y < 0.0:
+			var s := b
+			b = d
+			d = s
+		var m := (a + b + d) / 3.0
+		var col := SKATE_COL
+		if m.z < _line_z(foot, m.x) - 0.02 and m.z > _line_z(edge, m.x) + 0.02:
+			col = e["farben"][0 if m.x < foot[1].x else (1 if m.x < foot[2].x else 2)]
+		_quad(_sk, a, b, d, a, col, true)
+	var turn := 1 if Geometry2D.is_polygon_clockwise(ring) else -1                 # Fläche links der Laufrichtung
+	for i in ring.size():
+		_skate_rim(on[i], on[posmod(i + turn, ring.size())])
+	# Treppe auf der Böschung: vier Stufen, die oberste bündig mit der oberen Ebene
+	var st: Array = e["treppe"]
+	var paint := _st
+	_st = _sk                       # _box schreibt nach _st
+	for k in 4:
+		var z0 := lerpf(bank[0], bank[1], k / 4.0)
+		var top := base + float(e["stufe"]) * (k + 1) / 4.0
+		_box(Vector3((st[0] + st[1]) * 0.5, top - 0.3, (z0 + bank[1]) * 0.5), Vector3.RIGHT, Vector3.BACK, (st[1] - st[0]) * 0.5, (bank[1] - z0) * 0.5, 0.3, SKATE_COL.darkened(0.08), true)
+	_st = paint
 
 
 func _ramp(c: Vector3, ux: Vector3, uz: Vector3, run: float, hw: float, h: float) -> void:
-	var col := Color(0.55, 0.55, 0.54)
+	var col := Color(0.27, 0.265, 0.25)
 	var a := c - ux * run - uz * hw
 	var b := c - ux * run + uz * hw
 	var d := c + ux * 0.0 - uz * hw + Vector3(0, h, 0)
 	var e := c + ux * 0.0 + uz * hw + Vector3(0, h, 0)
-	_quad(_st, a, b, e, d, col, true)
-	_quad(_st, c - uz * hw, c + uz * hw, e, d, col.darkened(0.2), true)
+	_quad(_sk, a, b, e, d, col, true)
+	_quad(_sk, c - uz * hw, c + uz * hw, e, d, col.darkened(0.2), true)
 
 
 func _fence(c: Vector3, ux: Vector3, uz: Vector3, hl: float, hw: float, h: float, col := Color(0.20, 0.34, 0.26, 0.40)) -> void:

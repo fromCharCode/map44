@@ -6,6 +6,7 @@ const TERRAIN_LAYERS: Array[String] = [
 	"asphalt_new", "asphalt_worn", "sidewalk", "cobble", "paving_sandstone", "gravel",
 	"grass", "grass_wild", "forest_floor", "mud_bank", "concrete", "sandstone",
 ]
+const BIG_SETS: Array[String] = ["river_rocks", "rock_cliff"]      # Farbe und Normale auch in 2048, siehe bake_textures.gd
 const DEFAULT_TILE := 3.0
 const ROOT := "res://assets/textures/"
 
@@ -62,7 +63,7 @@ static func tex(img: Image) -> ImageTexture:
 # Shader, die Normalen selbst auswerten, müssen Z rekonstruieren (BC5 liefert z = 0) – siehe unpack_normal.
 const _FILES := {"albedo": "albedo.jpg", "normal": "normal.jpg", "rough": "roughness.jpg"}
 const _FALLBACK := {"albedo": Color(0.5, 0.5, 0.5), "normal": Color(0.5, 0.5, 1.0), "rough": Color(0.8, 0.8, 0.8)}
-const SHARED_SETS := ["plaster_a", "plaster_b", "brick", "concrete", "roof_tiles", "sandstone", "asphalt_new"]
+const SHARED_SETS := ["plaster_a", "plaster_b", "brick", "concrete", "roof_tiles", "sandstone", "asphalt_worn"]
 const CACHE_DIR := "user://texcache/"
 const CACHE_VER := 1
 const BAKED_DIR := "res://texcache/"
@@ -194,3 +195,37 @@ static func noise_texture(size: int = 512, freq: float = 0.02, seed_v: int = 1) 
 	img.convert(Image.FORMAT_RGBA8)
 	img.generate_mipmaps()
 	return ImageTexture.create_from_image(img)
+
+
+static func cloud_noise(n: int, cells: float, seed_v: int) -> ImageTexture3D:
+	## Kachelbares 3D-Rauschen (zellulär, invertiert = rundliche Ballen) für die volumetrischen Wolken.
+	## Auf Platte zwischengespeichert: das Erzeugen dauert je nach Größe einige hundert Millisekunden.
+	var cp := CACHE_DIR + "cloud_%d_%d_%d_v1.bin" % [n, int(cells * 10.0), seed_v]
+	var bytes := PackedByteArray()
+	if FileAccess.file_exists(cp):
+		bytes = FileAccess.get_file_as_bytes(cp)
+	if bytes.size() != n * n * n:
+		var fn := FastNoiseLite.new()
+		fn.seed = seed_v
+		fn.noise_type = FastNoiseLite.TYPE_CELLULAR
+		fn.cellular_distance_function = FastNoiseLite.DISTANCE_EUCLIDEAN
+		fn.cellular_return_type = FastNoiseLite.RETURN_DISTANCE
+		fn.frequency = cells / float(n)
+		fn.fractal_type = FastNoiseLite.FRACTAL_FBM
+		fn.fractal_octaves = 4
+		fn.fractal_gain = 0.45
+		bytes = PackedByteArray()
+		for im in fn.get_seamless_image_3d(n, n, n, true, 0.2, true):
+			(im as Image).convert(Image.FORMAT_L8)
+			bytes.append_array((im as Image).get_data())
+		DirAccess.make_dir_recursive_absolute(CACHE_DIR)
+		var f := FileAccess.open(cp, FileAccess.WRITE)
+		if f:
+			f.store_buffer(bytes)
+			f.close()
+	var imgs: Array[Image] = []
+	for i in n:
+		imgs.append(Image.create_from_data(n, n, false, Image.FORMAT_L8, bytes.slice(i * n * n, (i + 1) * n * n)))
+	var t := ImageTexture3D.new()
+	t.create(Image.FORMAT_L8, n, n, n, false, imgs)
+	return t

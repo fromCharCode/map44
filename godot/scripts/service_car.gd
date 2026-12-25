@@ -1,25 +1,22 @@
 class_name ServiceCar
 extends AICar
 ## Andere Taxis und Einsatzfahrzeuge im Verkehr: Polizei (Funkstreifenwagen), Rettungswagen, Feuerwehr.
-## Aufbau aus den vorhandenen Fahrzeugmodellen mit Lackierung, Streifen, Schriftzug und Blaulichtbalken – ohne
-## Markenzeichen. Im Einsatz (mission): Blaulicht, Martinshorn (in Software erzeugt), schneller, fährt nach
+## Aufbau aus den vorhandenen Fahrzeugmodellen mit Beklebung (Lack-Shader) und Blaulichtbalken, ohne Markenzeichen. Im Einsatz (mission): Blaulicht, Martinshorn (in Software erzeugt), schneller, fährt nach
 ## kurzem Abbremsen auch bei Rot; die übrigen Fahrzeuge machen Platz (AICar._emergency_yield).
 
 enum Service { TAXI, POLICE, AMBULANCE, FIRE }
 
 const MODEL := {Service.TAXI: "taxi_limousine.glb", Service.POLICE: "kombi_nord.glb", Service.AMBULANCE: "transporter_modern.glb",
 	Service.FIRE: "transporter_modern.glb"}
-const PAINT := {Service.TAXI: Color(0.93, 0.87, 0.62), Service.POLICE: Color(0.80, 0.82, 0.84), Service.AMBULANCE: Color(0.93, 0.93, 0.90),
+const PAINT := {Service.TAXI: Color(0.93, 0.87, 0.62), Service.POLICE: Color(0.68, 0.70, 0.72), Service.AMBULANCE: Color(0.87, 0.87, 0.85),
 	Service.FIRE: Color(0.70, 0.07, 0.06)}
-const STRIPE := {Service.POLICE: Color(0.05, 0.22, 0.62), Service.AMBULANCE: Color(0.85, 0.12, 0.08), Service.FIRE: Color(0.95, 0.90, 0.20)}
-const TEXT := {Service.POLICE: "POLIZEI", Service.AMBULANCE: "RETTUNGSDIENST", Service.FIRE: "FEUERWEHR"}
 
 var service := Service.TAXI
 var mission := false           # Einsatzfahrt mit Blaulicht und Martinshorn
 var target := Vector2.INF      # Einsatzort
 var on_scene := false          # steht am Einsatzort (Blaulicht an, Horn aus)
 var scene_t := 0.0
-var _beacons: Array = []       # [MeshInstance3D, Phase]
+var _beacons: Array = []       # [MeshInstance3D, Phase, Fläche]
 var _beacon_lights: Array = []
 var _siren: AudioStreamPlayer3D
 var _blink := 0.0
@@ -35,11 +32,13 @@ static func model_for(s: int) -> String:
 	return f
 
 
-func setup_service(t: Traffic, s: int, edge: int, dir: int, s_edge: float, with_mission: bool, tgt := Vector2.INF) -> void:
+func setup_service(t: Traffic, s: int, edge: int, dir: int, s_edge: float, with_mission: bool, tgt := Vector2.INF, from_slot := -1) -> void:
 	service = s as Service
 	mission = with_mission and s != Service.TAXI
 	target = tgt
-	setup(t, model_for(s), PAINT[s], edge, dir, s_edge)
+	setup(t, model_for(s), PAINT[s], edge, dir, s_edge, from_slot)
+	if dead:
+		return
 	if s != Service.TAXI:
 		_livery()
 	if mission:
@@ -68,52 +67,24 @@ func _make_driver() -> void:
 
 
 func _livery() -> void:
-	## Streifen an den Flanken, Schriftzug, Blaulichtbalken auf dem Dach
-	var half_w := width * 0.5 + 0.012
-	var h := _box_size.y
-	var stripe_mat := StandardMaterial3D.new()
-	stripe_mat.albedo_color = STRIPE[service]
-	stripe_mat.roughness = 0.45
-	for sd in [-1.0, 1.0]:
-		var mi := MeshInstance3D.new()
-		var q := QuadMesh.new()
-		q.size = Vector2(length * 0.74, h * (0.16 if service != Service.AMBULANCE else 0.12))
-		mi.mesh = q
-		mi.material_override = stripe_mat
-		mi.position = Vector3(sd * half_w, h * 0.52, 0.05)
-		mi.rotation.y = PI * 0.5 * sd
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		model_root.add_child(mi)
-		var lb := Label3D.new()
-		lb.text = TEXT[service]
-		lb.font_size = 64
-		lb.pixel_size = 0.0034 if service == Service.POLICE else 0.0030
-		lb.modulate = Color(1, 1, 1) if service != Service.FIRE else Color(0.1, 0.1, 0.1)
-		lb.outline_size = 0
-		lb.position = Vector3(sd * (half_w + 0.006), h * 0.52, 0.05)
-		lb.rotation.y = PI * 0.5 * sd
-		lb.visibility_range_end = 60.0
-		model_root.add_child(lb)
-	# Dachbalken mit zwei Blaulichtern
+	## Beklebung (Streifen, Schriftzug) als Folie im Lack-Shader und Blaulichtbalken auf dem Dach
+	for n in model_root.find_children("*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		for i in mi.mesh.get_surface_count():
+			var m := mi.mesh.surface_get_material(i)
+			if m != null and String(m.resource_name) == "CarPaint":
+				mi.set_surface_override_material(i, _livery_paint(CarModel.has_baked_ao(mi.mesh, i)))
+	var van := service != Service.POLICE
+	var roof_z := -length * 0.08 if not van else -length * 0.24
 	var bar := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = Vector3(width * 0.62, 0.07, 0.26)
-	bar.mesh = bm
-	var bmat := StandardMaterial3D.new()
-	bmat.albedo_color = Color(0.12, 0.12, 0.13)
-	bar.material_override = bmat
-	var roof_z := -length * 0.08 if service == Service.POLICE else -length * 0.30
-	bar.position = Vector3(0, h + 0.035, roof_z)
+	bar.mesh = _bar_mesh()
+	bar.position = Vector3(0, _roof_height(roof_z), roof_z)
+	bar.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+	bar.visibility_range_end = 220.0
 	model_root.add_child(bar)
-	for sd in [-1.0, 1.0]:
-		var dome := MeshInstance3D.new()
-		var dm := BoxMesh.new()
-		dm.size = Vector3(width * 0.22, 0.11, 0.22)
-		dome.mesh = dm
-		dome.material_override = _beacon_mat(false)
-		dome.position = Vector3(sd * width * 0.2, h + 0.12, roof_z)
-		model_root.add_child(dome)
-		_beacons.append([dome, 0.0 if sd < 0.0 else 0.5])
+	for i in 2:
+		bar.set_surface_override_material(1 + i, _beacon_mat(false))
+		_beacons.append([bar, 0.0 if i == 0 else 0.5, 1 + i])
 	if mission:
 		for sd in [-1.0, 1.0]:
 			var ol := OmniLight3D.new()
@@ -121,7 +92,7 @@ func _livery() -> void:
 			ol.omni_range = 16.0
 			ol.light_energy = 0.0
 			ol.shadow_enabled = false
-			ol.position = Vector3(sd * width * 0.2, h + 0.35, roof_z)
+			ol.position = bar.position + Vector3(sd * 0.4, 0.30, 0)
 			ol.distance_fade_enabled = true
 			ol.distance_fade_begin = 90.0
 			ol.distance_fade_length = 30.0
@@ -129,15 +100,98 @@ func _livery() -> void:
 			_beacon_lights.append(ol)
 
 
+func _livery_paint(baked: bool) -> ShaderMaterial:
+	var key := "s%d%s" % [service, "b" if baked else ""]
+	if not CarModel._ai_paint.has(key):
+		var m := CarModel.paint_material(PAINT[service], 0.45 if service == Service.POLICE else 0.0, baked)
+		m.set_shader_parameter("livery", int(service))
+		m.set_shader_parameter("livery_text", load("res://assets/textures/cars/livery.png"))
+		CarModel._ai_paint[key] = m
+	return CarModel._ai_paint[key]
+
+
+## Dachhöhe an der Stelle z (Modellkoordinaten) aus dem Fernmodell, damit der Balken weder schwebt noch eintaucht
+func _roof_height(z: float) -> float:
+	var far := model_root.find_child("Far", true, false) as MeshInstance3D
+	if far == null:
+		return _box_size.y + 0.4
+	var best := 0.0
+	for i in far.mesh.get_surface_count():
+		for v in far.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX] as PackedVector3Array:
+			if absf(v.x) < 0.35 and absf(v.z - z) < 0.45:
+				best = maxf(best, v.y)
+	return best
+
+
+## Lichtbalken: flacher Träger mit zwei gerundeten blauen Hauben (Fläche 0 Träger, 1 links, 2 rechts)
+static func _bar_mesh() -> ArrayMesh:
+	if CarModel._ai_light.has("bar"):                    # wird mit den Fahrzeugmaterialien beim Beenden geleert
+		return CarModel._ai_light["bar"]
+	var bar := ArrayMesh.new()
+	bar.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _loft(-0.56, 0.56, 0.012, 0.055, 0.135, 0.02, 3))
+	bar.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _loft(-0.55, -0.13, 0.055, 0.150, 0.125, 0.05, 8))
+	bar.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _loft(0.13, 0.55, 0.055, 0.150, 0.125, 0.05, 8))
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.13, 0.13, 0.135)
+	m.roughness = 0.45
+	bar.surface_set_material(0, m)
+	CarModel._ai_light["bar"] = bar
+	return bar
+
+
+## Gerundeter Quader entlang x: Querschnitt mit runden Oberkanten, an den Enden eingezogen
+static func _loft(x0: float, x1: float, y0: float, y1: float, hz: float, r: float, seg: int) -> Array:
+	var prof: Array = [Vector2(-hz, y0)]
+	for i in seg + 1:
+		var a := PI - PI * 0.5 * i / seg
+		prof.append(Vector2(-hz + r + cos(a) * r, y1 - r + sin(a) * r))
+	for i in seg + 1:
+		var a := PI * 0.5 - PI * 0.5 * i / seg
+		prof.append(Vector2(hz - r + cos(a) * r, y1 - r + sin(a) * r))
+	prof.append(Vector2(hz, y0))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(0)
+	var rows: Array = []
+	for i in seg + 1:
+		var a := PI * 0.5 * i / seg
+		rows.append([x0 + r * (1.0 - cos(a)), r * (1.0 - sin(a))])      # Lage und Einzug: an der Stirn am stärksten
+	for i in seg + 1:
+		var a := PI * 0.5 * i / seg
+		rows.append([x1 - r * (1.0 - sin(a)), r * (1.0 - cos(a))])
+	var pt := func(row: Array, k: int) -> Vector3:
+		var p: Vector2 = prof[k]
+		var e: float = row[1]
+		return Vector3(row[0], y0 + (p.y - y0) * (1.0 - 0.75 * e / (y1 - y0)), p.x * (1.0 - 0.75 * e / hz))
+	for i in rows.size() - 1:
+		for k in prof.size() - 1:
+			var a: Vector3 = pt.call(rows[i], k)
+			var b: Vector3 = pt.call(rows[i + 1], k)
+			var c: Vector3 = pt.call(rows[i + 1], k + 1)
+			var d: Vector3 = pt.call(rows[i], k + 1)
+			for v in [a, b, c, a, c, d]:
+				st.add_vertex(v)
+	for e in [0, rows.size() - 1]:
+		for k in range(1, prof.size() - 1):
+			var tri := [pt.call(rows[e], 0), pt.call(rows[e], k + 1), pt.call(rows[e], k)]
+			if e == 0:
+				tri.reverse()
+			for v in tri:
+				st.add_vertex(v)
+	st.generate_normals()
+	return st.commit_to_arrays()
+
+
 static func _beacon_mat(on: bool) -> StandardMaterial3D:
 	if not _beacon_mats.has(on):
 		var m := StandardMaterial3D.new()
-		m.albedo_color = Color(0.10, 0.22, 0.75, 0.9)
-		m.roughness = 0.15
+		m.albedo_color = Color(0.03, 0.10, 0.52)
+		m.roughness = 0.08
+		m.metallic_specular = 0.6
 		if on:
 			m.emission_enabled = true
-			m.emission = Color(0.2, 0.45, 1.0)
-			m.emission_energy_multiplier = 9.0
+			m.emission = Color(0.12, 0.36, 1.0)
+			m.emission_energy_multiplier = 7.0
 		_beacon_mats[on] = m
 	return _beacon_mats[on]
 
@@ -194,7 +248,7 @@ func _choose_next() -> Array:
 		goal = target
 		if _path.is_empty() and _path_tries < 6:
 			_path_tries += 1
-			_path = traffic.route_to(cur_node, target)
+			_path = traffic.route_to(cur_node, target, 3500, cur_edge)
 		while not _path.is_empty():
 			var step: Array = _path.pop_front()
 			for o in traffic.out_edges.get(cur_node, []):
@@ -205,42 +259,69 @@ func _choose_next() -> Array:
 	return super()
 
 
-func _junction_cap(m: Dictionary, d_node: float, delta: float) -> float:
-	var c := super(m, d_node, delta)
-	if mission and not on_scene:
-		# Sonderrechte: Kreuzung bei Rot/Wartepflicht mit höchstens 25 km/h überqueren statt anzuhalten
-		return maxf(c, 7.0)
-	return c
+func _other_exit(tt: PackedInt32Array) -> int:
+	## Zum Einsatzort nicht irgendwo abbiegen: von jeder erlaubten Ausfahrt weiterrechnen, die schnellste gewinnt
+	if not mission or target == Vector2.INF:
+		return super(tt)
+	var best := tt[0]
+	var best_c := INF
+	for de in tt:
+		var e: Dictionary = traffic.edges[de >> 1]
+		var p := traffic.route_to(traffic.flow.net.dir_node(de), target, 1500, de >> 1)
+		var c := traffic.route_cost + float(e["len"]) / maxf(float(e["speed"]) / 3.6, 6.0)
+		if c < best_c:
+			best_c = c
+			best = de
+			_path = p
+	return best
 
 
-var _pass_t := 0.0             # Zeit (s), in der noch links vorbeigefahren wird
+var _pass_t := 0.0             # Zeit (s), in der noch vorbeigefahren wird
 
 
-func _obstacle_cap() -> float:
-	## Einsatzfahrt: an stehenden oder langsam fahrenden Fahrzeugen links vorbeifahren (die anderen fahren rechts
-	## heran). Erst ausscheren, dann mit mäßigem Tempo vorbei; danach zurück in die Spur.
-	var c := super()
-	if not mission or on_scene:
-		return c
-	if c < 5.0:
-		_pass_t = 4.0
-	if _pass_t > 0.0:
-		_pass_t -= THINK
-		_yield_shift = 3.0
-		if lane_shift < 2.0:
-			lane_shift = move_toward(lane_shift, 3.0, 0.5)     # auch im Stand zügig ausscheren
-			return maxf(c, 1.5)
-		return maxf(c, 6.5)
-	_yield_shift = 0.0
-	return c
+func _passes_lead() -> bool:
+	return (_pass_t > 0.0 and _flow_lead != -3) or super()      # eine Straßenbahn kann nicht ausweichen und kaum bremsen
+
+
+## Einsatzfahrt: An stehenden und langsamen Fahrzeugen vorbeifahren, die anderen fahren zur Seite. Auf mehreren Streifen durch
+## die Rettungsgasse zwischen dem linken und dem nächsten Streifen, sonst links. Der Verkehrsfluss kennt dieses Vorbeifahren
+## nicht, deshalb prüft das Fahrzeug den Platz neben sich selbst. Rückgabe: Tempo, das dabei erlaubt ist.
+func _pass_limit() -> float:
+	_pass_t = maxf(_pass_t - THINK, 0.0)
+	if _flow_why == 1 and _flow_lead != -3 and _flow_a < 0.3 and speed < v_cruise * 0.7:
+		_pass_t = 3.0
+	if _pass_t <= 0.0:
+		_yield_shift = 0.0
+		return INF
+	_yield_shift = -lane_w * 0.5 if lane_cnt > 1 and lane_no == lane_cnt - 1 else (lane_w * 0.5 if lane_cnt > 1 and lane_no == lane_cnt - 2 else 2.3)
+	var cap := 11.0
+	var my_y := lane_shift - _side
+	for o in traffic.nearby_obstacles(pos, 42.0):
+		var a := o as AICar
+		if a == null or a == self or a.slot < 0 or a.wrecked:
+			continue                                  # Bahnen, Wracks und der Spieler: _solids
+		var pr := _route_project(Vector2(a.pos.x, a.pos.z))
+		if pr.x < 0.0:
+			continue
+		var gap := pr.x - a.length * 0.5
+		var free := absf(pr.y - my_y) - (a.width + width) * 0.5
+		# Wer in meiner Richtung mitfährt, bremst mich nur bis auf sein Tempo plus Überschuss. Ohne das führe die
+		# Einsatzfahrt neben rollendem Verkehr dauerhaft im Schritttempo.
+		var va := maxf(a.speed * Vector2(-sin(a.heading), -cos(a.heading)).dot(_rp_dir), 0.0)
+		if free < 0.12:
+			# noch nicht daran vorbei: bis kurz dahinter, dabei langsam weiter ausscheren
+			cap = minf(cap, maxf(sqrt(va * va + pow(_stop_speed(gap - 1.2), 2.0)), 1.1 if gap > 0.6 else 0.0))
+		elif gap < 14.0:
+			cap = minf(cap, va + 4.0 + minf(free, 1.0) * 5.0)
+	return cap
 
 
 func _special_limit(delta: float) -> float:
 	if not mission:
 		return INF
 	if on_scene:
-		scene_t += delta
 		return 0.0
+	var pass_v := _pass_limit()
 	if target != Vector2.INF:
 		var d := Vector2(pos.x, pos.z).distance_to(target)
 		if d < 34.0 and speed < 1.0:
@@ -248,9 +329,32 @@ func _special_limit(delta: float) -> float:
 			return 0.0
 		if d < 22.0:
 			return 0.0
+		# Führt der Weg wieder davon (Gegenfahrbahn, Einbahnstraße) und ist noch weit: hier halten, den Rest geht man zu Fuß
+		_near_d = minf(_near_d, d)
+		if d < 48.0 and d > _near_d + 1.5 and _path.size() + _plan_left() > 6:
+			_walk = true
+		# im Stau kurz vor der Unfallstelle: aussteigen und das letzte Stück laufen
+		_stall = _stall + delta if speed < 0.6 and d < 60.0 else 0.0
+		# kein Weg mehr (Sackgasse, gesperrte Zufahrt): hier abstellen
+		_lost = _lost + delta if speed < 0.6 and _path.is_empty() and _plan_left() <= 1 else 0.0
+		if _walk or _stall > 9.0 or _lost > 6.0:
+			if speed < 1.0:
+				arrive()
+			return 0.0
 		if d < 80.0:
-			return maxf(3.0, d * 0.22)
-	return INF
+			return minf(pass_v, maxf(3.0, d * 0.22))
+	return pass_v
+
+
+var _near_d := INF             # kleinster Abstand zum Einsatzort bisher
+var _walk := false
+var _stall := 0.0
+var _lost := 0.0
+
+
+## Kanten, die im Plan noch vor mir liegen
+func _plan_left() -> int:
+	return traffic.flow.plan[slot].size() if slot >= 0 else 0
 
 
 func arrive() -> void:
@@ -258,6 +362,14 @@ func arrive() -> void:
 	speed = 0.0
 	if _siren:
 		_siren.stop()
+
+
+func standing() -> bool:
+	return mission and on_scene
+
+
+func flow_kind() -> int:
+	return 2 if mission else 0
 
 
 func _physics_process(delta: float) -> void:
@@ -277,7 +389,7 @@ func end_mission() -> void:
 	if _siren:
 		_siren.stop()
 	for b in _beacons:
-		(b[0] as MeshInstance3D).material_override = _beacon_mat(false)
+		(b[0] as MeshInstance3D).set_surface_override_material(b[2], _beacon_mat(false))
 	for l in _beacon_lights:
 		(l as OmniLight3D).light_energy = 0.0
 	super._make_driver()
@@ -290,6 +402,6 @@ func _process(delta: float) -> void:
 	for i in _beacons.size():
 		var b: Array = _beacons[i]
 		var on := fposmod(_blink + float(b[1]), 1.0) < 0.28 or (fposmod(_blink + float(b[1]), 1.0) > 0.38 and fposmod(_blink + float(b[1]), 1.0) < 0.5)
-		(b[0] as MeshInstance3D).material_override = _beacon_mat(on)
+		(b[0] as MeshInstance3D).set_surface_override_material(b[2], _beacon_mat(on))
 		if i < _beacon_lights.size():
 			(_beacon_lights[i] as OmniLight3D).light_energy = 5.0 if on else 0.0

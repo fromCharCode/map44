@@ -11,6 +11,8 @@ Map44 nutzt offene Daten und freie Inhalte. Die Quellenvermerke unten gelten fü
 | Straßen, Wege, Gleise, Gewässer, Haltestellen, Bus- und Straßenbahnlinien, Läden, Stadtmöbel | © [OpenStreetMap](https://www.openstreetmap.org/copyright)-Mitwirkende (Geofabrik-Auszug Sachsen) | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) – aus OSM abgeleitete Kartendaten (u. a. `city.json`, `*_routes.json`, `streets.json`) stehen unter der ODbL |
 | Stadtbäume (Baumkataster), Haltestellen Dresden – Barrierefreiheit, Stadtstrukturtypen, Straßen- und Verkehrsflächen, Grün- und Freiflächen, Anlagen des Radverkehrs, Straßenknotennetz | © Landeshauptstadt Dresden (Themenstadtplan / Open-Data-Portal) | dl-de/by-2-0 |
 | Gebäude nach Baujahr (Zensus 2022, 100-m-Gitter) | © Statistische Ämter des Bundes und der Länder | dl-de/by-2-0 |
+| Grenzen der Stadtteile und statistischen Bezirke, Denkmalschutzgebiete (Grundlage der Tabellen in `godot/assets/stadtteile/`) | © Landeshauptstadt Dresden (Open-Data-Portal) | dl-de/by-2-0 |
+| Baujahre, Adressen und Bauart von Kulturdenkmalen (`tools/stadtteile/denkmale.json`, daraus `godot/assets/stadtteile/`) | Listen der Kulturdenkmale in Dresden, [deutschsprachige Wikipedia](https://de.wikipedia.org/wiki/Liste_der_Kulturdenkmale_in_Dresden), Autoren laut Versionsgeschichte der Listen; übernommen sind nur Tatsachen, keine Texte | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de) |
 
 ## Inhalte
 

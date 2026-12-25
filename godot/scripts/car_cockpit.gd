@@ -11,6 +11,18 @@ const LIGHT_LAYER := 1 << 10         # eigene Lichtebene: das Innenlicht beleuch
 const CLUSTER_SIZE := Vector2i(1024, 356)
 const CENTER_SIZE := Vector2i(880, 360)
 const METER_SIZE := Vector2i(512, 100)
+## Oberfläche je Materialname für cockpit.gdshader: Art, Rauheit, Kantenlänge der Narbung (m), Tiefe
+const LOOK := {
+	"DashSoft": [0, 0.74, 0.030, 0.33], "DashLower": [0, 0.66, 0.022, 0.24], "Plastic": [0, 0.52, 0.018, 0.17],
+	"ButtonGrey": [0, 0.50, 0.015, 0.09], "MeterCase": [0, 0.42, 0.018, 0.12], "DoorInsert": [1, 0.58, 0.028, 0.27],
+	"SeatLeather": [1, 0.50, 0.028, 0.30], "WheelLeather": [6, 0.46, 0.020, 0.27], "SeatInsert": [2, 0.90, 0.022, 0.36],
+	"Headliner": [3, 0.96, 0.014, 0.13], "Carpet": [3, 1.00, 0.030, 0.54], "PianoBlack": [4, 0.09, 1.0, 0.0],
+	"TrimAlu": [5, 0.34, 1.0, 0.0],
+}
+const MIRROR_OUT := 0.16             # Außenspiegel: Blick 9° nach außen und 3° nach unten
+const MIRROR_DOWN := 0.052
+const MIRROR_R := 1.4                # Wölbung (m): macht den Ausschnitt weiter, wie beim echten Außenspiegel
+const FLANK := Vector4(0.92, 1.0, 0.865, 2.55)      # Wagenseite im Spiegel, Maße der Limousine (siehe cockpit_mirror.gdshader)
 
 var car: PlayerCar
 var eye := Vector3(-0.37, 1.23, -0.12)      # Augpunkt des Fahrers (Fahrzeugkoordinaten)
@@ -19,6 +31,10 @@ var wheel: Node3D
 var _wheel_base := Transform3D.IDENTITY
 var _wheel_ang := 0.0
 var _old_interior: Node3D
+var _shown_kmh := -1                  # zuletzt an den Tacho des Karosseriemodells übergeben
+var _mirrors := {}                    # "L"/"R" -> Spiegelglas für die Fahrersicht
+var _lost := {}                       # "L"/"R" -> abgerissen
+var _side_mat: ShaderMaterial
 var _light: OmniLight3D
 var _vps: Array[SubViewport] = []
 var _panels: Array[Control] = []
@@ -65,8 +81,10 @@ func _build(ps: PackedScene, info_path: String) -> void:
 		"ScreenCenter": _make_screen(CENTER_SIZE, CenterPanel.new()),
 		"ScreenMeter": _make_screen(METER_SIZE, MeterPanel.new()),
 	}
-	var grain := _grain(0.9, 5)
+	var leather := _grain(0.9, 5)
 	var weave := _grain(2.2, 9)
+	var sh := load("res://shaders/cockpit.gdshader") as Shader
+	var mats := {}
 	var stack: Array = [root]
 	while not stack.is_empty():
 		var n: Node = stack.pop_back()
@@ -77,8 +95,9 @@ func _build(ps: PackedScene, info_path: String) -> void:
 			continue
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.layers = 1 | LIGHT_LAYER
-		mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+		mi.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC      # Umgebungslicht der Straße statt reinem Himmel
 		mi.extra_cull_margin = 2.0
+		var baked := CarModel.has_baked_ao(mi.mesh, 0)
 		for i in mi.mesh.get_surface_count():
 			var m := mi.mesh.surface_get_material(i) as StandardMaterial3D
 			if m == null:
@@ -87,34 +106,41 @@ func _build(ps: PackedScene, info_path: String) -> void:
 			if screens.has(nm):
 				mi.set_surface_override_material(i, screens[nm])
 				continue
+			if LOOK.has(nm):
+				if not mats.has(nm):
+					var lk: Array = LOOK[nm]
+					var sm := ShaderMaterial.new()
+					sm.shader = sh
+					sm.set_shader_parameter("color", m.albedo_color)
+					sm.set_shader_parameter("look", lk[0])
+					sm.set_shader_parameter("rough", lk[1])
+					sm.set_shader_parameter("tile", lk[2])
+					sm.set_shader_parameter("depth", lk[3])
+					sm.set_shader_parameter("metal", m.metallic)
+					sm.set_shader_parameter("grain", weave if int(lk[0]) in [2, 3] else leather)
+					sm.set_shader_parameter("baked", baked)
+					mats[nm] = sm
+				mi.set_surface_override_material(i, mats[nm])
+				continue
 			match nm:
-				"DashSoft", "DashLower", "SeatLeather", "WheelLeather", "DoorInsert":
-					_set_grain(m, grain, 26.0, 0.45)
-				"Headliner", "Carpet", "SeatInsert":
-					_set_grain(m, weave, 60.0, 0.7)
 				"MirrorGlass":
-					m.metallic = 1.0
-					m.roughness = 0.04
-				"TrimAlu":
-					m.anisotropy_enabled = true
-					m.anisotropy = 0.6
+					mi.set_surface_override_material(i, _mirror_material())
 				"AmbientLight":
 					m.emission_enabled = true
 					m.emission = Color(0.25, 0.65, 1.0)
 					m.emission_energy_multiplier = 0.0
 					_ambient_mat = m
-	# schwaches Innenlicht (Streulicht am Tag, Ambientebeleuchtung bei Nacht) – nur auf der Cockpit-Ebene
+	# schwaches Innenlicht (Streulicht am Tag, Ambientebeleuchtung bei Nacht), nur auf der Cockpit-Ebene
 	_light = OmniLight3D.new()
 	_light.position = Vector3(0.0, 1.22, 0.25)
 	_light.omni_range = 2.6
 	_light.omni_attenuation = 0.7
 	_light.light_energy = 0.5
-	_light.light_specular = 0.15
+	_light.light_specular = 0.0          # sonst steht ein Lichtpunkt auf den Anzeigen
 	_light.shadow_enabled = false
 	_light.light_cull_mask = LIGHT_LAYER
 	add_child(_light)
 	visible = false
-	set_process(false)
 	set_physics_process(false)
 
 
@@ -133,8 +159,14 @@ func _make_screen(size: Vector2i, panel: Control) -> StandardMaterial3D:
 	_vps.append(vp)
 	_panels.append(panel)
 	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_texture = vp.get_texture()
+	# Schwarzes Deckglas mit leuchtendem Bild dahinter: Tageslicht spiegelt sich, statt dass die Anzeige wie ein Aufkleber wirkt
+	m.albedo_color = Color(0.004, 0.004, 0.005)
+	m.roughness = 0.14
+	m.metallic_specular = 0.35
+	m.emission_enabled = true
+	m.emission = Color.WHITE
+	m.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+	m.emission_texture = vp.get_texture()
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	_screen_mats.append(m)
 	return m
@@ -156,12 +188,63 @@ static func _grain(freq: float, seed_v: int) -> NoiseTexture2D:
 	return t
 
 
-static func _set_grain(m: StandardMaterial3D, tex: Texture2D, scale: float, strength: float) -> void:
-	m.normal_enabled = true
-	m.normal_texture = tex
-	m.normal_scale = strength
-	m.uv1_triplanar = true
-	m.uv1_scale = Vector3(scale, scale, scale)
+static func _mirror_material() -> ShaderMaterial:
+	if not CarModel._ai_light.has("cockpit_mirror"):
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/cockpit_mirror.gdshader")
+		CarModel._ai_light["cockpit_mirror"] = m
+	return CarModel._ai_light["cockpit_mirror"]
+
+
+## Gläser der Außenspiegel: Die Karosserie zeigt sie als blankes Metall, aus dem Wagen heraus spiegelt das nur den
+## dunklen Boden. Für die Fahrersicht kommen deshalb dieselben Dreiecke mit dem Spiegel-Shader davor. Im Modell steht das
+## Glas quer zum Wagen, der Blick ginge damit 60° zur Seite. Hier zeigen die Normalen so, wie ein Fahrer den Spiegel
+## einstellt: leicht nach außen und unten an der Wagenseite vorbei nach hinten.
+func _door_mirrors(body: MeshInstance3D) -> void:
+	const PART_MIRROR := 15                      # Teilnummer in car_detail.gdshader
+	var tris := {"L": [PackedVector3Array(), PackedVector3Array()], "R": [PackedVector3Array(), PackedVector3Array()]}
+	for s in body.mesh.get_surface_count():
+		if String(body.mesh.surface_get_material(s).resource_name) != "CarDetail":
+			continue
+		var a := body.mesh.surface_get_arrays(s)
+		var pos: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var nrm: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+		var uv: PackedVector2Array = a[Mesh.ARRAY_TEX_UV]
+		for i in (a[Mesh.ARRAY_INDEX] as PackedInt32Array):
+			if int(uv[i].x + 0.01) == PART_MIRROR:
+				var k := "L" if pos[i].x < 0.0 else "R"
+				tris[k][0].append(pos[i])
+				tris[k][1].append(nrm[i])
+	var from := body.global_transform.affine_inverse() * (car.global_transform * eye)
+	for k in tris:
+		var pts: PackedVector3Array = tris[k][0]
+		if pts.is_empty():
+			continue
+		var box := AABB(pts[0], Vector3.ZERO)
+		for p in pts:
+			box = box.expand(p)
+		var mid := box.get_center()
+		var back := Vector3(signf(mid.x) * sin(MIRROR_OUT), -sin(MIRROR_DOWN), 1.0).normalized()
+		var aim := ((from - mid).normalized() + back).normalized()
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in pts.size():
+			st.set_normal((aim + (pts[i] - mid) / MIRROR_R).normalized())
+			st.add_vertex(pts[i] + tris[k][1][i] * 0.0015)
+		var mi := MeshInstance3D.new()
+		mi.name = "MirrorView_" + k
+		mi.mesh = st.commit()
+		mi.material_override = _side_mat
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		body.add_child(mi)
+		_mirrors[k] = mi
+
+
+## Außenspiegel "L" oder "R" abgerissen oder wieder angebaut (für das Schadensmodell)
+func mirror_lost(k: String, lost: bool) -> void:
+	_lost[k] = lost
+	if _mirrors.has(k):
+		(_mirrors[k] as Node3D).visible = active and not lost
 
 
 ## Von CamRig: Cockpit ein-/ausblenden (nur in der Fahrerperspektive sichtbar).
@@ -170,10 +253,24 @@ func set_active(on: bool) -> void:
 		return
 	active = on
 	visible = on
-	set_process(on)
 	set_physics_process(on)
 	if _old_interior:
 		_old_interior.visible = not on
+	if on and car != null:
+		var body := car.find_child("Body", true, false) as MeshInstance3D
+		if body != null:
+			if _side_mat == null:
+				_side_mat = ShaderMaterial.new()
+				_side_mat.shader = load("res://shaders/cockpit_mirror.gdshader")
+				_side_mat.set_shader_parameter("flank", FLANK)
+				_door_mirrors(body)
+			for i in body.mesh.get_surface_count():
+				var m := body.get_active_material(i) as ShaderMaterial
+				if m != null and m.get_shader_parameter("paint") != null:
+					_side_mat.set_shader_parameter("paint", m.get_shader_parameter("paint"))
+					break
+	for k in _mirrors:
+		(_mirrors[k] as Node3D).visible = on and not _lost.get(k, false)
 	for vp in _vps:
 		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS if on else SubViewport.UPDATE_DISABLED
 
@@ -181,23 +278,38 @@ func set_active(on: bool) -> void:
 func _process(delta: float) -> void:
 	if car == null:
 		return
+	if not active:
+		_outside_dial()
+		return
 	if _main == null:
 		_main = car.get_parent()
 	var night := night_value()
 	# Anzeigen dimmen bei Nacht, Innenlicht: tags Streulicht, nachts gedämpfte Ambientebeleuchtung
 	var bright := lerpf(1.0, 0.62, night)
 	for m in _screen_mats:
-		m.albedo_color = Color(bright, bright, bright)
-	_light.light_energy = lerpf(0.38, 0.07, night)
+		m.emission_energy_multiplier = bright
+	_light.light_energy = lerpf(0.38, 0.035, night)
 	_light.light_color = Color(1.0, 0.97, 0.92).lerp(Color(0.6, 0.8, 1.0), night)
 	if _ambient_mat:
-		_ambient_mat.emission_energy_multiplier = lerpf(0.0, 2.4, night)
+		_ambient_mat.emission_energy_multiplier = lerpf(0.0, 1.1, night)
 	_panels[0].queue_redraw()
 	_slow_t -= delta
 	if _slow_t <= 0.0:
 		_slow_t = 0.2
 		_panels[1].queue_redraw()
 		_panels[2].queue_redraw()
+
+
+## Von außen gesehen steht der Innenraum des Karosseriemodells im Wagen. Sein Tacho bekommt die echte Geschwindigkeit,
+## übertragen wird nur, wenn sich die ganze Zahl ändert.
+func _outside_dial() -> void:
+	var v := int(round(car.get_speed_kmh()))
+	if v == _shown_kmh or not is_instance_valid(_old_interior):
+		return
+	_shown_kmh = v
+	var mi := _old_interior as GeometryInstance3D
+	if mi != null:
+		mi.set_instance_shader_parameter("speed_kmh", float(v))
 
 
 func _physics_process(delta: float) -> void:
@@ -258,8 +370,12 @@ class ClusterPanel extends Panel2D:
 	var _blink := 0.0
 
 	func _dial(c: Vector2, r: float, frac: float, n_major: int, minor: int, labels: Array, red_from: float) -> void:
-		draw_circle(c, r + 10.0, Color(0.035, 0.04, 0.05))
-		draw_arc(c, r + 10.0, 0.0, TAU, 96, Color(0.22, 0.24, 0.28), 2.5, true)
+		# vertieftes Zifferblatt: nach innen heller, außen ein schmaler Metallring mit Lichtkante oben
+		for i in 7:
+			var k := float(i) / 6.0
+			draw_circle(c, (r + 10.0) * (1.0 - 0.13 * k), Color(0.020, 0.023, 0.029).lerp(Color(0.046, 0.052, 0.064), k))
+		draw_arc(c, r + 11.0, 0.0, TAU, 96, Color(0.13, 0.14, 0.16), 4.0, true)
+		draw_arc(c, r + 11.5, PI * 1.12, PI * 1.88, 48, Color(0.42, 0.45, 0.50), 2.0, true)
 		draw_arc(c, r, A0, A1, 96, Color(0.55, 0.6, 0.66, 0.55), 2.0, true)
 		if red_from < 1.0:
 			draw_arc(c, r - 4.0, lerpf(A0, A1, red_from), A1, 24, Color(0.95, 0.18, 0.12), 7.0, true)
@@ -272,12 +388,17 @@ class ClusterPanel extends Panel2D:
 			if major and (i / minor) < labels.size() and String(labels[i / minor]) != "":
 				text(String(labels[i / minor]), c + d * (r - 36.0) + Vector2(0, 8), 21, Color(0.9, 0.92, 0.95))
 		# aktiver Bogen und Zeiger
-		draw_arc(c, r + 5.0, A0, lerpf(A0, A1, frac), 64, ACCENT, 4.0, true)
+		if frac > 0.002:
+			draw_arc(c, r + 5.0, A0, lerpf(A0, A1, frac), 64, Color(ACCENT, 0.22), 11.0, true)
+			draw_arc(c, r + 5.0, A0, lerpf(A0, A1, frac), 64, ACCENT, 3.0, true)
 		var an := lerpf(A0, A1, frac)
 		var dn := Vector2(cos(an), sin(an))
 		var nn := Vector2(-dn.y, dn.x)
-		draw_colored_polygon(PackedVector2Array([c + dn * (r - 6.0), c + nn * 5.0 - dn * 22.0, c - nn * 5.0 - dn * 22.0]), Color(1.0, 0.36, 0.2))
-		draw_circle(c, 15.0, Color(0.1, 0.11, 0.13))
+		var sh := Vector2(2.5, 4.0)       # Schlagschatten des Zeigers auf dem Zifferblatt
+		draw_colored_polygon(PackedVector2Array([c + sh + dn * (r - 6.0), c + sh + nn * 5.0 - dn * 22.0, c + sh - nn * 5.0 - dn * 22.0]), Color(0.0, 0.0, 0.0, 0.45))
+		draw_colored_polygon(PackedVector2Array([c + dn * (r - 6.0), c + nn * 4.5 - dn * 22.0, c - nn * 4.5 - dn * 22.0]), Color(0.95, 0.27, 0.13))
+		draw_line(c, c + dn * (r - 12.0), Color(1.0, 0.62, 0.45), 1.5, true)
+		draw_circle(c, 15.0, Color(0.075, 0.08, 0.095))
 		draw_arc(c, 15.0, 0.0, TAU, 32, Color(0.4, 0.42, 0.46), 2.0, true)
 
 	func _draw() -> void:
@@ -340,19 +461,57 @@ class ClusterPanel extends Panel2D:
 		text("0", Vector2(bx - 14.0, by + 11.0), 16, Color(0.7, 0.74, 0.8))
 		text("1/1", Vector2(bx + 200.0, by + 11.0), 16, Color(0.7, 0.74, 0.8))
 		text("%d l" % int(round(car.fuel_l)), Vector2(cx, by - 8.0), 17, Color(1.0, 0.45, 0.3) if ff < 0.12 else Color(0.7, 0.74, 0.8))
-		# Kontrollleuchten oben
+		# Kontrollleuchten oben, als Symbole wie im echten Auto
+		var amber := Color(1.0, 0.68, 0.08)
 		var lamps := [
-			["LICHT", car.lights_on, Color(0.3, 1.0, 0.45)],
-			["ABS", car.abs_active, Color(1.0, 0.75, 0.1)],
-			["ESP", (car.esp_active or car.tc_active) and _blink < 0.5, Color(1.0, 0.75, 0.1)],
-			["(P)", car.in_handbrake, Color(1.0, 0.25, 0.2)],
-			["TANK", ff < 0.12, Color(1.0, 0.75, 0.1)],
-			["MOTOR", car.engine_health < 0.75, Color(1.0, 0.75, 0.1)],
+			[_icon_beam, car.lights_on, Color(0.3, 1.0, 0.45)],
+			[_icon_abs, car.abs_active, amber],
+			[_icon_esp, (car.esp_active or car.tc_active) and _blink < 0.5, amber],
+			[_icon_brake, car.in_handbrake, Color(1.0, 0.22, 0.16)],
+			[_icon_fuel, ff < 0.12, amber],
+			[_icon_engine, car.engine_health < 0.75, amber],
 		]
-		var lx := cx - 150.0
+		var lx := cx - 125.0
 		for l in lamps:
-			text(String(l[0]), Vector2(lx, h * 0.07 + 10.0), 17, (l[2] as Color) if bool(l[1]) else Color(0.16, 0.17, 0.19))
-			lx += 60.0
+			var ic: Callable = l[0]
+			ic.call(Vector2(lx, h * 0.07 + 3.0), (l[2] as Color) if bool(l[1]) else Color(0.085, 0.09, 0.10))
+			lx += 50.0
+
+	func _icon_beam(c: Vector2, col: Color) -> void:
+		draw_arc(c + Vector2(2, 0), 9.0, -PI * 0.5, PI * 0.5, 16, col, 2.2, true)
+		draw_line(c + Vector2(2, -9), c + Vector2(2, 9), col, 2.2, true)
+		for i in 4:
+			var y := -7.5 + 5.0 * i
+			draw_line(c + Vector2(-2, y), c + Vector2(-13, y + 3.0), col, 1.8, true)
+
+	func _icon_ring(c: Vector2, col: Color) -> void:
+		draw_arc(c, 9.5, 0.0, TAU, 32, col, 2.0, true)
+		draw_arc(c, 13.5, PI * 0.72, PI * 1.28, 12, col, 2.0, true)
+		draw_arc(c, 13.5, -PI * 0.28, PI * 0.28, 12, col, 2.0, true)
+
+	func _icon_abs(c: Vector2, col: Color) -> void:
+		_icon_ring(c, col)
+		text("ABS", c + Vector2(0, 3.5), 9, col)
+
+	func _icon_brake(c: Vector2, col: Color) -> void:
+		_icon_ring(c, col)
+		text("P", c + Vector2(0, 5.5), 15, col)
+
+	func _icon_esp(c: Vector2, col: Color) -> void:
+		draw_polyline(PackedVector2Array([c + Vector2(-9, -1), c + Vector2(-6, -8), c + Vector2(6, -8), c + Vector2(9, -1), c + Vector2(-9, -1)]), col, 2.0, true)
+		for s in [-1.0, 1.0]:
+			draw_polyline(PackedVector2Array([c + Vector2(6 * s, 2), c + Vector2(3 * s, 5), c + Vector2(7 * s, 8), c + Vector2(4 * s, 12)]), col, 1.8, true)
+
+	func _icon_fuel(c: Vector2, col: Color) -> void:
+		draw_rect(Rect2(c + Vector2(-8, -9), Vector2(11, 18)), col, false, 2.0)
+		draw_rect(Rect2(c + Vector2(-5.5, -6.5), Vector2(6, 5)), col)
+		draw_polyline(PackedVector2Array([c + Vector2(3, 2), c + Vector2(7, 2), c + Vector2(7, 7), c + Vector2(10, 7), c + Vector2(10, -4), c + Vector2(6, -8)]), col, 1.8, true)
+
+	func _icon_engine(c: Vector2, col: Color) -> void:
+		draw_polyline(PackedVector2Array([c + Vector2(-9, -3), c + Vector2(-5, -6), c + Vector2(4, -6), c + Vector2(7, -2), c + Vector2(11, -2),
+			c + Vector2(11, 7), c + Vector2(7, 7), c + Vector2(5, 9), c + Vector2(-5, 9), c + Vector2(-9, 5), c + Vector2(-9, -3)]), col, 2.0, true)
+		draw_line(c + Vector2(-13, -3), c + Vector2(-13, 6), col, 2.0, true)
+		draw_line(c + Vector2(-4, -10), c + Vector2(4, -10), col, 2.0, true)
 
 
 class CenterPanel extends Panel2D:

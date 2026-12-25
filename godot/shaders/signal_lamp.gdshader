@@ -26,6 +26,7 @@ void fragment() {
 	} else {
 		st = k >= g + 4.0 ? 1 : 0;
 	}
+	if (ctl.y < -0.5) st = ctl.y > -1.5 ? (fract(signal_clock * 0.75) < 0.5 ? 3 : 4) : (active < 0.5 ? (k < g ? 2 : (k < g + 3.0 ? 3 : 0)) : st);      // Verkehr: Mast ohne Haltelinie, blinkt gelb (-1) oder zeigt sein eigenes Grün (-2)
 	bool on = (lamp == 0 && st <= 1) || (lamp == 1 && (st == 1 || st == 3)) || (lamp == 2 && st == 2);
 	ALBEDO = lamp_col * (on ? 0.3 : 0.035);
 	EMISSION = on ? lamp_col * 5.0 : vec3(0.0);

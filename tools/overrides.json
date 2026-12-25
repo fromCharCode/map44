@@ -9,6 +9,13 @@
    "_src": "Übergang Schloss-Hofkirche, G. Donath, Sächsische Heimatblätter 3/2020: Unterkante ~7 m, Höhe 4,3 m"
   }
  },
+ "own_model_gid": [
+  "DESNATP1Ak0000UU",
+  "DESNATP1Ak0000UW",
+  "DESNATP1Ak0000Ug",
+  "DESNATP1iT0000MD"
+ ],
+ "own_model_gid_note": "Finanzministerium und Staatskanzlei am Neustädter Elbufer: bekommen eigene Modelle, lod2_parts.py ergänzt dort nichts",
  "lod2_roof_colour": {
   "DESNATPU1000Fpnt": {
    "colour": "#a9bcc6",
@@ -48,19 +55,25 @@
  "look_by_gid": {
   "_hinweis": "Aussehen ganzer Gebäude (alle Teile einer GML-Gebäude-ID): wall/roof = Farbe, plain = ohne Gesimse/Balkone, style = Fassadenstil (0 Gründerzeit, 1 Sandstein/Neoklassik, 2 Platte, 3 Zeilenbau, 4 Glas)",
   "DESNATPU1000EjsO": {
-   "wall": "#a79e8c",
+   "wall": "#dcd8cc",
    "roof": "#5e3a31",
-   "plain": true
+   "plain": true,
+   "style": 1,
+   "era": 19
   },
   "DESNATPU1000Fpnt": {
-   "wall": "#a79e8c",
+   "wall": "#dcd8cc",
    "roof": "#5e3a31",
-   "plain": true
+   "plain": true,
+   "style": 1,
+   "era": 19
   },
   "DESNATP1gB0001CU": {
-   "wall": "#a79e8c",
+   "wall": "#dcd8cc",
    "roof": "#5e3a31",
-   "plain": true
+   "plain": true,
+   "style": 1,
+   "era": 19
   },
   "DESNATPU1000Gnne": {
    "wall": "#d8bc84",
@@ -103,6 +116,16 @@
    "roof": "#8a8f8c",
    "style": 4,
    "_note": "Kulturpalast (Glasfassade)"
+  },
+  "DESNATPU1000DbF4": {
+   "style": 1,
+   "era": 18,
+   "wall": "#bfb297"
+  },
+  "DESNATP19o0005o1": {
+   "style": 0,
+   "era": 11,
+   "wall": "#d9cba6"
   }
  },
  "passage_min_w": {
@@ -148,44 +171,67 @@
   },
   "Japanisches Palais": {
    "roof": "#5f9a88",
-   "wall": "#cdbf9a"
+   "wall": "#dcc99a",
+   "style": 1,
+   "era": 1
   },
   "Sekundogenitur": {
-   "roof": "#6a9f8e"
+   "roof": "#6a9f8e",
+   "style": 1,
+   "era": 1,
+   "wall": "#dccb9c"
   },
   "Kunstakademie": {
-   "wall": "#c8b48e"
+   "wall": "#bfb297",
+   "style": 1,
+   "era": 18
   },
   "Sächsisches Ständehaus": {
    "roof": "#55606a",
-   "wall": "#b9a37e"
+   "wall": "#c0b398",
+   "style": 1,
+   "era": 18
   },
   "Albertinum": {
    "roof": "#5b5f63",
-   "wall": "#b09a78"
+   "wall": "#b9ac92",
+   "style": 1,
+   "era": 18
   },
   "Residenzschloss Dresden": {
    "roof": "#4f545a",
-   "wall": "#cfc4ad"
+   "wall": "#dcd8cc",
+   "style": 1,
+   "era": 19
   },
   "Hotel Taschenbergpalais Kempinski": {
-   "wall": "#f0d7a8"
+   "wall": "#e3cf9f",
+   "style": 1,
+   "era": 1
   },
   "Coselpalais": {
-   "wall": "#f3e2b6"
+   "wall": "#eadcb4",
+   "style": 1,
+   "era": 1
   },
   "Landhaus": {
-   "wall": "#efe6cf"
+   "wall": "#e0cfa4",
+   "style": 1,
+   "era": 2
   },
   "Kurländer Palais": {
-   "wall": "#f1ebdc"
+   "wall": "#e6d3a6",
+   "style": 1,
+   "era": 1
   },
   "Dreikönigskirche": {
    "wall": "#c7b58f"
   },
   "Neues Rathaus": {
    "roof": "#8c4a3a",
-   "wall": "#b9a886"
+   "wall": "#b9ac92",
+   "style": 1,
+   "era": 18
   },
   "Dresden Hauptbahnhof": {
    "roof": "#dfe3e2",
@@ -198,13 +244,65 @@
    "wall": "#c9bd9e"
   },
   "Blockhaus": {
-   "wall": "#e8dcc0"
+   "wall": "#cdbf9f",
+   "style": 1,
+   "era": 1
   },
   "Kathedrale Ss. Trinitatis": {
    "wall": "#9a927f"
+  },
+  "Georgenbau": {
+   "style": 1,
+   "era": 18,
+   "wall": "#bdb096"
+  },
+  "Verkehrsmuseum": {
+   "style": 1,
+   "era": 3,
+   "wall": "#c9bb9a"
+  },
+  "Haus der Kathedrale": {
+   "style": 0,
+   "era": 1,
+   "wall": "#e9e2cf"
+  },
+  "Langer Gang": {
+   "style": 1,
+   "era": 19,
+   "wall": "#d8d4c7"
+  },
+  "Altstädtische Hauptwache": {
+   "style": 1,
+   "era": 2,
+   "wall": "#b5a78a"
+  },
+  "Italienisches Dörfchen": {
+   "style": 1,
+   "era": 2,
+   "wall": "#cdbf9f"
+  },
+  "Gewandhaus": {
+   "style": 1,
+   "era": 1,
+   "wall": "#e2d2a8"
+  },
+  "Deutsches Hygiene-Museum": {
+   "style": 1,
+   "era": 9,
+   "wall": "#e4ddca"
+  },
+  "Landgericht Dresden": {
+   "style": 1,
+   "era": 18,
+   "wall": "#b9ac92"
+  },
+  "Palais im Großen Garten": {
+   "style": 1,
+   "era": 1,
+   "wall": "#b5a88c"
   }
  },
- "look_by_name_note": "Dach-/Wandfarben historischer Bauten nach ihrem heutigen Aussehen (Kupferdächer Zwinger/Japanisches Palais usw.); wendet tools/landmark_looks.py an",
+ "look_by_name_note": "Dach-/Wandfarben historischer Bauten nach ihrem heutigen Aussehen (Kupferdächer Zwinger/Japanisches Palais usw.); wendet tools/landmark_looks.py an. Epoche 18 = Sandstein-Monumentalbau (Neorenaissance/Neobarock), 19 = Residenzschloss; Farben, Stil und Epoche stimmen mit LOOK_NAME/LOOK_GID in godot/scripts/building_fix.gd überein, das installierte Karten beim Laden nachzieht",
  "water_fill": [
   [
    1177.0,

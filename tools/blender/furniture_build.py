@@ -144,45 +144,54 @@ def bin_public():
 # ====================================================================== Hydrant
 @model
 def hydrant():
-    mat("HydrantRed", "#b5161b", 0.45, 0.1)
-    mat("Alu", "#b8bcbf", 0.35, 0.85)
-    mat("Reflex", "#f0f0ec", 0.25, spec=0.8)
+    """Schlanker Überflurhydrant (DIN EN 14384, DN 100): in Dresden die Ausnahme, Regelfall sind Unterflurhydranten
+    (Kappe in shaders/street_iron.gdshader, Schild in hydrant_sign)."""
+    mat("HydrantRed", "#8f1d1c", 0.5, 0.0)
+    mat("HydrantGrey", "#7d8285", 0.45, 0.6)
+    mat("Alu", "#a9adb0", 0.38, 0.85)
     mat("MetalDark", "#2b2d2f", 0.6, 0.5)
     s = Soup()
-    n = 16
-    prof = [(0.16, 0.0), (0.16, 0.025), (0.13, 0.035), (0.10, 0.045), (0.10, 0.56), (0.112, 0.58),
-            (0.112, 0.60), (0.118, 0.61), (0.118, 0.84), (0.118, 0.875), (0.118, 0.90),
-            (0.124, 0.915), (0.124, 0.93), (0.10, 0.975), (0.055, 0.995), (0.04, 1.0)]
-    mats = ["HydrantRed"] * (len(prof) - 1)
-    mats[8] = "Reflex"  # Reflexband 0.84..0.875
+    n = 20
+    # Fußflansch, Standrohr verzinkt, Kopf rot mit flacher Haube
+    prof = [(0.125, 0.0), (0.125, 0.018), (0.082, 0.026), (0.070, 0.040), (0.070, 0.70), (0.078, 0.712), (0.078, 0.728),
+            (0.074, 0.735), (0.074, 0.985), (0.080, 0.992), (0.080, 1.030), (0.070, 1.052), (0.040, 1.066), (0.030, 1.068)]
+    mats = ["HydrantGrey"] * 6 + ["HydrantRed"] * (len(prof) - 7)
     s.add(lathe(prof, n, "HydrantRed", mats=mats, cap0=False, cap1=True))
-    # Flanschschrauben
-    for k in range(6):
-        a = TAU * k / 6
-        s.add(cyl(0.012, 0.015, 6, "MetalDark", z0=0.025, cx=math.cos(a) * 0.14, cy=math.sin(a) * 0.14,
-                  cap0=False))
-    # Betaetigungsmutter (Fuenfkant)
-    s.add(cyl(0.028, 0.045, 5, "MetalDark", z0=0.995, cap0=False))
+    for k in range(8):
+        a = TAU * (k + 0.5) / 8
+        s.add(cyl(0.009, 0.012, 6, "MetalDark", z0=0.018, cx=math.cos(a) * 0.105, cy=math.sin(a) * 0.105, cap0=False))
+    s.add(cyl(0.016, 0.04, 5, "MetalDark", z0=1.066, cap0=False))      # Betätigungsdreikant
 
-    def outlet(r, length, z, ang_deg, tilt=0.0, m_pipe="HydrantRed"):
+    def outlet(r, length, z, ang_deg):
         o = Soup()
-        o.add(cyl(r * 0.85, 0.05, 12, m_pipe, z0=0.0, cap0=False, cap1=False))
-        o.add(cyl(r, length, 12, "Alu", z0=0.05, cap0=False))
-        # Klauen der Storz-Kupplung
+        o.add(cyl(r * 0.8, 0.045, 14, "HydrantRed", z0=0.0, cap0=False, cap1=False))
+        o.add(cyl(r, length, 14, "Alu", z0=0.04, cap0=False))
         for sgn in (-1, 1):
-            o.add(cbox(sgn * r * 1.0, 0, 0.06, 0.02, 0.03, length * 0.6, "Alu"))
-        # Kette
-        o.add(cbox(0, -r - 0.006, 0.02, 0.008, 0.008, 0.06, "MetalDark"))
-        o.rot((1, 0, 0), -90 + tilt)  # Achse nach +Y
-        o.move(0, 0.095, z)
+            o.add(cbox(sgn * r, 0, 0.045, 0.014, 0.024, length * 0.6, "Alu"))
+        o.rot((1, 0, 0), -90)
+        o.move(0, 0.062, z)
         o.rot((0, 0, 1), ang_deg - 90)
         return o
-    s.add(outlet(0.042, 0.045, 0.78, 0, tilt=-8))     # B-Abgang rechts (+X)
-    s.add(outlet(0.042, 0.045, 0.78, 180, tilt=-8))   # B-Abgang links (-X)
-    s.add(outlet(0.058, 0.05, 0.68, 90))              # A-Abgang vorn (+Y)
+    s.add(outlet(0.043, 0.04, 0.86, 0))
+    s.add(outlet(0.043, 0.04, 0.86, 180))
     o = build(s, "hydrant", smooth_angle=40)
-    finish("hydrant", [o], "Ueberflurhydrant ~1.04 m, Feuerrot (HydrantRed), Reflexband weiss, "
-           "zwei B-Abgaenge seitlich (+-X), A-Abgang vorn nach +Y(Blender)=-Z(Godot), Kupplungen Alu.")
+    finish("hydrant", [o], "Schlanker Überflurhydrant 1,1 m: verzinktes Standrohr, roter Kopf, zwei B-Abgänge (+-X).")
+
+
+@model
+def hydrant_sign():
+    """Hinweisschild DIN 4066 (20 x 25 cm, weiß mit rotem Rand) an kurzem verzinktem Pfosten."""
+    mat("Post", "#8b9092", 0.5, 0.7)
+    mat("PlateBack", "#a4a8aa", 0.5, 0.6)
+    mat("PlateFace", "#ffffff", 0.45, 0.0, tex="hydrant_sign.png")
+    s = Soup()
+    s.add(cyl(0.024, 1.86, 10, "Post", z0=0.0, cap0=False))
+    s.add(cyl(0.026, 0.012, 10, "PlateBack", z0=1.86, cap0=False))
+    s.add(cbox(0, 0.030, 1.55, 0.20, 0.004, 0.25, "PlateBack"))
+    s.add(cbox(0, 0.026, 1.63, 0.06, 0.008, 0.02, "Post"))
+    s.add(quad_uv(V((0.1, 0.0325, 1.55)), V((-0.1, 0.0325, 1.55)), V((-0.1, 0.0325, 1.80)), V((0.1, 0.0325, 1.80)), "PlateFace"))
+    o = build(s, "hydrant_sign", smooth_angle=40)
+    finish("hydrant_sign", [o], "Hydrantenschild H 100 an 1,86-m-Pfosten, Schild nach +Y(Blender)=-Z(Godot).")
 
 
 # ====================================================================== weitere Modelle

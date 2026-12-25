@@ -3,7 +3,8 @@
   python tools/landmark_looks.py [E,N ...]      (ohne Argument: alle Kacheln)
 
 Liest tools/overrides.json "look_by_name": {Gebäudename: {"roof": "#rrggbb", "wall": "#rrggbb", "era": n, "style": n, "order_h": Meter}} und trägt die
-Farben bei allen Gebäudeteilen mit genau diesem Namen ein. Wiederholbar.
+Farben bei allen Gebäudeteilen mit genau diesem Namen ein, dazu die Einträge aus "look_by_gid" (alle Teile einer
+GML-Gebäude-ID, z. B. die unbenannten Flügel des Residenzschlosses). Wiederholbar.
 """
 import json
 import sys
@@ -12,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TILES = ROOT / "data" / "processed" / "tiles"
 LOOKS = json.loads((ROOT / "tools" / "overrides.json").read_text(encoding="utf-8")).get("look_by_name", {})
+LOOKS_GID = {k: v for k, v in json.loads((ROOT / "tools" / "overrides.json").read_text(encoding="utf-8")).get("look_by_gid", {}).items()
+             if isinstance(v, dict)}
 
 
 def main():
@@ -24,7 +27,8 @@ def main():
         city = json.loads(cf.read_text(encoding="utf-8"))
         ch = 0
         for b in city.get("buildings", []):
-            lk = LOOKS.get(b.get("name") or "")
+            # Name vor Gebäudekennung: Der Georgenbau gehört zur Kennung des Schlosses, hat aber eine eigene Fassade
+            lk = LOOKS.get(b.get("name") or "") or LOOKS_GID.get(b.get("gid") or "")
             if not lk and b.get("kind") in ("church", "cathedral", "chapel") and b.get("style") == 1 \
                     and int(b.get("era") or 0) in (0, 1, 2, 3, 4, 5, 6, 7, 17):
                 # historische Kirchen: hohe Rundbogenfenster in ein bis mehreren Zonen (Epoche 17)

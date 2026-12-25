@@ -1,228 +1,183 @@
-"""Prozedurale Texturen für Fassadenteile (godot/assets/models/facade).
+"""Materialfelder für Fassaden und Dächer bauen: je acht Oberflächen als Texturfeld (Texture2DArray, 4 x 2 Kacheln).
 
-Aufruf (Projektordner):  .venv/bin/python tools/blender/facade_textures.py
-Ausgabe: tools/blender/tex/facade_*.png (werden von facade_build.py eingebettet)
+  Blender -b -P tools/blender/facade_textures.py -- [ordner_mit_rohbildern]
 
-  facade_sandstone_*   Elbsandstein, gealtert (Patina, Scharrierung), Kachel = 1 m
-  facade_concrete_*    heller Sichtbeton, Kachel = 1 m
-  facade_waschbeton_*  DDR-Waschbeton (Elbkies in Zementmatrix), Kachel = 0.5 m
-  facade_wood_*        Eiche dunkel lasiert, Maserung vertikal, Kachel = 1 m
-  facade_iron_rail_*   Schmiedeeisen-Atlas RGBA:
-                       Bildzeilen 0..383 (Blender-v 0.25..1): Geländerfeld 1.2 m x 0.9 m,
-                       2 Motive à 0.6 m, horizontal kachelbar;
-                       Bildzeilen 384..511 (v 0..0.25): massives Eisen (Handlauf, Pfosten).
+Quellen: Poly Haven (CC0, https://polyhaven.com) in 2K; fehlende Rohbilder werden in den Ordner geladen. Zwei Dach-
+Oberflächen stammen aus dem vorhandenen Bestand (ambientCG, CC0, godot/assets/textures), der Biberschwanz wird gerechnet
+(typische Dresdner Dachdeckung mit Segmentschnitt, dafür gibt es keine passende freie Vorlage).
+
+Ausgabe nach godot/assets/textures/facade/:
+  walls_alb.jpg, walls_nrh.jpg     Wände:  0 Rauputz, 1 alter Glattputz, 2 Sandstein, 3 Sandsteinquader verwittert,
+                                           4 Verblendklinker, 5 Sichtbeton, 6 Waschbeton, 7 feinkörniger Sandstein
+  roofs_alb.jpg, roofs_nrh.jpg     Dächer: 0 Biberschwanz, 1 Falzziegel, 2 Schiefer, 3 alte Hohlpfanne, 4 Kies,
+                                           5 Bitumenbahn, 6 besandete Bahn, 7 Blech
+Albedo ist je Kanal auf den Mittelwert normiert (Mittel = 0,4 linear): Der Shader multipliziert mit der Gebäudefarbe und
+2,5 und trifft damit die gewünschte Helligkeit, egal wie hell das Foto war. nrh: R/G = Normale (OpenGL), B = Rauheit.
 """
-from __future__ import annotations
-
-import math
+import json
 import os
+import subprocess
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw
-from scipy import ndimage as ndi
+import OpenImageIO as oiio
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from veg_texlib import fnoise, lerp, normal_from_height, save, smoothstep, srgb, to_img  # noqa: E402
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+TEX = os.path.join(ROOT, "godot", "assets", "textures")
+OUT = os.path.join(TEX, "facade")
+RAW = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv and len(sys.argv) > sys.argv.index("--") + 1 else "/tmp/facade_raw"
+N = 1024
+MEAN = 0.4
 
-S = 512
-
-
-def sandstone(seed=5):
-    rng = np.random.default_rng(seed)
-    grain = fnoise(S, S, 0.8, seed=seed)                       # feines Korn
-    mid = fnoise(S, S, 2.0, seed=seed + 1)
-    bed = fnoise(S, S, 2.2, sx=6.0, sy=1.0, seed=seed + 2)     # Schichtung (waagerecht)
-    pat = fnoise(S, S, 2.6, seed=seed + 3)                     # Patina-Flecken
-    drip = fnoise(S, S, 2.2, sx=1.0, sy=8.0, seed=seed + 4)    # Laufspuren (senkrecht)
-    fresh = srgb("#bdb197")
-    aged = srgb("#968d7c")
-    col = lerp(fresh, aged, 0.55 + 0.25 * np.tanh(mid))
-    col = col * (1 + 0.035 * grain[..., None] + 0.04 * bed[..., None])
-    iron = smoothstep(1.6, 2.4, fnoise(S, S, 2.4, seed=seed + 5))
-    col = lerp(col, srgb("#a8794a"), iron * 0.45)
-    dark = smoothstep(-0.2, 1.8, pat * 0.6 + drip * 0.6)
-    col = lerp(col, srgb("#5e5850"), dark * 0.45)
-    # Scharrierung: feine senkrechte Rillen (ca. 8 mm)
-    x = np.arange(S)[None, :]
-    scharr = np.sin(2 * math.pi * x / 4.0 + 0.8 * fnoise(S, S, 2.0, sx=1, sy=6, seed=seed + 6))
-    hgt = 0.25 * grain + 0.35 * mid + 0.18 * scharr
-    hgt = ndi.gaussian_filter(hgt, 0.6, mode="wrap")
-    save(to_img(col), "facade_sandstone_col.png")
-    save(normal_from_height(hgt, 1.6), "facade_sandstone_nrm.png")
+# (Quelle, Glättung großer Helligkeitsflecken 0..1, Kontrast)
+WALLS = [("plastered_wall", 1.0, 1.0), ("plastered_wall_03", 0.35, 0.9), ("sandstone_blocks_04", 0.6, 1.0),
+         ("large_sandstone_blocks_01", 0.3, 0.8), ("red_brick", 0.5, 1.0), ("concrete_wall_008", 0.4, 1.0),
+         ("gravel_embedded_concrete", 0.8, 1.0), ("gravel_concrete", 0.8, 1.0)]
+ROOFS = [("#biber", 0.0, 1.0), ("roof_tiles", 0.6, 0.85), ("grey_roof_01", 0.6, 1.0), ("roof_09", 0.5, 0.85),
+         ("@roof_flat", 0.6, 1.0), ("bitumen", 0.2, 1.0), ("tarred_gravel", 0.6, 1.0), ("@metal_painted", 0.6, 0.8)]
 
 
-def concrete(seed=7):
-    rng = np.random.default_rng(seed)
-    n1 = fnoise(S, S, 2.0, seed=seed)
-    n2 = fnoise(S, S, 1.0, seed=seed + 1)
-    col = lerp(srgb("#8f8c85"), srgb("#a9a69e"), smoothstep(-2, 2, n1))
-    col = col * (1 + 0.03 * n2[..., None])
-    pores = rng.random((S, S)) < 0.004
-    pores = ndi.binary_dilation(pores, iterations=1) & (rng.random((S, S)) < 0.7)
-    col = np.where(pores[..., None], col * 0.6, col)
-    stain = smoothstep(0.8, 1.8, fnoise(S, S, 2.5, sx=1.0, sy=4.0, seed=seed + 2))
-    col = lerp(col, srgb("#6f6c66"), stain * 0.35)
-    hgt = 0.2 * n1 + 0.15 * n2 - 0.6 * pores
-    save(to_img(col), "facade_concrete_col.png")
-    save(normal_from_height(ndi.gaussian_filter(hgt, 0.6, mode="wrap"), 1.5), "facade_concrete_nrm.png")
+def fetch(name, kind):
+    path = os.path.join(RAW, f"{name}_{kind}.jpg")
+    if os.path.exists(path):
+        return path
+    os.makedirs(RAW, exist_ok=True)
+    key = {"diff": ("Diffuse", "diff", "diffuse"), "nor": ("nor_gl",), "rough": ("Rough", "rough")}[kind]
+    info = json.loads(subprocess.run(["curl", "-s", "-A", "Mozilla/5.0", f"https://api.polyhaven.com/files/{name}"],
+                                     capture_output=True, text=True, check=True).stdout)
+    for k in key:
+        if k in info:
+            subprocess.run(["curl", "-s", "-A", "Mozilla/5.0", info[k]["2k"]["jpg"]["url"], "-o", path], check=True)
+            return path
+    raise SystemExit(f"{name}: {kind} nicht gefunden")
 
 
-def waschbeton(seed=9):
-    """Elbkies 4..16 mm in grauer Zementmatrix, Kachel 0.5 m (1 px ~ 1 mm)."""
-    rng = np.random.default_rng(seed)
-    mat = lerp(srgb("#7d7a72"), srgb("#8f8b82"), smoothstep(-2, 2, fnoise(S, S, 1.6, seed=seed)))
-    col = mat.copy()
-    hgt = np.zeros((S, S)) - 0.2 + 0.05 * fnoise(S, S, 1.0, seed=seed + 1)
-    palette = [("#cfc6b4", 3), ("#e2ddd2", 2), ("#9a8f80", 3), ("#7a6e62", 2), ("#b09070", 2),
-               ("#5f5a55", 1), ("#c9b9a0", 2), ("#a7a39b", 2), ("#8e6b55", 1)]
-    cols = [srgb(c) for c, w in palette for _ in range(w)]
-    yy, xx = np.mgrid[-12:13, -12:13]
-    n = 2600
-    for i in range(n):
-        cx, cy = rng.uniform(0, S), rng.uniform(0, S)
-        r = rng.uniform(2.2, 7.5) if rng.random() < 0.85 else rng.uniform(7.5, 10)
-        e = rng.uniform(0.65, 1.0)
-        a = rng.uniform(0, math.pi)
-        ca, sa = math.cos(a), math.sin(a)
-        c = cols[rng.integers(len(cols))] * rng.uniform(0.85, 1.1)
-        ix, iy = int(cx), int(cy)
-        fx, fy = cx - ix, cy - iy
-        X = xx - fx
-        Y = yy - fy
-        U = (X * ca + Y * sa) / r
-        V = (-X * sa + Y * ca) / (r * e)
-        d2 = U * U + V * V
-        m = d2 < 1.0
-        if not m.any():
-            continue
-        h = np.sqrt(np.clip(1 - d2, 0, 1)) * (r / 7.0) * 0.8 + 0.1
-        rows = (iy + yy) % S
-        colsx = (ix + xx) % S
-        sel = m & (h > hgt[rows, colsx])
-        if not sel.any():
-            continue
-        shade = (0.78 + 0.22 * np.sqrt(np.clip(1 - d2, 0, 1)))[..., None]
-        col[rows[sel], colsx[sel]] = (c * shade)[sel]
-        hgt[rows[sel], colsx[sel]] = h[sel]
-    col = np.clip(col * (1 + 0.04 * fnoise(S, S, 2.0, seed=seed + 2)[..., None]), 0, 1)
-    dirt = smoothstep(0.6, 1.8, fnoise(S, S, 2.4, sx=1.0, sy=3.0, seed=seed + 3))
-    col = lerp(col, srgb("#5a564f"), dirt * 0.3)
-    save(to_img(col), "facade_waschbeton_col.png")
-    save(normal_from_height(ndi.gaussian_filter(hgt, 0.5, mode="wrap"), 2.2), "facade_waschbeton_nrm.png")
+def source(name, kind):
+    if name.startswith("@"):
+        return os.path.join(TEX, name[1:], {"diff": "albedo.jpg", "nor": "normal.jpg", "rough": "roughness.jpg"}[kind])
+    return fetch(name, kind)
 
 
-def wood(seed=11):
-    rng = np.random.default_rng(seed)
-    warp = fnoise(S, S, 2.6, sx=1.0, sy=5.0, seed=seed)
-    x = np.arange(S)[None, :] + 14 * warp
-    rings = 0.5 + 0.5 * np.sin(2 * math.pi * x / rng.uniform(9, 12) + 3 * fnoise(S, S, 2.4, sx=1, sy=10, seed=seed + 1))
-    fib = fnoise(S, S, 1.2, sx=1.0, sy=16.0, seed=seed + 2)
-    col = lerp(srgb("#4a2c17"), srgb("#6b4426"), rings ** 1.5)
-    col = col * (1 + 0.07 * fib[..., None])
-    pores = (fnoise(S, S, 0.6, sx=1.0, sy=12.0, seed=seed + 3) > 2.0)
-    col = np.where(pores[..., None], col * 0.7, col)
-    col = lerp(col, srgb("#2e1d10"), smoothstep(1.0, 2.2, fnoise(S, S, 2.2, seed=seed + 4)) * 0.4)
-    hgt = 0.3 * rings + 0.2 * fib - 0.4 * pores
-    save(to_img(col), "facade_wood_col.png")
-    save(normal_from_height(ndi.gaussian_filter(hgt, 0.7, mode="wrap"), 1.2), "facade_wood_nrm.png")
+def read(path):
+    buf = oiio.ImageBuf(path)
+    a = np.asarray(buf.get_pixels(oiio.FLOAT), dtype=np.float32)
+    if a.shape[2] < 3:
+        a = np.repeat(a[:, :, :1], 3, axis=2)
+    a = a[:, :, :3]
+    f = a.shape[0] // N
+    if f > 1:                                                # Flächenmittel statt Punktabtastung
+        a = a[:N * f, :N * f].reshape(N, f, N, f, 3).mean(axis=(1, 3))
+    return a
 
 
-def iron_rail():
-    ss = 2
-    W = S * ss
-    img = Image.new("L", (W, W), 0)
-    d = ImageDraw.Draw(img)
-
-    def L(pts, w):
-        for ox in (-S, 0, S):
-            d.line([((x + ox) * ss, y * ss) for x, y in pts], fill=255, width=int(w * ss), joint="curve")
-
-    def R(x0, y0, x1, y1):
-        for ox in (-S, 0, S):
-            d.rectangle([(x0 + ox) * ss, y0 * ss, (x1 + ox) * ss - 1, y1 * ss - 1], fill=255)
-
-    def ring(cx, cy, r, w):
-        for ox in (-S, 0, S):
-            d.ellipse([(cx + ox - r) * ss, (cy - r) * ss, (cx + ox + r) * ss, (cy + r) * ss], outline=255,
-                      width=int(w * ss))
-
-    def disc(cx, cy, r):
-        for ox in (-S, 0, S):
-            d.ellipse([(cx + ox - r) * ss, (cy - r) * ss, (cx + ox + r) * ss, (cy + r) * ss], fill=255)
-
-    def spiral(cx, cy, r0, r1, a0, turns, sgn, w=6):
-        pts = []
-        n = 90
-        for i in range(n + 1):
-            t = i / n
-            a = a0 + sgn * 2 * math.pi * turns * t
-            r = r0 + (r1 - r0) * t
-            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
-        L(pts, w)
-        disc(cx + r0 * math.cos(a0), cy + r0 * math.sin(a0), w * 0.9)
-
-    # Rahmenstäbe
-    R(0, 0, S, 10)            # Obergurt
-    R(0, 62, S, 69)           # Friesunterkante
-    R(0, 328, S, 335)         # Untergurt Feld
-    R(0, 376, S, 384)         # Fußstab
-    def arc(cx, cy, r, a0, a1, w):
-        for ox in (-S, 0, S):
-            d.arc([(cx + ox - r) * ss, (cy - r) * ss, (cx + ox + r) * ss, (cy + r) * ss], a0, a1,
-                  fill=255, width=int(w * ss))
-
-    for m in range(2):
-        ox = m * 256
-        # oberer Fries: Ringe
-        for k in range(4):
-            ring(ox + 32 + 64 * k, 37, 24, 5)
-        # Senkrechtstäbe
-        for k in range(8):
-            bx = ox + 16 + 32 * k
-            R(bx - 3.5, 69, bx + 3.5, 328)
-        # Bogenfries unter dem Fries zwischen den Stäben
-        for k in range(8):
-            arc(ox + 32 + 32 * k, 69, 16, 0, 180, 4.5)
-        # Mittelornament: Ring mit Vierpass-Rosette
-        cx, cy = ox + 128, 200
-        ring(cx, cy, 54, 6.5)
-        for dx, dy in ((22, 0), (-22, 0), (0, 22), (0, -22)):
-            ring(cx + dx, cy + dy, 18, 4.5)
-        disc(cx, cy, 7)
-        # Voluten links/rechts am Ring (C-Schnecken)
-        for sgn in (1, -1):
-            spiral(cx + sgn * 74, cy - 30, 5, 20, math.pi / 2, 0.9, sgn, w=5)
-            spiral(cx + sgn * 74, cy + 30, 5, 20, -math.pi / 2, 0.9, -sgn, w=5)
-        # unterer Fries: kleine Ringe zwischen den Stäben
-        for k in range(8):
-            ring(ox + 32 * k + 32, 355, 11, 4)
-    # Massiver Bereich
-    R(0, 384, S, S)
-    mask = np.asarray(img).astype(np.float32) / 255.0
-    dist = ndi.distance_transform_edt(mask > 0.5)
-    hgt_ss = np.sqrt(np.clip(dist / (4.0 * ss), 0, 1))
-    a = mask.reshape(S, ss, S, ss).mean((1, 3))
-    hgt = hgt_ss.reshape(S, ss, S, ss).mean((1, 3))
-    hgt[384:, :] = 1.0
-    n = fnoise(S, S, 1.4, seed=21)
-    col = np.ones((S, S, 3)) * srgb("#1b1c1e")
-    col = col * (1 + 0.15 * n[..., None])
-    rust = smoothstep(1.5, 2.3, fnoise(S, S, 2.2, seed=22))
-    col = lerp(col, srgb("#4a3022"), rust * 0.5)
-    a[384:, :] = 1.0
-    save(to_img(col, a), "facade_iron_rail_col.png")
-    save(normal_from_height(hgt * 3.0, 2.5), "facade_iron_rail_nrm.png")
+def to_lin(a):
+    return np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
 
 
-def main():
-    sandstone()
-    concrete()
-    waschbeton()
-    wood()
-    iron_rail()
-    print("ok")
+def to_srgb(a):
+    a = np.clip(a, 0.0, 1.0)
+    return np.where(a <= 0.0031308, a * 12.92, 1.055 * a ** (1 / 2.4) - 0.055)
 
 
-if __name__ == "__main__":
-    main()
+def blur(a, sigma):
+    """Gauß-Weichzeichner mit Umlauf (Kachel bleibt nahtlos)."""
+    fy = np.fft.fftfreq(a.shape[0])[:, None]
+    fx = np.fft.rfftfreq(a.shape[1])[None, :]
+    g = np.exp(-2.0 * (np.pi * sigma) ** 2 * (fx * fx + fy * fy))
+    return np.stack([np.fft.irfft2(np.fft.rfft2(a[:, :, c]) * g, s=a.shape[:2]) for c in range(3)], axis=2)
+
+
+def noise(rng, sigma):
+    """Nahtloses Rauschen der Körnung sigma (Pixel), auf Mittel 0 und Streuung 1 normiert."""
+    a = blur(np.repeat(rng.standard_normal((N, N, 1)), 3, axis=2), sigma)[:, :, 0]
+    return (a - a.mean()) / (a.std() + 1e-9)
+
+
+def biber():
+    """Biberschwanzdeckung: 16 Ziegel je 18 cm, 18 Reihen je 16 cm auf 2,88 m. Liefert Farbe (linear), Normale, Rauheit."""
+    rng = np.random.default_rng(44)
+    size, cols, rows = 2.88, 16, 18
+    w, e = size / cols, size / rows
+    px = size / N
+    yy, xx = np.mgrid[0:N, 0:N]
+    x = (xx + 0.5) * px
+    y = size - (yy + 0.5) * px                               # nach oben = dachaufwärts
+    rise, thick = 0.042, 0.016
+    best_h = np.full((N, N), -1.0)
+    tile_id = np.zeros((N, N, 2), int)
+    edge = np.zeros((N, N))
+    jit = rng.uniform(-1, 1, (rows, cols, 3))
+    base = np.floor(y / e).astype(int)
+    for dk in (0, -1, -2):                                   # oberster passender Ziegel gewinnt
+        k = base + dk
+        ofs = (k % 2) * 0.5
+        cx = x / w + ofs
+        c = np.floor(cx).astype(int)
+        u = (cx - c) - 0.5
+        j = jit[k % rows, c % cols]
+        yb = k * e + rise * (np.abs(u) * 2.0) ** 2.6 + j[:, :, 0] * 0.0025
+        gap = np.abs(u) * w > w * 0.5 - 0.0016
+        ok = (y >= yb) & ~gap & (best_h < 0)
+        h = thick * 2.0 - (y - yb) / (2.0 * e) * thick + j[:, :, 1] * 0.0015 + u * j[:, :, 2] * 0.0035
+        best_h = np.where(ok, h, best_h)
+        edge = np.where(ok, y - yb, edge)
+        tile_id[ok] = np.stack([k % rows, c % cols], axis=2)[ok]
+    best_h = np.where(best_h < 0, 0.002, best_h)
+    # Verschattung: tiefer als das Umfeld = dunkel (unter der Ziegelkante, in den Stoßfugen)
+    soft = blur(np.repeat(best_h[:, :, None], 3, axis=2), 2.2)[:, :, 0]
+    ao = np.clip(1.0 - np.maximum(soft - best_h, 0.0) / thick * 1.7, 0.35, 1.0)
+    grain = noise(rng, 0.8) * 0.0002 + noise(rng, 2.5) * 0.0003
+    hh = best_h + grain
+    gx = (np.roll(hh, -1, 1) - np.roll(hh, 1, 1)) / (2 * px)
+    gy = (np.roll(hh, 1, 0) - np.roll(hh, -1, 0)) / (2 * px)
+    gx, gy = np.clip(gx, -1.2, 1.2), np.clip(gy, -1.2, 1.2)
+    n = np.stack([-gx, -gy, np.ones_like(gx)], axis=2)
+    n /= np.linalg.norm(n, axis=2, keepdims=True)
+    # Brandfarben je Ziegel, Flechten und Regenspuren darüber
+    pal = np.array([[0.30, 0.105, 0.052], [0.34, 0.13, 0.065], [0.25, 0.085, 0.045], [0.21, 0.085, 0.055], [0.29, 0.12, 0.075], [0.15, 0.075, 0.055]])
+    pick = rng.choice(len(pal), (rows, cols), p=[0.3, 0.22, 0.2, 0.14, 0.09, 0.05])
+    col = pal[pick] * rng.uniform(0.86, 1.14, (rows, cols, 1))
+    a = col[tile_id[:, :, 0], tile_id[:, :, 1]]
+    a = a * (1.0 + 0.10 * noise(rng, 1.2)[:, :, None] * 0.6 + 0.10 * noise(rng, 14.0)[:, :, None])
+    lich = np.clip((noise(rng, 5.0) * 0.6 + noise(rng, 30.0) * 0.8 - 1.5) * 1.2, 0.0, 1.0)[:, :, None]
+    a = a * (1 - lich * 0.55) + np.array([0.20, 0.19, 0.13]) * lich * 0.55
+    low = np.clip(1.0 - edge / 0.03, 0.0, 1.0)[:, :, None]      # Schmutzkante am Ziegelfuß
+    a = a * (1.0 - 0.28 * low) * ao[:, :, None]
+    rough = np.clip(0.80 + 0.05 * noise(rng, 3.0) + 0.1 * lich[:, :, 0], 0.55, 1.0)
+    return a.astype(np.float32), (n * 0.5 + 0.5).astype(np.float32), rough.astype(np.float32)
+
+
+def sheet(entries, name):
+    alb = np.zeros((2 * N, 4 * N, 3), np.float32)
+    nrh = np.zeros((2 * N, 4 * N, 3), np.float32)
+    for i, (src, flat, con) in enumerate(entries):
+        if src == "#biber":
+            lin, nor, rough = biber()
+        else:
+            lin, nor, rough = to_lin(read(source(src, "diff"))), read(source(src, "nor")), read(source(src, "rough"))[:, :, 0]
+        low = blur(lin, 90.0)
+        mean = lin.mean(axis=(0, 1), keepdims=True)
+        rel = (lin / np.maximum(low, 1e-4)) * flat + (lin / np.maximum(mean, 1e-4)) * (1.0 - flat)
+        rel = 1.0 + (rel - 1.0) * con
+        rel /= rel.mean(axis=(0, 1), keepdims=True)
+        xy = nor[:, :, :2] * 2.0 - 1.0
+        xy -= xy.mean(axis=(0, 1), keepdims=True)            # Aufnahmeschräge entfernen: sonst kippt die ganze Wand
+        y, x = (i // 4) * N, (i % 4) * N
+        alb[y:y + N, x:x + N] = to_srgb(rel * MEAN)
+        nrh[y:y + N, x:x + N, :2] = np.clip(xy * 0.5 + 0.5, 0, 1)
+        nrh[y:y + N, x:x + N, 2] = rough
+        print(f"{name}[{i}] {src}: Mittel {mean.ravel().round(3)} Rauheit {rough.mean():.2f} Relief {np.abs(xy).mean():.3f}")
+    os.makedirs(OUT, exist_ok=True)
+    for arr, suf in ((alb, "alb"), (nrh, "nrh")):
+        spec = oiio.ImageSpec(arr.shape[1], arr.shape[0], 3, oiio.UINT8)
+        spec.attribute("CompressionQuality", 93)
+        spec.attribute("jpeg:subsampling", "4:4:4")
+        out = oiio.ImageOutput.create(os.path.join(OUT, f"{name}_{suf}.jpg"))
+        out.open(os.path.join(OUT, f"{name}_{suf}.jpg"), spec)
+        out.write_image(np.ascontiguousarray(arr))
+        out.close()
+
+
+sheet(WALLS, "walls")
+sheet(ROOFS, "roofs")

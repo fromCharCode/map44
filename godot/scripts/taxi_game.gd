@@ -637,7 +637,7 @@ func _set_figure(t: int) -> void:
 		var x: Node = stack.pop_back()
 		if x is MeshInstance3D:
 			var m := x as MeshInstance3D
-			m.set_surface_override_material(0, Peds.material())
+			Peds.fit(m, Peds.mats_of(node))      # FAHRZEUGE: Werkstoffe und Stufen der Figur
 			var tops := [Color(0.10, 0.11, 0.15), Color(0.62, 0.20, 0.22), Color(0.52, 0.46, 0.40), Color(0.20, 0.30, 0.46),
 				Color(0.14, 0.17, 0.25), Color(0.36, 0.37, 0.38), Color(0.25, 0.42, 0.34), Color(0.09, 0.10, 0.13)]
 			m.set_instance_shader_parameter("c_skin", Color(0.90, 0.72, 0.60).srgb_to_linear())
