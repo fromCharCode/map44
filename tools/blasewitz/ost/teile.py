@@ -83,13 +83,13 @@ def rund(h, A, besch, tief, unten, teil=3.2, schlicht=None, kranz=True):
     return tuple(unten)
 
 
-def _traufe_an(self, s, zug, y, zu=False, vor_=0.42, hoch=0.5, stein=None):
+def _traufe_an(self, s, zug, y, zu=False, vor_=0.42, hoch=0.5, stein=None, rinne=True):
     """Kranzgesims mit Rinne in der Höhe y über einem Linienzug"""
     stein, q = stein or self.fronten[0][2].get("stein", "Sandstein"), hoch / 0.62
     P = [self.lokal(p) for p in (zug[:-1] if zu else zug)]
     prof = [(0.0, y - 0.62 * q), (0.05, y - 0.60 * q), (0.05, y - 0.34 * q), (0.16, y - 0.26 * q), (vor_ - 0.05, y - 0.17 * q), (vor_, y - 0.04), (vor_, y), (0.0, y + 0.05), (-0.3, y + 0.12)]
     umlauf(self.netze[s], stein, P, prof if s < 2 else [prof[0], prof[5], prof[7]], st(0.5, 0.0, 0.9), offen=not zu)
-    if s < 2:
+    if s < 2 and rinne:
         umlauf(self.netze[s], "Rinne", P, [(vor_ - 0.02, y), (vor_ + 0.10, y + 0.02), (vor_ + 0.12, y + 0.12), (vor_ - 0.02, y + 0.12)], st(0.4, 0.0), offen=not zu)
 
 
@@ -687,6 +687,175 @@ def _dachunter(self, s, f, kontur, t0, t1, y, stoff):
 
 
 Villa.flaechig, Villa.flaechig_ab, Villa.rahmendach, Villa.fest, Villa.dachunter = _flaechig, _flaechig_ab, _rahmendach, _fest, _dachunter
+
+
+# ---------------------------------------------------------------------- Dächer aus eigenen Platten, schlichte Häuser des 20. Jahrhunderts
+def _dachplatte(self, s, f, x0, x1, a, b, stoff=None, holz="Holzdunkel", dick=0.16, rinne=False, ort=(True, True)):
+    """Ebene Dachfläche als Platte: x0 bis x1 längs der Front f, a und b = (Tiefe hinter der Front, Höhe der Unterseite), a die Traufe, b die Firstseite. ort: Ortgang links, rechts mit Ziegelkante"""
+    n, (p, q), stoff = self.netze[s], self.f(f), stoff or self.a.get("dach", "Ziegeldach")
+    R = Rahmen(self.lokal(p), q - p)
+    K = lambda x, w, o=0.0: R.p(x, w[1] + o, w[0])  # noqa: E731
+    flaeche(n, stoff, [K(x0, a, dick), K(x1, a, dick), K(x1, b, dick), K(x0, b, dick)], st(0.42, 1.0), UP)
+    flaeche(n, holz, [K(x0, a), K(x1, a), K(x1, b), K(x0, b)], st(0.4, 0.0, 0.7), -UP)
+    vorn = R.a if a[0] < b[0] else -R.a
+    flaeche(n, holz, [K(x0, a), K(x1, a), K(x1, a, dick), K(x0, a, dick)], st(0.4, 0.0), vorn)
+    for x, vz, an in ((x0, -1, ort[0]), (x1, 1, ort[1])):
+        if not an:
+            continue
+        flaeche(n, stoff, [K(x, a, 0.02), K(x, b, 0.02), K(x, b, dick), K(x, a, dick)], st(0.42, 0.0), R.u * vz)
+        if s == 0:                                                        # Ortgangziegel greifen über die Kante
+            flaeche(n, stoff, [K(x + 0.03 * vz, a, -0.02), K(x + 0.03 * vz, b, -0.02), K(x + 0.03 * vz, b, dick + 0.03), K(x + 0.03 * vz, a, dick + 0.03)], st(0.42, 0.0), R.u * vz)
+            flaeche(n, stoff, [K(x + 0.03 * vz, a, dick + 0.03), K(x + 0.03 * vz, b, dick + 0.03), K(x - 0.14 * vz, b, dick + 0.03), K(x - 0.14 * vz, a, dick + 0.03)], st(0.42, 0.0), UP)
+            flaeche(n, stoff, [K(x - 0.14 * vz, a, dick), K(x - 0.14 * vz, b, dick), K(x - 0.14 * vz, b, dick + 0.03), K(x - 0.14 * vz, a, dick + 0.03)], st(0.42, 0.0), R.u * -vz)
+    if rinne and s < 2:
+        z = a[0] + (-0.07 if a[0] < b[0] else 0.07)
+        n.rohr("Rinne", [R.p(x0 + 0.05, a[1] + dick - 0.05, z), R.p(x1 - 0.05, a[1] + dick - 0.05, z)], 0.065, 8 if s == 0 else 5, enden=True, farbe=st(0.4, 0.0))
+
+
+def _firstziegel(self, s, f, x0, x1, t, y, stoff=None, r=0.11):
+    if s < 2:
+        p, q = self.f(f)
+        R = Rahmen(self.lokal(p), q - p)
+        self.netze[s].rohr(stoff or self.a.get("dach", "Ziegeldach"), [R.p(x0, y, t), R.p(x1, y, t)], r, 8 if s == 0 else 5, enden=True, farbe=st(0.45, 0.0))
+
+
+def _dachluke(self, s, f, x, b, unten, oben, rahmen="Fensterdunkel"):
+    """Liegendes Dachfenster: unten und oben = (Tiefe, Höhe der Dachhaut) der Unter- und Oberkante"""
+    if s == 2:
+        return
+    n, (p, q) = self.netze[s], self.f(f)
+    R, U, O = Rahmen(self.lokal(p), q - p), np.array(unten, float), np.array(oben, float)
+    L = math.dist(U, O)
+    e_ = (O - U) / L
+    m = np.array([-e_[1], e_[0]]) * (1 if e_[0] > 0 else -1)              # senkrecht aus dem Dach heraus: (Tiefe, Höhe)
+    P = lambda u, w, h: R.p(x + u, *((U + e_ * w + m * h)[::-1]))  # noqa: E731
+    v_, r = b / 2, 0.09
+    for u0, u1, w0, w1 in ((-v_, -v_ + r, 0, L), (v_ - r, v_, 0, L), (-v_, v_, 0, r), (-v_, v_, L - r * 1.6, L)):
+        K = [P(u0, w0, 0.09), P(u1, w0, 0.09), P(u1, w1, 0.09), P(u0, w1, 0.09)]
+        N = [P(u0, w0, -0.02), P(u1, w0, -0.02), P(u1, w1, -0.02), P(u0, w1, -0.02)]
+        flaeche(n, rahmen, K, st(0.45, 0.0), UP)
+        mitte = sum(N) / 4
+        for i in range(4):
+            j = (i + 1) % 4
+            flaeche(n, rahmen, [N[i], N[j], K[j], K[i]], st(0.4, 0.0), (N[i] + N[j]) / 2 - mitte)
+    flaeche(n, "GlasHaus", [P(-v_ + r, r, 0.055), P(v_ - r, r, 0.055), P(v_ - r, L - r, 0.055), P(-v_ + r, L - r, 0.055)], (1.0, 0.0, 0.35, 0.15), UP)
+
+
+def _blechhaube(self, s, ort, y, b, l, hoch, f=0, stoff="Blech", frei=0.28):
+    """Gewölbte Abdeckhaube aus Blech auf vier Stützen über einem Schornstein. b quer, l längs der Front f, frei: Höhe der Stützen"""
+    n, c, u = self.netze[s], self.lokal(ort), self._u(f)
+    U, Q, C = np.array([u[0], 0, u[1]]), np.array([-u[1], 0, u[0]]), np.array([c[0], y, c[1]])
+    k = (8, 4, 2)[s]
+    B = [(-l / 2 * math.cos(math.pi * i / k), frei + hoch * math.sin(math.pi * i / k)) for i in range(k + 1)]
+    for (a, ya), (d_, yb) in zip(B, B[1:]):
+        P = [C + U * a + UP * ya - Q * b / 2, C + U * d_ + UP * yb - Q * b / 2, C + U * d_ + UP * yb + Q * b / 2, C + U * a + UP * ya + Q * b / 2]
+        n.vieleck(stoff, P, st(0.42, 0.0), doppelt=True)
+    if s < 2:
+        for i in (-1, 1):
+            for j in (-1, 1):
+                o = C + U * i * (l / 2 - 0.05) + Q * j * (b / 2 - 0.05) + UP * frei / 2
+                n.quader("Eisengrau", tuple(o), (0.03, frei + 0.06, 0.03), tuple(U), farbe=st(0.45, 0.0))
+
+
+def _spitzverdachung(self, s, f, x, b, y, hoch, vor_=0.3, stein=None, dach="Schiefer"):
+    """Kleiner Dreiecksgiebel über einem Fenster: Bodengesims, Giebelfeld und dunkel abgedeckte Dachschrägen"""
+    n, (p, q), stein = self.netze[s], self.f(f), stein or self.fronten[0][2].get("stein", "Sandstein")
+    R, w = Rahmen(self.lokal(p), q - p), b / 2
+    if s == 2:
+        n.vieleck(dach, [R.p(x - w, y, -0.05), R.p(x + w, y, -0.05), R.p(x, y + hoch, -0.05)], st(0.42, 0.0), None, R.a)
+        return
+    kiste(n, stein, R, x - w, x + w, y - 0.10, y, -vor_, 0.0)
+    kiste(n, stein, R, x - w + 0.06, x + w - 0.06, y - 0.17, y - 0.10, -vor_ * 0.6, 0.0)
+    prisma(n, stein, R, [(x - w + 0.05, y), (x + w - 0.05, y), (x, y + hoch - 0.04)], -vor_ + 0.07, 0.0)
+    for vz in (-1, 1):
+        a, o = np.array([x + vz * (w + 0.03), y + 0.0]), np.array([x, y + hoch])
+        m = np.array([(o - a)[1], -(o - a)[0]]) * vz / math.dist(a, o) * 0.05 * -1
+        m = m if m[1] > 0 else -m
+        K = lambda w_, t: R.p(w_[0], w_[1], t)  # noqa: E731
+        flaeche(n, dach, [K(a + m, -vor_ - 0.03), K(o + m, -vor_ - 0.03), K(o + m, 0.0), K(a + m, 0.0)], st(0.42, 0.0), UP)
+        flaeche(n, dach, [K(a, -vor_ - 0.03), K(o, -vor_ - 0.03), K(o + m, -vor_ - 0.03), K(a + m, -vor_ - 0.03)], st(0.45, 0.0), R.a)
+        flaeche(n, stein, [K(a, -vor_ - 0.03), K(o, -vor_ - 0.03), K(o, 0.0), K(a, 0.0)], st(0.42, 0.0, 0.75), -UP)
+
+
+def _gesimsdach(self, s, zug, y, vor_=0.4, hoch=0.22, stoff="Schiefer"):
+    """Schmaler abgedeckter Dachstreifen auf einem Gesims"""
+    umlauf(self.netze[s], stoff, [self.lokal(p) for p in zug], [(vor_, y), (vor_, y + 0.03), (0.0, y + hoch)] if s < 2 else [(vor_, y), (0.0, y + hoch)], st(0.42, 0.0), offen=True)
+
+
+def _fallrohr(self, s, f, x, oben, vor_, t=-0.09, unten=None, r=0.05, stoff="Rinne"):
+    """Regenfallrohr mit Schwanenhals: oben Höhe der Rinne, vor_ ihr Abstand vor der Wand"""
+    if s == 2:
+        return
+    n, (p, q) = self.netze[s], self.f(f)
+    R, u = Rahmen(self.lokal(p), q - p), self.grund(p, q) + 0.05 if unten is None else unten
+    n.rohr(stoff, [R.p(x, oben, -vor_), R.p(x, oben - 0.18, -vor_), R.p(x, oben - 0.62, t), R.p(x, u, t)], r, 8 if s == 0 else 4, enden=True, farbe=st(0.45, 0.0))
+    if s == 0:
+        y = u + 1.2
+        while y < oben - 0.9:                                             # Rohrschellen
+            n.quader(stoff, tuple(R.p(x, y, t + 0.03)), (r * 2 + 0.03, 0.035, abs(t) + r), tuple(R.u), farbe=st(0.45, 0.0))
+            y += 2.1
+
+
+def _brettbruestung(self, s, f, zug, y, hoch=1.0, holz="Holzdunkel", brett=0.16, luft=0.03, boden=0.16):
+    """Geschlossene Brüstung aus senkrechten Brettern mit breitem Handlauf über dem Linienzug zug = [(x, Tiefe)], samt Bodenplatte darunter"""
+    n, (p, q) = self.netze[s], self.f(f)
+    R = Rahmen(self.lokal(p), q - p)
+    for (xa, ta), (xb, tb) in zip(zug, zug[1:]):
+        A, B = R.p(xa, 0.0, ta), R.p(xb, 0.0, tb)
+        L = float(np.linalg.norm(B - A))
+        u = (B - A) / L
+        S_ = Rahmen(A, u)
+        if s:
+            n.vieleck(holz, [S_.p(0, y - 0.1, 0.03), S_.p(L, y - 0.1, 0.03), S_.p(L, y + hoch, 0.03), S_.p(0, y + hoch, 0.03)], st(0.42, 0.0), doppelt=True)
+        else:
+            k = max(1, round(L / (brett + luft)))
+            w = L / k
+            for i in range(k):
+                n.quader(holz, tuple(S_.p(w * (i + 0.5), y + hoch / 2 - 0.09, 0.03)), (w - luft, hoch - 0.06, 0.028), tuple(u), farbe=st(0.42, 0.0))
+            for h_ in (0.12, hoch - 0.22):
+                n.quader(holz, tuple(S_.p(L / 2, y + h_, 0.07)), (L, 0.09, 0.045), tuple(u), farbe=st(0.4, 0.0))
+        n.quader(holz, tuple(S_.p(L / 2, y + hoch + 0.0, 0.05)), (L + 0.1, 0.16, 0.16), tuple(u), farbe=st(0.45, 0.0))
+
+
+def _schraege(self, s, f, xa, xb, ya, yb, hoch, dick, stoff, deckel="Blech"):
+    """Schräg ansteigender Mauerstreifen hinter der Front f mit Abdeckung, etwa eine Brandmauer über dem Dach"""
+    n, (p, q) = self.netze[s], self.f(f)
+    R = Rahmen(self.lokal(p), q - p)
+    for t, vz in ((0.0, 1), (dick, -1)):
+        flaeche(n, stoff, [R.p(xa, ya, t), R.p(xb, yb, t), R.p(xb, yb + hoch, t), R.p(xa, ya + hoch, t)], st(0.42, 0.0), R.a * vz)
+    for x, y, vz in ((xa, ya, -1), (xb, yb, 1)):
+        flaeche(n, stoff, [R.p(x, y, 0), R.p(x, y, dick), R.p(x, y + hoch, dick), R.p(x, y + hoch, 0)], st(0.42, 0.0), R.u * vz)
+    o = 0.05 if s < 2 else 0.0
+    flaeche(n, deckel, [R.p(xa, ya + hoch + 0.03, -o), R.p(xb, yb + hoch + 0.03, -o), R.p(xb, yb + hoch + 0.03, dick + o), R.p(xa, ya + hoch + 0.03, dick + o)], st(0.45, 0.0), UP)
+
+
+def _traufe_blech(self, s, ecken, y):
+    """Randblech eines Flachdachs"""
+    umlauf(self.netze[s], "Blech", [self.lokal(p) for p in ecken], [(0.0, y - 0.16), (0.05, y - 0.16), (0.05, y + 0.06), (-0.12, y + 0.06), (-0.12, y - 0.05)] if s < 2 else [(0.02, y - 0.16), (0.02, y + 0.06)], st(0.45, 0.0))
+
+
+for _f in (_schraege, _traufe_blech, _dachplatte, _firstziegel, _dachluke, _blechhaube, _spitzverdachung, _gesimsdach, _fallrohr, _brettbruestung):
+    setattr(Villa, _f.__name__[1:], _f)
+
+
+def garagentor(stoff="Glatt#5a4032", felder=5):
+    """Inhalt einer Öffnung art="loch": Sektionaltor mit waagerechten Fugen"""
+    def bau(h, s, R, o):
+        x0, x1, y0, y1 = spann(o)
+        n, t = h.netze[s], 0.18 if s < 2 else 0.0
+        if s:
+            n.vieleck(stoff, [R.p(x0, y0, t), R.p(x1, y0, t), R.p(x1, y1, t), R.p(x0, y1, t)], st(0.4, 0.0), None, R.a)
+        else:
+            w = (y1 - y0) / felder
+            n.vieleck("Eisengrau", [R.p(x0, y0, t + 0.02), R.p(x1, y0, t + 0.02), R.p(x1, y1, t + 0.02), R.p(x0, y1, t + 0.02)], st(0.3, 0.0), None, R.a)
+            for i in range(felder):
+                kiste(n, stoff, R, x0, x1, y0 + w * i + 0.008, y0 + w * (i + 1) - 0.008, t - 0.025, t + 0.02, st(0.42, 0.0))
+            n.quader("Eisengrau", tuple(R.p((x0 + x1) / 2, y0 + 0.75, t - 0.05)), (0.16, 0.03, 0.04), tuple(R.u), farbe=st(0.5, 0.0))
+        if s < 2:
+            for a, b, r_ in ((R.p(x0, 0, 0), R.p(x0, 0, t), R.u), (R.p(x1, 0, 0), R.p(x1, 0, t), -R.u)):
+                flaeche(n, "Putz#a9ab9f", [a + UP * y0, b + UP * y0, b + UP * y1, a + UP * y1], st(0.38, 0.0, 0.8), r_)
+            flaeche(n, "Putz#a9ab9f", [R.p(x0, y1, 0), R.p(x1, y1, 0), R.p(x1, y1, t), R.p(x0, y1, t)], st(0.38, 0.0, 0.7), -UP)
+    return bau
 
 
 class Frei:

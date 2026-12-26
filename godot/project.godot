@@ -15,6 +15,11 @@ window/size/viewport_height=1080
 window/size/mode=0
 window/vsync/vsync_mode=1
 
+[editor]
+
+; Werkstoffe (.tres) unverändert ins Spielpaket: Beim Umwandeln ohne Fenster gehen ihre Shaderwerte verloren (tools/paket_pruef.gd)
+export/convert_text_resources_to_binary=false
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

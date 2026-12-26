@@ -46,6 +46,11 @@ _subresources={
 "use_external/fallback_path": "res://assets/materials/bridge_lamp_clear.tres",
 "use_external/path": "res://assets/materials/bridge_lamp_clear.tres"
 },
+"BridgeMesh": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/bridge_wire_blue.tres",
+"use_external/path": "res://assets/materials/bridge_wire_blue.tres"
+},
 "BridgeRail": {
 "use_external/enabled": true,
 "use_external/fallback_path": "res://assets/materials/bridge_steel_rail.tres",

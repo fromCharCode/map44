@@ -111,7 +111,6 @@
  "ohne Foto DESNATPU1000ESvr": {"gid": "DESNATPU1000ESvr", "kachel": "416_5654", "foto": "", "look": {"wall": "d8c68c", "st": 2, "dachregel": 1}},
  "ohne Foto DESNATPU1000AxWB": {"gid": "DESNATPU1000AxWB", "kachel": "416_5654", "foto": "", "look": {"wall": "d0d0ca", "dachregel": 1}},
  "ohne Foto DESNATPU1000GJ4t": {"gid": "DESNATPU1000GJ4t", "kachel": "416_5654", "foto": "", "look": {"wall": "d6cdb0", "dachregel": 1}},
- "ohne Foto DESNATPU1000GWw2": {"gid": "DESNATPU1000GWw2", "kachel": "416_5654", "foto": "", "look": {"wall": "cda593", "dachregel": 1}},
  "ohne Foto DESNATPU1000IOrF": {"gid": "DESNATPU1000IOrF", "kachel": "416_5654", "foto": "", "look": {"wall": "d8c68c", "dachregel": 1}},
  "ohne Foto DESNATPU1000GLe8": {"gid": "DESNATPU1000GLe8", "kachel": "416_5654", "foto": "", "look": {"wall": "d0d0ca", "dachregel": 1}},
  "ohne Foto DESNATPU1000FBJ2": {"gid": "DESNATPU1000FBJ2", "kachel": "416_5654", "foto": "", "look": {"wall": "d8c68c", "dachregel": 1}},
@@ -133,8 +132,6 @@
  "ohne Foto DESNATPU1000GXzg": {"gid": "DESNATPU1000GXzg", "kachel": "416_5654", "foto": "", "look": {"wall": "b7bfc2", "dachregel": 1}},
  "ohne Foto DESNATPU1000F5Fa": {"gid": "DESNATPU1000F5Fa", "kachel": "416_5654", "foto": "", "look": {"wall": "d2b57c", "dachregel": 1}},
  "ohne Foto DESNATPU1000Hh0Q": {"gid": "DESNATPU1000Hh0Q", "kachel": "416_5654", "foto": "", "look": {"wall": "c1c0b8", "dachregel": 1}},
- "ohne Foto DESNATPU1000B2il": {"gid": "DESNATPU1000B2il", "kachel": "416_5654", "foto": "", "look": {"wall": "bcc6aa", "dachregel": 1}},
- "ohne Foto DESNATPU1000BK3l": {"gid": "DESNATPU1000BK3l", "kachel": "416_5654", "foto": "", "look": {"wall": "d8c68c", "dachregel": 1}},
  "ohne Foto DESNATPU1000FHPj": {"gid": "DESNATPU1000FHPj", "kachel": "416_5654", "foto": "", "look": {"wall": "d0d0ca", "dachregel": 1}},
  "ohne Foto DESNATPU1000EEiy": {"gid": "DESNATPU1000EEiy", "kachel": "416_5654", "foto": "", "look": {"wall": "ccb9a4", "dachregel": 1}},
  "ohne Foto DESNATPU1000Cr2J": {"gid": "DESNATPU1000Cr2J", "kachel": "416_5654", "foto": "", "look": {"wall": "d2b57c", "dachregel": 1}},
@@ -209,7 +206,6 @@
  "ohne Foto DESNATPU1000G6jd": {"gid": "DESNATPU1000G6jd", "kachel": "416_5654", "foto": "", "look": {"wall": "cda593", "dachregel": 1}},
  "ohne Foto DESNATPU1000FxuV": {"gid": "DESNATPU1000FxuV", "kachel": "416_5654", "foto": "", "look": {"wall": "d2b57c", "dachregel": 1}},
  "ohne Foto DESNATPU1000H0dV": {"gid": "DESNATPU1000H0dV", "kachel": "416_5654", "foto": "", "look": {"wall": "d6cdb0", "dachregel": 1}},
- "ohne Foto DESNATPU1000I4JT": {"gid": "DESNATPU1000I4JT", "kachel": "416_5654", "foto": "", "look": {"wall": "d0d0ca", "dachregel": 1}},
  "ohne Foto DESNATPU1000Hqkj": {"gid": "DESNATPU1000Hqkj", "kachel": "416_5654", "foto": "", "look": {"wall": "d2b57c", "dachregel": 1}},
  "ohne Foto DESNATPU1000BSW7": {"gid": "DESNATPU1000BSW7", "kachel": "416_5654", "foto": "", "look": {"wall": "d6cdb0", "dachregel": 1}},
  "ohne Foto DESNATPU1000FDIL": {"gid": "DESNATPU1000FDIL", "kachel": "416_5654", "foto": "", "look": {"wall": "d3ae8d", "dachregel": 1}},
@@ -271,5 +267,7 @@
  "Geschosse ICrZ": {"gid": "DESNATPU1000ICrZ", "kachel": "416_5654", "foto": "", "look": {"y0": 0.84, "dachregel": 1}},
  "Geschosse IiFV": {"gid": "DESNATPU1000IiFV", "kachel": "416_5654", "foto": "", "look": {"st": 2, "dachregel": 1}},
  "Geschosse IiYc": {"gid": "DESNATPU1000IiYc", "kachel": "416_5654", "foto": "", "look": {"st": 2, "dachregel": 1}},
- "Geschosse JFPq": {"gid": "DESNATPU1000JFPq", "kachel": "416_5654", "foto": "", "look": {"st": 2, "dachregel": 1}}
+ "Geschosse JFPq": {"gid": "DESNATPU1000JFPq", "kachel": "416_5654", "foto": "", "look": {"st": 2, "dachregel": 1}},
+ "Draesekestraße 13": {"gid": "DESNATPU1000B2il", "kachel": "416_5654", "foto": "Draesekestraße Dresden 2020-04-19 .jpg", "look": {"wall": "cdc2a4", "dachregel": 1, "trim": "b3a27e"}},
+ "Draesekestraße 17": {"gid": "DESNATPU1000GWw2", "kachel": "416_5654", "foto": "Drasekestraße Dresden 2020-04-06.jpg", "look": {"wall": "a4c86c", "dachregel": 1, "trim": "d9d6cd"}}
 }

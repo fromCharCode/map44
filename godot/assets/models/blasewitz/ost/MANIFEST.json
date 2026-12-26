@@ -5,6 +5,8 @@
   "script": "tools/blasewitz/ost/haeuser.py",
   "quellen": "nach frei lizenzierten Fotos bei Wikimedia Commons beschrieben, keine Bilder enthalten",
   "fotos": [
+   "Draesekestraße Dresden 2020-04-19 .jpg (Z thomas, CC BY-SA 4.0)",
+   "Drasekestraße Dresden 2020-04-06.jpg (Z thomas, CC BY-SA 4.0)",
    "Fuchsstraße 5-7 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
    "Heinrich-Schütz-Straße 19-21 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
    "Jüngststraße 6-8 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
@@ -50,6 +52,39 @@
   "script": "tools/blasewitz/ost/haeuser.py",
   "fotos": [
    "Draesekestraße 12 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "d15.glb",
+  "bau": "Draesekestraße 15. Fotos Drasekestraße Dresden 2020-04-06.jpg, Draesekestraße Dresden 2020-04-19 .jpg, dazu das Luftbild der Stadt. Fast weißes, spiegelgleiches Mietshaus zwischen zwei Nachbarn: beiderseits enge Fensterpaare, in der Mitte drei Achsen auf leicht vortretendem Mittelteil mit der Haustür, im ersten Obergeschoss drei kleine Dreiecksgiebel mit dunkler Abdeckung, kräftiges verkröpftes Hauptgesims unter dem vollen Dachgeschoss, Fallrohre in den beiden Winkeln, flaches helles Blechdach zwischen Brandmauern. ANNAHME: Erdgeschoss links und rechts der Tür (hinter der Hecke), Hofseite",
+  "tris": {
+   "nah": 5274,
+   "mittel": 3522,
+   "fern": 630,
+   "kollision": 51
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#a3a39c",
+   "Putz#dcdcd5",
+   "Putz#e4e3dc",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Draesekestraße Dresden 2020-04-19 .jpg (Z thomas, CC BY-SA 4.0)",
+   "Drasekestraße Dresden 2020-04-06.jpg (Z thomas, CC BY-SA 4.0)"
   ],
   "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
  },
@@ -1294,6 +1329,69 @@
   "fotos": [
    "Maystraße 21 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
   ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "m25.glb",
+  "bau": "Maystraße 25. Foto 2023-12-24-Dresden-Maystraße-1.jpg, dazu das Luftbild der Stadt. Kleines mintgrünes Wohnhaus mit steilem rotem Ziegeldach, links ein vorgezogener Dachteil mit flacherer Neigung über einem auskragenden Obergeschoss mit dunkel verkleideter Wange, rechts Holzbalkon mit Bretterbrüstung vor breiter Fenstertür, eingerollte Markise unter der Traufe, fensterloser Giebel nach Südosten mit Pfettenköpfen, zwei dunkle Schornsteine mit gewölbten Blechhauben. ANNAHME: Erdgeschoss zur Straße (hinter der Hecke), Haustür und Pfosten unter dem auskragenden Teil, Nordwestgiebel, Gartenseite (die Schleppgaube dort folgt Traufe und Schatten im Luftbild)",
+  "tris": {
+   "nah": 3834,
+   "mittel": 2130,
+   "fern": 520,
+   "kollision": 92
+  },
+  "materials": [
+   "Blech",
+   "Dach#a04a34",
+   "Eisengrau",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#4a2f28",
+   "Glatt#5b5e60",
+   "Glatt#c9cac6",
+   "Holzbraun",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#8f9088",
+   "Putz#c3ccb6",
+   "Putz#d6d9cd",
+   "Rinne",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "2023-12-24-Dresden-Maystraße-1.jpg (Kleeblatt187, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "m25g.glb",
+  "bau": "Garage der Maystraße 25. Grundriss und Höhe aus dem LoD2, Luftbild der Stadt. Niedriger Putzbau mit Flachdach, Tor zur gepflasterten Einfahrt. ANNAHME: Tor, Tür und Fenster zum Garten, Farbe wie das Wohnhaus",
+  "tris": {
+   "nah": 483,
+   "mittel": 289,
+   "fern": 43,
+   "kollision": 20
+  },
+  "materials": [
+   "Blech",
+   "Dachbahn",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#5a4032",
+   "Holzbraun",
+   "Putz",
+   "Putz#8f9088",
+   "Putz#a9ab9f",
+   "Putz#c3ccb6",
+   "Putz#d6d9cd",
+   "Rinne",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [],
   "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
  },
  {

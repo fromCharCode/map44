@@ -1001,6 +1001,142 @@ def m30(h):
     return dict(kranz_ohne=(1, 2))
 
 
+@V.haus("m25", ["I4JT", "000856"], S4)
+def m25(h):
+    """Maystraße 25. Foto 2023-12-24-Dresden-Maystraße-1.jpg, dazu das Luftbild der Stadt. Kleines mintgrünes Wohnhaus mit steilem rotem Ziegeldach, links ein vorgezogener Dachteil mit flacherer Neigung über einem auskragenden Obergeschoss
+    mit dunkel verkleideter Wange, rechts Holzbalkon mit Bretterbrüstung vor breiter Fenstertür, eingerollte Markise unter der Traufe, fensterloser Giebel nach Südosten mit Pfettenköpfen, zwei dunkle Schornsteine mit gewölbten Blechhauben.
+    ANNAHME: Erdgeschoss zur Straße (hinter der Hecke), Haustür und Pfosten unter dem auskragenden Teil, Nordwestgiebel, Gartenseite (die Schleppgaube dort folgt Traufe und Schatten im Luftbild)"""
+    P, H, D, T = "Putz#c3ccb6", "Holzdunkel", "Dach#a04a34", 5.3
+    abheben(h, 0, 1, y=T)
+    stueck(h, 5, 10.1)
+    G, N = h.lang(3), h.lang(4)                                               # Straßenfront des rechten Teils, Tiefe des Hauses
+    fi, dk = N / 2, 0.16
+    F, k0, m1, m2 = 9.74, 1.67, 0.53, 0.55                                    # Firsthöhe, Knick zur flacheren Fläche, deren Neigung vorn und hinten
+    yk, tk = T + k0, fi + 1.9
+    vorn, hinten = lambda a: yk - (k0 - a) * m1, lambda a: F - 1.9 - (a - tk) * m2  # noqa: E731
+    A = stil(P, [(0.35, 0.85, 1.35, dict(gw=0.05)), (2.95, 0.85, 1.3, dict(gw=0.05))], sockel=0.35, sockelstoff="Putz#8f9088", stein="Putz#d6d9cd", rahmen="Holzbraun", b=1.1)
+    tuer = dict(art="tuer", b=1.0, bis=2.42, tuer="Holzbraun", gewaende=None)
+    L1, NW = h.lang(1), h.lang(0)
+    glatt = dict(gewaende=None)
+    h.rundum(A, {0: [fenster(3.0, dict(b=0.8, fh=0.9, br=1.25), dict(b=1.0))],
+                 1: dict(oben=2.75, achsen=[fenster(1.0, dict(b=0.75, fh=0.9, br=1.2), None), fenster(2.35, tuer, None)]), 2: dict(oben=2.75, achsen=[]),
+                 3: [fenster(1.7, {}, dict(b=1.0)), fenster(4.0, {}, None), fenster(6.4, dict(b=1.9, teilung="drei"), dict(b=2.35, br=0.06, fh=1.98, teilung="drei", **glatt)), fenster(8.55, dict(b=1.1), dict(b=0.8, br=0.7, fh=1.34, teilung="hoch", **glatt))],
+                 4: [], 5: dict(oben=hinten(N) + 0.05, achsen=[e(1.8), fenster(4.4, dict(b=1.7, teilung="drei"), {}), e(6.9), fenster(9.0, dict(b=0.8), dict(b=0.8))]), 6: [fenster(1.7, {}, dict(fh=1.2))]})
+    # Giebel: rechts bis zur Schleppgaube, links bis zum vorgezogenen Dachteil
+    h.dazu("giebelwand", 4, [(0.0, 0.0), (fi, F - T), (tk, F - 1.9 - T), (N, hinten(N) - T), (N, 0.0)], P, [], y=T, kante=0.0, ersetzt=False)
+    x0 = -L1
+    lk = lambda a: N - a                                                      # Tiefe a hinter der Straßenfront -> Meter auf der Nordwestseite  # noqa: E731
+    h.dazu("giebelwand", 0, [(0.0, 0.0), (lk(fi), F - T), (lk(k0), k0), (NW, vorn(N - NW) - T), (NW, 0.0)], P, [(lk(fi), 0.9, 1.2, 2.2)], y=T, kante=0.0, ersetzt=False)
+    # auskragendes Obergeschoss links
+    v, uk, W = -1.25, 2.75, h._pkt
+    a, b = W(3, x0, v), W(3, 0.0, v)
+    h.front(a, b, {**A, "oben": vorn(v) + 0.02, "sockel": 3.0, "sockelstoff": P, "reihen": [dict(y=3.0, stoff=P, br=0.75, fh=1.35, gw=0.05)], "achsen": [e(L1 / 2, b=1.7, teilung="drei")], "steilbis": False})
+    h.dazu("flaechig", 0, [[(NW, uk), (lk(v), uk), (lk(v), vorn(v)), (NW, vorn(N - NW))]], P)
+    wange = (W(3, 0.0, 0.0), W(3, 0.0, 1.0))
+    h.dazu("flaechig", wange, [[(v, uk), (0.0, uk), (0.0, T), (v, vorn(v))], [(0.0, T), (k0, yk), (v, vorn(v))]], H)
+    h.dazu("flaechig", wange, [[(x, max(uk, T + x if x > 0 else uk)), (x + 0.045, max(uk, T + x if x > 0 else uk)), (x + 0.045, vorn(x + 0.045)), (x, vorn(x))] for x in [v + 0.18 * i for i in range(1, 14)] if x < k0 - 0.3], H, -0.022, nur_=0)
+    h.dazu("untersicht", [a, b, W(3, 0.0, 1.0), W(3, x0, 1.0)], uk, H)
+    h.dazu("kasten", 3, x0, 0.02, v - 0.03, v + 0.13, uk - 0.2, uk + 0.02, H)
+    for x in (x0 + 0.12, -0.14):
+        h.dazu("kasten", 3, x - 0.08, x + 0.08, v + 0.02, v + 0.18, -0.4, uk - 0.1, H)
+        h.dazu("fest", [W(3, x - 0.1, v), W(3, x + 0.1, v), W(3, x + 0.1, v + 0.2), W(3, x - 0.1, v + 0.2)], -0.4, uk)
+    # rückwärtige Wange der Schleppgaube
+    h.dazu("flaechig", 0, [[(lk(tk), F - 1.9), (lk(N), hinten(N)), (lk(N), F - (N - fi))]], "Schiefer", L1)
+    # Dachflächen
+    r, l, f1 = G + 0.32, x0 - 0.28, (fi, F)
+    h.dazu("dachplatte", 3, 0.0, r, (-0.25, T - 0.25), f1, D, H, dk, True, (False, True))
+    h.dazu("dachplatte", 3, l, 0.0, (k0, yk), f1, D, H, dk, False, (True, False))
+    h.dazu("dachplatte", 3, l, 0.14, (v - 0.33, vorn(v - 0.33)), (k0, yk), D, H, dk, True)
+    h.dazu("dachplatte", 3, l, 0.0, (N + 0.3, F - (N + 0.3 - fi)), f1, D, H, dk, True, (True, False))
+    h.dazu("dachplatte", 3, 0.0, r, (tk, F - 1.9), f1, D, H, dk, False, (False, True))
+    h.dazu("dachplatte", 3, -0.14, r, (N + 0.35, hinten(N + 0.35)), (tk, F - 1.9), D, H, dk, True)
+    h.dazu("firstziegel", 3, l - 0.03, r + 0.03, fi, F + dk + 0.02, D)
+    for t, y in ((0.06, T - 0.02), (2.25, T + 2.2), (fi, F - 0.04), (tk + 0.3, F - 2.12)):   # Pfettenköpfe an beiden Giebeln
+        h.dazu("kasten", 4, t - 0.09, t + 0.09, -0.26, 0.1, y - 0.2, y, H)
+        h.dazu("kasten", 0, lk(t) - 0.09, lk(t) + 0.09, -0.24, 0.1, y - 0.2, y, H)
+    # Balkon, Markise, Fallrohre
+    bx, bt, by = 4.75, 1.7, 2.92
+    h.dazu("kasten", 3, bx, G + 0.06, -bt, 0.0, by - 0.2, by, H)
+    h.dazu("brettbruestung", 3, [(bx + 0.02, 0.0), (bx + 0.02, -bt), (G + 0.04, -bt), (G + 0.04, 0.0)], by, 1.0, H)
+    for x in (bx + 0.15, G - 0.1):
+        h.dazu("kasten", 3, x - 0.07, x + 0.07, -bt + 0.06, -bt + 0.2, -0.4, by - 0.1, H)
+        h.dazu("fest", [W(3, x - 0.09, -bt + 0.04), W(3, x + 0.09, -bt + 0.04), W(3, x + 0.09, -bt + 0.22), W(3, x - 0.09, -bt + 0.22)], -0.4, by)
+    h.dazu("kasten", 3, 5.1, G - 0.15, -0.17, 0.0, T - 0.33, T - 0.19, "Glatt#c9cac6", fern=False)
+    h.dazu("kasten", 3, 5.15, G - 0.2, -0.2, -0.05, T - 0.37, T - 0.33, "Glatt#5b5e60", fern=False)
+    h.dazu("fallrohr", 3, 0.22, T - 0.2, 0.3)
+    h.dazu("fallrohr", 5, 0.25, hinten(N) - 0.1, 0.35)
+    # Schornsteine, Dachfenster, Tritte
+    for x, hh in ((1.0, 10.35), (6.3, 10.7)):
+        o = W(3, x, fi - 0.35)
+        h.dazu("kamin", o, 8.9, hh, b=0.95, t=0.62, stoff="Schiefer", f=3, kopf="Blech")
+        h.dazu("blechhaube", o, hh + 0.1, 0.8, 1.05, 0.24, 3)
+    y = lambda t: T + t + dk  # noqa: E731
+    h.dazu("dachluke", 3, 4.8, 0.85, (1.35, y(1.35)), (2.45, y(2.45)))
+    for x, t in ((-1.7, 3.1), (-1.7, 3.7), (5.6, 3.3)):
+        h.dazu("kasten", 3, x - 0.2, x + 0.2, t - 0.16, t + 0.1, y(t) + 0.03, y(t) + 0.06, "Glatt#4a2f28", fern=False)
+        h.dazu("kasten", 3, x - 0.03, x + 0.03, t - 0.04, t + 0.04, y(t) - 0.1, y(t) + 0.03, "Glatt#4a2f28", fern=False)
+    return dict(dach=D, kranz=False, grate=False, tuer=[(1, 2.35, 0.0)])
+
+
+@V.haus("m25g", "00085I", S4)
+def m25g(h):
+    """Garage der Maystraße 25. Grundriss und Höhe aus dem LoD2, Luftbild der Stadt. Niedriger Putzbau mit Flachdach, Tor zur gepflasterten Einfahrt.
+    ANNAHME: Tor, Tür und Fenster zum Garten, Farbe wie das Wohnhaus"""
+    P, T = "Putz#c3ccb6", 2.5
+    abheben(h, 0, y=T, decke="Dachbahn")
+    A = stil(P, [(0.1, 1.15, 0.65)], sockel=0.25, sockelstoff="Putz#8f9088", stein="Putz#d6d9cd", rahmen="Holzbraun", b=1.0)
+    m = h.lang(2) / 2
+    h.rundum(A, {0: [], 1: [], 2: [e(m, je={0: dict(art="loch", b=2.5, o=oeffnung(m, 2.5, 0.04, 2.14), bau=garagentor())})],
+                 3: [fenster(1.6, dict(art="tuer", b=0.9, bis=2.1, tuer="Holzbraun", gewaende=None)), e(4.6)], 4: []})
+    R = [k[0] for k in h.kanten]
+    h.dazu("traufe_blech", R, T)
+    h.dazu("fallrohr", 3, 0.2, T - 0.05, 0.1)
+    h.tueren = lambda wege: []                                                # die Zufahrt steht in raum/zufahrt.py, kein Gartenweg
+    return dict(kranz=False, grate=False)
+
+
+@V.haus("d15", "BK3l", S4)
+def d15(h):
+    """Draesekestraße 15. Fotos Drasekestraße Dresden 2020-04-06.jpg, Draesekestraße Dresden 2020-04-19 .jpg, dazu das Luftbild der Stadt. Fast weißes, spiegelgleiches Mietshaus zwischen zwei Nachbarn: beiderseits enge Fensterpaare, in der Mitte drei Achsen
+    auf leicht vortretendem Mittelteil mit der Haustür, im ersten Obergeschoss drei kleine Dreiecksgiebel mit dunkler Abdeckung, kräftiges verkröpftes Hauptgesims unter dem vollen Dachgeschoss, Fallrohre in den beiden Winkeln, flaches helles Blechdach zwischen Brandmauern.
+    ANNAHME: Erdgeschoss links und rechts der Tür (hinter der Hecke), Hofseite"""
+    P, ST, T, TH, vor_ = "Putz#dcdcd5", "Putz#e4e3dc", 13.7, 13.3, 0.28
+    stueck(h, 0, 3.6, 9.59)
+    h.traufen({(0, 2): T}, TH)
+    h.traufen({5: 13.07, 6: 13.07, 7: 13.07})
+    A = stil(P, [(0.95, 0.85, 1.8), (4.05, 0.8, 1.85), (7.2, 0.8, 1.8), (10.75, 0.72, 1.45)], sockel=0.95, sockelstoff="Putz#a3a39c", stein=ST, b=0.92, rahmen="Fensterweiss", tuer="Holzdunkel")
+    paar = dict(b=0.86)
+    ohne = dict(gewaende=None)
+    h.rundum(A, {0: [e(1.05, **paar), e(2.2, **paar)], 1: "weg", 2: [e(1.4, **paar), e(2.55, **paar)], 3: None, 4: [e(1.3), e(3.2)], 5: [], 6: [fenster(1.2, dict(art="tuer", b=1.0, bis=3.0), ohne, ohne, ohne), e(3.2, b=0.8)], 7: [], 8: [e(2.0, b=1.1)], 9: None})
+    W = (h.bei(1, 0.0, -vor_), h._pkt(1, h.lang(1), -vor_))
+    L = math.dist(*W)
+    mitte = (L / 2 - 1.8, L / 2, L / 2 + 1.8)
+    h.front(*W, {**A, "oben": T + 0.06, "steilbis": False, "achsen": [e(mitte[0]), fenster(L / 2, dict(art="tuer", b=1.35, ab=0.75, bis=3.75, gw=0.14), {}, {}, {}), e(mitte[2])]})
+    for f, x in ((0, h.lang(0)), (2, 0.0)):                                   # Laibungen des Mittelteils
+        p, q = h._pkt(f, x, 0.0), h._pkt(f, x, -vor_)
+        h.dazu("flaechig", (p, q) if f == 0 else (q, p), [[(0.0, -0.5), (vor_, -0.5), (vor_, 0.95), (0.0, 0.95)]], "Putz#a3a39c")
+        h.dazu("flaechig", (p, q) if f == 0 else (q, p), [[(0.0, 0.95), (vor_, 0.95), (vor_, T), (0.0, T)]], P)
+    zug = [h.kanten[0][0], h.kanten[0][1], *W, h.kanten[2][0], h.kanten[2][1]]
+    h.dazu("traufe_an", zug, 10.72, False, 0.40, 0.72, ST, rinne=False)       # Hauptgesims mit Blechabdeckung
+    h.dazu("gesimsdach", zug, 10.73, 0.42, 0.24, "Schiefer")
+    h.dazu("traufe_an", zug, T, False, 0.42, 0.42, ST)
+    for x in mitte:
+        h.dazu("spitzverdachung", W, x, 1.32, 7.12, 0.46, 0.36, ST, "Schiefer")
+    h.dazu("gesims", 4.0, 0.12, 0.05, zug, ST)
+    for f, x in ((0, h.lang(0) - 0.13), (2, 0.13)):
+        h.dazu("fallrohr", f, x, T + 0.02, 0.44, t=-0.1, r=0.055, stoff="Blech")
+    h.dazu("treppe", W, L / 2, 1.9, 0.75, 4)
+    h.dazu("kasten", W, L / 2 + 0.99, L / 2 + 1.11, -0.14, 0.0, 2.85, 3.07, "Eisengrau", fern=False)
+    for f in (3, 9):                                                          # Brandmauern über dem Dach, hell abgedeckt
+        n_ = h.lang(f)
+        k = [(0.0, T), (n_ / 2, 15.5), (n_, TH)] if f == 3 else [(0.0, TH), (n_ / 2, 15.5), (n_, T)]
+        for (xa, ya), (xb, yb) in zip(k, k[1:]):
+            h.dazu("schraege", f, xa, xb, ya - 0.2, yb - 0.2, 0.42, 0.26, P, "Blech")
+    for x in (2.5, 9.87):
+        h.dazu("kamin", h.bei(0, x, 5.9) if x < 3.6 else h._pkt(0, x, 5.9), 14.6, 16.7, b=0.62, t=0.5, f=0)
+    return dict(dach="Blech", kranz_ohne=(0, 1, 2), rueckwand=P)
+
+
 @V.haus("j12", "DzND", S4)
 def j12(h):
     """Jüngststraße 12. Foto Jüngststraße 12 08-2012.jpg. Pfirsichfarbene Villa mit dreigeschossigen Ecken unter flachem Dach (gekuppelte Rundbogenfenster), dazwischen verschieferte Mansarde, rechts Risalit mit Balkon.

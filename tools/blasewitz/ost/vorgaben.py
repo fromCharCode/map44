@@ -44,6 +44,12 @@ Tolkewitzer Straße (Nordhaus der Anlage 15-17)|D7Ar|6|Tolkewitzer Straße 15-17
 Tolkewitzer Straße 50|DA4f|4|Tolkewitzer Straße 50@|P|3|a99c84|9c9078|2|{"stein":1}
 """
 
+# Nur Putz- und Werksteinfarbe nach Foto, Gliederung bleibt die der Karte: Adresse | Kennung | Kachel | Foto | Wandfarbe | Werksteinfarbe. Gilt nach der Streuung, damit sich die Nachbarhäuser nicht mit ändern.
+NUR_FARBE = r"""
+Draesekestraße 13|DESNATPU1000B2il|4|Draesekestraße Dresden 2020-04-19 .jpg|cdc2a4|b3a27e
+Draesekestraße 17|DESNATPU1000GWw2|4|Drasekestraße Dresden 2020-04-06.jpg|a4c86c|d9d6cd
+"""
+
 # Wandtöne nach den Fotos mit ihrer ungefähren Häufigkeit: Weiß, Creme, Sand, Hellgrau, Grünweiß, Beige überwiegen, Gelb, Ocker, Rosa, Lachs, Grün und Graublau sind seltener
 TOENE = dict(d0d0ca=4, d6cdb0=4, c6b594=3, c1c0b8=3, cbd0ba=3, ccb9a4=3, d8c68c=2, d2b57c=1.5, cda593=1.5, d3ae8d=1.5, bcc6aa=1.5, b7bfc2=1)
 UMKREIS = 75.0                                                            # so weit um die Häuser der Tabelle
@@ -133,6 +139,10 @@ def main():
     for w in aus.values():                                                # Ohne Foto sagt die Vorgabe nichts über das Dach, dort gelten die Regeln aus blasewitz_dach.gd weiter
         if isinstance(w, dict) and not w["foto"]:
             w["look"]["dachregel"] = 1
+    for z in NUR_FARBE.strip().split("\n"):
+        adr, g, k, foto, wand, stein = z.split("|")
+        look = {**aus.pop("ohne Foto " + g, {"look": {}})["look"], "wall": wand, "trim": stein, "dachregel": 1}
+        aus[adr] = {"gid": g, "kachel": S4 if k == "4" else S6, "foto": foto, "look": look}
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "aussehen.json"), "w", encoding="utf-8") as f:
         f.write("{\n" + ",\n".join(" %s: %s" % (json.dumps(a, ensure_ascii=False), json.dumps(w, ensure_ascii=False)) for a, w in aus.items()) + "\n}\n")
     print(n, "Vorgaben nach Foto")

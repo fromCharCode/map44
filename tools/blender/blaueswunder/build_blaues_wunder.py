@@ -1,7 +1,7 @@
 """Blaues Wunder (Loschwitzer Brücke, Dresden, 1891-93, Claus Koepcke) - prozeduraler Stahlüberbau.
 
 Versteifte Hängebrücke / Hängefachwerk mit 3 Gelenken ohne Strompfeiler: je Hauptträger vier dreieckige
-Fachwerkwände; die Pylone (senkrechte Dreieckskanten, Gitterstützen mit vorgesetzter Wendeltreppe und
+Fachwerkwände; die Pylone (senkrechte Dreieckskanten, Gitterstützen mit vorgesetztem Aufstieg und
 Türmchen) stehen auf Sandsteinpfeilern an den Ufern, Mittelgelenk in Feldmitte, Gehwege (seit 1935) außen
 auf Konsolen. Maße: Mittelöffnung 146,68 m, Fahrbahn 10,20 m (de.wikipedia); Obergurtverlauf, Pylonhöhe,
 Trägerabstand und Gehwegbreiten aus GeoSN-DOM1 (dl-de/by-2.0) gemessen (siehe blaues_wunder.json "notes").
@@ -11,7 +11,7 @@ Ursprung = Brückenmitte (Mittelgelenk) auf Fahrbahnoberkante. Fahrbahn selbst i
 LoD2-Deck); Gehwegbeläge, Geländer, Leuchten, Pfeiler, Treppen und Türmchen sind enthalten.
 
 Materialien: BridgeSteelBlue, BridgeRail, BridgeStone, BridgeWood (Bohlenbelag), BridgeTimber (Bohlenschranke an der
-Fahrbahn), BridgeDark, BridgeLampGlass, BridgeMesh (halbtransparent, Treppenkäfig).
+Fahrbahn), BridgeDark, BridgeLampGlass, BridgeMesh (Maschendraht der Aufstiege).
 Die Füllstäbe der Gehweggeländer stehen nicht im Modell: Das Skript schreibt ihre Linien nach <out>_rails.json, das Spiel
 setzt dort Einzelstäbe in der Nähe und eine flimmerfreie Füllung in der Ferne (scripts/bridge_parts.gd, wonder_fill).
 Leerknoten LampLight_### an jeder Laterne (für Punktlichter im Spiel).
@@ -116,7 +116,7 @@ MATS = {
     "timber": mat("BridgeTimber", "#6B5A4C", rough=0.88),
     "dark": mat("BridgeDark", "#3B4449", rough=0.55),
     "lamp": mat("BridgeLampGlass", "#F4E7C8", rough=0.2, emit="#FFE2A6"),
-    "mesh": mat("BridgeMesh", "#557A8C", rough=0.6, alpha=0.38, double=True),
+    "mesh": mat("BridgeMesh", "#94BACD", rough=0.6, double=True),
 }
 
 
@@ -451,7 +451,7 @@ def underdeck(sy):
 
 # ------------------------------------------------------------------------------------------------ Gehwege
 def sw_out(a):
-    """Gehweg-Außenkante bei |Y| = a: Ausbuchtung um Pylon/Treppe (OSM-Umriss ±11,5 m) und in Feldmitte."""
+    """Gehweg-Außenkante bei |Y| = a: Ausbuchtung um Pylon/Aufstieg (OSM-Umriss ±11,5 m) und in Feldmitte."""
     a = abs(a)
     x = SW_OUT
     d = abs(a - YP)
@@ -602,25 +602,211 @@ def pylon(sx, sy):
     rz = z1 + 0.16
     box(g, STEEL, (cx, cy, rz), (cx, cy, rz + 1.3), 0.13, 0.13, side=XA)
     box(g, MATS["dark"], (cx, cy, rz + 1.3), (cx, cy, rz + 4.7), 0.05, 0.05, side=XA)
-    # Wendeltreppe (vorgesetzt, außen am Pylon) mit Gitterkäfig
-    tx, ty, r = sx * (XT + 2.0), cy, 1.05
-    frustum(geo("StairCages"), MATS["mesh"], (tx, ty), r, r, SW_Z, ztop, n=12, caps=(False, False))
-    for k in range(4):
-        t = math.pi / 4 + k * math.pi / 2
-        px, py = tx + r * math.cos(t), ty + r * math.sin(t)
-        box(g, STEEL, (px, py, SW_Z), (px, py, ztop + 0.15), 0.09, 0.09, side=XA, caps=False)
-    for zr in (SW_Z + 2.2, 8.0, 14.0, 20.0, ztop):
-        pts = [(tx + r * math.cos(2 * math.pi * i / 12), ty + r * math.sin(2 * math.pi * i / 12), zr) for i in range(13)]
-        sweep(g, STEEL, pts, 0.06, 0.08, side=ZA, caps=False)
-    hel, sides = [], []
-    n_steps = int((ztop - SW_Z) / 3.0 * 12)
-    for i in range(n_steps + 1):
-        t = 2 * math.pi * i / 12
-        hel.append((tx + 0.72 * math.cos(t), ty + 0.72 * math.sin(t), SW_Z + 3.0 * i / 12))
-        sides.append((math.cos(t), math.sin(t), 0.0))
-    sweep(g, STEEL, hel, 0.62, 0.07, sides=sides, caps=False)
-    box(g, STEEL, (tx, ty, SW_Z), (tx, ty, ztop), 0.16, 0.16, side=XA, caps=False)           # Spindel
-    aabb(g, STEEL, (tx - 1.15, ty - 1.15, ztop), (tx + 1.15, ty + 1.15, ztop + 0.15))       # Austritt
+    aufstieg(sx, sy)
+
+
+# ------------------------------------------------------------------------------------------------ Aufstiege
+# Nach Fotos 2010 bis 12/2026 (Commons, nur angesehen): Vor jedem Pylon steht auf dem Gehweg ein vergitterter Kasten von
+# 5,7 m Höhe. Darüber sitzt oberstrom (+X) eine schlanke Wendeltreppe in Maschendraht, unterstrom (-X) ein geschlossener
+# Blechschaft. Beide enden 4 m unter dem Obergurt an einem ausgekragten runden Austritt mit rechteckigem Podest zur Strommitte.
+AX_IN = XT + 1.07         # Außenfläche des Pylons
+AX_R = 0.78               # Halbmesser Treppenkäfig und Schaft
+AX_C = AX_IN + 0.05 + AX_R
+AX_OUT = AX_C + AX_R + 0.11
+AX_HW = 1.07              # halbe Breite des Kastens längs der Brücke
+AX_BOX = 5.9              # Oberkante Kasten
+AX_TAP = 10.5             # Ende der schrägen Winkel
+AX_GAL = 20.1             # Boden des Austritts
+
+
+def aufstieg(sx, sy):
+    g, w = geo("Stairs"), geo("StairCages")
+    wire = MATS["mesh"]
+    cy, yr = sy * YP, -sy
+    P = lambda x, y, z: (sx * x, cy + y, z)
+    ring = lambda r, z, n=24: [P(AX_C + r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), z) for i in range(n + 1)]
+    helix = sx > 0
+
+    def plate_x(x, y0, y1, z0, z1, d=0.022):                                              # Blech quer zur Brücke (Außenseite)
+        box(g, STEEL, P(x, (y0 + y1) / 2, z0), P(x, (y0 + y1) / 2, z1), abs(y1 - y0), d, side=YA)
+
+    def plate_y(y, x0, x1, z0, z1, d=0.022):                                              # Blech längs (Seiten)
+        box(g, STEEL, P((x0 + x1) / 2, y, z0), P((x0 + x1) / 2, y, z1), abs(x1 - x0), d, side=XA)
+
+    def angle(p, q, out, b=0.10):                                                         # Winkelprofil: Flansch + abstehender Schenkel
+        p, q, out = V(p), V(q), V(out)
+        u = (q - p).normalized().cross(out).normalized()
+        box(g, STEEL, p, q, b, 0.014, side=u)
+        o = u * (b / 2 - 0.007) + out * (b * 0.35)
+        box(g, STEEL, p + o, q + o, 0.014, b * 0.7, side=u)
+
+    def net(p0, p1, z0, z1):                                                              # Maschendrahtfeld
+        quad(w, wire, (p0[0], p0[1], z0), (p1[0], p1[1], z0), (p1[0], p1[1], z1), (p0[0], p0[1], z1))
+
+    # Kasten: breite Eckbleche, unten geschlossen, außen zwei Kreuze, seitlich enges Strebenwerk, oben ein Kopfband
+    zf, zb = SW_Z - 0.05, AX_BOX - 0.55
+    for s in SIGNS:
+        plate_x(AX_OUT, s * AX_HW, s * (AX_HW - 0.60), zf, zb)
+        plate_y(s * AX_HW, AX_OUT - 0.42, AX_OUT + 0.011, zf, zb)
+        plate_y(s * AX_HW, AX_IN, AX_IN + 0.28, zf, zb)
+        run = AX_OUT - AX_IN
+        rise = run * 0.85
+        z0 = zf - rise
+        while z0 < zb:
+            for up in (0, 1):
+                f0, f1 = max(0.0, (zf - z0) / rise), min(1.0, (zb - z0) / rise)
+                if f1 - f0 < 0.12:
+                    continue
+                xa = lambda f: AX_IN + run * (f if up else 1.0 - f)
+                p, q = P(xa(f0), s * AX_HW, z0 + rise * f0), P(xa(f1), s * AX_HW, z0 + rise * f1)
+                if up:
+                    angle(V(p) + YA * (s * 0.020), V(q) + YA * (s * 0.020), YA * s)
+                else:
+                    box(g, STEEL, V(p) - YA * (s * 0.020), V(q) - YA * (s * 0.020), 0.09, 0.014, side=(V(q) - V(p)).cross(YA))
+            z0 += rise * 0.62
+    plate_x(AX_OUT + 0.020, -AX_HW, AX_HW, zf, 1.50, 0.026)
+    zm = (1.50 + zb) / 2
+    for z0, z1 in ((1.50, zm), (zm, zb)):
+        for s in SIGNS:
+            p, q = V(P(AX_OUT + 0.02, -s * (AX_HW - 0.06), z0 + 0.05)), V(P(AX_OUT + 0.02, s * (AX_HW - 0.06), z1 - 0.05))
+            if s > 0:
+                angle(p + XA * (sx * 0.014), q + XA * (sx * 0.014), XA * sx)
+            else:
+                box(g, STEEL, p, q, 0.10, 0.014, side=(q - p).cross(XA))
+    plate_x(AX_OUT + 0.012, -AX_HW - 0.02, AX_HW + 0.02, zb, AX_BOX, 0.03)
+    for s in SIGNS:
+        plate_y(s * (AX_HW + 0.012), AX_IN, AX_OUT + 0.02, zb, AX_BOX, 0.03)
+        for z in (zb + 0.01, AX_BOX - 0.01):
+            box(g, STEEL, P(AX_IN, s * (AX_HW + 0.05), z), P(AX_OUT + 0.10, s * (AX_HW + 0.05), z), 0.12, 0.018, side=YA)
+    for z in (zb + 0.01, AX_BOX - 0.01):
+        box(g, STEEL, P(AX_OUT + 0.05, -AX_HW - 0.10, z), P(AX_OUT + 0.05, AX_HW + 0.10, z), 0.12, 0.018, side=XA)
+
+    # Übergang vom Kasten zum Schaft: schräge Winkel an den Außenecken, seitlich vergittert. An der Treppe laufen sie zum
+    # Pylon zurück, am Blechschaft bleiben sie außen und tragen zwei weitere Kreuze
+    x1, y1 = (AX_IN + 0.12, 0.90) if helix else (AX_C + AX_R + 0.05, 0.86)
+    xb = lambda z: AX_OUT + (x1 - AX_OUT) * (z - AX_BOX) / (AX_TAP - AX_BOX)
+    yb = lambda z: AX_HW + (y1 - AX_HW) * (z - AX_BOX) / (AX_TAP - AX_BOX)
+    k = (x1 - AX_OUT) / (AX_TAP - AX_BOX)
+    for s in SIGNS:
+        angle(P(AX_OUT, s * AX_HW, AX_BOX), P(x1, s * y1, AX_TAP), YA * s, 0.15)
+        z0 = AX_BOX - 1.2
+        while z0 < AX_TAP - 0.15:
+            za = max(z0, AX_BOX)
+            ze = (AX_OUT - k * AX_BOX - AX_IN + z0) / (1.0 - k)                          # steigend vom Pylon zum Winkel
+            if ze > AX_TAP:
+                ze = AX_TAP
+            if ze - za > 0.12:
+                box(g, STEEL, P(AX_IN + za - z0, s * yb(za), za), P(AX_IN + ze - z0, s * yb(ze), ze), 0.06, 0.012, side=ZA)
+            zt = z0 + 0.45                                                                  # fallend vom Pylon zum Winkel
+            zl = (AX_IN + zt - AX_OUT + k * AX_BOX) / (1.0 + k)
+            zl = max(zl, AX_BOX)
+            zh = min(zt, AX_TAP)
+            if zh - zl > 0.12:
+                box(g, STEEL, P(AX_IN + zt - zh, s * (yb(zh) - 0.014), zh), P(AX_IN + zt - zl, s * (yb(zl) - 0.014), zl), 0.06, 0.012, side=ZA)
+            z0 += 0.62
+    if not helix:
+        zm = (AX_BOX + AX_TAP) / 2
+        for z0, z1 in ((AX_BOX, zm), (zm, AX_TAP)):
+            for s in SIGNS:
+                box(g, STEEL, P(xb(z0) + 0.03, -s * yb(z0), z0), P(xb(z1) + 0.03, s * yb(z1), z1), 0.08, 0.014, side=ZA)
+        sweep(g, STEEL, ring(AX_R + 0.02, AX_TAP), 0.16, 0.03, side=ZA, caps=False)
+
+    # Schaft
+    zg = AX_GAL - 0.36
+    if helix:
+        n = 24
+        c = ring(AX_R, 0.0, n)
+        for p, q in zip(c[:-1], c[1:]):
+            net(p, q, SW_Z, zg)
+        for i in range(6):
+            t = math.pi / 6 + i * math.pi / 3
+            p = P(AX_C + (AX_R + 0.01) * math.cos(t), (AX_R + 0.01) * math.sin(t), 0.0)
+            box(g, STEEL, (p[0], p[1], SW_Z), (p[0], p[1], zg), 0.045, 0.012, side=(-math.sin(t) * sx, math.cos(t), 0), caps=False)
+        z = SW_Z + 0.05
+        while z < zg:
+            sweep(g, STEEL, ring(AX_R + 0.012, z), 0.035, 0.010, side=ZA, caps=False)
+            z += 0.95
+        # Treppe: Spindelrohr, Keilstufen mit 20 cm Steigung (13 je Umgang), Handlauf mit Stäben
+        frustum(g, STEEL, (sx * AX_C, cy), 0.055, 0.055, SW_Z, AX_GAL + 1.1, n=10, caps=(False, True))
+        hand = []
+        count = int((AX_GAL - SW_Z) / 0.2)
+        rise = (AX_GAL - SW_Z) / count
+        for i in range(count):
+            t = 2 * math.pi * i / 13 - math.pi / 2
+            z = SW_Z + rise * (i + 1)
+            d, e = V((math.cos(t), math.sin(t), 0)), V((-math.sin(t), math.cos(t), 0))
+            o = V((sx * AX_C, cy, 0))
+            poly = [o + d * 0.05 - e * 0.035, o + d * 0.66 - e * 0.17, o + d * 0.70, o + d * 0.66 + e * 0.17, o + d * 0.05 + e * 0.035]
+            if i < count - 1:
+                prism_xy(g, STEEL, [(p.x, p.y) for p in poly], z - 0.035, z)
+            h = o + d * 0.70
+            hand.append((h.x, h.y, z + 0.95))
+            if i % 2 == 0:
+                box(g, STEEL, (h.x, h.y, z), (h.x, h.y, z + 0.95), 0.022, 0.022, side=d, caps=False)
+        sweep(g, STEEL, hand, 0.04, 0.04, side=ZA, caps=True)
+    else:
+        frustum(geo("Shafts"), STEEL, (sx * AX_C, cy), AX_R, AX_R, SW_Z, AX_GAL - 0.02, n=32, caps=(False, False))
+        frustum(g, STEEL, (sx * AX_C, cy), AX_R, AX_R, AX_GAL - 0.03, AX_GAL, n=32, caps=(False, True))
+
+    # Austritt: runder Balkon auf gebogenen Konsolen
+    arc = [math.radians(-120 + 15 * i) for i in range(17)]
+    at = lambda r, t, z: P(AX_C + r * math.cos(t), r * math.sin(t), z)
+    R = 1.45
+    for t0, t1 in zip(arc[:-1], arc[1:]):
+        q = [at(AX_R, t0, 0), at(R, t0, 0), at(R, t1, 0), at(AX_R, t1, 0)]
+        q = [(p[0], p[1]) for p in (q if sx > 0 else reversed(q))]
+        prism_xy(g, STEEL, q, AX_GAL - 0.04, AX_GAL)
+        net(at(R - 0.02, t0, 0), at(R - 0.02, t1, 0), AX_GAL + 0.06, AX_GAL + 1.22)
+    sweep(g, STEEL, [at(R, t, AX_GAL - 0.15) for t in arc], 0.38, 0.022, side=ZA)
+    sweep(g, STEEL, [at(R - 0.04, t, AX_GAL - 0.33) for t in arc], 0.018, 0.09, side=ZA)
+    for z, hh in ((AX_GAL + 1.25, 0.045), (AX_GAL + 0.08, 0.030)):
+        sweep(g, STEEL, [at(R, t, z) for t in arc], hh, 0.045, side=ZA)
+    for t in arc[::2]:
+        p = at(R + 0.015, t, 0)
+        box(g, STEEL, (p[0], p[1], AX_GAL - 0.32), (p[0], p[1], AX_GAL + 1.25), 0.055, 0.016, side=(-math.sin(t) * sx, math.cos(t), 0), caps=False)
+    for i in range(8):
+        t = math.radians(-105 + 30 * i)
+        pts = []
+        for j in range(6):
+            f = math.pi / 2 * j / 5
+            pts.append(at(AX_R + 0.03 + 0.58 * (1 - math.cos(f)), t, AX_GAL - 1.20 + 0.84 * math.sin(f)))
+        sweep(g, STEEL, pts, 0.10, 0.05, side=(-math.sin(t) * sx, math.cos(t), 0))
+
+    # rechteckiges Podest zur Strommitte
+    px0, px1, py0, py1 = XT + 0.44, AX_C, AX_HW, AX_HW + 1.30
+    Q = lambda x, y, z: P(x, yr * y, z)
+    box(g, STEEL, Q((px0 + px1) / 2, py0, AX_GAL - 0.02), Q((px0 + px1) / 2, py1, AX_GAL - 0.02), px1 - px0, 0.04, side=XA)
+    box(g, STEEL, Q(px0, py1, AX_GAL - 0.13), Q(px1, py1, AX_GAL - 0.13), 0.26, 0.022, side=ZA)
+    for x in (px0, px1):
+        box(g, STEEL, Q(x, py0, AX_GAL - 0.13), Q(x, py1, AX_GAL - 0.13), 0.26, 0.022, side=ZA)
+        box(g, STEEL, Q(x, py0, AX_GAL - 1.00), Q(x, py1, AX_GAL - 0.24), 0.10, 0.05, side=XA)
+    corners = [(px0, py0 + 0.02), (px0, py1), (px1, py1), (px1, py0 + 0.42)]
+    for (xa_, ya_), (xe_, ye_) in zip(corners[:-1], corners[1:]):
+        net(Q(xa_, ya_, 0), Q(xe_, ye_, 0), AX_GAL + 0.06, AX_GAL + 1.22)
+        for z in (AX_GAL + 0.08, AX_GAL + 1.25):
+            box(g, STEEL, Q(xa_, ya_, z), Q(xe_, ye_, z), 0.04, 0.04, side=ZA)
+    for x, y in corners + [((px0 + px1) / 2, py1)]:
+        box(g, STEEL, Q(x, y, AX_GAL - 0.2), Q(x, y, AX_GAL + 1.25), 0.045, 0.045, side=XA, caps=False)
+
+    # Leiter vom Austritt zur Kanzel, davor ein kleiner Gitterkorb unter der Plattform
+    for s in SIGNS:
+        box(g, STEEL, P(AX_IN + 0.16, s * 0.20, AX_GAL), P(AX_IN + 0.16, s * 0.20, 24.3), 0.05, 0.014, side=XA, caps=False)
+    for i in range(1, 14):
+        box(g, STEEL, P(AX_IN + 0.16, -0.20, AX_GAL + 0.3 * i), P(AX_IN + 0.16, 0.20, AX_GAL + 0.3 * i), 0.022, 0.022, side=ZA, caps=False)
+    kz0, kz1, kx, ky = 22.35, 23.85, AX_IN + 0.95, 0.78
+    for s in SIGNS:                                                                          # Boden mit Durchstieg an der Leiter
+        box(g, STEEL, P(AX_IN, s * 0.53, kz0), P(kx, s * 0.53, kz0), 0.50, 0.04, side=YA)
+    box(g, STEEL, P(kx - 0.27, -0.28, kz0), P(kx - 0.27, 0.28, kz0), 0.54, 0.04, side=XA)
+    kc = [(AX_IN, -ky), (kx, -ky), (kx, ky), (AX_IN, ky)]
+    for (xa_, ya_), (xe_, ye_) in zip(kc[:-1], kc[1:]):
+        net(P(xa_, ya_, 0), P(xe_, ye_, 0), kz0 + 0.08, kz1 - 0.03)
+        for z, hh in ((kz0 + 0.02, 0.20), (kz1, 0.06)):
+            box(g, STEEL, P(xa_, ya_, z), P(xe_, ye_, z), hh, 0.03, side=ZA)
+    for x, y in kc[1:3] + [(kx, 0.0)]:
+        box(g, STEEL, P(x, y, kz0 - 0.08), P(x, y, kz1), 0.05, 0.05, side=XA, caps=False)
+    for s in SIGNS:                                                                          # gebogene Stütze unter dem Korb
+        pts = [P(AX_IN + 0.02 + 0.80 * (1 - math.cos(math.pi / 2 * j / 5)), s * 0.6, kz0 - 0.85 + 0.76 * math.sin(math.pi / 2 * j / 5)) for j in range(6)]
+        sweep(g, STEEL, pts, 0.08, 0.05, side=YA)
 
 
 def pylon_portal(sy):
@@ -754,6 +940,29 @@ lamps()
 KIND = {"BridgeSteelBlue": 1, "BridgeSteelPlate": 4, "BridgeRail": 3}
 
 
+def round_coords(poly, ps, uv, uv2, col_at, shaft):
+    """Maschendraht: UV = Meter waagerecht (auf Rundungen als Bogenlänge) / Höhe. Blechschaft: zwei Halbschalen, deren Nähte
+    längs der Brücke liegen; so laufen Nietreihen nur an den Nähten und nicht an jeder Facette."""
+    ax, ay = math.copysign(AX_C, ps[0].x), math.copysign(YP, ps[0].y)
+    rs = [math.hypot(p.x - ax, p.y - ay) for p in ps]
+    mid = sum(ps, V((0, 0, 0))) / len(ps)
+    tm = math.atan2(mid.y - ay, mid.x - ax)
+    for i, p, r in zip(poly.loop_indices, ps, rs):
+        if max(rs) - min(rs) < 1e-3:
+            t = tm + (math.atan2(p.y - ay, p.x - ax) - tm + math.pi) % (2 * math.pi) - math.pi
+            h = t * r
+        else:
+            t, h = 0.0, (p.y if abs(poly.normal.x) > 0.7 else p.x)
+        if shaft:
+            half = (math.degrees(t) + 90.0) - (180.0 if math.degrees(tm) > 90.0 else (-180.0 if math.degrees(tm) < -90.0 else 0.0))
+            uv.data[i].uv = (p.z, 1.0 - half / 180.0 * 2.0)
+            col_at.data[i].color = (1.0, KIND["BridgeSteelBlue"] / 16.0, 1.0, 0.0)
+        else:
+            uv.data[i].uv = (h, 1.0 - p.z)
+            col_at.data[i].color = (1.0, 1.0, 1.0, 1.0)
+        uv2.data[i].uv = (AX_GAL - p.z, 1.0 - (p.z + 12.0))
+
+
 def plate_coords(me, used):
     """Blechkoordinaten je Fläche: UV = Meter entlang der längsten Kante / Meter quer ab Blechrand,
     UV2 = Meter unter der Oberkante / Höhe, Farbe = (Verdeckung, Bauart / 16, Blechbreite / 2 m, 0).
@@ -769,6 +978,9 @@ def plate_coords(me, used):
     for poly in me.polygons:
         ps = [me.vertices[me.loops[i].vertex_index].co for i in poly.loop_indices]
         n = poly.normal
+        if used[poly.material_index].name == "BridgeMesh" or me.name == "Shafts":
+            round_coords(poly, ps, uv, uv2, col_at, me.name == "Shafts")
+            continue
         best, t = 0.0, XA
         for i in range(len(ps)):
             e = ps[(i + 1) % len(ps)] - ps[i]
@@ -821,7 +1033,7 @@ for name, gg in GEOS.items():
     idx = {mm.name: i for i, mm in enumerate(used)}
     for poly, mm in zip(me.polygons, gg.m):
         poly.material_index = idx[mm.name]
-        poly.use_smooth = False
+        poly.use_smooth = name == "Shafts"
     bend(me)
     plate_coords(me, used)
     me.validate(clean_customdata=False)
