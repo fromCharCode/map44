@@ -520,15 +520,15 @@ static func _werkstoffe(noise: Texture2D) -> void:
 		var zaun := ShaderMaterial.new()
 		zaun.shader = load("res://shaders/loebtau_kraftwerk_zaun.gdshader")
 		_mats["KZaun"] = zaun
-		var tor := zaun.duplicate() as ShaderMaterial      # Torflügel aus der Ferne: weiße Stäbe alle 13 cm
+		var tor := RenderUtil.kopie(zaun)      # Torflügel aus der Ferne: weiße Stäbe alle 13 cm
 		tor.set_shader_parameter("farbe", Vector3(0.66, 0.66, 0.64))
 		tor.set_shader_parameter("stab", Vector4(0.13, 0.028, 0.0, 0.0))
 		_mats["KZaunW"] = tor
-		var geruest := zaun.duplicate() as ShaderMaterial  # Turmgerüst der Fabrikstraße 13 aus der Ferne: acht Stiele, Ringe alle 1,4 m
+		var geruest := RenderUtil.kopie(zaun)  # Turmgerüst der Fabrikstraße 13 aus der Ferne: acht Stiele, Ringe alle 1,4 m
 		geruest.set_shader_parameter("farbe", Vector3(0.024, 0.026, 0.028))
 		geruest.set_shader_parameter("stab", Vector4(1.25, 0.15, 1.4, 0.12))
 		_mats["KStahlG"] = geruest
-		var staebe := zaun.duplicate() as ShaderMaterial   # Lamellen der Ostseite aus der Ferne
+		var staebe := RenderUtil.kopie(zaun)   # Lamellen der Ostseite aus der Ferne
 		staebe.set_shader_parameter("farbe", Vector3(0.105, 0.034, 0.029))
 		staebe.set_shader_parameter("stab", Vector4(0.36, 0.11, 0.0, 0.0))
 		_mats["KStabF"] = staebe

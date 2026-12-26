@@ -191,7 +191,7 @@ static func _concrete() -> Material:
 	var m := TexLib.get_shared("bridge_concrete_ufer")
 	if m != null:
 		return m
-	var sm: ShaderMaterial = BridgeParts.concrete().duplicate()
+	var sm := RenderUtil.kopie(BridgeParts.concrete())
 	sm.set_shader_parameter("wall_uv", true)                 # Dehnfugen alle 8 m, Abdeckung alle 2 m
 	sm.set_shader_parameter("tint", Vector3(1.08, 0.99, 0.86))      # Waschbeton mit braunem Zuschlag (Fotos)
 	return TexLib.shared_material("bridge_concrete_ufer", sm)

@@ -8,6 +8,7 @@ Welches Haus eine Einfriedung bekommt, in dieser Folge:
   2. gemessen: Entlang der Grenze steht im DOM1 über mehr als die Hälfte der Länge etwas von 0,9 bis 3,2 m Höhe, also eine Hecke.
   3. erschlossen: Wohnhaus der Epochen 5, 7, 8, 9 oder 13, 3 bis 12 m Streifen, und mindestens die Hälfte der nächsten fünf Denkmale der Straße ist eingefriedet.
      Bei freistehenden Häusern ohne Denkmale in der Nähe: mindestens zwei der nächsten fünf Häuser der Straße haben eine gemessene Hecke.
+Nie bei Grundstücken, die ein eigenes Modul gestaltet (tools/blasewitz/raum/aussparen.json).
 Nie bei Läden im Erdgeschoss und nie bei Häusern mit eigenem Aussehen. Ausgabe: godot/assets/stadtteile/gaerten/<kachel>.json, gelesen von vorgarten.gd.
 Eintrag: [Kennung des Hauses, Art, Heckenhöhe in dm oder 0, Tiefe des Streifens in dm, [x0, z0, x1, z1, ...]], der Garten liegt in Laufrichtung links.
 """
@@ -40,9 +41,13 @@ def flaechen(ordner, strassen):
     for p, b in strassen:
         cv2.polylines(zone, [p], False, 1, int(round((b + 18.0) * 2)))
         cv2.polylines(kern, [p], False, 1, int(round((b + 1.0) * 2)))
-    m = roh & zone
+    # Baumscheiben und Inseln unter 60 m² gehören zum Gehweg. Als Loch bekam sonst jeder Straßenbaum seinen eigenen Zaun
+    _, bild, st, _ = cv2.connectedComponentsWithStats(1 - roh, connectivity=4)
+    klein = st[:, cv2.CC_STAT_AREA] < 240
+    klein[0] = False
+    m = (roh | klein[bild]) & zone
     offen = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)))
-    return roh, offen | (kern & roh)
+    return roh, offen | (kern & (roh | klein[bild]))
 
 
 def grenzen(m):
@@ -181,6 +186,7 @@ def main():
     U = np.array([h["umriss"] for h in L], object)
     baum = shapely.STRtree(U)
     namen = sys.argv[5:] or sorted(p.name for p in tiles.iterdir() if (p / "city.json").exists())
+    fremd = {g for w in json.loads((HIER / "../blasewitz/raum/aussparen.json").read_text(encoding="utf-8")).values() for g in w["gid"]}
     zahl = collections.Counter()
     for k in namen:
         kachel(k, tiles / k, dom, L, baum, U)
@@ -211,7 +217,7 @@ def main():
             nh = sum(len(R[b]["hh"]) >= 8 and len(R[b]["hh"]) > 0.55 * R[b]["hs"] for b in o[:5])
             h = R[a]
             w = art(h, nd, nh)
-            if not w:
+            if not w or h["gid"] in fremd:
                 zahl["ohne"] += 1
                 continue
             zahl[w[2], ("", "Eisen", "Latten", "Mauer", "Hecke", "Zaun")[w[0]]] += 1

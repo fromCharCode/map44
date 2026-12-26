@@ -6,6 +6,7 @@ extends Node3D
 ## Aufruf: eine Zeile in tile.gd vor dem Gebäudebau. Dort muss es sein, weil Gebäude, Fassadendetails und Bewuchs dieselbe
 ## Liste lesen und das Original sonst durch das Modell sticht.
 
+const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
 const DIR := "res://assets/models/altstadt/"
 
 # licht: Anteil der Räume, in denen abends noch Licht brennt (Behörde wenig, Hotel viel)
@@ -893,11 +894,10 @@ static func _ohne_wassergraben(t: Terrain) -> void:
 		var m := r.get_center()
 		var h := r.size * 0.5
 		neu += "\n\t\tif (abs(wp.x - %.2f) < %.2f && abs(wp.z - %.2f) < %.2f) { wmask = 0.0; }" % [m.x, h.x, m.y, h.y]
-	var sh := Shader.new()
-	sh.code = code.replace(alt, neu)
+	var sh := WERKSTOFF_VORRAT.eigener(code.replace(alt, neu))
 	var werte := {}
-	for u in t.material.shader.get_shader_uniform_list():
-		werte[u["name"]] = t.material.get_shader_parameter(u["name"])
+	for u in RenderUtil.uniformnamen(code):         # nicht get_shader_uniform_list(): Die Abfrage wartet im Kachelfaden auf den Hauptfaden
+		werte[u] = t.material.get_shader_parameter(u)
 	t.material.shader = sh
 	for k in werte:
 		if werte[k] != null:

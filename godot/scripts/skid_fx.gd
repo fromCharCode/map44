@@ -5,6 +5,7 @@ extends Node3D
 ## alle 25 cm, solange das Rad deutlich rutscht (Längs- oder Querschlupf jenseits der Haftgrenze, Handbremse).
 ## Qualm: GPU-Partikel an den Hinterrädern bei starkem Schlupf (Burnout, Drift).
 
+const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
 const MAX_SEG := 3000
 const SEG_LEN := 0.25
 
@@ -77,7 +78,7 @@ func _make_smoke() -> GPUParticles3D:
 	var gt := GradientTexture1D.new()
 	gt.gradient = g
 	pm.color_ramp = gt
-	p.process_material = pm
+	p.process_material = WERKSTOFF_VORRAT.teilchen("Reifen", pm)
 	var q := QuadMesh.new()
 	q.size = Vector2(1.6, 1.6)
 	var m := StandardMaterial3D.new()

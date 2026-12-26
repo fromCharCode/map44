@@ -1,0 +1,1321 @@
+{
+ "416_5654": [
+  {
+   "datei": "d12",
+   "ort": [
+    5509.3,
+    2.01,
+    607.7
+   ],
+   "weg": [
+    "DESNATPU1000DFQt"
+   ]
+  },
+  {
+   "datei": "d3",
+   "ort": [
+    5656.8,
+    2.51,
+    536.7
+   ],
+   "weg": [
+    "DESNATPU1000ClKK"
+   ]
+  },
+  {
+   "datei": "d5",
+   "ort": [
+    5587.7,
+    2.35,
+    585.1
+   ],
+   "weg": [
+    "DESNATPU1000BdP8"
+   ]
+  },
+  {
+   "datei": "ho12",
+   "ort": [
+    5515.4,
+    2.15,
+    1260.2
+   ],
+   "weg": [
+    "DESNATPU1000IG4b"
+   ]
+  },
+  {
+   "datei": "ho21",
+   "ort": [
+    5614.4,
+    2.63,
+    1084.8
+   ],
+   "weg": [
+    "DESNATPU1000GA4R"
+   ]
+  },
+  {
+   "datei": "ho23",
+   "ort": [
+    5632.4,
+    2.8,
+    1066.0
+   ],
+   "weg": [
+    "DESNATPU1000C2VL"
+   ]
+  },
+  {
+   "datei": "ho37",
+   "ort": [
+    5749.6,
+    2.63,
+    910.6
+   ],
+   "weg": [
+    "DESNATPU1000CPF2",
+    "DESNATPU1000COMo"
+   ]
+  },
+  {
+   "datei": "ho41",
+   "ort": [
+    5774.6,
+    2.74,
+    882.8
+   ],
+   "weg": [
+    "DESNATPU1000GRDJ"
+   ]
+  },
+  {
+   "datei": "ho46",
+   "ort": [
+    5844.8,
+    2.4,
+    853.1
+   ],
+   "weg": [
+    "DESNATPU1000B7Je"
+   ]
+  },
+  {
+   "datei": "ho47",
+   "ort": [
+    5833.5,
+    2.58,
+    816.3
+   ],
+   "weg": [
+    "DESNATPU1000Ddpf"
+   ]
+  },
+  {
+   "datei": "hs1",
+   "ort": [
+    5839.1,
+    1.5,
+    505.4
+   ],
+   "weg": [
+    "DESNATPU1000DeKc"
+   ]
+  },
+  {
+   "datei": "hs11",
+   "ort": [
+    5665.6,
+    2.55,
+    622.9
+   ],
+   "weg": [
+    "DESNATPU1000DYVV"
+   ]
+  },
+  {
+   "datei": "hs6",
+   "ort": [
+    5701.1,
+    2.92,
+    544.5
+   ],
+   "weg": [
+    "DESNATPU1000DMJy"
+   ]
+  },
+  {
+   "datei": "hs8",
+   "ort": [
+    5683.4,
+    2.87,
+    559.5
+   ],
+   "weg": [
+    "DESNATPU1000DD46"
+   ]
+  },
+  {
+   "datei": "j12",
+   "ort": [
+    5484.5,
+    2.12,
+    320.9
+   ],
+   "weg": [
+    "DESNATPU1000DzND"
+   ]
+  },
+  {
+   "datei": "j14",
+   "ort": [
+    5432.5,
+    2.27,
+    361.7
+   ],
+   "weg": [
+    "DESNATPU1000Hfqx"
+   ]
+  },
+  {
+   "datei": "j17",
+   "ort": [
+    5458.2,
+    2.36,
+    394.9
+   ],
+   "weg": [
+    "DESNATPU1000H5WJ"
+   ]
+  },
+  {
+   "datei": "j22",
+   "ort": [
+    5370.1,
+    1.95,
+    435.4
+   ],
+   "weg": [
+    "DESNATPU1000HDGE"
+   ]
+  },
+  {
+   "datei": "j24",
+   "ort": [
+    5349.8,
+    1.8,
+    460.3
+   ],
+   "weg": [
+    "DESNATPU1000GcXt"
+   ]
+  },
+  {
+   "datei": "j25",
+   "ort": [
+    5393.4,
+    1.57,
+    467.4
+   ],
+   "weg": [
+    "DESNATPU1000GTQR"
+   ]
+  },
+  {
+   "datei": "j27",
+   "ort": [
+    5377.9,
+    1.61,
+    485.8
+   ],
+   "weg": [
+    "DESNATPU1000Hbs8"
+   ]
+  },
+  {
+   "datei": "lh1",
+   "ort": [
+    5917.8,
+    2.9,
+    903.7
+   ],
+   "weg": [
+    "DESNATPU1000Em3Z"
+   ]
+  },
+  {
+   "datei": "lh11",
+   "ort": [
+    5822.6,
+    2.66,
+    1031.0
+   ],
+   "weg": [
+    "DESNATPU1000BwS0"
+   ]
+  },
+  {
+   "datei": "lh16",
+   "ort": [
+    5722.2,
+    1.74,
+    1103.5
+   ],
+   "weg": [
+    "DESNATPU1000CLWF"
+   ]
+  },
+  {
+   "datei": "lh18",
+   "ort": [
+    5707.6,
+    2.76,
+    1121.7
+   ],
+   "weg": [
+    "DESNATPU1000I75f"
+   ]
+  },
+  {
+   "datei": "lh19",
+   "ort": [
+    5751.7,
+    2.23,
+    1123.9
+   ],
+   "weg": [
+    "DESNATPU1000IgoS"
+   ]
+  },
+  {
+   "datei": "lh20",
+   "ort": [
+    5695.2,
+    3.19,
+    1139.8
+   ],
+   "weg": [
+    "DESNATPU1000GQdo"
+   ]
+  },
+  {
+   "datei": "lh23",
+   "ort": [
+    5702.8,
+    2.44,
+    1189.0
+   ],
+   "weg": [
+    "DESNATPU1000IPBK"
+   ]
+  },
+  {
+   "datei": "lh26",
+   "ort": [
+    5622.0,
+    2.56,
+    1236.4
+   ],
+   "weg": [
+    "DESNATPU1000IgzE"
+   ]
+  },
+  {
+   "datei": "lh30",
+   "ort": [
+    5595.3,
+    2.35,
+    1276.7
+   ],
+   "weg": [
+    "DESNATPU1000Brba"
+   ]
+  },
+  {
+   "datei": "lh36",
+   "ort": [
+    5488.2,
+    2.26,
+    1420.2
+   ],
+   "weg": [
+    "DESNATPU1000JJuX"
+   ]
+  },
+  {
+   "datei": "lh45",
+   "ort": [
+    5466.6,
+    2.12,
+    1516.5
+   ],
+   "weg": [
+    "DESNATPU1000EGMy",
+    "DESNATPU1000BFHr"
+   ]
+  },
+  {
+   "datei": "lh5",
+   "ort": [
+    5875.3,
+    2.81,
+    964.5
+   ],
+   "weg": [
+    "DESNATPU1000BywJ"
+   ]
+  },
+  {
+   "datei": "lh7",
+   "ort": [
+    5856.8,
+    2.84,
+    986.0
+   ],
+   "weg": [
+    "DESNATPU1000CE3r"
+   ]
+  },
+  {
+   "datei": "lh9",
+   "ort": [
+    5839.9,
+    2.78,
+    1008.7
+   ],
+   "weg": [
+    "DESNATPU1000IZFT"
+   ]
+  },
+  {
+   "datei": "m1",
+   "ort": [
+    5424.2,
+    1.77,
+    831.3
+   ],
+   "weg": [
+    "DESNATPU1000DbiY"
+   ]
+  },
+  {
+   "datei": "m11",
+   "ort": [
+    5509.2,
+    2.16,
+    946.4
+   ],
+   "weg": [
+    "DESNATPU1000Ic4P"
+   ]
+  },
+  {
+   "datei": "m17",
+   "ort": [
+    5583.5,
+    2.33,
+    1043.5
+   ],
+   "weg": [
+    "DESNATPU1000JcoJ"
+   ]
+  },
+  {
+   "datei": "m21",
+   "ort": [
+    5636.8,
+    2.58,
+    1112.4
+   ],
+   "weg": [
+    "DESNATPU1000IDC0"
+   ]
+  },
+  {
+   "datei": "m3",
+   "ort": [
+    5440.6,
+    1.76,
+    853.6
+   ],
+   "weg": [
+    "DESNATPU1000JEAh"
+   ]
+  },
+  {
+   "datei": "m30",
+   "ort": [
+    5678.9,
+    2.86,
+    1218.1
+   ],
+   "weg": [
+    "DESNATPU1000CXHk"
+   ]
+  },
+  {
+   "datei": "m4",
+   "ort": [
+    5437.8,
+    1.88,
+    910.5
+   ],
+   "weg": [
+    "DESNATPU1000ClqN"
+   ]
+  },
+  {
+   "datei": "m5",
+   "ort": [
+    5457.0,
+    1.88,
+    876.8
+   ],
+   "weg": [
+    "DESNATPU1000H5iL"
+   ]
+  },
+  {
+   "datei": "m6",
+   "ort": [
+    5459.0,
+    1.98,
+    936.0
+   ],
+   "weg": [
+    "DESNATPU1000I4Wv"
+   ]
+  },
+  {
+   "datei": "m8",
+   "ort": [
+    5477.2,
+    1.32,
+    968.2
+   ],
+   "weg": [
+    "DESNATPU1000C3R8"
+   ]
+  },
+  {
+   "datei": "oe10",
+   "ort": [
+    5626.5,
+    2.56,
+    322.2
+   ],
+   "weg": [
+    "DESNATPU1000CIan"
+   ]
+  },
+  {
+   "datei": "oe12",
+   "ort": [
+    5563.4,
+    2.74,
+    367.1
+   ],
+   "weg": [
+    "DESNATPU1000BOsU"
+   ]
+  },
+  {
+   "datei": "oe3",
+   "ort": [
+    5587.2,
+    2.86,
+    400.3
+   ],
+   "weg": [
+    "DESNATPU1000Fiy3"
+   ]
+  },
+  {
+   "datei": "oe6",
+   "ort": [
+    5668.2,
+    2.45,
+    297.0
+   ],
+   "weg": [
+    "DESNATPU1000Bnj2"
+   ]
+  },
+  {
+   "datei": "rb10",
+   "ort": [
+    5481.1,
+    1.8,
+    230.4
+   ],
+   "weg": [
+    "DESNATPU1000Cmhr"
+   ]
+  },
+  {
+   "datei": "rb12",
+   "ort": [
+    5464.6,
+    1.6,
+    251.7
+   ],
+   "weg": [
+    "DESNATPU1000BMcE"
+   ]
+  },
+  {
+   "datei": "rb22",
+   "ort": [
+    5292.9,
+    2.27,
+    410.4
+   ],
+   "weg": [
+    "DESNATPU1000Cs5E"
+   ]
+  },
+  {
+   "datei": "rb5",
+   "ort": [
+    5596.1,
+    1.92,
+    192.0
+   ],
+   "weg": [
+    "DESNATPU1000JLfV"
+   ]
+  },
+  {
+   "datei": "rb7",
+   "ort": [
+    5553.4,
+    1.69,
+    205.1
+   ],
+   "weg": []
+  },
+  {
+   "datei": "rb8",
+   "ort": [
+    5500.4,
+    1.95,
+    213.2
+   ],
+   "weg": [
+    "DESNATPU1000CgTQ"
+   ]
+  },
+  {
+   "datei": "s11",
+   "ort": [
+    5788.3,
+    2.58,
+    1224.5
+   ],
+   "weg": [
+    "DESNATPU1000D46p",
+    "DESNATPU1000DVFG",
+    "DESNATPU1000Fh0M"
+   ]
+  },
+  {
+   "datei": "sb13",
+   "ort": [
+    5420.9,
+    1.69,
+    240.6
+   ],
+   "weg": [
+    "DESNATPU1000G4ET"
+   ]
+  },
+  {
+   "datei": "sb15",
+   "ort": [
+    5325.5,
+    1.73,
+    333.2
+   ],
+   "weg": [
+    "DESNATPU1000BEAi"
+   ]
+  },
+  {
+   "datei": "sb17",
+   "ort": [
+    5300.8,
+    2.02,
+    359.1
+   ],
+   "weg": [
+    "DESNATPU1000GQ1M"
+   ]
+  },
+  {
+   "datei": "sb18",
+   "ort": [
+    5299.3,
+    1.67,
+    309.3
+   ],
+   "weg": [
+    "DESNATPU1000JcK6"
+   ]
+  },
+  {
+   "datei": "sb22",
+   "ort": [
+    5264.4,
+    2.18,
+    352.6
+   ],
+   "weg": [
+    "DESNATPU1000CV1R"
+   ]
+  },
+  {
+   "datei": "sb24",
+   "ort": [
+    5241.1,
+    2.3,
+    375.5
+   ],
+   "weg": [
+    "DESNATPU1000JgIx"
+   ]
+  },
+  {
+   "datei": "sf18",
+   "ort": [
+    5780.9,
+    2.73,
+    1174.7
+   ],
+   "weg": [
+    "DESNATPU1000FQwT"
+   ]
+  },
+  {
+   "datei": "sf19",
+   "ort": [
+    5738.1,
+    1.59,
+    1307.5
+   ],
+   "weg": [
+    "DESNATPU1000D4qs"
+   ]
+  },
+  {
+   "datei": "sf20",
+   "ort": [
+    5767.6,
+    2.68,
+    1194.4
+   ],
+   "weg": [
+    "DESNATPU1000Iv6n"
+   ]
+  },
+  {
+   "datei": "sf22",
+   "ort": [
+    5753.2,
+    2.43,
+    1214.2
+   ],
+   "weg": [
+    "DESNATPU1000EGrk"
+   ]
+  },
+  {
+   "datei": "sf29",
+   "ort": [
+    5642.1,
+    0.91,
+    1441.9
+   ],
+   "weg": [
+    "DESNATPU1000DvNT"
+   ]
+  },
+  {
+   "datei": "sf3",
+   "ort": [
+    5831.2,
+    2.53,
+    1164.8
+   ],
+   "weg": [
+    "DESNATPU1000JTcG"
+   ]
+  },
+  {
+   "datei": "sf31",
+   "ort": [
+    5625.8,
+    1.75,
+    1469.9
+   ],
+   "weg": [
+    "DESNATPU1000Dn5y"
+   ]
+  },
+  {
+   "datei": "sf33",
+   "ort": [
+    5611.0,
+    2.0,
+    1491.5
+   ],
+   "weg": [
+    "DESNATPU1000DbXS"
+   ]
+  },
+  {
+   "datei": "sf35",
+   "ort": [
+    5596.8,
+    2.18,
+    1513.1
+   ],
+   "weg": [
+    "DESNATPU1000InZy"
+   ]
+  },
+  {
+   "datei": "sf5",
+   "ort": [
+    5820.7,
+    2.6,
+    1187.6
+   ],
+   "weg": [
+    "DESNATPU1000BSvl",
+    "DESNATPU1000Eiw3"
+   ]
+  },
+  {
+   "datei": "sf6",
+   "ort": [
+    5881.3,
+    2.54,
+    1041.9
+   ],
+   "weg": [
+    "DESNATPU1000Edbl"
+   ]
+  },
+  {
+   "datei": "sf8",
+   "ort": [
+    5863.5,
+    2.78,
+    1063.0
+   ],
+   "weg": [
+    "DESNATPU1000EJtB"
+   ]
+  },
+  {
+   "datei": "sf9",
+   "ort": [
+    5803.1,
+    3.14,
+    1205.1
+   ],
+   "weg": [
+    "DESNATPU1000IKkr"
+   ]
+  },
+  {
+   "datei": "si1",
+   "ort": [
+    5786.5,
+    2.4,
+    797.2
+   ],
+   "weg": [
+    "DESNATPU1000ErYT"
+   ]
+  },
+  {
+   "datei": "si2",
+   "ort": [
+    5769.1,
+    2.23,
+    829.1
+   ],
+   "weg": [
+    "DESNATPU1000Ck4R"
+   ]
+  },
+  {
+   "datei": "sp1",
+   "ort": [
+    5830.8,
+    2.11,
+    562.6
+   ],
+   "weg": [
+    "DESNATPU1000Dx9Z"
+   ]
+  },
+  {
+   "datei": "sp3",
+   "ort": [
+    5855.6,
+    1.61,
+    547.7
+   ],
+   "weg": [
+    "DESNATPU1000BLLP"
+   ]
+  },
+  {
+   "datei": "t18",
+   "ort": [
+    5560.4,
+    1.86,
+    254.1
+   ],
+   "weg": [
+    "DESNATPU1000JOI9"
+   ]
+  },
+  {
+   "datei": "t22",
+   "ort": [
+    5586.2,
+    3.03,
+    339.9
+   ],
+   "weg": [
+    "DESNATPU1000EKVe"
+   ]
+  },
+  {
+   "datei": "t32",
+   "ort": [
+    5661.4,
+    3.07,
+    451.3
+   ],
+   "weg": [
+    "DESNATPU1000FeBk"
+   ]
+  },
+  {
+   "datei": "t33",
+   "ort": [
+    5744.1,
+    2.55,
+    482.8
+   ],
+   "weg": [
+    "DESNATPU1000CQHn"
+   ]
+  },
+  {
+   "datei": "t34",
+   "ort": [
+    5701.3,
+    2.63,
+    497.9
+   ],
+   "weg": [
+    "DESNATPU1000BVAm"
+   ]
+  },
+  {
+   "datei": "t35",
+   "ort": [
+    5760.5,
+    2.27,
+    500.1
+   ],
+   "weg": [
+    "DESNATPU1000AyOA"
+   ]
+  },
+  {
+   "datei": "t37",
+   "ort": [
+    5778.6,
+    2.53,
+    531.0
+   ],
+   "weg": [
+    "DESNATPU1000Ifjl"
+   ]
+  },
+  {
+   "datei": "t38",
+   "ort": [
+    5714.7,
+    2.59,
+    629.7
+   ],
+   "weg": [
+    "DESNATPU1000F5YW"
+   ]
+  },
+  {
+   "datei": "t38k",
+   "ort": [
+    5750.5,
+    2.3,
+    634.8
+   ],
+   "weg": [
+    "DESNATPU1000GWNq",
+    "DESNATGMzV00015q",
+    "DESNATPU1000FXby"
+   ]
+  },
+  {
+   "datei": "t39",
+   "ort": [
+    5792.2,
+    2.67,
+    553.4
+   ],
+   "weg": [
+    "DESNATPU1000IGQY"
+   ]
+  },
+  {
+   "datei": "t41",
+   "ort": [
+    5806.2,
+    2.56,
+    578.4
+   ],
+   "weg": [
+    "DESNATPU1000DG7m"
+   ]
+  },
+  {
+   "datei": "t42",
+   "ort": [
+    5796.1,
+    1.97,
+    654.9
+   ],
+   "weg": [
+    "DESNATPU1000GdoV",
+    "DESNATPU1000Esw2"
+   ]
+  },
+  {
+   "datei": "t46",
+   "ort": [
+    5860.9,
+    2.51,
+    758.8
+   ],
+   "weg": [
+    "DESNATPU1000HE5y"
+   ]
+  },
+  {
+   "datei": "t47",
+   "ort": [
+    5884.0,
+    1.66,
+    646.7
+   ],
+   "weg": [
+    "DESNATPU1000EoP2"
+   ]
+  },
+  {
+   "datei": "t49",
+   "ort": [
+    5872.5,
+    2.44,
+    698.6
+   ],
+   "weg": [
+    "DESNATPU1000B1Lk"
+   ]
+  },
+  {
+   "datei": "t53",
+   "ort": [
+    5946.4,
+    3.09,
+    755.6
+   ],
+   "weg": [
+    "DESNATPU1000FXQe"
+   ]
+  },
+  {
+   "datei": "t54",
+   "ort": [
+    5939.7,
+    2.73,
+    958.6
+   ],
+   "weg": [
+    "DESNATPU1000GYLM"
+   ]
+  },
+  {
+   "datei": "ta10",
+   "ort": [
+    5408.7,
+    2.08,
+    1122.6
+   ],
+   "weg": [
+    "DESNATPU1000BxPO"
+   ]
+  },
+  {
+   "datei": "ta11",
+   "ort": [
+    5502.1,
+    2.09,
+    993.7
+   ],
+   "weg": [
+    "DESNATPU1000IyhQ"
+   ]
+  },
+  {
+   "datei": "ta14",
+   "ort": [
+    5484.4,
+    2.2,
+    1059.2
+   ],
+   "weg": [
+    "DESNATPU1000JAUe"
+   ]
+  },
+  {
+   "datei": "ta20",
+   "ort": [
+    5568.4,
+    2.45,
+    983.5
+   ],
+   "weg": [
+    "DESNATPU1000DGLs"
+   ]
+  },
+  {
+   "datei": "ta27",
+   "ort": [
+    5812.4,
+    2.1,
+    699.3
+   ],
+   "weg": [
+    "DESNATPU1000C2FJ"
+   ]
+  },
+  {
+   "datei": "ta32",
+   "ort": [
+    5695.0,
+    2.05,
+    874.5
+   ],
+   "weg": [
+    "DESNATPU1000Daba"
+   ]
+  },
+  {
+   "datei": "ta34",
+   "ort": [
+    5711.0,
+    2.21,
+    851.1
+   ],
+   "weg": [
+    "DESNATPU1000IeEO"
+   ]
+  },
+  {
+   "datei": "ta44",
+   "ort": [
+    5832.5,
+    2.91,
+    741.5
+   ],
+   "weg": [
+    "DESNATPU1000EyfM"
+   ]
+  },
+  {
+   "datei": "ta7",
+   "ort": [
+    5393.9,
+    1.91,
+    1091.2
+   ],
+   "weg": [
+    "DESNATPU1000FIeE"
+   ]
+  },
+  {
+   "datei": "ta8",
+   "ort": [
+    5387.7,
+    1.85,
+    1138.4
+   ],
+   "weg": [
+    "DESNATPU1000EMPA"
+   ]
+  },
+  {
+   "datei": "ta9",
+   "ort": [
+    5459.8,
+    1.91,
+    1022.8
+   ],
+   "weg": [
+    "DESNATPU1000GmT0"
+   ]
+  },
+  {
+   "datei": "ta9b",
+   "ort": [
+    5482.4,
+    2.14,
+    1012.5
+   ],
+   "weg": [
+    "DESNATPU1000Ce7Q"
+   ]
+  },
+  {
+   "datei": "vs4",
+   "ort": [
+    5452.5,
+    1.84,
+    479.7
+   ],
+   "weg": [
+    "DESNATPU1000EI0R"
+   ]
+  }
+ ],
+ "416_5656": [
+  {
+   "datei": "hke1",
+   "ort": [
+    5623.4,
+    1.71,
+    167.9
+   ],
+   "weg": [
+    "DESNATPU1000HKE1"
+   ]
+  },
+  {
+   "datei": "rb1",
+   "ort": [
+    5652.7,
+    1.11,
+    154.0
+   ],
+   "weg": [
+    "DESNATPU1000Ds1v"
+   ]
+  },
+  {
+   "datei": "sb2",
+   "ort": [
+    5506.9,
+    2.13,
+    127.7
+   ],
+   "weg": [
+    "DESNATPU1000JOqe"
+   ]
+  },
+  {
+   "datei": "sb3",
+   "ort": [
+    5507.7,
+    2.1,
+    167.5
+   ],
+   "weg": [
+    "DESNATPU1000CnYs"
+   ]
+  },
+  {
+   "datei": "sb4",
+   "ort": [
+    5487.8,
+    1.84,
+    144.6
+   ],
+   "weg": [
+    "DESNATPU1000HYrY"
+   ]
+  },
+  {
+   "datei": "sb4n",
+   "ort": [
+    5477.7,
+    1.8,
+    153.2
+   ],
+   "weg": [
+    "DESNATPU1000BX6A"
+   ]
+  },
+  {
+   "datei": "sb5",
+   "ort": [
+    5491.3,
+    1.93,
+    180.7
+   ],
+   "weg": [
+    "DESNATPU1000GFQE"
+   ]
+  },
+  {
+   "datei": "sb6",
+   "ort": [
+    5467.4,
+    1.73,
+    159.0
+   ],
+   "weg": [
+    "DESNATPU1000HkxW"
+   ]
+  },
+  {
+   "datei": "sb8",
+   "ort": [
+    5452.5,
+    1.58,
+    170.2
+   ],
+   "weg": [
+    "DESNATPU1000HzGT"
+   ]
+  },
+  {
+   "datei": "t13",
+   "ort": [
+    5515.1,
+    2.62,
+    68.7
+   ],
+   "weg": [
+    "DESNATPU1000FveJ"
+   ]
+  }
+ ]
+}

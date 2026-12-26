@@ -460,7 +460,8 @@ class Haus:
                     tuer(n, R, o, s, e.get("tuer", a.get("tuer", "Holztuer")), tief if s < 2 else 0.0, e.get("tuerglas", a.get("tuerglas", False)))
                     if s < 2:
                         x0, x1, yb, _ = spann(o)
-                        kiste(n, "Sockelstein", R, x0 - 0.12, x1 + 0.12, yb - 0.75, yb, -0.32, 0.33)
+                        if yb - self.grund(p, q) < self.a.get("stufe_bis", 1e9):          # stufe_bis: höher liegende Türen (Balkon, Laube) ohne Stufenblock
+                            kiste(n, "Sockelstein", R, x0 - 0.12, x1 + 0.12, yb - 0.75, yb, -0.32, 0.33)
                 else:
                     scheibe(n, R, o, s, e.get("rahmen", rahmen), key + (round(spann(o)[0], 1),), "laden" if art == "laden" else e.get("teilung", a.get("teilung", "kreuz")), 1 if art == "laden" else 0, tief if s < 2 else 0.0)
             if art == "balkon":

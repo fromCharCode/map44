@@ -1,0 +1,4621 @@
+[
+ {
+  "file": "aussehen.json, modelle.json",
+  "inhalt": "Vorgaben für den Fassadenbau je Haus und Verzeichnis der eigenen Modelle",
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "quellen": "nach frei lizenzierten Fotos bei Wikimedia Commons beschrieben, keine Bilder enthalten",
+  "fotos": [
+   "2022120420 Schillerplatz und Karasstrasse von Loschwitzer Strasse her 2022.jpg (VSchagow, CC BY-SA 4.0)",
+   "Alemannenstraße 1 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Alemannenstraße 4a 05-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Angelsteg 1 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Berggartenstraße 20 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Berggartenstraße 32-38 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Fährgäßchen 2 05-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Hüblerstraße 21a 02-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Hüblerstraße 3 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Hüblerstraße 39 02-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Kretschmerstraße 12 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Loschwitzer Straße 1 Dresden.JPG (Paulae, CC BY-SA 3.0)",
+   "Loschwitzer Straße 12-14 05-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Loschwitzer Straße 23 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Loschwitzer Straße 27 Dresden.JPG (Paulae, CC BY-SA 3.0)",
+   "Loschwitzer Straße 42 05-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Loschwitzer Straße 6 05-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Loschwitzer Straße 7 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Loschwitzerstraße24.jpg (User:Kolossos, CC BY 3.0)",
+   "Prellerstraße 32 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Prellerstraße 38 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ]
+ },
+ {
+  "file": "Alemannen5.glb",
+  "bau": "Alemannenstraße 5, graue Villa mit weit überstehendem flachem Walmdach, dunklem Fries und vieleckigen Vorbauten im Erdgeschoss. Foto Alemannenstraße 5 10-2012.jpg von Westen. Dach nach dem Foto, das LoD2 zeigt hier Bäume. ANNAHME: Nord-, Süd- und Ostseite, Erdgeschoss zwischen den Vorbauten",
+  "tris": {
+   "nah": 3362,
+   "mittel": 2216,
+   "fern": 377,
+   "kollision": 64
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3a332e",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#6e5a4c",
+   "Putz#c7c5bd",
+   "Sandstein",
+   "Schiefer#4c4e50",
+   "Sockel#cbbd96",
+   "Sockelstein",
+   "Stein#cbbd96"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Alemannenstraße 5 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Alemannen6.glb",
+  "bau": "Alemannenstraße 6 (um 1875). Foto Alemannenstraße 6 10-2012.jpg von Südosten. ANNAHME: Nord-, West- und Südseite, Erdgeschoss der Mitte (hinter Büschen)",
+  "tris": {
+   "nah": 5427,
+   "mittel": 3546,
+   "fern": 590,
+   "kollision": 48
+  },
+  "materials": [
+   "Blech",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Putz",
+   "Putz#cbcdce",
+   "Rinne",
+   "Schiefer#464b52",
+   "Sockel#bab4a5",
+   "Stein#bab4a5"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Alemannenstraße 6 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Alemannen8.glb",
+  "bau": "Alemannenstraße 8, Giebelhaus mit dreigeschossiger rotbrauner Holzveranda, oben offen unter dem Sprengwerkgiebel. Foto Alemannenstraße 8 10-2012.jpg von Süden. ANNAHME: Nord- und Westseite, Sockel (hinter der Mauer)",
+  "tris": {
+   "nah": 5008,
+   "mittel": 3308,
+   "fern": 726,
+   "kollision": 65
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5c2f29",
+   "Glatt#7d4a40",
+   "Glatt#8d8378",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dcc7ae",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#666a68",
+   "Sockel#b9a68e",
+   "Sockelstein",
+   "Stein#c79f90"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Alemannenstraße 8 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Alemannen9.glb",
+  "bau": "Alemannenstraße 9, Eckvilla in Orange mit Schiefermansarde, Sandsteinaufsätzen und zwei Altanen. Foto Alemannenstraße 9 10-2012.jpg von Südwesten. ANNAHME: Nord- und Ostseite, Erdgeschoss hinter Büschen",
+  "tris": {
+   "nah": 12356,
+   "mittel": 8372,
+   "fern": 1078,
+   "kollision": 48
+  },
+  "materials": [
+   "Altstein#c0b495",
+   "Blech",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Putz",
+   "Putz#d28e4c",
+   "Rinne",
+   "Schiefer#43464b",
+   "Sockel#c0b495",
+   "Sockelstein",
+   "Stein#c0b495"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Alemannenstraße 9 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Altenberger11.glb",
+  "bau": "Altenberger Straße 11, Jugendstileckhaus zur Polenzstraße mit drei geschweiften Giebeln, Kugelaufsätzen und bogenförmiger Eckattika. Foto Altenberger Straße 11.JPG von Westen. Der Kopf über dem Fallrohr ist als schlichte Konsole gebaut. ANNAHME: Nord- und Hofseite, Erdgeschoss links (hinter Büschen)",
+  "tris": {
+   "nah": 7144,
+   "mittel": 4387,
+   "fern": 750,
+   "kollision": 84
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cdb98a",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#494d54",
+   "Sockel#a89c80",
+   "Sockelstein",
+   "Stein#6b6559",
+   "Stein#a89c80",
+   "Stein#dcd2b4"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Altenberger Straße 11.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Altenberger25.glb",
+  "bau": "Altenberger Straße 25, Wohn- und Geschäftshaus im Jugendstil mit zwei runden Ecktürmen unter geschweiften Spitzhauben, Ladenfront, Steinbalkon und Holzloggien. Foto Altenberger Straße 25.JPG von Westen. Firmenschilder fehlen, an ihrer Stelle ein glattes Feld. ANNAHME: Front zur Traubestraße, Hofseiten",
+  "tris": {
+   "nah": 13607,
+   "mittel": 8475,
+   "fern": 1185,
+   "kollision": 118
+  },
+  "materials": [
+   "Dach#6b5650",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#5e3a2c",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#ded8c9",
+   "Putz#e6e0cf",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#574a42",
+   "Schiefergrat",
+   "Sockel#a48f64",
+   "Sockelstein",
+   "Stein#a48f64"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Altenberger Straße 25.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Altenberger3.glb",
+  "bau": "Altenberger Straße 3, Jugendstilhaus mit geschweiftem Giebel und drei Balkonen übereinander. Foto Altenberger Straße 3.JPG von Westen. ANNAHME: Seiten- und Hoffronten",
+  "tris": {
+   "nah": 7101,
+   "mittel": 3851,
+   "fern": 715,
+   "kollision": 102
+  },
+  "materials": [
+   "Dach#96493a",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#a9a594",
+   "Putz#d5c79b",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#cfc6aa"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Altenberger Straße 3.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Altenberger43.glb",
+  "bau": "Altenberger Straße 43, ockergelbes Eckmietshaus mit abgeschrägter Ecke, zwei Balkonen und rotem Ziegeldach. Foto Altenberger Straße 43.JPG von Westen. Schilder und Markisen der Gaststätte fehlen. ANNAHME: Kipsdorfer Straße und Hofseiten",
+  "tris": {
+   "nah": 9456,
+   "mittel": 5278,
+   "fern": 678,
+   "kollision": 118
+  },
+  "materials": [
+   "Dach#a94a31",
+   "Eisengrau",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#b88a62",
+   "Putz#b9b4a6",
+   "Putz#c5814c",
+   "Putz#dba64f",
+   "Rinne",
+   "Sandstein",
+   "Sockel#c0ab7e",
+   "Sockelstein",
+   "Stein#c0ab7e"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Altenberger Straße 43.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Altenberger5.glb",
+  "bau": "Altenberger Straße 5, Mietvilla mit Seitenrisalit, darauf Mansardhaube mit Giebelgaube. Foto Altenberger Straße 5.JPG von Westen. ANNAHME: Seiten- und Hoffronten",
+  "tris": {
+   "nah": 7551,
+   "mittel": 4537,
+   "fern": 625,
+   "kollision": 101
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#23262a",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c6b592",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#5a5048",
+   "Sockel#d0c4a4",
+   "Sockelstein",
+   "Stein#d0c4a4"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Altenberger Straße 5.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Altenberger9.glb",
+  "bau": "Altenberger Straße 9, gelbe Reformvilla mit rotem Walmdach, Bogenloggia mit Terrasse und grünen Läden. Foto Altenberger Straße 9.JPG von Westen. ANNAHME: Erdgeschoss rechts (hinter Büschen), Seiten und Rückfront",
+  "tris": {
+   "nah": 3709,
+   "mittel": 2627,
+   "fern": 463,
+   "kollision": 56
+  },
+  "materials": [
+   "Blech",
+   "Dach#b34f35",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#2c5a42",
+   "Glatt#3a5243",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d6b66e",
+   "Putzcreme",
+   "Rinne",
+   "Sandstein",
+   "Sockel#ddd5bf",
+   "Sockelstein",
+   "Stein#ddd5bf"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Altenberger Straße 9.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Berggarten10.glb",
+  "bau": "Berggartenstraße 10, älteres Landhaus mit flachen Giebeln und weiten Dachüberständen. Foto Berggartenstraße 10 08-2012.jpg von Nordosten. ANNAHME: Rück- und Seitenfronten. Das Relief im Giebel ist als schlichte Kartusche gebaut",
+  "tris": {
+   "nah": 3113,
+   "mittel": 1983,
+   "fern": 465,
+   "kollision": 67
+  },
+  "materials": [
+   "Dach#b0623f",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#33241f",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dcd8c8",
+   "Rinne",
+   "Sandstein",
+   "Sockel#a59a84",
+   "Sockelstein",
+   "Stein#a59a84",
+   "Stein#c9c2b0"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Berggartenstraße 10 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Berggarten17.glb",
+  "bau": "Berggartenstraße 17, langes Mietshaus mit zwei Risaliten, Mansarde und rundlichem Eckerker unter Schieferhaube. Foto Berggartenstraße 17.jpg von Süden. ANNAHME: Nordwest-, Nordost- und rechte Hälfte der Südostseite. Bauplastik als schlichte Flächen",
+  "tris": {
+   "nah": 11515,
+   "mittel": 6359,
+   "fern": 1193,
+   "kollision": 109
+  },
+  "materials": [
+   "Dach#96503f",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Putz",
+   "Putz#cdbb8e",
+   "Rinne",
+   "Schiefer#4a4b4e",
+   "Schiefergrat",
+   "Sockel#b8a678",
+   "Stein#b8a678"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Berggartenstraße 17.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Berggarten18.glb",
+  "bau": "Berggartenstraße 18, Villa in Ocker mit hellen Eckquadern, weitem Dachüberstand und weißen Gauben. Foto Berggartenstraße 18 08-2012.jpg von Südwesten. ANNAHME: Nordost- und Nordwestseite, linkes Stück der Straßenfront (vom Baum verdeckt)",
+  "tris": {
+   "nah": 9631,
+   "mittel": 4451,
+   "fern": 794,
+   "kollision": 84
+  },
+  "materials": [
+   "Altstein#dbd8cc",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5d3a2a",
+   "Holzbraun",
+   "Putz",
+   "Putz#dcc190",
+   "Rinne",
+   "Schiefer#7f8285",
+   "Sockel#dbd8cc",
+   "Sockelstein",
+   "Stein#c9c5b8",
+   "Stein#dbd8cc"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Berggartenstraße 18 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Berggarten2.glb",
+  "bau": "Berggartenstraße 2, Villa mit Rollwerkgiebel und zweigeschossigem Steinerker. Foto Berggartenstraße 2 08-2012.jpg von Osten. ANNAHME: Nord-, West- und Südseite",
+  "tris": {
+   "nah": 5919,
+   "mittel": 4079,
+   "fern": 713,
+   "kollision": 128
+  },
+  "materials": [
+   "Blech",
+   "Dach#a5573f",
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#e8dfc8",
+   "Rinne",
+   "Sandstein",
+   "Sockel#cbbf9f",
+   "Stein#dcd9cc"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Berggartenstraße 2 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Berggarten25.glb",
+  "bau": "Berggartenstraße 25, helles Eckmietshaus mit gequadertem Bogengeschoss, viergeschossiger Ecke und Mansarde. Foto Berggartenstraße 25 09-2012.jpg von Westen. ANNAHME: Mansarde und oberstes Eckgeschoss im Einzelnen (hinter Laub), Hofseiten",
+  "tris": {
+   "nah": 10620,
+   "mittel": 5904,
+   "fern": 835,
+   "kollision": 43
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d8d4c6",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#5a5f66",
+   "Sockel#ccc4ad",
+   "Sockelstein",
+   "Stein#ccc4ad"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Berggartenstraße 25 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Berggarten6.glb",
+  "bau": "Berggartenstraße 6, Mietvilla mit zwei großen Schweifgiebeln und Eckturm mit offener Laterne. Foto Berggartenstraße 6.jpg von Südosten. ANNAHME: Nord- und Westseite, Teile der Südfront (hinter der Eibe)",
+  "tris": {
+   "nah": 15493,
+   "mittel": 7653,
+   "fern": 1193,
+   "kollision": 193
+  },
+  "materials": [
+   "Dach#8f4a33",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2b3034",
+   "Glatt#76858c",
+   "Gusseisen",
+   "Putz",
+   "Putz#dcd6c8",
+   "Rinne",
+   "Schiefergrat",
+   "Sockel#c8bca4",
+   "Stein#c8bca4"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Berggartenstraße 6.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Bruckner1.glb",
+  "bau": "Brucknerstraße 1, Eckhaus mit Ecklaube unter spitzem Schieferhelm und Bogenläden im gequaderten Erdgeschoss. Foto Brucknerstraße 1 09-2012.jpg von Norden. ANNAHME: Hofseite, rechte Hälfte der Front an der Brucknerstraße. Stuck und Bauplastik als schlichte Flächen, ohne Schriftzüge",
+  "tris": {
+   "nah": 10109,
+   "mittel": 6824,
+   "fern": 1172,
+   "kollision": 49
+  },
+  "materials": [
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#3f3a35",
+   "Holzbraun",
+   "Putz",
+   "Putz#d0cbbd",
+   "Rinne",
+   "Schiefer#4d5359",
+   "Schiefergrat",
+   "Sockel#8f7e64",
+   "Sockelstein",
+   "Stein#6f614c",
+   "Stein#8f7e64",
+   "Stein#b3a37f"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Brucknerstraße 1 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Bruckner17.glb",
+  "bau": "Brucknerstraße 17, Eckhaus zur Berggartenstraße mit steinernem Eckerker unter gekapptem Schieferhelm und dreigeschossiger Holzveranda. Foto Brucknerstraße 17 09-2012.jpg von Westen. ANNAHME: Nordost- und Südostseite",
+  "tris": {
+   "nah": 9743,
+   "mittel": 6183,
+   "fern": 1054,
+   "kollision": 81
+  },
+  "materials": [
+   "Altstein#cbb587",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#6b3a2c",
+   "Gusseisen",
+   "Holzbraun",
+   "Putz",
+   "Putz#e6dcc0",
+   "Rinne",
+   "Schiefer#686a6b",
+   "Sockel#cbb587",
+   "Sockelstein",
+   "Stein#cbb587"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Brucknerstraße 17 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Bruckner2.glb",
+  "bau": "Brucknerstraße 2, Eckhaus in rotem Klinker mit Sandstein, abgeschrägte Ecke mit Pavillon und Steinhaube, Läden zwischen Sandsteinpfeilern. Foto Brucknerstraße 2 08-2012.jpg von Osten. ANNAHME: Hofseite. Ohne Schriftzüge",
+  "tris": {
+   "nah": 8147,
+   "mittel": 5047,
+   "fern": 922,
+   "kollision": 28
+  },
+  "materials": [
+   "Blech",
+   "Dach#8f5140",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#4a3c33",
+   "Gusseisen",
+   "Klinker#a05a48",
+   "Putz",
+   "Putz#62625f",
+   "Rinne",
+   "Schiefer#4b4f56",
+   "Schiefergrat",
+   "Sockel#c7bda4",
+   "Sockelstein",
+   "Stein#c0b7a2",
+   "Stein#c7bda4"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Brucknerstraße 2 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Bruckner22.glb",
+  "bau": "Brucknerstraße 22, Landhaus mit großem Schweifgiebel, Holzveranda über Bögen und achteckigem Eckerker. Foto Brucknerstraße 22 08-2012.jpg von Südosten. ANNAHME: Nordost-, Nordwest- und Südwestseite. Der Giebel steht in einer Flucht mit der Veranda, der Rücksprung des LoD2 davor entfällt",
+  "tris": {
+   "nah": 7592,
+   "mittel": 4561,
+   "fern": 915,
+   "kollision": 86
+  },
+  "materials": [
+   "Blech",
+   "Dach#9b5145",
+   "GlasHaus",
+   "Glatt#3f4b45",
+   "Glatt#4d3530",
+   "Holzbraun",
+   "Putz",
+   "Putz#e4e1d8",
+   "Rinne",
+   "Schiefer#5d6872",
+   "Schiefergrat",
+   "Sockel#c9c2b2",
+   "Stein#c9c2b2"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Brucknerstraße 22 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Bruckner24.glb",
+  "bau": "Brucknerstraße 24, Landhaus mit Fachwerkgiebel unter Schopfwalm und seitlicher Holzveranda. Foto Brucknerstraße 24 08-2012.jpg von Südosten. ANNAHME: übrige Seiten, rechtes Stück der Straßenfront (vom Baum verdeckt)",
+  "tris": {
+   "nah": 5880,
+   "mittel": 3902,
+   "fern": 828,
+   "kollision": 126
+  },
+  "materials": [
+   "Blech",
+   "Dach#8f4b3f",
+   "GlasHaus",
+   "Glatt#3b2b27",
+   "Glatt#4a3a33",
+   "Holzbraun",
+   "Putz",
+   "Putz#e4e1d0",
+   "Rinne",
+   "Sockel#c4b27f",
+   "Stein#cfc8b4"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Brucknerstraße 24 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Bruckner26.glb",
+  "bau": "Brucknerstraße 26, Villa in gelbem Klinker mit roten Formsteinen, Eckfiale, Ziergiebel und Rundturm mit Loggia unter spitzem Schieferhelm. Foto Brucknerstraße 26 09-2012.jpg von Süden. ANNAHME: Nordost- und Nordwestseite",
+  "tris": {
+   "nah": 9417,
+   "mittel": 5158,
+   "fern": 858,
+   "kollision": 130
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2c2523",
+   "Glatt#4a2f27",
+   "Klinker#7d3f33",
+   "Klinker#b7974f",
+   "Putz",
+   "Rinne",
+   "Schiefer#59636e",
+   "Schiefergrat"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Brucknerstraße 26 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Bruckner7.glb",
+  "bau": "Brucknerstraße 7, zweigeschossiges Haus mit grünen Klappläden, schwarzem Balkon über der Haustür und rotem Walmdach. Foto Brucknerstraße 7 09-2012.jpg von Westen. ANNAHME: Nordost- und Südostseite, zweite Gaube nur im Ansatz zu sehen",
+  "tris": {
+   "nah": 3746,
+   "mittel": 2260,
+   "fern": 312,
+   "kollision": 24
+  },
+  "materials": [
+   "Dach#b5573b",
+   "Eisengrau",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#2f7a3a",
+   "Glatt#a9693a",
+   "Glatt#c27a3c",
+   "Gusseisen",
+   "Holzbraun",
+   "Putz",
+   "Putz#dcdfae",
+   "Rinne",
+   "Sockel#77716a",
+   "Sockelstein",
+   "Stein#8f8a7c",
+   "Stein#d6d6cc"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Brucknerstraße 7 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Franken1.glb",
+  "bau": "Frankenstraße 1, rosa Villa mit Schweifgiebel, Eckquadern und Balkon über der Vorhalle. Foto Frankenstraße 1 09-2012.jpg von Südwesten. Dachform nach dem Luftbild. ANNAHME: Nord- und Ostseite, Teilung der Vorhalle (im Schatten)",
+  "tris": {
+   "nah": 8533,
+   "mittel": 4812,
+   "fern": 774,
+   "kollision": 72
+  },
+  "materials": [
+   "Altstein#cdbf9a",
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dcb096",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#5b6068",
+   "Sockel#cdbf9a",
+   "Sockelstein",
+   "Stein#cdbf9a"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Frankenstraße 1 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Franken3.glb",
+  "bau": "Frankenstraße 3, ockergelbes Landhaus mit verschiefertem Eckerker, Fachwerkflügel und flachem Anbau. Foto Frankenstraße 3 09-2012.jpg von Nordwesten, Dachform nach Foto und Luftbild. Torbogen an der Straße fehlt. ANNAHME: Ost- und Südseite",
+  "tris": {
+   "nah": 5062,
+   "mittel": 3062,
+   "fern": 561,
+   "kollision": 76
+  },
+  "materials": [
+   "Blech",
+   "Dach#a2553a",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#54382e",
+   "Glatt#6d6558",
+   "Holzbraun",
+   "Klinker#6e4339",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cf9c42",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#6e7178",
+   "Sockelstein",
+   "Stein#a8977c"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Frankenstraße 3 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Franken7.glb",
+  "bau": "Frankenstraße 7, Reformvilla mit Schopfwalmgiebel, Fachwerk und Holzveranda mit Dachterrasse. Foto Frankenstraße 7 09-2012.jpg von Südwesten. Der Wandbewuchs fehlt. ANNAHME: Nord- und Ostseite",
+  "tris": {
+   "nah": 5417,
+   "mittel": 3525,
+   "fern": 698,
+   "kollision": 60
+  },
+  "materials": [
+   "Blech",
+   "Dach#93513e",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#432a24",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b49a8c",
+   "Rinne",
+   "Sandstein",
+   "Sockel#a08a78",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Frankenstraße 7 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Franken8.glb",
+  "bau": "Frankenstraße 8, Villa von Gayl (1903), Fachwerkgiebel und offene Bogenloggia. Foto Frankenstraße 8 10-2012.jpg von Südosten, Dachform nach dem Luftbild. ANNAHME: Obergeschoss über der Loggia (hinter dem Baum), Nord- und Westseite",
+  "tris": {
+   "nah": 4767,
+   "mittel": 3353,
+   "fern": 475,
+   "kollision": 32
+  },
+  "materials": [
+   "Dach#b0593c",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2f2b2b",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dcd2be",
+   "Putzcreme",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#a49a80"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Frankenstraße 8 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Glatzer21.glb",
+  "bau": "Lene-Glatzer-Straße 21, Ecke Friedensplatz: orangefarbene Villa mit dreigeschossigem Giebelbau, daneben niedrigerer Teil mit Mansarde und grüner Holzveranda. Foto Lene-Glatzer-Straße 21 10-2012.jpg von Südosten, Dachform nach dem Luftbild. ANNAHME: Erdgeschoss der Südfront (hinter Büschen), Nord- und Westseite",
+  "tris": {
+   "nah": 5623,
+   "mittel": 3663,
+   "fern": 623,
+   "kollision": 48
+  },
+  "materials": [
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#2b5043",
+   "Glatt#2d5546",
+   "Putz",
+   "Putz#c67a50",
+   "Putz#cbbd9b",
+   "Rinne",
+   "Schiefer#565c64",
+   "Sockel#cbbd9b",
+   "Sockelstein",
+   "Stein#cbbd9b"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Lene-Glatzer-Straße 21 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Glatzer22.glb",
+  "bau": "Lene-Glatzer-Straße 22, eingeschossige Villa mit Schiefermansarde und fünf hellen Giebelgauben, rechts niedriger Anbau mit Dachterrasse. Foto Lene-Glatzer-Straße 22 09-2012.jpg von Westen. ANNAHME: Garten- und Hofseiten",
+  "tris": {
+   "nah": 3954,
+   "mittel": 2568,
+   "fern": 420,
+   "kollision": 48
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#7c3b2e",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#8f8878",
+   "Putz#a8927a",
+   "Putz#d6cdb9",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#4d5156",
+   "Sockel#a39a86",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Lene-Glatzer-Straße 22 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Glatzer23.glb",
+  "bau": "Lene-Glatzer-Straße 23, spätklassizistische Villa: hohes Hauptgeschoss mit drei Giebelfenstern über gequadertem Sockelgeschoss, Konsolgesims. Foto Lene-Glatzer-Straße 23 10-2012.jpg von Osten. Belegt über die Lage zwischen Nummer 21 und 25 und die flache Front. ANNAHME: Seiten- und Gartenfronten",
+  "tris": {
+   "nah": 4249,
+   "mittel": 2882,
+   "fern": 432,
+   "kollision": 71
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#d6d5ce",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#5a5f66",
+   "Sockel#c3b28d",
+   "Sockelstein",
+   "Stein#b39b6c",
+   "Stein#c3b28d"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Lene-Glatzer-Straße 23 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Glatzer25.glb",
+  "bau": "Lene-Glatzer-Straße 25, cremefarbene Villa mit verglaster zweigeschossiger Veranda in dunklem Holz und Attika in der Mitte. Foto Lene-Glatzer-Straße 25 10-2012.jpg von Osten. Belegt über den Vorbau und das rot gedeckte Nachbarhaus. ANNAHME: Seiten- und Gartenfronten",
+  "tris": {
+   "nah": 3485,
+   "mittel": 2319,
+   "fern": 493,
+   "kollision": 59
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#2d3f3a",
+   "Glatt#34433f",
+   "Glatt#4a564f",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d5d0a4",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#565b60",
+   "Sockel#b9ac8b",
+   "Sockelstein",
+   "Stein#b9ac8b"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Lene-Glatzer-Straße 25 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Huebler11.glb",
+  "bau": "Hüblerstraße 5 bis 11, Geschäftshaus mit Lamellenfeldern zwischen weißen Putzflächen. Foto Dresden, Hüblerstraße 11, 17.6.2.40-090808.jpg von Westen. Das LoD2 führt nur den Sockelbau mit 4,6 m, die Zeile an der Straße hat drei Geschosse darüber. ANNAHME: Hofseite, Tiefe der Zeile nach dem Luftbild. Ohne Schriftzüge",
+  "tris": {
+   "nah": 12611,
+   "mittel": 7745,
+   "fern": 869,
+   "kollision": 25
+  },
+  "materials": [
+   "Blech",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#3c3d40",
+   "Glatt#4f8f90",
+   "Glatt#7a4a39",
+   "Glatt#a46d55",
+   "Glatt#b67a5f",
+   "Gusseisen",
+   "Putz",
+   "Putz#6f7756",
+   "Putz#d6d3cb",
+   "Sockel#a9a69e"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Dresden, Hüblerstraße 11, 17.6.2.40-090808.jpg (Albrecht Voß, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Huebler15.glb",
+  "bau": "Hüblerstraße 15, Mietvilla mit Schweifgiebeln, Schiefermansarde und Haube an der Ecke. Foto Hüblerstraße 15 08-2012.jpg von Nordwesten. ANNAHME: Ost- und Südseite, rechte Achsen der Straßenfront (hinter der Eibe)",
+  "tris": {
+   "nah": 9940,
+   "mittel": 4926,
+   "fern": 846,
+   "kollision": 75
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Putz",
+   "Putz#dccba0",
+   "Rinne",
+   "Schiefer#50555c",
+   "Schiefergrat",
+   "Sockel#bfae86",
+   "Stein#bfae86"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Hüblerstraße 15 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Huebler21.glb",
+  "bau": "Hüblerstraße 21, niedriges Landhaus mit steilem Mittelgiebel und zwei Giebelgauben unter weit überstehendem Ziegeldach. Foto Hüblerstraße 21 10-2012.jpg von Nordwesten. ANNAHME: Ost- und Südseite, Sohlbänke im Erdgeschoss (hinter der Hecke)",
+  "tris": {
+   "nah": 2867,
+   "mittel": 1979,
+   "fern": 393,
+   "kollision": 117
+  },
+  "materials": [
+   "Dach#a8644a",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5a4232",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dcbf86",
+   "Rinne",
+   "Sandstein",
+   "Sockel#cbbd9c",
+   "Stein#cbbd9c"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Hüblerstraße 21 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Huebler24.glb",
+  "bau": "Hüblerstraße 24, Villa mit dunkelgrünen Läden, Zwerchhaus und verglaster Loggia. Foto Hüblerstraße 24.jpg von Südwesten. ANNAHME: Nord- und Ostseite",
+  "tris": {
+   "nah": 4218,
+   "mittel": 2979,
+   "fern": 423,
+   "kollision": 80
+  },
+  "materials": [
+   "Dach#ae6243",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#1f4d3c",
+   "Gusseisen",
+   "Holzbraun",
+   "Putz",
+   "Putz#dfbf90",
+   "Rinne",
+   "Sockel#cdb68c",
+   "Stein#cdb68c"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Hüblerstraße 24.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Huebler25.glb",
+  "bau": "Hüblerstraße 25, Villa mit vieleckigem Risalit unter eigenem Zeltdach, Bogenrelief (schlicht) und Ziegelmansarde. Foto Hüblerstraße 25.jpg von Norden. ANNAHME: West-, Süd- und Ostseite",
+  "tris": {
+   "nah": 3435,
+   "mittel": 2244,
+   "fern": 472,
+   "kollision": 140
+  },
+  "materials": [
+   "Dach#8a4a42",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Putz",
+   "Putz#d3cdbf",
+   "Rinne",
+   "Sockel#c6bfae",
+   "Stein#c6bfae"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Hüblerstraße 25.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Huebler31.glb",
+  "bau": "Hüblerstraße 31, Landhaus aus Sandsteinquadern mit Schultergiebel. Foto Hüblerstraße 31 08-2012.jpg von Nordosten. ANNAHME: Ost-, Süd- und Westseite, Erdgeschoss rechts (hinter Büschen)",
+  "tris": {
+   "nah": 3000,
+   "mittel": 2269,
+   "fern": 602,
+   "kollision": 65
+  },
+  "materials": [
+   "Dach#8f5a45",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3d3430",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Sockel#a89c82",
+   "Stein#a89c82"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Hüblerstraße 31 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Huebler35.glb",
+  "bau": "Hüblerstraße 35, Haus mit steilem Satteldach, blechgedeckten Giebelschultern, drei steinernen Giebelgauben und verglastem Vorbau. Foto Hüblerstraße 35 08-2012.jpg von Nordwesten. Zuordnung über die Reihenfolge zwischen Nr. 31 und Pohlandplatz. ANNAHME: Ost- und Südseite",
+  "tris": {
+   "nah": 2584,
+   "mittel": 1880,
+   "fern": 474,
+   "kollision": 54
+  },
+  "materials": [
+   "Blech",
+   "Dach#8f5748",
+   "GlasHaus",
+   "Glatt#33271f",
+   "Glatt#4a2f2b",
+   "Holzbraun",
+   "Putz",
+   "Putz#aa9d84",
+   "Sockel#a89e8c",
+   "Stein#a89e8c"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Hüblerstraße 35 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Huebler4.glb",
+  "bau": "Hüblerstraße 4, Geschäftshaus mit Turmerker unter dunkler Blechhaube. Fotos Hüblerstraße 4 Dresden 2020-04-28 .jpg und Hüblerstraße 4 Dresden 2020-04-28 2.jpg von Süden und Westen. ANNAHME: Hofseite. Ohne Schriftzüge",
+  "tris": {
+   "nah": 4654,
+   "mittel": 2968,
+   "fern": 658,
+   "kollision": 53
+  },
+  "materials": [
+   "Blech",
+   "Dach#a85c42",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#33302e",
+   "Glatt#3a3833",
+   "Holzbraun",
+   "Putz",
+   "Putz#d3dad8",
+   "Schiefergrat",
+   "Sockel#e2ddd0",
+   "Sockelstein",
+   "Stein#b9b4a8",
+   "Stein#e2ddd0"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Hüblerstraße 4 Dresden 2020-04-28 .jpg (Z thomas, CC BY-SA 4.0)",
+   "Hüblerstraße 4 Dresden 2020-04-28 2.jpg (Z thomas, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Huebler6.glb",
+  "bau": "Hüblerstraße 6, Geschäftshaus mit Klinkerstreifen, verglaster Ladenzone über zwei Geschosse und Glasaufbauten. Fotos Hüblerstraße 6 Dresden 2020-04-28 2.jpg und Hüblerstraße 6 Dresden 2021-01-21.jpg. Das LoD2 führt nur die unteren 6 m, das Haus hat fünf Geschosse. ANNAHME: Hofseite, Tiefe des Hauptbaus nach dem Luftbild. Ohne Schriftzüge",
+  "tris": {
+   "nah": 6493,
+   "mittel": 3399,
+   "fern": 547,
+   "kollision": 48
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#3a3b3d",
+   "Gusseisen",
+   "Holztuer",
+   "Klinker#a4554a",
+   "Putz",
+   "Putz#8d8a80",
+   "Putz#dcd8ca",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Hüblerstraße 6 Dresden 2020-04-28 2.jpg (Z thomas, CC BY-SA 4.0)",
+   "Hüblerstraße 6 Dresden 2021-01-21.jpg (Z thomas, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Huebler8.glb",
+  "bau": "Hüblerstraße 8 und Loschwitzer Straße 52, Einkaufszentrum am Schillerplatz: Plattenverkleidung in Beige und Rosé, Lochfenster zur Straße, Ladenzone, Glasfront zum Vorplatz. Fotos Dresden, Hüblerstraße 8, 17.6.2.40-090807.jpg von Süden, Hüblerstraße 6 Dresden 2020-04-28 2.jpg, Dresden, Loschwitzer Straße 52, SchillerGalerie, 17.6.2.40-090743.jpg und 2017-06-02 Loschwitzer Straße, Dresden.jpg. An der Loschwitzer Straße drei Geschosse in Abschnitten von rund 12,5 m mit dunklen Fugen, darüber ein Fensterband unter dem weit überstehenden Dach, in der Mitte der gläserne Eingangsturm, am Westende braune Platten. Das LoD2 führt die Straßenseite mit 17,1 m, das ist die Höhe des Saalbaus dahinter. ANNAHME: Hofseiten geschlossen, Teilung der Ladenzone, Lage des Saalbaus. Ohne Schriftzüge",
+  "tris": {
+   "nah": 16737,
+   "mittel": 8985,
+   "fern": 1175,
+   "kollision": 149
+  },
+  "materials": [
+   "Blech#aab0b6",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#24262a",
+   "Glatt#3d4043",
+   "Glatt#6f8588",
+   "Glatt#c9c9c4",
+   "Putz",
+   "Putz#5b4f43",
+   "Putz#8d8a80",
+   "Putz#8f7d72",
+   "Putz#94604f",
+   "Putz#98948a",
+   "Putz#c9c3b8",
+   "Putz#cfae98",
+   "Putz#dcdacf",
+   "Sockel#a9a69e",
+   "Sockelstein",
+   "Stein#d8d0c4"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "2017-06-02 Loschwitzer Straße, Dresden.jpg (Maksym Kozlenko, CC BY-SA 4.0)",
+   "Dresden, Hüblerstraße 8, 17.6.2.40-090807.jpg (Albrecht Voß, CC BY-SA 4.0)",
+   "Dresden, Loschwitzer Straße 52, SchillerGalerie, 17.6.2.40-090743.jpg (Albrecht Voß, CC BY-SA 4.0)",
+   "Hüblerstraße 6 Dresden 2020-04-28 2.jpg (Z thomas, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Justinen1.glb",
+  "bau": "Justinenstraße 1, Eckhaus zur Berggartenstraße in rosa Klinker mit Sandsteinbändern, Sprengwerkgiebeln und Freitreppe. Foto Justinenstraße 1 Dresden.JPG von Norden. Dächer nach Foto und Luftbild. ANNAHME: Hofseite. Schriften und Bildfelder fehlen, an ihrer Stelle stehen glatte Steinfelder",
+  "tris": {
+   "nah": 13260,
+   "mittel": 7761,
+   "fern": 1164,
+   "kollision": 120
+  },
+  "materials": [
+   "Altstein#b3a68c",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#5d352a",
+   "Holzbraun",
+   "Klinker#b08a76",
+   "Putz",
+   "Rinne",
+   "Schiefer#62676c",
+   "Sockel#b3a68c",
+   "Sockelstein",
+   "Stein#b3a68c"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Justinenstraße 1 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Justinen10.glb",
+  "bau": "Justinenstraße 10, weiße Villa mit Muschelgiebeln, Dachtürmchen und steilem Schieferturm. Foto Justinenstraße 10 09-2012.jpg von Südosten. ANNAHME: rückwärtige Seiten, Teile hinter den Bäumen",
+  "tris": {
+   "nah": 6085,
+   "mittel": 4428,
+   "fern": 869,
+   "kollision": 173
+  },
+  "materials": [
+   "Blech",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#dadad4",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#5f666e",
+   "Schiefergrat",
+   "Sockel#c3c1b8",
+   "Stein#c3c1b8"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Justinenstraße 10 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Justinen2.glb",
+  "bau": "Justinenstraße 2 (1895). Foto Justinenstraße 2 09-2012.jpg von Südosten. ANNAHME: Nordost-, Nordwest- und Südwestseite. Die Jahreszahl im Giebel fehlt",
+  "tris": {
+   "nah": 7433,
+   "mittel": 4014,
+   "fern": 609,
+   "kollision": 72
+  },
+  "materials": [
+   "Blech",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#6b463c",
+   "Glatt#74393a",
+   "Gusseisen",
+   "Holzbraun",
+   "Putz",
+   "Putz#cecbc2",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockel#b5ac96",
+   "Stein#b5ac96"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Justinenstraße 2 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Justinen4.glb",
+  "bau": "Justinenstraße 4, gelbe Villa mit weitem Dachüberstand und zweigeschossiger verglaster Holzveranda. Foto Justinenstraße 4 01-2013.jpg von Südosten. ANNAHME: Seiten- und Rückfront",
+  "tris": {
+   "nah": 4573,
+   "mittel": 3121,
+   "fern": 599,
+   "kollision": 98
+  },
+  "materials": [
+   "Dach#8a5a48",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3f332d",
+   "Holzbraun",
+   "Putz",
+   "Putz#dcb566",
+   "Rinne",
+   "Sockel#c9b98c",
+   "Stein#c9b98c"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Justinenstraße 4 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Justinen5.glb",
+  "bau": "Justinenstraße 5 und 7, Doppelvilla (um 1895). Foto Justinenstraße 5-7 09-2012.jpg von Westen. ANNAHME: Nordost-, Südost- und Südwestseite, Erdgeschoss (hinter Büschen)",
+  "tris": {
+   "nah": 17486,
+   "mittel": 8728,
+   "fern": 1164,
+   "kollision": 197
+  },
+  "materials": [
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinker#8a4a3b",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#50565e",
+   "Schiefergrat",
+   "Sockel#bdb292",
+   "Stein#bdb292"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Justinenstraße 5-7 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Justinen6.glb",
+  "bau": "Justinenstraße 6, Reformstilvilla mit offener Eckloggia und Segmentgiebel. Foto Justinenstraße 6 09-2012.jpg von Süden. ANNAHME: Nordost- und Rückseite, Erdgeschoss des Risalits (hinter Bäumen)",
+  "tris": {
+   "nah": 4503,
+   "mittel": 3237,
+   "fern": 543,
+   "kollision": 81
+  },
+  "materials": [
+   "Dach#b0654a",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#8b988c",
+   "Holzbraun",
+   "Putz",
+   "Putz#cfa684",
+   "Putz#dcbd98",
+   "Rinne",
+   "Stein#cbb794"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Justinenstraße 6 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Karass1.glb",
+  "bau": "Karasstraße 1, Reihenhaus mit Sandsteinerdgeschoss, rotem Klinker, zwei Risaliten mit Gitterbalkonen und Mansarde. Foto Karasstraße 1 03-2013.jpg von Westen. ANNAHME: Hofseite und Dachfläche hinter der Mansarde",
+  "tris": {
+   "nah": 6417,
+   "mittel": 2880,
+   "fern": 442,
+   "kollision": 32
+  },
+  "materials": [
+   "Eisengrau",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#5e2422",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinker#a9532f",
+   "Putz",
+   "Rinne",
+   "Schiefer#5f5550",
+   "Sockel#bcb193",
+   "Sockelstein",
+   "Stein#b8ac8d",
+   "Stein#bcb193"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Karasstraße 1 03-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Karass2.glb",
+  "bau": "Karasstraße 2, Reihenhaus mit Sandsteinerdgeschoss, rotem Klinker, Mansarde und Schweifgiebel über dem Seitenrisalit. Foto 2022120428 Karasstrasse 2 Zentralperspektive 2022.jpg von Nordwesten. ANNAHME: Hofseite und Dachfläche hinter der Mansarde",
+  "tris": {
+   "nah": 4249,
+   "mittel": 2473,
+   "fern": 466,
+   "kollision": 44
+  },
+  "materials": [
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#6a2320",
+   "Klinker#a4532f",
+   "Putz",
+   "Rinne",
+   "Schiefer#5f5a53",
+   "Sockel#b9ae90",
+   "Sockelstein",
+   "Stein#b5a98a",
+   "Stein#b9ae90"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "2022120428 Karasstrasse 2 Zentralperspektive 2022.jpg (VSchagow, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Karass3.glb",
+  "bau": "Karasstraße, Neubau rechts neben Nr. 2, graues Erdgeschoss, gelber Putz, hohe schmale Fenster mit Gitter und Mansarde mit breiten Gauben. Foto 2022120428 Karasstrasse 2 Zentralperspektive 2022.jpg von Nordwesten (nur die linke Achse im Bild). ANNAHME: übrige Achsen wie die sichtbare, Lage der Haustür, zweite Gaube, Hofseite",
+  "tris": {
+   "nah": 1997,
+   "mittel": 1355,
+   "fern": 271,
+   "kollision": 32
+  },
+  "materials": [
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5b5e62",
+   "Gusseisen",
+   "Holzbraun",
+   "Putz",
+   "Putz#8b8f93",
+   "Putz#cbbf97",
+   "Rinne",
+   "Schiefer#4b4a50",
+   "Schiefer#5c5b5c",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "2022120428 Karasstrasse 2 Zentralperspektive 2022.jpg (VSchagow, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Kretschmer10.glb",
+  "bau": "Kretschmerstraße 10, weiße Villa mit roter Ziegelmansarde, flachem Mittelgiebel und Altan auf weißen Säulen. Foto Kretschmerstraße 10-10a 08-2012.jpg von Süden. ANNAHME: Nordost- und Nordwestseite, Balkon der Südwestseite nur im Ansatz sichtbar",
+  "tris": {
+   "nah": 3686,
+   "mittel": 2470,
+   "fern": 546,
+   "kollision": 48
+  },
+  "materials": [
+   "Blech",
+   "Dach#b4533a",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#1f6b57",
+   "Holzbraun",
+   "Putz",
+   "Putz#dedfdc",
+   "Rinne",
+   "Sockel#d0cdc2",
+   "Sockelstein",
+   "Stein#d0cdc2"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Kretschmerstraße 10-10a 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Kretschmer14.glb",
+  "bau": "Kretschmerstraße 14, helle Villa mit zweigeschossiger grüner Holzveranda. Foto Kretschmerstraße 14 09-2012.jpg von Süden. ANNAHME: Nordost- und Nordwestseite",
+  "tris": {
+   "nah": 5244,
+   "mittel": 3908,
+   "fern": 608,
+   "kollision": 74
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2f4a3b",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#cfcdc4",
+   "Putz#dfe2de",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#6c6f72",
+   "Sockel#c4c3bb",
+   "Sockelstein",
+   "Stein#8f8a7d",
+   "Stein#a08c70",
+   "Stein#a39e92"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Kretschmerstraße 14 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Kretschmer16.glb",
+  "bau": "Kretschmerstraße 16, gelbes Landhaus mit rotbraunem Holzgiebel und Balkonen unter Schopfwalm. Foto Kretschmerstraße 16 01-2013.jpg von Süden. ANNAHME: Nordost- und Nordwestseite, rechter Vorbau (hinter der Fichte)",
+  "tris": {
+   "nah": 4387,
+   "mittel": 2773,
+   "fern": 542,
+   "kollision": 161
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#96452a",
+   "Holzbraun",
+   "Putz",
+   "Putz#dcbf55",
+   "Rinne",
+   "Schiefer#6b6f76",
+   "Sockel#b9a988",
+   "Sockelstein",
+   "Stein#b9a988"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Kretschmerstraße 16 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Kretschmer18.glb",
+  "bau": "Kretschmerstraße 18, Villa mit achteckigem Eckturm unter spitzem Helm, Loggiarisalit und Bogengiebel. Foto Kretschmerstraße 18 08-2012.jpg von Süden. ANNAHME: Nordost- und Nordwestseite, abgewalmtes Dach",
+  "tris": {
+   "nah": 7883,
+   "mittel": 5062,
+   "fern": 784,
+   "kollision": 132
+  },
+  "materials": [
+   "Altstein#d6cbb8",
+   "Blech",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#7a3a33",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c3b6a4",
+   "Putz#e0d3c0",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#67717b",
+   "Schiefergrat",
+   "Sockel#d6cbb8",
+   "Sockelstein",
+   "Stein#d6cbb8"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Kretschmerstraße 18 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Kretschmer21.glb",
+  "bau": "Kretschmerstraße 21, gelbe Villa mit Turm unter geschweifter Mansardhaube, Eisengitter und Ochsenauge. Foto Kretschmerstraße 21.jpg von Nordwesten. ANNAHME: Nordost-, Südost- und Südwestseite, rechtes Ende der Straßenfront (hinter Bäumen)",
+  "tris": {
+   "nah": 5081,
+   "mittel": 3811,
+   "fern": 600,
+   "kollision": 88
+  },
+  "materials": [
+   "Blech",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dbd29a",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#45474a",
+   "Sockel#cfc7a8",
+   "Stein#cfc7a8"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Kretschmerstraße 21.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Kretschmer23.glb",
+  "bau": "Kretschmerstraße 23, gelbe Villa mit Walmdach, großer Bogengaube und Balkon auf Konsolen. Foto Kretschmerstraße 23 09-2012.jpg von Nordwesten. ANNAHME: Nordost- und Südostseite",
+  "tris": {
+   "nah": 7524,
+   "mittel": 5417,
+   "fern": 909,
+   "kollision": 186
+  },
+  "materials": [
+   "Blech",
+   "Dach#8c4f42",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Putz",
+   "Putz#e0cb8a",
+   "Rinne",
+   "Stein#ddd0a6"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Kretschmerstraße 23 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Kretschmer25.glb",
+  "bau": "Kretschmerstraße 25, eingeschossige Villa auf hohem Sockel mit offener Holzloggia unter Rautenfachwerk. Foto Kretschmerstraße 25 09-2012.jpg von Nordwesten. ANNAHME: Sockelgeschoss (hinter dem Zaun), Seiten- und Rückfront. Der hohe Aufbau im LoD2 an der Nordecke fehlt im Foto und ist auf Traufhöhe gesetzt",
+  "tris": {
+   "nah": 5223,
+   "mittel": 3599,
+   "fern": 669,
+   "kollision": 88
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5a3f38",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d3c58e",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#4a4748",
+   "Sockel#d4d0c4",
+   "Stein#d4d0c4"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Kretschmerstraße 25 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Kretschmer27.glb",
+  "bau": "Kretschmerstraße 27, Schule mit Säulenportal, gekuppelten Bogenfenstern im obersten Geschoss, gerundetem Eckbau und Dachreiter. Foto Schulgebäude Kretschmerstraße 27 Dresden.JPG von Westen. ANNAHME: Hof- und Querflügel, Turnhalle",
+  "tris": {
+   "nah": 16146,
+   "mittel": 8911,
+   "fern": 1199,
+   "kollision": 150
+  },
+  "materials": [
+   "Altstein#b0a58a",
+   "Dach#8a4b40",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Putz",
+   "Putz#d8d6cd",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#50606a",
+   "Schiefergrat",
+   "Sockel#b0a58a",
+   "Sockelstein",
+   "Stein#b0a58a"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Schulgebäude Kretschmerstraße 27 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Kretschmer6.glb",
+  "bau": "Kretschmerstraße 6, weiße Villa mit türkisen Läden, gerundetem Altan, breitem Dachgiebel und türkiser Holzveranda rechts. Foto Kretschmerstraße 6 08-2012.jpg von Süden. ANNAHME: Nordost- und Rückseite",
+  "tris": {
+   "nah": 5339,
+   "mittel": 3302,
+   "fern": 686,
+   "kollision": 80
+  },
+  "materials": [
+   "Blech",
+   "Dach#b8583c",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3f9d9b",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dededb",
+   "Rinne",
+   "Sandstein",
+   "Sockel#c9c4b6",
+   "Sockelstein",
+   "Stein#c9c4b6"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Kretschmerstraße 6 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "LoschwEckOst.glb",
+  "bau": "Loschwitzer Straße, Eckhaus zur Naumannstraße: oranger Klinker über einer Ladenzone aus Sandstein, davor blaugraue Glaserker und Balkone aus Stahl. Fotos Dresden, Loschwitzer Straße 52, SchillerGalerie, 17.6.2.40-090743.jpg (rechts im Bild) und Schillergalerie Dresden 20260926.jpg. ANNAHME: Folge der Erker und Balkone über die Bildgrenze hinaus, gerundete Ecke und Seite zur Naumannstraße mit gleichen Fenstern, Hofseite. Ohne Schriftzüge",
+  "tris": {
+   "nah": 17933,
+   "mittel": 8683,
+   "fern": 731,
+   "kollision": 60
+  },
+  "materials": [
+   "Blech#7b8389",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3b434c",
+   "Glatt#414a55",
+   "Glatt#4c5763",
+   "Gusseisen",
+   "Klinker#bf8a50",
+   "Putz",
+   "Putz#8d8a84",
+   "Sockel#8d8274",
+   "Stein#cdb394"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Dresden, Loschwitzer Straße 52, SchillerGalerie, 17.6.2.40-090743.jpg (Albrecht Voß, CC BY-SA 4.0)",
+   "Schillergalerie Dresden 20260926.jpg (Z thomas, CC BY 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "LoschwEckWest.glb",
+  "bau": "Loschwitzer Straße, Eckhaus zur Karasstraße gegenüber dem Einkaufszentrum: gelber Putz über grauem Erdgeschoss mit Läden, abgeschrägte Ecke mit Eingang und Balkon, hohe schmale Fenster in Paaren, Mansarde mit Gauben. Foto 2022120420 Schillerplatz und Karasstrasse von Loschwitzer Strasse her 2022.jpg von Westen. Das LoD2 führt den Dachbruch der Mansarde mit 15 m als Traufe. ANNAHME: Teilung der Ladenzone, Front zur Karasstraße nach dem sichtbaren Anfang, Hofseite. Ohne Schriftzüge",
+  "tris": {
+   "nah": 7106,
+   "mittel": 4176,
+   "fern": 706,
+   "kollision": 34
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Putz",
+   "Putz#85898e",
+   "Putz#9a9a9c",
+   "Putz#cbbf97",
+   "Schiefer#55565a",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "2022120420 Schillerplatz und Karasstrasse von Loschwitzer Strasse her 2022.jpg (VSchagow, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "LoschwZeile.glb",
+  "bau": "Loschwitzer Straße, zwei Häuser in der Zeile gegenüber dem Einkaufszentrum: links oranger Putz mit französischen Fenstern in drei Geschossen, rechts heller Putz, ein silberner Glaserker über die Traufe hinaus und ein Streifen oranger Klinker mit Balkonen, unten Läden. Fotos 2022120420 Schillerplatz und Karasstrasse von Loschwitzer Strasse her 2022.jpg von Westen, Schillergalerie Dresden 20260926.jpg von Osten. ANNAHME: Zahl der Achsen im orangen Haus, Teilung der Ladenzone, Hofseite. Ohne Schriftzüge",
+  "tris": {
+   "nah": 8377,
+   "mittel": 4421,
+   "fern": 845,
+   "kollision": 81
+  },
+  "materials": [
+   "Blech#7b8389",
+   "Blech#b9bfc2",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#3b3f45",
+   "Gusseisen",
+   "Klinker#bf8a50",
+   "Putz",
+   "Putz#8a4a38",
+   "Putz#cb9657",
+   "Putz#d5bc92",
+   "Sandstein",
+   "Sockel#8d8274",
+   "Stein#b9a893"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "2022120420 Schillerplatz und Karasstrasse von Loschwitzer Strasse her 2022.jpg (VSchagow, CC BY-SA 4.0)",
+   "Schillergalerie Dresden 20260926.jpg (Z thomas, CC BY 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer13.glb",
+  "bau": "Loschwitzer Straße 13. Foto Loschwitzerstraße13.jpg von Süden. ANNAHME: Nord- und Ostseite",
+  "tris": {
+   "nah": 7057,
+   "mittel": 4513,
+   "fern": 732,
+   "kollision": 54
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#23262a",
+   "Glatt#3d2c22",
+   "Glatt#463430",
+   "Glatt#4b2427",
+   "Glatt#6a4a36",
+   "Holztuer",
+   "Putz",
+   "Putz#dccb9f",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#cbbf9e"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Loschwitzerstraße13.jpg (User:Kolossos, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer15.glb",
+  "bau": "Loschwitzer Straße 15, Villa am Lothringer Weg. Fotos Loschwitzer Straße 15 10-2012.jpg und Dresden, Loschwitzer Straße 15, 17.6.2.40-090707.jpg von Süden. ANNAHME: Nord-, West- und Ostseite. Der Namenszug auf der Tafel fehlt",
+  "tris": {
+   "nah": 6051,
+   "mittel": 4306,
+   "fern": 614,
+   "kollision": 76
+  },
+  "materials": [
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#4a342c",
+   "Glatt#7d97a5",
+   "Glatt#8d999e",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinker#cba66c",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Sandsteingrau",
+   "Schiefergrat",
+   "Sockel#cdc3a8",
+   "Sockelstein",
+   "Stein#cdc3a8"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Dresden, Loschwitzer Straße 15, 17.6.2.40-090707.jpg (Albrecht Voß, CC BY-SA 4.0)",
+   "Loschwitzer Straße 15 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer16.glb",
+  "bau": "Loschwitzer Straße 16, Ecke Lene-Glatzer-Straße. Fotos Loschwitzerstraße16.jpg und Dresden, Loschwitzer Straße 16, 17.6.2.40-090706.jpg von Nordosten. ANNAHME: Süd- und Westseite",
+  "tris": {
+   "nah": 10543,
+   "mittel": 6147,
+   "fern": 1157,
+   "kollision": 136
+  },
+  "materials": [
+   "Blech",
+   "Dach#9a4e3b",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#67302b",
+   "Putz",
+   "Putz#ccaca0",
+   "Rinne",
+   "Sandstein",
+   "Sockel#c6b49f",
+   "Stein#a8957c",
+   "Stein#c6b49f"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Dresden, Loschwitzer Straße 16, 17.6.2.40-090706.jpg (Albrecht Voß, CC BY-SA 4.0)",
+   "Loschwitzerstraße16.jpg (User:Kolossos, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer17.glb",
+  "bau": "Loschwitzer Straße 17. Fotos Loschwitzer Straße 17 09-2012.jpg und Dresden, Loschwitzer Straße 17, 17.6.2.40-090708.jpg von Süden. ANNAHME: Nord-, Ost- und Westseite, rechtes Stück der Südfront (vom Baum verdeckt)",
+  "tris": {
+   "nah": 11620,
+   "mittel": 6262,
+   "fern": 734,
+   "kollision": 68
+  },
+  "materials": [
+   "Blech",
+   "Dach#8a4736",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#23262a",
+   "Gusseisen",
+   "Holzbraun",
+   "Holztuer",
+   "Putz",
+   "Putz#cba353",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#a8935f"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Dresden, Loschwitzer Straße 17, 17.6.2.40-090708.jpg (Albrecht Voß, CC BY-SA 4.0)",
+   "Loschwitzer Straße 17 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer18.glb",
+  "bau": "Loschwitzer Straße 18 (um 1890). Foto Loschwitzerstraße18.jpg von Nordwesten. ANNAHME: Süd- und Ostseite",
+  "tris": {
+   "nah": 9820,
+   "mittel": 5674,
+   "fern": 1018,
+   "kollision": 117
+  },
+  "materials": [
+   "Eisengrau",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#5a2f28",
+   "Gusseisen",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c4c2a0",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockel#cbc4a8",
+   "Sockelstein",
+   "Stein#c2a394",
+   "Stein#cbc4a8"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Loschwitzerstraße18.jpg (User:Kolossos, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer19.glb",
+  "bau": "Loschwitzer Straße 19, Villa Freisleben. Foto Villa Freisleben Loschwitzer Straße 19 Dresden.JPG von Süden. ANNAHME: Nord-, Ost- und Westseite, Erdgeschoss links (hinter Büschen). Der Schriftzug über der Loggia fehlt",
+  "tris": {
+   "nah": 9133,
+   "mittel": 6096,
+   "fern": 1099,
+   "kollision": 108
+  },
+  "materials": [
+   "Blech",
+   "Dach#a0533c",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5f6b60",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d3cab5",
+   "Rinne",
+   "Sandstein",
+   "Sandsteingrau",
+   "Sockelstein",
+   "Stein#bfb294"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Villa Freisleben Loschwitzer Straße 19 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer2.glb",
+  "bau": "Loschwitzer Straße 2. Foto Loschwitzer Straße 2 05-2013.jpg von Südosten, Zuordnung nach der Lage. ANNAHME: Nord- und Westseite, Westseite wie die Ostseite",
+  "tris": {
+   "nah": 11364,
+   "mittel": 7000,
+   "fern": 1022,
+   "kollision": 62
+  },
+  "materials": [
+   "GlasHaus",
+   "Glatt#33291f",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#cdc9bc",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Stein#a69d88"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Loschwitzer Straße 2 05-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer20.glb",
+  "bau": "Loschwitzer Straße 20. Foto Loschwitzerstraße20.jpg von Norden. ANNAHME: Süd-, Ost- und Westseite, Erdgeschoss hinter der Hecke. Der Namenszug fehlt",
+  "tris": {
+   "nah": 6806,
+   "mittel": 4577,
+   "fern": 514,
+   "kollision": 78
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#6f7f86",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cba887",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockel#c8bb9d",
+   "Stein#c8bb9d"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Loschwitzerstraße20.jpg (User:Kolossos, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer21.glb",
+  "bau": "Loschwitzer Straße 21, Villa St. Petersburg. Fotos Villa St. Petersburg Loschwitzer Straße 21 Dresden.JPG und Dresden, Loschwitzer Straße 21, 17.6.2.40-090710.jpg von Süden. ANNAHME: Nord-, Ost- und Westseite. Der Schriftzug an der Attika und die Standfigur fehlen",
+  "tris": {
+   "nah": 11785,
+   "mittel": 7531,
+   "fern": 1189,
+   "kollision": 161
+  },
+  "materials": [
+   "Altstein#a89c84",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#58302a",
+   "Gusseisen",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d0cdc4",
+   "Rinne",
+   "Sandstein",
+   "Sandsteingrau",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockel#a89c84",
+   "Sockelstein",
+   "Stein#a89c84"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Dresden, Loschwitzer Straße 21, 17.6.2.40-090710.jpg (Albrecht Voß, CC BY-SA 4.0)",
+   "Villa St. Petersburg Loschwitzer Straße 21 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer31.glb",
+  "bau": "Loschwitzer Straße 31 (1889). Fotos Loschwitzer Straße 31 Dresden 1.JPG und Dresden, Loschwitzer Straße 31, 17.6.2.40-090714.jpg von Süden, Dach mit grünem Blech nach dem Stand der Fotos. ANNAHME: Nord-, Ost- und Westseite",
+  "tris": {
+   "nah": 8542,
+   "mittel": 5130,
+   "fern": 804,
+   "kollision": 76
+  },
+  "materials": [
+   "Altstein#b1a184",
+   "Blech",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#77a287",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cfccc2",
+   "Putzcreme",
+   "Rinne",
+   "Sandstein",
+   "Sockel#b1a184",
+   "Sockelstein",
+   "Stein#b1a184"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Dresden, Loschwitzer Straße 31, 17.6.2.40-090714.jpg (Albrecht Voß, CC BY-SA 4.0)",
+   "Loschwitzer Straße 31 Dresden 1.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer33.glb",
+  "bau": "Loschwitzer Straße 33. Foto Loschwitzer Straße 33 Dresden.JPG von Südwesten. ANNAHME: Nord- und Westseite, Erdgeschoss rechts (hinter Büschen)",
+  "tris": {
+   "nah": 5243,
+   "mittel": 3139,
+   "fern": 498,
+   "kollision": 88
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#8aa39b",
+   "Klinker#b99a68",
+   "Klinker#d2b482",
+   "Klinkerbogen",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Schieferschuppen",
+   "Sockel#cfcabc",
+   "Stein#d0c8b2"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Loschwitzer Straße 33 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer34.glb",
+  "bau": "Loschwitzer Straße 34. Foto Loschwitzer Straße 34 05-2013.jpg von Nordosten. ANNAHME: Süd- und Westseite, Vorbau unter dem Balkon (hinter Büschen). Das Spruchband ist leer",
+  "tris": {
+   "nah": 6304,
+   "mittel": 4682,
+   "fern": 554,
+   "kollision": 32
+  },
+  "materials": [
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#3b2d26",
+   "Glatt#6e6d69",
+   "Glatt#74402d",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#a8a997",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#c6c5ba"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Loschwitzer Straße 34 05-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer35.glb",
+  "bau": "Loschwitzer Straße 35. Foto Loschwitzer Straße 35 Dresden 1.JPG von Süden. ANNAHME: Nord-, Ost- und Westseite, Mitte des Risalits (hinter einer Fichte)",
+  "tris": {
+   "nah": 7096,
+   "mittel": 4662,
+   "fern": 852,
+   "kollision": 105
+  },
+  "materials": [
+   "Altstein#bfb59b",
+   "Blech",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#74302b",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#d1d0c1",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Schieferschuppen",
+   "Sockelstein",
+   "Stein#bfb59b"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Loschwitzer Straße 35 Dresden 1.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer36.glb",
+  "bau": "Loschwitzer Straße 36, Landhaus im Schweizerhausstil. Foto Loschwitzer Straße 36 05-2013.jpg von Norden. ANNAHME: Süd- und Westseite. Der Namenszug im Giebel fehlt",
+  "tris": {
+   "nah": 6559,
+   "mittel": 4139,
+   "fern": 731,
+   "kollision": 79
+  },
+  "materials": [
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#2d4a3f",
+   "Glatt#2f3532",
+   "Glatt#77756e",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#d0d1cb",
+   "Rinne",
+   "Schiefer",
+   "Sockelstein",
+   "Stein#bfc1be"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Loschwitzer Straße 36 05-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer38.glb",
+  "bau": "Loschwitzer Straße 38. Foto Loschwitzer Straße 38 Dresden.JPG von Norden. ANNAHME: Süd-, Ost- und Westseite",
+  "tris": {
+   "nah": 7540,
+   "mittel": 4696,
+   "fern": 919,
+   "kollision": 155
+  },
+  "materials": [
+   "Blech",
+   "Dach#7c4a3e",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2d2523",
+   "Putz",
+   "Putz#d6c0ab",
+   "Putzcreme",
+   "Rinne",
+   "Sockel#c3b69d",
+   "Sockelstein",
+   "Stein#c3b69d"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Loschwitzer Straße 38 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer39.glb",
+  "bau": "Loschwitzer Straße 39. Foto Loschwitzer Straße 39 10-2012.jpg von Süden, Achsen auf die Breite des Grundrisses verteilt. ANNAHME: Nord-, Ost- und Westseite, Mitte teils hinter Bäumen",
+  "tris": {
+   "nah": 6184,
+   "mittel": 4023,
+   "fern": 494,
+   "kollision": 89
+  },
+  "materials": [
+   "Blech",
+   "GlasHaus",
+   "Glatt#23262a",
+   "Glatt#8f9a96",
+   "Gusseisen",
+   "Putz",
+   "Putz#cbc6b3",
+   "Rinne",
+   "Stein#b3a88c"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Loschwitzer Straße 39 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer4.glb",
+  "bau": "Loschwitzer Straße 4 (1901). Fotos Loschwitzer Straße 4 10-2012.jpg und Dresden, Loschwitzer Straße 4, 17.6.2.40-090611.jpg von Norden. ANNAHME: Ost- und Südseite, linkes Stück der Nordfront (vom Baum verdeckt). Stuck als schlichte Felder",
+  "tris": {
+   "nah": 6842,
+   "mittel": 4929,
+   "fern": 882,
+   "kollision": 213
+  },
+  "materials": [
+   "Dach#8b4b3b",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cdba8d",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c0af88"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Dresden, Loschwitzer Straße 4, 17.6.2.40-090611.jpg (Albrecht Voß, CC BY-SA 4.0)",
+   "Loschwitzer Straße 4 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer40.glb",
+  "bau": "Loschwitzer Straße 40. Foto Loschwitzerstraße40.jpg von Nordwesten. ANNAHME: Süd- und Ostseite",
+  "tris": {
+   "nah": 5398,
+   "mittel": 3208,
+   "fern": 640,
+   "kollision": 104
+  },
+  "materials": [
+   "Blech",
+   "Dach#7b4536",
+   "GlasHaus",
+   "Glatt#36262a",
+   "Glatt#3b2d2a",
+   "Glatt#5a3230",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d3cfc3",
+   "Putzcreme",
+   "Sandstein",
+   "Sockel#c3b99f",
+   "Sockelstein",
+   "Stein#c3b99f"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Loschwitzerstraße40.jpg (User:Kolossos, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer41.glb",
+  "bau": "Loschwitzer Straße 41 (1894). Foto Loschwitzer Straße 41 10-2012.jpg von Süden. ANNAHME: Hofseiten. Die Ladentafel ist leer",
+  "tris": {
+   "nah": 8033,
+   "mittel": 4821,
+   "fern": 665,
+   "kollision": 53
+  },
+  "materials": [
+   "Altstein#b3a585",
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#5c2b2a",
+   "Gusseisen",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b9c5b1",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockel#b3a585",
+   "Stein#b3a585"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Loschwitzer Straße 41 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer44.glb",
+  "bau": "Loschwitzer Straße 44. Foto Loschwitzer Straße 44 05-2013.jpg von Nordosten, Traufe nach dem Foto (LoD2 führt das Dach zu flach). ANNAHME: Süd- und Westseite. Die Ladenfenster sind ohne Schrift",
+  "tris": {
+   "nah": 3192,
+   "mittel": 2134,
+   "fern": 306,
+   "kollision": 32
+  },
+  "materials": [
+   "Dach#7d4636",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#4a2422",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b4b2a6",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#cfccc2"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Loschwitzer Straße 44 05-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer5.glb",
+  "bau": "Loschwitzer Straße 5. Foto Loschwitzer Straße 5 10-2012.jpg von Südwesten. ANNAHME: Nord- und Ostseite, rechte Hälfte der Südfront (hinter Bäumen)",
+  "tris": {
+   "nah": 8718,
+   "mittel": 5634,
+   "fern": 822,
+   "kollision": 106
+  },
+  "materials": [
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#d0b388",
+   "Rinne",
+   "Schiefer",
+   "Schieferschuppen",
+   "Stein#aba08a"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Loschwitzer Straße 5 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Loschwitzer50.glb",
+  "bau": "Loschwitzer Straße 50 (um 1895). Fotos Loschwitzer Straße 50 10-2012.jpg und Dresden, Loschwitzer Straße 50, 17.6.2.40-090739.jpg von Westen. ANNAHME: Nord-, Ost- und Südseite",
+  "tris": {
+   "nah": 15977,
+   "mittel": 7442,
+   "fern": 1011,
+   "kollision": 75
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holztuer",
+   "Putz",
+   "Putz#c0beb6",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Schieferschuppen",
+   "Sockel#9d917c",
+   "Sockelstein",
+   "Stein#9d917c"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Dresden, Loschwitzer Straße 50, 17.6.2.40-090739.jpg (Albrecht Voß, CC BY-SA 4.0)",
+   "Loschwitzer Straße 50 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Mendelssohn11.glb",
+  "bau": "Mendelssohnallee 11, Villa Ehnthold (1905) mit Fachwerk-Schopfwalmgiebel, Klappläden und offener Holzveranda im Obergeschoss. Foto Mendelssohnallee 11 09-2012.jpg von Süden. Praxisschilder und Bewuchs fehlen. ANNAHME: Erdgeschoss links (hinter Büschen), West- und Nordseite",
+  "tris": {
+   "nah": 5230,
+   "mittel": 3661,
+   "fern": 578,
+   "kollision": 40
+  },
+  "materials": [
+   "Dach#aa543b",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5a423d",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#e3d3ae",
+   "Sandstein",
+   "Sockel#ab9668",
+   "Sockelstein",
+   "Stein#ab9668"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Mendelssohnallee 11 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Mendelssohn14.glb",
+  "bau": "Mendelssohnallee 14, Landhaus mit grün gestrichenem Holzvorbau: verglaste Veranda, darüber offene Laube unter flachem Giebel. Foto Mendelssohnallee 14 10-2012.jpg von Nordwesten. ANNAHME: übrige Seiten, linker Teil der Straßenfront (von Bäumen verdeckt)",
+  "tris": {
+   "nah": 6782,
+   "mittel": 4159,
+   "fern": 659,
+   "kollision": 65
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#33503c",
+   "Glatt#5b7773",
+   "Holzbraun",
+   "Putz",
+   "Putz#d6cba9",
+   "Rinne",
+   "Schiefer#74777c",
+   "Sockel#cbc2a8",
+   "Stein#cbc2a8"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Mendelssohnallee 14 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Mendelssohn18.glb",
+  "bau": "Mendelssohnallee 18, breites Mietshaus mit zurückgesetzter Mitte und drei durchlaufenden Balkonen. Foto Mendelssohnallee 18 09-2012.jpg von Nordwesten. ANNAHME: übrige Seiten; zweites Obergeschoss seitlich (vom Laub verdeckt) wie das erste",
+  "tris": {
+   "nah": 8849,
+   "mittel": 4023,
+   "fern": 567,
+   "kollision": 50
+  },
+  "materials": [
+   "Eisengrau",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#23262a",
+   "Glatt#4a2622",
+   "Gusseisen",
+   "Putz",
+   "Putz#d2cfb2",
+   "Rinne",
+   "Schiefer#8a8d90",
+   "Sockel#c4bfa2",
+   "Sockelstein",
+   "Stein#bbb294"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Mendelssohnallee 18 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Mendelssohn19.glb",
+  "bau": "Mendelssohnallee 19, Mietvilla mit Schiefermansarde, rundem Treppenturm unter welscher Haube und geschweiftem Giebel. Foto Mendelssohnallee 19.jpg von Südwesten. ANNAHME: rechtes Drittel der Straßenseite (hinter Nadelbäumen), Ost- und Nordseite",
+  "tris": {
+   "nah": 7516,
+   "mittel": 4794,
+   "fern": 856,
+   "kollision": 56
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#37452f",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dfcd9c",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#4d535d",
+   "Schiefergrat",
+   "Sockel#cbbd92",
+   "Sockelstein",
+   "Stein#cbbd92"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Mendelssohnallee 19.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Mendelssohn20.glb",
+  "bau": "Mendelssohnallee 20, Mietvilla mit dreigeschossiger Steinloggia an der Ecke. Foto Mendelssohnallee 20.jpg von Nordosten. ANNAHME: Ost-, Süd- und Westseite",
+  "tris": {
+   "nah": 5032,
+   "mittel": 3322,
+   "fern": 562,
+   "kollision": 59
+  },
+  "materials": [
+   "Altstein#b6a98a",
+   "GlasHaus",
+   "Glatt#23262a",
+   "Glatt#5a1f24",
+   "Putz",
+   "Putz#d8d4c9",
+   "Putzcreme",
+   "Rinne",
+   "Schiefer#7c7f83",
+   "Sockel#cfcabd",
+   "Sockelstein",
+   "Stein#b6a98a"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Mendelssohnallee 20.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Mendelssohn26.glb",
+  "bau": "Mendelssohnallee 26, weiße Reformvilla (nach 1913) mit weit überstehendem Schieferwalmdach, Loggienvorbau, hohen Saalfenstern und eingeschossigem Seitenbau. Foto Villa Mendelssohnallee 26.jpg von Nordwesten. ANNAHME: Tiefe des Seitenbaus, Süd- und Ostseite",
+  "tris": {
+   "nah": 6052,
+   "mittel": 3937,
+   "fern": 714,
+   "kollision": 36
+  },
+  "materials": [
+   "Altstein#a5977a",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#d3cbb6",
+   "Putz#e3dfd2",
+   "Sandstein",
+   "Schiefer#50565e",
+   "Sockelstein",
+   "Stein#a5977a"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Villa Mendelssohnallee 26.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Mendelssohn34.glb",
+  "bau": "Mendelssohnallee 34, Villa Rothermundt (1896-1897), heute Musikgymnasium. Fotos Mendelssohnallee 34 Dresden 2020-09 1.jpg (Straße und Nordostseite), Mendelssohnallee 34 Dresden Villa Rothermund.JPG (Garten von Süden), 20060421016DR Dresden-Blasewitz Villa Rothermundt.jpg (Straßenfront), 20060421040DR Dresden-Blasewitz Villa Rothermundt.jpg (Gartenseite), 20060421045DR Dresden-Blasewitz Villa Rothermundt.jpg (Terrassentür). Das LoD2 kennt weder den Turm noch die offene Vorhalle, Baukörper und Dächer sind deshalb aus den Fotos auf dem Grundriss vermessen. ANNAHME: Südostseite des Nordostflügels. Bauplastik als schlichte Flächen",
+  "tris": {
+   "nah": 22451,
+   "mittel": 8938,
+   "fern": 1193,
+   "kollision": 104
+  },
+  "materials": [
+   "Altstein#8f897c",
+   "Altstein#a89c82",
+   "Blech",
+   "Dach#5b4a45",
+   "Dach#a3503f",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#23262a",
+   "Glatt#33241f",
+   "Glatt#5a2a26",
+   "Glatt#6a2a22",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d2b67c",
+   "Putz#dcc48e",
+   "Rinne",
+   "Sandstein",
+   "Sockel#a89c82",
+   "Sockelstein",
+   "Stein#a89c82"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "20060421016DR Dresden-Blasewitz Villa Rothermundt.jpg (Jörg Blobelt, CC BY-SA 4.0)",
+   "20060421040DR Dresden-Blasewitz Villa Rothermundt.jpg (Jörg Blobelt, CC BY-SA 4.0)",
+   "20060421045DR Dresden-Blasewitz Villa Rothermundt.jpg (Jörg Blobelt, CC BY-SA 4.0)",
+   "Mendelssohnallee 34 Dresden 2020-09 1.jpg (Ricardalovesmonuments, CC BY-SA 4.0)",
+   "Mendelssohnallee 34 Dresden Villa Rothermund.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Mendelssohn4.glb",
+  "bau": "Mendelssohnallee 4, weiße Reformvilla mit Walmdach, Klappläden, steinernen Konsolen und Anbau mit Austritt. Foto Mendelssohnallee 4 01-2013.jpg von Osten. Zuordnung über Grundriss, Dach und Anbau im Luftbild (Kartengebäude DTTy, nicht EtWD). ANNAHME: Dachfarbe nach dem Luftbild (im Foto verschneit), Südwest- und Nordwestseite",
+  "tris": {
+   "nah": 3122,
+   "mittel": 2146,
+   "fern": 392,
+   "kollision": 40
+  },
+  "materials": [
+   "Dach#9a5a48",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3a322e",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dedcd4",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#988c76",
+   "Stein#cfcabd"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Mendelssohnallee 4 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Mendelssohn9.glb",
+  "bau": "Mendelssohnallee 9, weiße Mietvilla mit Sandsteinfenstern der Semper-Nicolai-Schule. Foto Mendelssohnallee 9 09-2012.jpg von Süden. Zuordnung nach Lage und Frontbreite, die Figuren im Garten fehlen. ANNAHME: übrige drei Seiten",
+  "tris": {
+   "nah": 4402,
+   "mittel": 2647,
+   "fern": 426,
+   "kollision": 20
+  },
+  "materials": [
+   "Dach#9c5744",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#23262a",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#e2dfd6",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#bda275"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Mendelssohnallee 9 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Naumann2.glb",
+  "bau": "Naumannstraße 2, Villa in rotem Klinker mit Sandsteinecken, kleinem Turmanbau, Holzgiebel und Holzvorhalle. Foto Naumannstraße 2 01-2013.jpg von Osten. Dach nach Foto und Luftbild, das LoD2 führt es zu flach. ANNAHME: Nordwest- und Südwestseite",
+  "tris": {
+   "nah": 7491,
+   "mittel": 3854,
+   "fern": 636,
+   "kollision": 64
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5a2f28",
+   "Holzbraun",
+   "Klinker#94574a",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d8bf8c",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#70757c",
+   "Sockel#c2b08a",
+   "Sockelstein",
+   "Stein#c2b08a"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Naumannstraße 2 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Naumann3.glb",
+  "bau": "Naumannstraße 3, Villa Marienlust. Foto Naumannstraße 3 Villa Dresden.jpg von Südwesten. ANNAHME: Nordwest-, Südost- und Nordostseite, Reliefs als schlichte Kartuschen",
+  "tris": {
+   "nah": 8184,
+   "mittel": 5407,
+   "fern": 871,
+   "kollision": 92
+  },
+  "materials": [
+   "Dach#9c4f3b",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#573a2c",
+   "Holzbraun",
+   "Holztuer",
+   "Putz",
+   "Putz#96897a",
+   "Rinne",
+   "Sandstein",
+   "Sandsteingrau",
+   "Sockel#a89a82",
+   "Sockelstein",
+   "Stein#a89a82",
+   "Stein#cbbd97"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Naumannstraße 3 Villa Dresden.jpg (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Naumann4.glb",
+  "bau": "Naumannstraße 4, Villa im italienischen Landhausstil mit aufgesetztem Turmgeschoss, Sandsteinportal und aufgemalten Zierfeldern. Foto DD-Naumannstr-04-1.jpg von Osten. ANNAHME: Nordwest- und Südwestseite. Inschrift der Bemalung fehlt",
+  "tris": {
+   "nah": 4352,
+   "mittel": 3128,
+   "fern": 584,
+   "kollision": 40
+  },
+  "materials": [
+   "Altstein#c2b699",
+   "Eisengrau",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#3a332d",
+   "Holzbraun",
+   "Putz",
+   "Putz#b9a25f",
+   "Putz#d3c48f",
+   "Rinne",
+   "Schiefer#5a5d60",
+   "Sockelstein",
+   "Stein#c2b699"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "DD-Naumannstr-04-1.jpg (SchiDD, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Naumann5.glb",
+  "bau": "Naumannstraße 5, linker Teil der Rathausgruppe: Treppengiebel mit Glockenstuhl, Maßwerkportal und eingeschossiger Verbindungsgang. Foto 2022120407 Rathaus Blasewitz Zentralperspektive 2022.jpg von Südwesten. ANNAHME: Hofseite. Gedenktafel und Schriften fehlen",
+  "tris": {
+   "nah": 5963,
+   "mittel": 4066,
+   "fern": 970,
+   "kollision": 48
+  },
+  "materials": [
+   "Altstein#ab9b74",
+   "Dach#a5573c",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Putz",
+   "Putz#d6c68c",
+   "Rinne",
+   "Sockel#ab9b74",
+   "Sockelstein",
+   "Stein#ab9b74"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "2022120407 Rathaus Blasewitz Zentralperspektive 2022.jpg (VSchagow, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Naumann5a.glb",
+  "bau": "Naumannstraße 5, rechter Teil der Rathausgruppe: Hauptbau mit Eckerkerturm unter geschweifter Ziegelhaube. Foto 2022120407 Rathaus Blasewitz Zentralperspektive 2022.jpg von Südwesten, Gauben der Südostseite nach dem Luftbild. ANNAHME: Fenster der Südost- und Hofseite. Schriftzug fehlt, statt der Figur zwischen den oberen Fenstern eine schlichte Konsole",
+  "tris": {
+   "nah": 7363,
+   "mittel": 4169,
+   "fern": 620,
+   "kollision": 24
+  },
+  "materials": [
+   "Dach#a5573c",
+   "Fensterweiss",
+   "GlasHaus",
+   "Putz",
+   "Putz#cdb982",
+   "Rinne",
+   "Schiefergrat",
+   "Sockel#a59570",
+   "Stein#a59570"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "2022120407 Rathaus Blasewitz Zentralperspektive 2022.jpg (VSchagow, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Naumann8.glb",
+  "bau": "Naumannstraße 8 Ecke Karasstraße, Mietshaus in gelbem Klinker mit Sandstein, Schweifgiebel links und Eckbau mit Pyramidendach und offener Laterne. Fotos Naumannstraße 8 09-2012.jpg von Osten, Karasstraße 1 03-2013.jpg (Seite Karasstraße). ANNAHME: Hofseiten. Ohne Schilder",
+  "tris": {
+   "nah": 11432,
+   "mittel": 6477,
+   "fern": 965,
+   "kollision": 52
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#b9bcb8",
+   "Holzbraun",
+   "Klinker#c79a55",
+   "Putz",
+   "Rinne",
+   "Schiefer#5a5b5d",
+   "Schiefer#9aa2a4",
+   "Schiefergrat",
+   "Sockel#b7a885",
+   "Sockelstein",
+   "Stein#b3a582",
+   "Stein#b7a885"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Karasstraße 1 03-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Naumannstraße 8 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Nieder10.glb",
+  "bau": "Niederwaldplatz 10, gelbe Villa mit achteckigem Eckturm unter Glockenhaube, weitem Dachüberstand und zweigeschossiger Loggia. Foto Niederwaldplatz 10-1 08-2012.jpg von Westen. ANNAHME: Nord- und Ostseite",
+  "tris": {
+   "nah": 5896,
+   "mittel": 3394,
+   "fern": 550,
+   "kollision": 108
+  },
+  "materials": [
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#5a3428",
+   "Holzbraun",
+   "Putz",
+   "Putz#e0c98d",
+   "Putzcreme",
+   "Schiefer#6b655b",
+   "Schiefer#8b8a78",
+   "Schiefergrat",
+   "Sockel#d2bd8a",
+   "Sockelstein",
+   "Stein#d2bd8a"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Niederwaldplatz 10-1 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Nieder9.glb",
+  "bau": "Niederwaldplatz 9, weißes Wohnhaus mit zweigeschossigem Schieferkasten vor der Platzseite, Bogenfenstern darüber und rotem Walmdach. Foto Niederwaldplatz 9-1 08-2012.jpg von Westen. ANNAHME: Süd- und Ostseite",
+  "tris": {
+   "nah": 4848,
+   "mittel": 3224,
+   "fern": 474,
+   "kollision": 64
+  },
+  "materials": [
+   "Dach#bd5437",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5c2b27",
+   "Glatt#6a3a30",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dcdcd8",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#5b6068",
+   "Sockel#8d8474",
+   "Stein#cfcdc4"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Niederwaldplatz 9-1 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Pohland1.glb",
+  "bau": "Pohlandstraße 1, Klinkervilla der deutschen Renaissance mit Treppenturm, Eckerker und Fachwerkaufsatz. Foto Pohlandstr1 Dresden aug2017 - 3.jpg von Westen. ANNAHME: Veranda (überwachsen), Nordost- und Südostseite",
+  "tris": {
+   "nah": 5850,
+   "mittel": 3475,
+   "fern": 843,
+   "kollision": 72
+  },
+  "materials": [
+   "Blech",
+   "Dach#6b534c",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#3b2620",
+   "Holzbraun",
+   "Klinker#8a4630",
+   "Klinker#a4563a",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#4c4c50",
+   "Sockel#c6bea9",
+   "Sockelstein",
+   "Stein#c6bea9"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Pohlandstr1 Dresden aug2017 - 3.jpg (Z thomas, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Pohland4.glb",
+  "bau": "Pohlandstraße 4, landhausartige Villa (um 1875) mit zweigeschossiger Holzveranda und Laubsägearbeiten. Foto Pohlandstraße 4 08-2012.jpg von Südosten. ANNAHME: Seiten- und Rückfront (hinter Bäumen)",
+  "tris": {
+   "nah": 4184,
+   "mittel": 2604,
+   "fern": 484,
+   "kollision": 60
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#46302a",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b59d68",
+   "Sandstein",
+   "Sockel#a89b7e",
+   "Sockelstein",
+   "Stein#a89b7e"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Pohlandstraße 4 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Pohland5.glb",
+  "bau": "Pohlandstraße 5, neubarocke Mietvilla (1898/99) mit Schweifgiebel, Turmerker unter Ziegelhaube und roter Holzveranda. Foto Pohlandstraße 5 08-2012.jpg von Nordwesten, Dachform nach dem Luftbild. ANNAHME: Schweifgiebel der Südwest- und Südostseite (Luftbild und Denkmaltext), Nordostseite",
+  "tris": {
+   "nah": 9837,
+   "mittel": 5501,
+   "fern": 1161,
+   "kollision": 88
+  },
+  "materials": [
+   "Blech",
+   "Dach#b2563a",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#23262a",
+   "Glatt#842420",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#aab59c",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#b9ab88",
+   "Stein#cbc0a4"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Pohlandstraße 5 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Polenz17.glb",
+  "bau": "Polenzstraße 17, Einfamilienhaus von 1937 mit rundem Standerker und dunklem Walmdach. Foto Polenzstraße 17 Dresden 2022-03-10 2.jpg von Südwesten. ANNAHME: Seiten- und Gartenfronten",
+  "tris": {
+   "nah": 2742,
+   "mittel": 1872,
+   "fern": 334,
+   "kollision": 70
+  },
+  "materials": [
+   "Blech",
+   "Dach#575049",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Putz",
+   "Putz#c4beac",
+   "Putz#d3cebd",
+   "Rinne",
+   "Sandstein",
+   "Sockel#8f897b",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Polenzstraße 17 Dresden 2022-03-10 2.jpg (Z thomas, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Polenz23.glb",
+  "bau": "Polenzstraße 23, malerisches Mietshaus: Erdgeschoss in rotem Klinker, darüber heller Putz mit Fachwerkgiebeln, an der Ecke ein Erkerturm mit Schieferhaube, dazwischen Holzloggien. Foto Polenzstraße 23 08-2012.jpg von Südwesten. ANNAHME: Loggien (hinter Bäumen) im Einzelnen, Nord- und Hofseiten",
+  "tris": {
+   "nah": 8619,
+   "mittel": 6224,
+   "fern": 1149,
+   "kollision": 133
+  },
+  "materials": [
+   "Blech",
+   "Dach#a5503a",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#4c2b29",
+   "Glatt#5b2f2c",
+   "Klinker#a34434",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d8d1c6",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#565c64",
+   "Schiefer#59616a",
+   "Schiefergrat",
+   "Sockel#b9ab88",
+   "Sockelstein",
+   "Stein#b9ab88"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Polenzstraße 23 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Polenz26.glb",
+  "bau": "Polenzstraße 26, Reformvilla mit hohem rotem Mansarddach, Bogenloggia und Balkon unter der weit vorgezogenen Traufe. Foto Polenzstraße 26 08-2012.jpg von Nordosten. ANNAHME: Seiten- und Gartenfronten, Dachaufbauten der Rückseite",
+  "tris": {
+   "nah": 3701,
+   "mittel": 2541,
+   "fern": 445,
+   "kollision": 56
+  },
+  "materials": [
+   "Dach#8d4a3b",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#46302a",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c3b8b0",
+   "Putz#d6cac4",
+   "Putzcreme",
+   "Sandstein",
+   "Sockel#9d9587",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Polenzstraße 26 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Polenz27.glb",
+  "bau": "Polenzstraße 27, cremefarbene Mietvilla mit rotbrauner zweigeschossiger Holzveranda. Foto Polenzstraße 27 08-2012.jpg von Süden. ANNAHME: unteres Verandageschoss (hinter einem Busch), Nord- und Hofseite",
+  "tris": {
+   "nah": 6108,
+   "mittel": 4130,
+   "fern": 700,
+   "kollision": 83
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#23262a",
+   "Glatt#74302a",
+   "Glatt#8a3528",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#d3d0c4",
+   "Putz#d9d09e",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#565c63",
+   "Sockel#c6bea6",
+   "Sockelstein",
+   "Stein#c6bea6"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Polenzstraße 27 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Polenz28.glb",
+  "bau": "Polenzstraße 28, Reformwohnhaus der zwanziger Jahre in ockerfarbenem Putz mit grünen Läden, langer Schleppgaube und Fledermausgauben im hohen Ziegeldach. Foto Polenzstraße 28 08-2012.jpg von Norden. ANNAHME: Garten- und Südostseite",
+  "tris": {
+   "nah": 3336,
+   "mittel": 2170,
+   "fern": 310,
+   "kollision": 16
+  },
+  "materials": [
+   "Dach#8f4e3e",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#234a3a",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b0813f",
+   "Putz#c9a266",
+   "Putz#ddd8cc",
+   "Sandstein",
+   "Sandsteingrau",
+   "Sockel#8b8272",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Polenzstraße 28 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Polenz8.glb",
+  "bau": "Polenzstraße 8, Reformvilla mit geschweiftem Mansardgiebel, Eckvorbau und zwei Holzbalkonen darüber. Foto Polenzstraße 8 08-2012.jpg von Nordosten. ANNAHME: Rück- und Seitenfronten",
+  "tris": {
+   "nah": 6750,
+   "mittel": 4566,
+   "fern": 842,
+   "kollision": 117
+  },
+  "materials": [
+   "Dach#8b4839",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#46302b",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c2a27e",
+   "Putz#ddd8cc",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#6b6560",
+   "Sockelstein",
+   "Stein#cfc6b2"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Polenzstraße 8 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Polenz9.glb",
+  "bau": "Polenzstraße 9, spätklassizistische Villa in graubraunem Kieselputz mit flachem Dreiecksgiebel über dem Mittelrisalit. Foto Polenzstraße 9 08-2012.jpg von Süden. Der Schriftzug im Fries fehlt. ANNAHME: Hofseiten",
+  "tris": {
+   "nah": 4422,
+   "mittel": 2602,
+   "fern": 366,
+   "kollision": 42
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#a49377",
+   "Putz#d6c586",
+   "Putz#dedacb",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#59606a",
+   "Sockel#a89f8a",
+   "Sockelstein",
+   "Stein#cfc6a4"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Polenzstraße 9 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller10.glb",
+  "bau": "Prellerstraße 10. Foto Prellerstraße 10 Dresden 2.JPG von Südosten. ANNAHME: Nordost-, Nordwest- und Südwestseite, Firsthöhe (nach dem Quergiebel)",
+  "tris": {
+   "nah": 3324,
+   "mittel": 2556,
+   "fern": 428,
+   "kollision": 56
+  },
+  "materials": [
+   "Dach#7a4031",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3b302b",
+   "Glatt#6f7a6c",
+   "Glatt#b5a67c",
+   "Putz",
+   "Putz#d1c296",
+   "Stein#dad5c6"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 10 Dresden 2.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller14.glb",
+  "bau": "Prellerstraße 14. Foto Prellerstraße 14 Dresden.JPG von Süden. ANNAHME: Nordost- und Nordwestseite, hintere Hälfte der Südwestseite, Figurenschmuck am obersten Geschoss fehlt",
+  "tris": {
+   "nah": 5923,
+   "mittel": 4111,
+   "fern": 672,
+   "kollision": 105
+  },
+  "materials": [
+   "Blech",
+   "Dach#a0523a",
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#beb8a9",
+   "Rinne",
+   "Sandstein",
+   "Stein#c6c0b1"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 14 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller16.glb",
+  "bau": "Prellerstraße 16, ehemaliges Waldparkhotel. Foto Prellerstraße 16 Dresden.JPG von Osten. Das LoD2 zieht das Dach über die Terrasse, deshalb hat das Modell eigene Dächer. ANNAHME: Nordwest- und Südwestseite, Maß des Rücksprungs",
+  "tris": {
+   "nah": 21185,
+   "mittel": 8852,
+   "fern": 996,
+   "kollision": 52
+  },
+  "materials": [
+   "Altstein#b1a791",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#3a302a",
+   "Gusseisen",
+   "Holztuer",
+   "Putz",
+   "Putz#c4bcad",
+   "Putz#cdc7bc",
+   "Schiefer#66686b",
+   "Sockel#b1a791",
+   "Sockelstein",
+   "Stein#a2977f",
+   "Stein#b1a791"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 16 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller17.glb",
+  "bau": "Prellerstraße 17, Ecke Loschwitzer Straße. Foto Prellerstraße 17 09-2012.jpg von Südwesten. ANNAHME: Nord- und Ostseite, Südfront rechts der Ecke (vom Baum verdeckt), Stuck als schlichte Felder",
+  "tris": {
+   "nah": 7735,
+   "mittel": 4305,
+   "fern": 897,
+   "kollision": 106
+  },
+  "materials": [
+   "Blech",
+   "Dach#6d463b",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#d3d3cf",
+   "Holzbraun",
+   "Putz",
+   "Putz#c5c7c9",
+   "Rinne",
+   "Sockel#cbc7bd",
+   "Stein#cbc7bd"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 17 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller19.glb",
+  "bau": "Prellerstraße 19, Landhaus mit Fachwerkgiebel unter Schopfwalm, verschiefertem Erker und großem Bogenfenster. Foto Prellerstraße 19 09-2012.jpg von Westen. ANNAHME: Nordost-, Südost- und Südwestseite",
+  "tris": {
+   "nah": 3436,
+   "mittel": 2279,
+   "fern": 382,
+   "kollision": 53
+  },
+  "materials": [
+   "Dach#6a5a50",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2f4a3f",
+   "Glatt#33302a",
+   "Putz",
+   "Putz#e0ded2",
+   "Rinne",
+   "Stein#b2aa9a"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 19 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller21.glb",
+  "bau": "Prellerstraße 21, Klinkervilla unter hohem Schopfwalmdach mit Kastengaube und Vorbau mit Balkon. Foto Prellerstraße 21 01-2013.jpg von Nordwesten. ANNAHME: Dachfarbe (im Foto verschneit), Erdgeschoss (hinter Sträuchern), übrige Seiten",
+  "tris": {
+   "nah": 4497,
+   "mittel": 2660,
+   "fern": 382,
+   "kollision": 67
+  },
+  "materials": [
+   "Blech",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3a2c26",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinker#8a6c50",
+   "Putz",
+   "Schiefer#5b5a5a",
+   "Schiefergrat",
+   "Sockel#a5855c",
+   "Sockelstein",
+   "Stein#a5855c"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 21 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller22.glb",
+  "bau": "Prellerstraße 22, Villa mit roter Holzloggia über steinerner Vorhalle. Foto Prellerstraße 22 01-2013.jpg von Süden. ANNAHME: Nordost-, Nordwest- und Südwestseite, Fenster links der Loggia",
+  "tris": {
+   "nah": 5890,
+   "mittel": 3828,
+   "fern": 850,
+   "kollision": 97
+  },
+  "materials": [
+   "Altstein#c6b893",
+   "Eisengrau",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#6b2a24",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d6b27a",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#666a70",
+   "Sockel#c6b893",
+   "Sockelstein",
+   "Stein#c6b893"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 22 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller24.glb",
+  "bau": "Prellerstraße 24, Mansardvilla mit zweigeschossiger dunkelroter Holzveranda unter dem Zwerchhaus. Foto Prellerstraße 24 10-2012.jpg von Süden. ANNAHME: Nordost- und Nordwestseite, Erdgeschoss links (hinter Büschen)",
+  "tris": {
+   "nah": 6698,
+   "mittel": 4928,
+   "fern": 612,
+   "kollision": 56
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5e2523",
+   "Glatt#7a3a33",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#dccaa2",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#4f4a48",
+   "Sockel#cbc2ad",
+   "Sockelstein",
+   "Stein#cbc2ad"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 24 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller25.glb",
+  "bau": "Prellerstraße 25. Foto Prellerstraße 25 10-2012.jpg von Westen. ANNAHME: Nordost- und Südostseite",
+  "tris": {
+   "nah": 13721,
+   "mittel": 6065,
+   "fern": 1158,
+   "kollision": 156
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#40302a",
+   "Gusseisen",
+   "Holztuer",
+   "Putz",
+   "Putz#ccb679",
+   "Rinne",
+   "Schiefer#4b5057",
+   "Schiefergrat",
+   "Sockel#d3cab4",
+   "Stein#d3cab4"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 25 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller26.glb",
+  "bau": "Prellerstraße 26, Eckvilla im Schweizerstil mit flachen Giebeln, Zierbrettern und dunklem Holzbalkon in der Ecke. Foto Prellerstraße 26 09-2012.jpg von Süden. Namenszug fehlt. ANNAHME: Nordost- und Nordwestseite, Erdgeschoss (hinter Büschen)",
+  "tris": {
+   "nah": 6982,
+   "mittel": 4434,
+   "fern": 803,
+   "kollision": 72
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3f2d28",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d2ae66",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#54565a",
+   "Sockel#d0cdc3",
+   "Sockelstein",
+   "Stein#d0cdc3"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 26 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller27.glb",
+  "bau": "Prellerstraße 27, gelbe Eckvilla mit Schiefermansarde, Turmaufsätzen und rötlicher Holzloggia an der Nordecke. Foto Prellerstraße 27 09-2012.jpg von Westen. ANNAHME: Nordost- und Südostseite",
+  "tris": {
+   "nah": 8895,
+   "mittel": 6845,
+   "fern": 938,
+   "kollision": 52
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#4a4644",
+   "Glatt#5a2a24",
+   "Glatt#6e3528",
+   "Glatt#8a4a38",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#dcc78a",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#3f4042",
+   "Sockel#ccc0a3",
+   "Sockelstein",
+   "Stein#ccc0a3"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 27 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller31.glb",
+  "bau": "Prellerstraße 31 (um 1875). Foto Prellerstraße 31 09-2012.jpg von Westen. ANNAHME: Nord-, Ost- und Südseite",
+  "tris": {
+   "nah": 5688,
+   "mittel": 3334,
+   "fern": 658,
+   "kollision": 96
+  },
+  "materials": [
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#3a3532",
+   "Glatt#74543f",
+   "Holztuer",
+   "Putz",
+   "Putz#bab4a8",
+   "Rinne",
+   "Schiefer#5a5c60",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#ccc7bc"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 31 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller33.glb",
+  "bau": "Prellerstraße 33, grüne Mansardvilla mit Schweifgiebel aus Sandstein, Rundbogenfenstern und Holzveranda links. Foto Prellerstraße 33 09-2012.jpg von Westen. ANNAHME: Nord-, Süd- und Ostseite",
+  "tris": {
+   "nah": 6575,
+   "mittel": 4079,
+   "fern": 742,
+   "kollision": 43
+  },
+  "materials": [
+   "Blech",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5a2b26",
+   "Holzbraun",
+   "Putz",
+   "Putz#a3b083",
+   "Rinne",
+   "Schiefer#5a5c58",
+   "Stein#d2c5a2"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 33 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller36.glb",
+  "bau": "Prellerstraße 36, Landhaus im Schweizerstil. Foto 2022113017 Villa Prellerstrasse 36 Zentralperspektive 2022.jpg von Osten. ANNAHME: Nord-, West- und Südseite, Muster der Holzverkleidung vereinfacht",
+  "tris": {
+   "nah": 6511,
+   "mittel": 3563,
+   "fern": 745,
+   "kollision": 65
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#39484d",
+   "Glatt#44696a",
+   "Glatt#b4bfc0",
+   "Klinker#a5694f",
+   "Putz",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockel#c7bb9e",
+   "Stein#c7bb9e"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "2022113017 Villa Prellerstrasse 36 Zentralperspektive 2022.jpg (VSchagow, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller5.glb",
+  "bau": "Prellerstraße 5. Foto Prellerstraße 5 Dresden 2022-03-10.jpg von Nordwesten. ANNAHME: Nordost-, Südost- und Südwestseite, Giebelrelief als schlichte Fläche",
+  "tris": {
+   "nah": 5970,
+   "mittel": 3874,
+   "fern": 626,
+   "kollision": 100
+  },
+  "materials": [
+   "Altstein#b3a88f",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Putz",
+   "Putz#c9bea9",
+   "Rinne",
+   "Schiefer",
+   "Sockel#b3a88f",
+   "Sockelstein",
+   "Stein#b3a88f"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 5 Dresden 2022-03-10.jpg (Z thomas, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Preller9.glb",
+  "bau": "Prellerstraße 9. Foto Prellerstraße 9 Dresden.JPG von Nordwesten. ANNAHME: Nordost-, Südost- und Südwestseite, Schnitzwerk der Fensterrahmungen als schlichter Stein",
+  "tris": {
+   "nah": 5647,
+   "mittel": 3818,
+   "fern": 767,
+   "kollision": 124
+  },
+  "materials": [
+   "Altstein#c6ba99",
+   "Dach#8a4a3a",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#5a626c",
+   "Putz",
+   "Putz#d4d5d6",
+   "Rinne",
+   "Sockelstein",
+   "Stein#c6ba99"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Prellerstraße 9 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Scaria1.glb",
+  "bau": "Scariastraße 1, Mietvilla mit Kreuzgiebeldach und zweigeschossiger brauner Holzveranda, obenauf ein Balkon. Foto Scariastraße 1 09-2012.jpg von Westen. ANNAHME: Rück- und Seitenfronten, Erdgeschoss der Veranda (hinter der Fichte)",
+  "tris": {
+   "nah": 4294,
+   "mittel": 3072,
+   "fern": 788,
+   "kollision": 68
+  },
+  "materials": [
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#65422f",
+   "Glatt#b5692f",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c2a678",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#5f6469",
+   "Sockel#b0a48a",
+   "Sockelstein",
+   "Stein#d2c7ae"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Scariastraße 1 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Scaria10.glb",
+  "bau": "Scariastraße 10, rosa Villa des frühen Historismus mit offener zweigeschossiger Holzveranda und Laubsägegiebel. Foto Scariastraße 10 08-2012.jpg von Nordosten. ANNAHME: Rück- und Seitenfronten",
+  "tris": {
+   "nah": 4853,
+   "mittel": 2993,
+   "fern": 555,
+   "kollision": 45
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#4b2f2f",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b9766a",
+   "Putz#d8d2c2",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#6a7068",
+   "Sockel#cbc2ae",
+   "Sockelstein",
+   "Stein#cbc2ae"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Scariastraße 10 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Scaria11.glb",
+  "bau": "Scariastraße 11, kleine Klinkervilla der Neurenaissance mit Turm, Steinerker, Säulenvorhalle und spitz behelmten Gauben. Foto Scariastraße 11 09-2012.jpg von Westen, Dachform nach Foto und Luftbild. ANNAHME: Nord- und Ostseite",
+  "tris": {
+   "nah": 4302,
+   "mittel": 2666,
+   "fern": 724,
+   "kollision": 68
+  },
+  "materials": [
+   "Altstein#b1a37f",
+   "Blech",
+   "Dach#ad5836",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#6e2a20",
+   "Gusseisen",
+   "Klinker#a4452c",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#6b645c",
+   "Schiefergrat",
+   "Sockel#b1a37f",
+   "Sockelstein",
+   "Stein#b1a37f"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Scariastraße 11 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Scaria17.glb",
+  "bau": "Scariastraße 17, lindgrüne Villa mit gekuppelten Fenstern in Steinrahmungen. Foto Scariastraße 17 09-2012.jpg von Südwesten. ANNAHME: linker Teil (hinter der Zypresse), Seiten und Rückfront",
+  "tris": {
+   "nah": 2935,
+   "mittel": 1997,
+   "fern": 337,
+   "kollision": 77
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#bec389",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#565c62",
+   "Sockel#cfc8b2",
+   "Sockelstein",
+   "Stein#cfc8b2"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Scariastraße 17 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Scaria2.glb",
+  "bau": "Scariastraße 2, weißes Eckhaus zum Niederwaldplatz mit Dreiecksgiebel und Schieferspitze an der Ecke. Foto Scariastraße 2 08-2012.jpg von Osten. ANNAHME: Platzseite, Balkone der Hofseite",
+  "tris": {
+   "nah": 7462,
+   "mittel": 5232,
+   "fern": 756,
+   "kollision": 36
+  },
+  "materials": [
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#4a4d50",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#e2e0d8",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#4c5562",
+   "Schiefer#5a6068",
+   "Schiefergrat",
+   "Sockel#cdbd92",
+   "Sockelstein",
+   "Stein#cdbd92"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Scariastraße 2 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Scaria3.glb",
+  "bau": "Scariastraße 3, kleine Villa mit weißer verglaster Bogenveranda und Drempelfenstern. Foto Scariastraße 3 09-2012.jpg von Süden. Der Wandbewuchs fehlt. ANNAHME: Höhe der Veranda über dem Gelände, Rück- und Seitenfronten",
+  "tris": {
+   "nah": 2828,
+   "mittel": 1910,
+   "fern": 408,
+   "kollision": 52
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#bba68a",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#5d6063",
+   "Sockel#9f957f",
+   "Sockelstein",
+   "Stein#cbbfa6"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Scariastraße 3 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Scaria4.glb",
+  "bau": "Scariastraße 4, cremegelbes Mietshaus mit zwei flachen Seitenrisaliten, Doppelfenstern und Eisenbalkonen. Foto Scariastraße 4 08-2012.jpg von Osten. ANNAHME: Seiten- und Hoffronten",
+  "tris": {
+   "nah": 8764,
+   "mittel": 4566,
+   "fern": 636,
+   "kollision": 46
+  },
+  "materials": [
+   "Eisengrau",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d8c99a",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#5b6066",
+   "Sockel#cbbd95",
+   "Sockelstein",
+   "Stein#cbbd95"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Scariastraße 4 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Scaria8.glb",
+  "bau": "Scariastraße 8, Mietshaus in gelbem Klinker mit Sandsteinverdachungen, Mittelrisalit und Balkon. Foto Scariastraße 8 08-2012.jpg von Norden. Der Rankenfries ist als glattes helles Band gebaut. ANNAHME: Seiten- und Hoffronten",
+  "tris": {
+   "nah": 7225,
+   "mittel": 4653,
+   "fern": 694,
+   "kollision": 76
+  },
+  "materials": [
+   "Eisengrau",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinker#c09a55",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d9d2bb",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#5b6066",
+   "Sockel#c9bb98",
+   "Sockelstein",
+   "Stein#c9bb98"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Scariastraße 8 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Scaria9.glb",
+  "bau": "Scariastraße 9, weiße Reformvilla mit Lisenen, hell eingelegten Brüstungsfeldern und steilem Schieferwalmdach. Foto Scariastraße 9 09-2012.jpg von Südwesten, Dachform nach dem Luftbild. ANNAHME: Rück- und Seitenfronten",
+  "tris": {
+   "nah": 3395,
+   "mittel": 2201,
+   "fern": 325,
+   "kollision": 44
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#8fb3a2",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#dbd8cc",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#50565f",
+   "Sockel#c3bda9",
+   "Sockelstein",
+   "Stein#c3bda9"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Scariastraße 9 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Schandauer77.glb",
+  "bau": "Schandauer Straße 77, dreigeschossiges Eckhaus in braunem Putz mit abgeschrägter Ecke, Balkon und spitzem Schieferhelm. Foto Schandauer Straße 77 09-2012.jpg von Süden. ANNAHME: Hofseiten. Ohne Schriftzüge",
+  "tris": {
+   "nah": 6106,
+   "mittel": 3579,
+   "fern": 481,
+   "kollision": 57
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#6b4038",
+   "Glatt#c27c4a",
+   "Glatt#c4a99c",
+   "Glatt#cbc3b2",
+   "Gusseisen",
+   "Klinker#7e4636",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b3a07a",
+   "Putz#cfc090",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#636a70",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#a3946f"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Schandauer Straße 77 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Schandauer79.glb",
+  "bau": "Schandauer Straße 79, dreigeschossiges Eckhaus in orangefarbenem Putz mit Eckbau, zwei Gitterbalkonen und gekapptem Schieferturm. Foto Schandauer Straße 79 09-2012.jpg von Westen. ANNAHME: Hofseiten. Ohne Schriftzüge",
+  "tris": {
+   "nah": 9016,
+   "mittel": 4934,
+   "fern": 748,
+   "kollision": 108
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#6e2f2b",
+   "Gusseisen",
+   "Putz",
+   "Putz#d9a56c",
+   "Rinne",
+   "Schiefer#565b66",
+   "Schiefergrat",
+   "Sockel#a69c88",
+   "Sockelstein",
+   "Stein#cdbf9f"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Schandauer Straße 79 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Schillerplatz10.glb",
+  "bau": "Schillerplatz 10, Giebelhaus mit eingeschossigem Anbau (2. Hälfte 18. Jahrhundert). Fotos Schillerplatz 10 03-2013.jpg (Giebel) und DD-Schillerplatz-10.jpg (Giebel und Nordostseite). Schriften und Tafeln fehlen. ANNAHME: Südwest- und Südostseite, hinteres Ende des Anbaus, Lage des Schornsteins",
+  "tris": {
+   "nah": 3603,
+   "mittel": 2431,
+   "fern": 435,
+   "kollision": 35
+  },
+  "materials": [
+   "Blech",
+   "Dach#9a5138",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#4a332b",
+   "Glatt#6e2c20",
+   "Glatt#94402a",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d9b564",
+   "Rinne",
+   "Sandstein",
+   "Sockel#b5a887",
+   "Sockelstein",
+   "Stein#dcd6c9"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "DD-Schillerplatz-10.jpg (SchiDD, CC BY-SA 4.0)",
+   "Schillerplatz 10 03-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Schubert26.glb",
+  "bau": "Schubertstraße 26, neugotisch gefärbtes Mietshaus mit Erkerturm, geschweiftem Giebel, Steinbalkon und grüner Holzgaube. Foto Schubertstraße 26 Dresden 2.JPG von Westen. ANNAHME: Seiten- und Hoffronten",
+  "tris": {
+   "nah": 9430,
+   "mittel": 5927,
+   "fern": 1180,
+   "kollision": 80
+  },
+  "materials": [
+   "Altstein#b5a88e",
+   "Blech",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#2e5a4c",
+   "Glatt#2f6a50",
+   "Putz",
+   "Putz#bcc9c0",
+   "Rinne",
+   "Schiefer#4b515b",
+   "Schiefergrat",
+   "Sockel#b5a88e",
+   "Sockelstein",
+   "Stein#b5a88e"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Schubertstraße 26 Dresden 2.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Schubert28.glb",
+  "bau": "Schubertstraße 28, cremefarbenes Mietshaus mit zwei Seitenrisaliten, Balkontür im Korbbogen und Schiefermansarde. Foto Schubertstraße 28 Dresden.JPG von Westen. ANNAHME: rechter Risalit (hinter Nadelbäumen) wie der linke, Seiten- und Hoffronten",
+  "tris": {
+   "nah": 9290,
+   "mittel": 4960,
+   "fern": 798,
+   "kollision": 68
+  },
+  "materials": [
+   "Eisengrau",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#33453f",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d6cc9a",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#4a525f",
+   "Sockel#c3b48c",
+   "Sockelstein",
+   "Stein#c3b48c"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Schubertstraße 28 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Schubert30.glb",
+  "bau": "Schubertstraße 30, Neurenaissancehaus mit Staffelgiebel, dunkler Holzveranda und zwei spitz behelmten Gauben. Foto Schubertstraße 30 Dresden 2.JPG von Westen. ANNAHME: Rückwand der Veranda (hinter einem Baum), Seiten- und Hoffronten",
+  "tris": {
+   "nah": 7496,
+   "mittel": 5400,
+   "fern": 1054,
+   "kollision": 40
+  },
+  "materials": [
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#3b332e",
+   "Glatt#4a2c24",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c9ccc6",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#4a4f58",
+   "Sockel#ad9f86",
+   "Sockelstein",
+   "Stein#ad9f86"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Schubertstraße 30 Dresden 2.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Schubert32.glb",
+  "bau": "Schubertstraße 32, ockerfarbenes Mietshaus mit dreigeschossigem Mittelrisalit unter einem Dreiecksgiebel, Balkonen und Schiefermansarde. Foto Schubertstraße 32 Dresden.JPG von Westen. ANNAHME: Seiten- und Hoffronten",
+  "tris": {
+   "nah": 5702,
+   "mittel": 3660,
+   "fern": 662,
+   "kollision": 64
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#99784a",
+   "Putz#cbbfa6",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#4a4d52",
+   "Sockel#7f7460",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Schubertstraße 32 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Thielau5.glb",
+  "bau": "Thielaustraße 5, Mietvilla in ockergelbem Putz mit breitem Schweifgiebel, weinroter Mansarde, rundem Erker und Loggien. Foto Thielaustraße 5.jpg von Nordwesten. ANNAHME: übrige Seiten",
+  "tris": {
+   "nah": 4575,
+   "mittel": 3122,
+   "fern": 620,
+   "kollision": 68
+  },
+  "materials": [
+   "Blech",
+   "Dach#5e2e30",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3f6a4d",
+   "Holzbraun",
+   "Putz",
+   "Putz#c9a45e",
+   "Putz#dab76e",
+   "Putzcreme",
+   "Rinne",
+   "Schiefer#3f3d42",
+   "Sockel#8f8672",
+   "Sockelstein",
+   "Stein#b0a58c",
+   "Stein#b9aa86"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Thielaustraße 5.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Tolkewitzer8.glb",
+  "bau": "Tolkewitzer Straße 8, Wohn- und Geschäftshaus mit Bibliothek: verputzte Lochfassade über einem Ladengeschoss aus Sandsteinplatten, in der Mitte ein flach gerundeter Steinerker über dem Eingang mit zwei Rundstützen, daneben französische Fenster mit kleinen Balkonplatten, links ein Metallband über den Schaufenstern. Fotos Bibliothek Blasewitz.jpg von Osten und Dresden, Tolkewitzer Straße 8, 17.6.2.40-090756.jpg von Südosten (nur in der Ferne). Der Ton ist aus dem Schattenfoto geschätzt. ANNAHME: die drei Achsen ganz links, Dachflächen ohne Aufbauten, Hofseite. Ohne Schriftzüge",
+  "tris": {
+   "nah": 7686,
+   "mittel": 3616,
+   "fern": 540,
+   "kollision": 16
+  },
+  "materials": [
+   "Blech#c3c9cd",
+   "Blechgrau",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#878d92",
+   "Gusseisen",
+   "Putz",
+   "Putz#8d8a80",
+   "Putz#cbc3ae",
+   "Putz#d8d5cc",
+   "Schiefer#565a60",
+   "Sockel#a19a88",
+   "Sockelstein",
+   "Stein#a9a69e",
+   "Stein#bfb8a4"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Bibliothek Blasewitz.jpg (Derbrauni, CC BY 4.0)",
+   "Dresden, Tolkewitzer Straße 8, 17.6.2.40-090756.jpg (Albrecht Voß, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "Waegner24.glb",
+  "bau": "Wägnerstraße 24 und 26, dreigeschossige Schule in Rauputz mit Sandsteingewänden, Mittelbau mit Rundbogenfenstern und Giebel. Fotos Schulgebäude Wägnerstraße 24-24 Dresden.JPG und Dresden, Wägnerstraße 26, 63. Grundschule Johann Gottlieb Naumann, 17.6.2.40-090359.jpg von Osten und Süden. ANNAHME: Hofseiten und Nordflügel. Ohne Schriftzug",
+  "tris": {
+   "nah": 13714,
+   "mittel": 8401,
+   "fern": 1198,
+   "kollision": 233
+  },
+  "materials": [
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#4a4f55",
+   "Glatt#74302c",
+   "Holzbraun",
+   "Putz",
+   "Putz#a8916f",
+   "Rinne",
+   "Schiefer#565b63",
+   "Schiefergrat",
+   "Sockel#9a907c",
+   "Sockelstein",
+   "Stein#d0c8b4"
+  ],
+  "script": "tools/blasewitz/loschwitzer/haeuser.py",
+  "fotos": [
+   "Dresden, Wägnerstraße 26, 63. Grundschule Johann Gottlieb Naumann, 17.6.2.40-090359.jpg (Albrecht Voß, CC BY-SA 4.0)",
+   "Schulgebäude Wägnerstraße 24-24 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ }
+]

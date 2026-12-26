@@ -145,7 +145,7 @@ static func werkstoffe(noise: Texture2D) -> void:
 	StadtteilBauten._schloss.lock()
 	if not mats.has("Gitterfern"):
 		for nm: String in STEIN:
-			var m := (mats["Klinkerrot" if nm.begins_with("Klinker") else "Putz"] as ShaderMaterial).duplicate() as ShaderMaterial
+			var m := RenderUtil.kopie(mats["Klinkerrot" if nm.begins_with("Klinker") else "Putz"] as ShaderMaterial)
 			for i in 3:
 				m.set_shader_parameter(["c_hell", "c_mittel", "c_dunkel"][i], Vector3(STEIN[nm][i][0], STEIN[nm][i][1], STEIN[nm][i][2]))
 			for k: String in STEIN[nm][3]:

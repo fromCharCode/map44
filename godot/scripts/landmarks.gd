@@ -886,7 +886,7 @@ func _variante(k: String, grund: ShaderMaterial, werte: Dictionary) -> Material:
 	_shared_lock.unlock()
 	if m != null:
 		return m
-	var v := grund.duplicate() as ShaderMaterial
+	var v := RenderUtil.kopie(grund)
 	for w in werte:
 		v.set_shader_parameter(w, werte[w])
 	_shared_lock.lock()

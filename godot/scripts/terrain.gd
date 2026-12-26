@@ -704,6 +704,14 @@ func _make_street(city: Dictionary) -> void:
 	var bord := not city.is_empty() and _s0 != null and not OS.has_environment("DRESDEN_NOCURBS")
 	if bord:
 		_level_lanes(_gang, _col)
+		var eck := center - Vector2.ONE * world_size * 0.5
+		for cap: Array in CAPS_NACH_FAHRBAHN:
+			var b: Rect2 = cap[0]
+			if Rect2(eck, Vector2.ONE * world_size).encloses(b):
+				for z in range(int(b.position.y - eck.y), int(b.end.y - eck.y)):
+					for x in range(int(b.position.x - eck.x), int(b.end.x - eck.x)):
+						_cap_at(heights, grid_w, x, z, cap[1])
+						_cap_at(_col, grid_w + 1, x, z, cap[1])
 		trace("fahrbahnen")
 		_load_paths()
 		RoadFix.free_paths(self, city.get("_fix", []), _wege)
@@ -766,7 +774,7 @@ func _load_street(k: int) -> void:
 		if FileAccess.file_exists(data_dir + "terrain_col.f32"):
 			_col = FileAccess.get_file_as_bytes(data_dir + "terrain_col.f32").to_float32_array()
 	elif not OS.has_environment("DRESDEN_NOCACHE"):
-		_key = StreetCache.key(data_dir, tile, [grid_w, center, HEIGHT_CAPS, BUMPS, HOLES, HEIGHT_CAP_POLY, _inputs, ElbBridges.Ends.kennung()])
+		_key = StreetCache.key(data_dir, tile, [grid_w, center, HEIGHT_CAPS, BUMPS, HOLES, HEIGHT_CAP_POLY, CAPS_NACH_FAHRBAHN, _inputs, ElbBridges.Ends.kennung()])
 		if not da:
 			return
 		for fn: String in files:
@@ -852,8 +860,12 @@ const HEIGHT_CAPS := [
 # Buckel auf ebenen Plätzen (Sockel und Brunnen aus dem Laserscan): [x, z, Radius], abgesenkt auf die Höhe ringsum
 const BUMPS := [[547.0, -354.0, 10.0], [621.5, -1029.5, 5.0], [884.0, -1185.5, 5.0], [790.0, -841.0, 7.0],
 	[543.0, 1232.5, 8.0], [1218.0, -1782.5, 4.0]]
-# Löcher im Gehweg (Kellerschächte im Laserscan): [x, z, Radius], aufgefüllt auf die Höhe ringsum
-const HOLES := [[685.0, -357.8, 4.0]]
+# Löcher im Boden (Kellerschächte und Baugruben im Laserscan): [x, z, Radius], aufgefüllt auf die Höhe ringsum
+const HOLES := [[685.0, -357.8, 4.0], [5150.5, 46.3, 5.0]]
+# Spitzen, die _level_lanes neben einer tiefen Kante selbst erzeugt (Randkorrektur der Fahrbahn über die Kante hinaus): [Bereich, größte Höhe]
+const CAPS_NACH_FAHRBAHN := [
+	[Rect2(5478.0, -173.0, 3.0, 3.0), 4.60],       # Schillerplatz, Nordseite der Auffahrt zum Blauen Wunder, unter der Gehwegplatte
+]
 # Außerhalb der Treppenwangen liegt der Platz auf Straßenhöhe (das Raster zieht dort die Treppe in die Breite)
 const HEIGHT_CAP_POLY := [
 	# Gartentreppe des Japanischen Palais, Freitreppe und Vorfahrt am Festspielhaus Hellerau
@@ -2529,8 +2541,8 @@ func set_tunnel_mask(img: Image) -> void:
 		_tun_shader = Shader.new()
 		_tun_shader.code = code.replace("\t//@TUNNEL_CUT\n", TUNNEL_CUT)
 	var vals := {}
-	for u in material.shader.get_shader_uniform_list():
-		vals[u["name"]] = material.get_shader_parameter(u["name"])
+	for u in RenderUtil.uniformnamen(material.shader.code):         # nicht get_shader_uniform_list(): Die Abfrage wartet im Kachelfaden auf den Hauptfaden
+		vals[u] = material.get_shader_parameter(u)
 	material.shader = _tun_shader
 	for k in vals:
 		if vals[k] != null:

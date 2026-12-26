@@ -836,7 +836,7 @@ static func _make(name: String, e: Dictionary) -> Material:
 			return _concrete(1, Color("#8b8377"), 0.85)
 		"kaimauer":
 			# über hundert Jahre alte Hafenmauer, fast schwarz verkrustet
-			var km := BridgeMasonry.material().duplicate() as ShaderMaterial
+			var km := RenderUtil.kopie(BridgeMasonry.material())
 			km.set_shader_parameter("fresh_col", Vector3(0.165, 0.140, 0.112))
 			km.set_shader_parameter("aged_col", Vector3(0.098, 0.083, 0.068))
 			km.set_shader_parameter("crust_col", Vector3(0.044, 0.039, 0.035))
@@ -854,7 +854,7 @@ static func _make(name: String, e: Dictionary) -> Material:
 			return _concrete(1, Color("#7d766c"), 0.9)
 		"elbstein", "elbstein_dunkel", "elbstein_gesims":
 			# heller Elbsandstein der Bismarckbrücke; Deckplatten und Gesims unter schwarzer Kruste
-			var ss := BridgeMasonry.material().duplicate() as ShaderMaterial
+			var ss := RenderUtil.kopie(BridgeMasonry.material())
 			ss.set_shader_parameter("fresh_col", Vector3(0.500, 0.390, 0.260))
 			ss.set_shader_parameter("aged_col", Vector3(0.300, 0.222, 0.150))
 			ss.set_shader_parameter("age", {"elbstein": 0.36, "elbstein_dunkel": 0.80, "elbstein_gesims": 0.62}[name])
@@ -862,7 +862,7 @@ static func _make(name: String, e: Dictionary) -> Material:
 			return ss
 		"bruchstein_grau":
 			# neue Verkleidung der Nachbarbrücke
-			var bg := BridgeMasonry.material().duplicate() as ShaderMaterial
+			var bg := RenderUtil.kopie(BridgeMasonry.material())
 			bg.set_shader_parameter("fresh_col", Vector3(0.330, 0.285, 0.225))
 			bg.set_shader_parameter("aged_col", Vector3(0.205, 0.175, 0.140))
 			bg.set_shader_parameter("age", 0.35)
@@ -894,7 +894,7 @@ static func _make(name: String, e: Dictionary) -> Material:
 			return _concrete(1, Color("#e2e2dc"), 0.35)
 		"sandstein":
 			# Pfeiler der Eisenbahnbrücke Niederwartha: ockerfarbene Quader, dazwischen einzelne schwarz gebliebene
-			var sq := BridgeMasonry.material().duplicate() as ShaderMaterial
+			var sq := RenderUtil.kopie(BridgeMasonry.material())
 			sq.set_shader_parameter("fresh_col", Vector3(0.470, 0.355, 0.225))
 			sq.set_shader_parameter("aged_col", Vector3(0.270, 0.198, 0.130))
 			sq.set_shader_parameter("fresh_part", 0.20)

@@ -1,0 +1,352 @@
+{
+ "_": "Vorgaben für belegte Häuser ohne Modell, abgelesen an Fotos auf Wikimedia Commons. offen: auf dem Foto zu sehen, aber nicht als Vorgabe umsetzbar oder in der Lage nicht sicher",
+ "Regerstraße 11": {
+  "gid": "JgdY",
+  "kachel": "416_5656",
+  "foto": "Regerstraße 11 01-2013",
+  "look": {
+   "style": 0,
+   "era": 7,
+   "wall": "a48a5a",
+   "trim": "a0906c",
+   "balkon": [],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 1,
+   "st": 2
+  }
+ },
+ "Regerstraße 26": {
+  "gid": "GCho",
+  "kachel": "414_5656",
+  "foto": "Regerstraße 26 09-2012",
+  "look": {
+   "style": 0,
+   "era": 13,
+   "wall": "c69f90",
+   "trim": "8c857a",
+   "balkon": [],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 0,
+   "st": 2,
+   "achsen": [
+    [
+     127,
+     3
+    ]
+   ],
+   "verdachung": 1
+  }
+ },
+ "Wägnerstraße 1": {
+  "gid": "Clrb",
+  "kachel": "414_5656",
+  "foto": "Wägnerstraße 1 09-2012",
+  "look": {
+   "balkon": [
+    [
+     216,
+     1,
+     1,
+     1,
+     3
+    ]
+   ],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 0,
+   "wall": "c9b492",
+   "trim": "b8ab92",
+   "st": 2,
+   "style": 0,
+   "era": 7,
+   "achsen": [
+    [
+     216,
+     3
+    ]
+   ],
+   "verdachung": 0,
+   "sauber": 0
+  },
+  "offen": "Schmuck über der Balkontür, runder Dachaufbau rechts"
+ },
+ "Wägnerstraße 5": {
+  "gid": "HvWW",
+  "kachel": "414_5656",
+  "foto": "Wägnerstraße 5 09-2012",
+  "look": {
+   "balkon": [],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 0,
+   "wall": "d0cec8",
+   "trim": "bdb7a4",
+   "st": 2,
+   "style": 0,
+   "era": 5,
+   "achsen": [
+    [
+     216,
+     4
+    ]
+   ],
+   "verdachung": 1,
+   "stein": 1
+  },
+  "offen": "Holzveranda an der rechten Seite"
+ },
+ "Wägnerstraße 10": {
+  "gid": "DEGv",
+  "kachel": "414_5656",
+  "foto": "Wägnerstraße 10 09-2012",
+  "look": {
+   "balkon": [],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 0,
+   "wall": "aa6448",
+   "trim": "c4b48f",
+   "st": 2,
+   "style": 6,
+   "era": 5,
+   "stein": 1,
+   "gauben": 2
+  },
+  "offen": "spitzer Holzgiebel zur Straße hinter der Birke"
+ },
+ "Wägnerstraße 17": {
+  "gid": "FrdQ",
+  "kachel": "416_5656",
+  "foto": "Wägnerstraße 17 09-2012",
+  "look": {
+   "balkon": [],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 0,
+   "wall": "d9d9d6",
+   "trim": "d4d4d0",
+   "st": 2,
+   "style": 0,
+   "era": 7,
+   "verdachung": 0
+  },
+  "offen": "Bogengiebel des Mittelrisalits"
+ },
+ "Wägnerstraße 23": {
+  "gid": "Dbka",
+  "kachel": "416_5656",
+  "foto": "Wägnerstraße 23 09-2012",
+  "look": {
+   "balkon": [],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 0,
+   "wall": "ddc3b0",
+   "trim": "c0b49c",
+   "st": 2,
+   "style": 0,
+   "era": 4,
+   "achsen": [
+    [
+     219,
+     4
+    ]
+   ],
+   "verdachung": 1,
+   "stein": 1
+  },
+  "offen": "Giebel mit Laubsägearbeit an der Traufe"
+ },
+ "Wägnerstraße 25": {
+  "gid": "ByFS",
+  "kachel": "416_5654",
+  "foto": "Wägnerstraße 25 09-2012",
+  "look": {
+   "balkon": [],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 0,
+   "wall": "d1ab66",
+   "trim": "c2b492",
+   "st": 2,
+   "style": 0,
+   "era": 5,
+   "verdachung": 1,
+   "stein": 1,
+   "rust": 1
+  },
+  "offen": "Nischenfigur und Tempelgiebel zwischen den Fenstern des Obergeschosses weggelassen"
+ },
+ "Wägnerstraße 26, Schule": {
+  "gid": "08hH",
+  "kachel": "416_5654",
+  "foto": "Schulgebäude Wägnerstraße 24-24 Dresden",
+  "look": {
+   "balkon": [],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 0,
+   "wall": "97846c",
+   "trim": "c6bda8",
+   "st": 3,
+   "style": 0,
+   "era": 4,
+   "verdachung": 0,
+   "stein": 1,
+   "sauber": 0
+  },
+  "offen": "Mittelrisalit mit Bogenfenstern und Giebel, Muschelgiebel rechts; Schriftzug weggelassen"
+ },
+ "Barteldesplatz 3": {
+  "gid": "G6Y4",
+  "kachel": "416_5656",
+  "foto": "Barteldesplatz 3 01-2013",
+  "look": {
+   "balkon": [
+    [
+     222,
+     2,
+     1,
+     1,
+     3
+    ]
+   ],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 0,
+   "wall": "cfb263",
+   "trim": "b9a878",
+   "st": 3,
+   "style": 0,
+   "era": 4,
+   "achsen": [
+    [
+     222,
+     5
+    ]
+   ],
+   "verdachung": 0
+  },
+  "offen": "Balkon vor den drei mittleren Achsen"
+ },
+ "Gautschweg 4": {
+  "gid": "FYPZ",
+  "kachel": "416_5656",
+  "foto": "Gautschweg 4 08-2012",
+  "look": {
+   "balkon": [],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 0,
+   "wall": "cfcdc4",
+   "trim": "a9a59a",
+   "st": 2,
+   "style": 0,
+   "era": 4,
+   "verdachung": 0
+  },
+  "offen": "Windbretter aus Holz am Giebel"
+ },
+ "Käthe-Kollwitz-Ufer 87": {
+  "gid": "Do8k",
+  "kachel": "414_5656",
+  "foto": "Käthe-Kollwitz-Ufer 87, Dresden (1593)",
+  "look": {
+   "balkon": [],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 0,
+   "wall": "e6e4de",
+   "trim": "d9d7d0",
+   "style": 0,
+   "era": 12
+  },
+  "offen": "Neubau mit Staffelgeschoss und Flachdach, die Karte nennt 1890 als Baujahr. ANNAHME: Fensterteilung, das Foto zeigt vom Haus nur wenig"
+ },
+ "Käthe-Kollwitz-Ufer 77": {
+  "gid": "IAOu",
+  "kachel": "414_5656",
+  "foto": "",
+  "look": {
+   "balkon": [],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 0,
+   "wall": "dedbd2",
+   "trim": "c9c6bd",
+   "style": 0,
+   "era": 12
+  },
+  "offen": "Neubau von 2009, auf dem Luftbild graues Metalldach. ANNAHME: heller Putz, kein Foto der Fassade gefunden"
+ },
+ "Goetheallee 32a": {
+  "gid": "FICx",
+  "kachel": "414_5656",
+  "foto": "",
+  "look": {
+   "balkon": [],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 0,
+   "wall": "d8d2c2",
+   "trim": "cbc5b4",
+   "style": 0,
+   "era": 8
+  },
+  "offen": "Baujahr 1959 nach der Karte. ANNAHME: schlichter heller Putz statt farbiger Platten, kein Foto gefunden"
+ },
+ "Goetheallee, Ecke Händelallee": {
+  "gid": "GRoh",
+  "kachel": "414_5656",
+  "foto": "Händelallee Ecke Goetheallee, Dresden (1752)",
+  "look": {
+   "balkon": [],
+   "erker": [],
+   "zwerch": [],
+   "turm": false,
+   "laeden": 0,
+   "wall": "a5553f",
+   "trim": "b9a988",
+   "style": 6,
+   "era": 5,
+   "st": 2
+  },
+  "offen": "Auf dem Foto hinter den Bäumen nur roter Klinker mit hellen Fenstergewänden zu sehen. ANNAHME: übrige Gliederung"
+ },
+ "Geschosse BFxJ": {"gid": "BFxJ", "kachel": "414_5656", "foto": "", "look": {"y0": 0.85, "dachregel": 1}, "offen": "niedrigerer Sockel, sonst fiele die obere Fensterreihe weg"},
+ "Geschosse BToy": {"gid": "BToy", "kachel": "414_5656", "foto": "", "look": {"st": 2, "dachregel": 1}, "offen": "feste Geschosszahl, sonst bliebe ein Wandstreifen ohne Fenster"},
+ "Geschosse Beqb": {"gid": "Beqb", "kachel": "416_5656", "foto": "", "look": {"st": 2, "dachregel": 1}, "offen": "feste Geschosszahl, sonst bliebe ein Wandstreifen ohne Fenster"},
+ "Geschosse CMAB": {"gid": "CMAB", "kachel": "416_5656", "foto": "", "look": {"st": 2, "dachregel": 1}, "offen": "feste Geschosszahl, sonst bliebe ein Wandstreifen ohne Fenster"},
+ "Geschosse CRPs": {"gid": "CRPs", "kachel": "414_5656", "foto": "", "look": {"st": 2, "dachregel": 1}, "offen": "feste Geschosszahl, sonst bliebe ein Wandstreifen ohne Fenster"},
+ "Geschosse CX8o": {"gid": "CX8o", "kachel": "416_5656", "foto": "", "look": {"st": 2, "dachregel": 1}, "offen": "feste Geschosszahl, sonst bliebe ein Wandstreifen ohne Fenster"},
+ "Geschosse DBUR": {"gid": "DBUR", "kachel": "414_5656", "foto": "", "look": {"y0": 0.85, "fh": 2.6, "rows": 2, "dachregel": 1}, "offen": "Geschosshöhe so gewählt, dass die obere Fensterreihe unter die Dachkante passt"},
+ "Geschosse DLPu": {"gid": "DLPu", "kachel": "416_5656", "foto": "", "look": {"st": 2, "dachregel": 1}, "offen": "feste Geschosszahl, sonst bliebe ein Wandstreifen ohne Fenster"},
+ "Geschosse DvIF": {"gid": "DvIF", "kachel": "414_5656", "foto": "", "look": {"st": 2, "dachregel": 1}, "offen": "feste Geschosszahl, sonst bliebe ein Wandstreifen ohne Fenster"},
+ "Geschosse EOmR": {"gid": "EOmR", "kachel": "416_5654", "foto": "", "look": {"st": 2, "dachregel": 1}, "offen": "feste Geschosszahl, sonst bliebe ein Wandstreifen ohne Fenster"},
+ "Geschosse ETZu": {"gid": "ETZu", "kachel": "416_5656", "foto": "", "look": {"st": 2, "dachregel": 1}, "offen": "feste Geschosszahl, sonst bliebe ein Wandstreifen ohne Fenster"},
+ "Geschosse EVnp": {"gid": "EVnp", "kachel": "416_5656", "foto": "", "look": {"st": 2, "dachregel": 1}, "offen": "feste Geschosszahl, sonst bliebe ein Wandstreifen ohne Fenster"},
+ "Geschosse FIHM": {"gid": "FIHM", "kachel": "414_5656", "foto": "", "look": {"st": 4, "y0": 0.8, "dachregel": 1}, "offen": "vier statt drei Geschosse, dazu passt die Oberkante der Balkone in 10,4 m Höhe. Sonst bliebe an den Vorbauten das Obergeschoss ohne Fenster. Kein Foto gefunden"},
+ "Geschosse GnJr": {"gid": "GnJr", "kachel": "414_5656", "foto": "", "look": {"st": 2, "dachregel": 1}, "offen": "feste Geschosszahl, sonst bliebe ein Wandstreifen ohne Fenster"},
+ "Geschosse GyWb": {"gid": "GyWb", "kachel": "416_5656", "foto": "", "look": {"st": 2, "dachregel": 1}, "offen": "feste Geschosszahl, sonst bliebe ein Wandstreifen ohne Fenster"},
+ "Geschosse H8Xm": {"gid": "H8Xm", "kachel": "414_5656", "foto": "", "look": {"st": 2, "dachregel": 1}, "offen": "feste Geschosszahl, sonst bliebe ein Wandstreifen ohne Fenster"},
+ "Geschosse HClL": {"gid": "HClL", "kachel": "414_5656", "foto": "", "look": {"y0": 0.15, "fh": 2.6, "rows": 2, "dachregel": 1}, "offen": "Geschosshöhe so gewählt, dass die obere Fensterreihe unter die Dachkante passt"},
+ "Geschosse HoXz": {"gid": "HoXz", "kachel": "414_5656", "foto": "", "look": {"y0": 0.9, "fh": 2.8, "rows": 2, "dachregel": 1}, "offen": "Geschosshöhe so gewählt, dass die obere Fensterreihe unter die Dachkante passt"},
+ "Geschosse Hzbp": {"gid": "Hzbp", "kachel": "416_5656", "foto": "", "look": {"y0": 0.85, "fh": 3.8, "rows": 2, "dachregel": 1}, "offen": "Geschosshöhe so gewählt, dass die obere Fensterreihe unter die Dachkante passt"},
+ "Geschosse IsAO": {"gid": "IsAO", "kachel": "414_5656", "foto": "", "look": {"st": 2, "dachregel": 1}, "offen": "feste Geschosszahl, sonst bliebe ein Wandstreifen ohne Fenster"}
+}

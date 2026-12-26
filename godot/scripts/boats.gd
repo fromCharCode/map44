@@ -6,6 +6,7 @@ extends Node3D
 ## nach einem Zeitsprung sofort richtig. Gerechnet wird in Flusskoordinaten s (m flussaufwärts), n (m quer, positiv zum linken
 ## Ufer) und dem Winkel zur Achse (0 = Bug stromauf). Kurslinien und Liegeplätze: tools/flotte/fahrrinne.py
 
+const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
 const RINNE := "res://assets/models/schiffe/fahrrinne.json"
 const SHOW_R := 3000.0           # bis hier wird ein Schiff geladen und gezeigt
 const LIGHT_R := 140.0           # bis hier brennen je Schiff bis zu drei Salonleuchten als echte Lichter, darüber genügen die Leuchtflächen
@@ -550,7 +551,7 @@ func _stellen(b: Dictionary, l: Dictionary, p: Vector2, weit: float, t: float, d
 	elif float(b.get("leinen_neu", 0.0)) > 0.0 and weit < 400.0:
 		b["leinen_neu"] = float(b["leinen_neu"]) - delta
 		if float(b["leinen_neu"]) <= 0.0:
-			_leinen(b, String(l["halt"]))
+			_leinen(b, String(l.get("halt", "")))       # legt das Schiff gerade ab, gibt es keinen Anleger mehr
 	b["weg"] = fposmod(float(b["weg"]) + durch * delta, 4096.0)
 	var w: MeshInstance3D = b["wake"]
 	w.visible = not l["fest"] and weit < 1500.0
@@ -648,7 +649,7 @@ static func _rauch(kohle: bool) -> GPUParticles3D:
 	pm.turbulence_enabled = true
 	pm.turbulence_noise_strength = 0.35
 	pm.turbulence_noise_scale = 5.0
-	ps.process_material = pm
+	ps.process_material = WERKSTOFF_VORRAT.teilchen("Rauch", pm)
 	return ps
 
 
@@ -667,7 +668,7 @@ static func _gischt() -> GPUParticles3D:
 	pm.scale_min = 0.4
 	pm.scale_max = 1.3
 	pm.color_ramp = _blende(0.55)
-	ps.process_material = pm
+	ps.process_material = WERKSTOFF_VORRAT.teilchen("Gischt", pm)
 	return ps
 
 

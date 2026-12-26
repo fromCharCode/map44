@@ -2,6 +2,9 @@ class_name RenderUtil
 extends RefCounted
 ## Kleine Render-Hilfen.
 
+const PAUSE_JE := 6                         # so viele MultiMeshes füllt ein Bau-Faden zwischen zwei Pausen
+static var _aufrufe: Array = _faecher()     # Zähler je Faden für _pause()
+
 
 ## Nimmt alle Geometrie unter root aus der globalen Beleuchtung (SDFGI) heraus.
 ## Godot behandelt jede GeometryInstance3D standardmäßig als GI_MODE_STATIC: bewegte Objekte (Autos, Fußgänger,
@@ -58,9 +61,70 @@ static func fill_multimesh(mm: MultiMesh, xfs: Array, part_xf: Transform3D = Tra
 		return
 	# Im Bau-Thread: Die Renderer-Befehle (anlegen, Puffer füllen) führt der Hauptthread beim nächsten Bild aus.
 	# Ohne Pause kommen dort Hunderte auf einmal an und das Bild stockt (gemessen 80–100 ms je Kachel).
-	if OS.get_thread_caller_id() != OS.get_main_thread_id():
-		OS.delay_usec(350)
+	_pause()
 	mm.buffer = puffer(xfs, part_xf, mm.use_colors, colors, mm.use_custom_data, custom)
+
+
+## Eine Pause je PAUSE_JE Aufrufe eines Bau-Fadens. OS.delay_usec(350) dauert dort auf macOS rund 2,8 ms, je Aufruf eine kostete Sekunden.
+## Jeder Faden zählt in seinem eigenen Fach. Das Feld behält seine Größe, deshalb braucht es keine Sperre: Träfen zwei Fäden dasselbe
+## Fach, verschöbe sich nur eine Pause
+static func _pause() -> void:
+	var faden := OS.get_thread_caller_id()
+	if faden == OS.get_main_thread_id():
+		return
+	var fach := posmod(faden, _aufrufe.size())
+	_aufrufe[fach] += 1
+	if _aufrufe[fach] % PAUSE_JE == 0:
+		OS.delay_usec(350)
+
+
+static func _faecher() -> Array:
+	var a := []
+	a.resize(64)
+	a.fill(0)
+	return a
+
+
+## Eigenständige Kopie eines ShaderMaterial. duplicate(), get_property_list() und get_shader_uniform_list() fragen den Shader beim Renderer ab;
+## im Kachelfaden wartet jede solche Abfrage auf den Hauptfaden (gemessen rund 26 Bilder je Kopie). Deshalb kommen die Namen aus dem Quelltext.
+## Gesetzt wird nur, was in der Vorlage einen Wert hat, der Rest bleibt wie dort auf der Vorgabe des Shaders
+static func kopie(vorlage: ShaderMaterial) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.resource_name = vorlage.resource_name
+	m.render_priority = vorlage.render_priority
+	m.next_pass = vorlage.next_pass
+	for k in vorlage.get_meta_list():
+		m.set_meta(k, vorlage.get_meta(k))
+	if vorlage.shader == null:
+		return m
+	m.shader = vorlage.shader
+	for k in uniformnamen(vorlage.shader.code):
+		var wert: Variant = vorlage.get_shader_parameter(k)
+		if wert != null:
+			m.set_shader_parameter(k, wert)
+	return m
+
+
+## Namen aller Werte eines Shaders, die je Werkstoff gelten, samt eingebundener Dateien. global und instance uniform gehören nicht dazu
+static func uniformnamen(code: String) -> PackedStringArray:
+	var werte := RegEx.create_from_string("(?m)^[ \\t]*uniform[ \\t]+(?:(?:lowp|mediump|highp)[ \\t]+)?\\w+(?:[ \\t]*\\[[^\\]]*\\])?[ \\t]+(\\w+)")
+	var dateien := RegEx.create_from_string("(?m)^[ \\t]*#include[ \\t]+\"([^\"]+)\"")
+	var namen := PackedStringArray()
+	var gelesen := {}
+	var offen: Array[String] = [code]
+	while not offen.is_empty():
+		var text: String = offen.pop_back()
+		for t in werte.search_all(text):
+			namen.append(t.get_string(1))
+		for t in dateien.search_all(text):
+			var pfad := t.get_string(1)
+			if gelesen.has(pfad):
+				continue
+			gelesen[pfad] = true
+			var teil := load(pfad) as ShaderInclude
+			if teil != null:
+				offen.append(teil.code)
+	return namen
 
 
 ## Instanzdaten als Zahlenfeld in der Anordnung, die MultiMesh.buffer erwartet

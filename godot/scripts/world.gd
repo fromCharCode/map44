@@ -3,6 +3,8 @@ extends Node3D
 ## Kachel-Streaming: lädt/entlädt 2x2-km-Kacheln um den Fokus (Spieler/Kamera).
 ## Der Aufbau einer Kachel läuft in einem Worker-Thread (eine Kachel gleichzeitig).
 
+const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
+
 signal tile_added(tile: Tile)
 signal tile_removed(tile: Tile)
 
@@ -60,6 +62,7 @@ func load_now(key: String) -> void:
 	_now = key
 	var t := Tile.new()
 	t.build(key, noise)
+	WERKSTOFF_VORRAT.shader_merken()
 	_now = ""
 	_hold -= 1
 	await _attach(t)
@@ -204,6 +207,7 @@ func _process(delta: float) -> void:
 func _job(key: String) -> void:
 	var t := Tile.new()
 	t.build(key, noise)
+	WERKSTOFF_VORRAT.shader_merken()
 	_result = t
 
 
@@ -326,5 +330,8 @@ func _exit_tree() -> void:
 func _finish_thread() -> void:
 	quitting = true
 	if _thread:
+		while _thread.is_alive():          # Der Kachelfaden wartet bei Werkstoffabfragen auf den Hauptfaden: dessen Aufträge hier weiter abarbeiten
+			RenderingServer.force_sync()
+			OS.delay_msec(1)
 		_thread.wait_to_finish()
 		_thread = null

@@ -93,6 +93,8 @@ dem Release, in dem das Paket liegt. Sie kommen in denselben Ordner (es entsteht
   das Hochhaus am Pirnaischen Platz mit „Naddl und Ronny siegt“
 - Löbtau als Schwerpunkt: Kesselsdorfer, Tharandter, Reisewitzer, Burgk- und Grumbacher Straße, Friedens- und
   Hoffnungskirche, Annenfriedhof, Weißeritz mit ihren Brücken und das Heizkraftwerk Nossener Brücke
+- Blasewitz mit 416 einzeln nachgebauten Häusern: Schillerplatz, Loschwitzer Straße mit der Villa Ilgen, die Villen am
+  Elbufer, Tolkewitzer, Draeseke- und Maystraße, dazu Vorgärten, Zäune und Pforten
 - Die Schiffe der Weißen Flotte mit ihren Anlegestellen
 - Tageslicht mit gerechneten Wolken, Regen, nassen Straßen und beleuchteten Nächten
 - Straßen in echter Breite (aus dem öffentlichen Straßenraum abgeleitet), Gehwege bis zur Hauskante, Granit-Bordsteine,

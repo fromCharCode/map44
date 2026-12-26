@@ -19,6 +19,7 @@ extends Node3D
 ##                            (scripts/dev/live_shot.gd; --loadr=<m> verkleinert den Laderadius)
 ##   --scale=<0.5..1>         3D-Auflösung (FSR2); ohne Angabe automatisch nach Bildschirmgröße
 
+const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
 var world: World
 var trams: Trams
 var boats: Boats
@@ -142,6 +143,7 @@ func _build() -> void:
 		env_mgr.snap_weather()
 
 	await _stage("Modelle vorbereiten ...", 8)
+	WERKSTOFF_VORRAT.anlegen()    # vor dem ersten Modell: hält die Shader fest (Absturz unter Metal, siehe dort)
 	TexLib.prewarm()              # gemeinsame, komprimierte Texturen (Plattencache user://texcache)
 	ParkedCars.prewarm()          # Modelle einmal im Haupt-Thread zerlegen; der Kachel-Thread liest nur
 	Dressing.prewarm()
@@ -1087,6 +1089,7 @@ static func _release_statics() -> void:
 	Dressing._lamp_mats.clear()
 	FarLights.release()
 	Landmarks.freigeben()
+	WERKSTOFF_VORRAT.freigeben()
 	Peds._tint_cache.clear()
 	SkidFX._dot = null
 	Boats._puff = null

@@ -377,11 +377,10 @@ static func _ohne_graben(t: Terrain) -> void:
 	if not mat.shader.code.contains(alt):
 		push_warning("Pillnitz: Wassermaske im Geländeshader nicht gefunden")
 		return
-	var sh := Shader.new()
-	sh.code = mat.shader.code.replace(alt, alt + "\n\t\tif (distance(wp.xz, vec2(%.2f, %.2f)) < 18.0) { wmask = 0.0; }" % [BECKEN_PI.x, BECKEN_PI.y])
+	var sh := WERKSTOFF_VORRAT.eigener(mat.shader.code.replace(alt, alt + "\n\t\tif (distance(wp.xz, vec2(%.2f, %.2f)) < 18.0) { wmask = 0.0; }" % [BECKEN_PI.x, BECKEN_PI.y]))
 	var werte := {}
-	for u in mat.shader.get_shader_uniform_list():
-		werte[u["name"]] = mat.get_shader_parameter(u["name"])
+	for u in RenderUtil.uniformnamen(mat.shader.code):         # nicht get_shader_uniform_list(): Die Abfrage wartet im Kachelfaden auf den Hauptfaden
+		werte[u] = mat.get_shader_parameter(u)
 	mat.shader = sh
 	for k in werte:
 		if werte[k] != null:

@@ -1317,7 +1317,7 @@ class Bau extends ElbBridges:
 				return ElbBridges._steel(Color("#9a9f9f"), 0.6, 0.45, 0.45)
 			"quader_hell":
 				# neuer Sandstein von 2017 bis 2020, kaum gedunkelt
-				var q := BridgeMasonry.material().duplicate() as ShaderMaterial
+				var q := RenderUtil.kopie(BridgeMasonry.material())
 				q.set_shader_parameter("fresh_col", Vector3(0.46, 0.375, 0.245))
 				q.set_shader_parameter("aged_col", Vector3(0.33, 0.265, 0.175))
 				q.set_shader_parameter("fresh_part", 0.7)

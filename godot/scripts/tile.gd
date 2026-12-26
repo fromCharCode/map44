@@ -68,6 +68,7 @@ func build(k: String, noise: ImageTexture) -> void:
 	SignalCtl.tune(city.get("graph", {}), city.get("signal_heads", []))   # Verkehr: Grünzeiten nach Belastung, bevor Leuchten und Verkehr sie lesen
 	Landmarks.filter_stadt(city)      # Wahrzeichen: Mauern, Treppen und Becken im Zwinger kommen aus dem Modell
 	Loebtau.daten(self)              # LÖBTAU: Kartendaten des Viertels, verteilt an scripts/loebtau_*.gd
+	Blasewitz.daten(self)          # BLASEWITZ: verteilt an scripts/blasewitz_*.gd
 	Alleys.lay(city)                                    # Verkehr: Lücken zum Ausweichen in engen Straßen
 	FacadeParts.apply(city, k)               # Aufrufzeile gebaeude: Gebäudeteile jenseits der Kachelgrenze ergänzen
 	var meta = JSON.parse_string(FileAccess.get_file_as_string(dir + "terrain.json"))
@@ -90,6 +91,7 @@ func build(k: String, noise: ImageTexture) -> void:
 	Pillnitz.einbauen(self, noise)      # PILLNITZ: Schloss Pillnitz und Orte am Elbweg, gleicher Weg wie bei der Altstadt (pillnitz.gd)
 	StadtteilBauten.einbauen(self, noise)          # Aufrufzeile stadtteile: Einzelbauten mit eigenem Modell, vor den Gebäuden
 	Loebtau.vor(self, noise)            # LÖBTAU: eigene Modelle, vor den Gebäuden
+	Blasewitz.vor(self, noise)          # BLASEWITZ: verteilt an scripts/blasewitz_*.gd
 	Nahbau.aufnehmen(self)              # Feinteile der Bauwerke gleich wieder freigeben, sie laden erst in Kameranähe
 	buildings = Buildings.new()
 	buildings.name = "Buildings"
@@ -114,6 +116,7 @@ func build(k: String, noise: ImageTexture) -> void:
 		pf.build(terrain, k, dir, photo_list)
 	Vorgarten.einbauen(self)                 # Aufrufzeile stadtteile: Zäune, Hecken und Wege der Vorgärten, nach den Gebäuden
 	Loebtau.nach(self, noise)                # LÖBTAU: Ausstattung nach den Gebäuden
+	Blasewitz.nach(self, noise)          # BLASEWITZ: verteilt an scripts/blasewitz_*.gd
 	landmarks = Landmarks.new()
 	landmarks.name = "Landmarks"
 	_mods.append(landmarks)
@@ -156,6 +159,7 @@ func build(k: String, noise: ImageTexture) -> void:
 	var _t_roads_node := Time.get_ticks_msec()
 	roads_node.build(terrain, city, road_index)
 	Loebtau.boden(self, noise)               # LÖBTAU: was auf Gehweg und Fahrbahn liegt, erst jetzt gibt es Bordsteine und angehobene Gehwege
+	Blasewitz.boden(self, noise)          # BLASEWITZ: verteilt an scripts/blasewitz_*.gd
 	if Time.get_ticks_msec() - _t_roads_node > 150: print("Kachel %s: roads_node %d ms" % [k, Time.get_ticks_msec() - _t_roads_node])
 
 	if not (city.get("tunnels", []) as Array).is_empty() and not OS.has_environment("DRESDEN_NOTUNNELS"):

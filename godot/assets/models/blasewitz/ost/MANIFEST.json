@@ -1,0 +1,3820 @@
+[
+ {
+  "file": "aussehen.json, modelle.json",
+  "inhalt": "Vorgaben für den Fassadenbau je Haus und Verzeichnis der eigenen Modelle",
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "quellen": "nach frei lizenzierten Fotos bei Wikimedia Commons beschrieben, keine Bilder enthalten",
+  "fotos": [
+   "Fuchsstraße 5-7 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Heinrich-Schütz-Straße 19-21 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Jüngststraße 6-8 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Ludwig-Hartmann-Straße 32 Dresden.jpg (Paulae, CC BY-SA 3.0)",
+   "Maystraße 34 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Oehmestraße 14 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Reinhold-Becker-Straße 6 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Schaufußstraße 28 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Schaufußstraße 28b 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Schaufußstraße 30-30c 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Schaufußstraße 38-40 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Tauscherstraße 15-17 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Tauscherstraße 19 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Tauscherstraße 21-25 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Tauscherstraße 40-42 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Tolkewitzer Straße 15-17 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Tolkewitzer Straße 50 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ]
+ },
+ {
+  "file": "d12.glb",
+  "bau": "Draesekestraße 12. Foto Draesekestraße 12 08-2012.jpg. Zwei Ecktürme mit steilen Schieferhelmen und Kugelspitzen, dazwischen Mansarde mit zwei Giebelgauben, links Volutengiebel. ANNAHME: Erdgeschoss und rechte Langseite (hinter Bäumen), Rückseite",
+  "tris": {
+   "nah": 9168,
+   "mittel": 5664,
+   "fern": 964,
+   "kollision": 80
+  },
+  "materials": [
+   "Fensterrot",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dacdaa",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c3b592"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Draesekestraße 12 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "d3.glb",
+  "bau": "Draesekestraße 3. Foto Draesekestraße 3 Dresden 2021-02-14 1.jpg, Draesekestraße 3 Dresden 2021-02-14 2.jpg, Draesekestraße 3 Dresden 2021-02-14 4.jpg. Orangefarbene Villa, zweigeschossiger Block mit flachem Walm, runder Eckturm mit Schieferkegel und ovalem Fenster, Haustür unter Dreiecksgiebel zwischen Turm und Block, daneben niedriger Flügel mit gerundeter Front, Drillingsfenster und Blumenkasten. Der Schriftzug im Fries ist weggelassen. ANNAHME: Rückseite, Höhen aus dem Bild geschätzt (das LoD2 zeigt nur ein schiefes Satteldach)",
+  "tris": {
+   "nah": 3453,
+   "mittel": 2703,
+   "fern": 399,
+   "kollision": 72
+  },
+  "materials": [
+   "Dach#9c5d4b",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d08a35",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#cdc3ae"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Draesekestraße 3 Dresden 2021-02-14 1.jpg (Z thomas, CC BY-SA 4.0)",
+   "Draesekestraße 3 Dresden 2021-02-14 2.jpg (Z thomas, CC BY-SA 4.0)",
+   "Draesekestraße 3 Dresden 2021-02-14 4.jpg (Z thomas, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "d5.glb",
+  "bau": "Draesekestraße 5. Foto Draesekestraße 5 08-2012.jpg. Eingebautes Mietshaus, vier Achsen und rechts eine höhere Turmachse mit Portal, Segment- und Dreiecksverdachungen und flacher Dachhaube. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 3771,
+   "mittel": 2470,
+   "fern": 440,
+   "kollision": 28
+  },
+  "materials": [
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holztuer",
+   "Putz",
+   "Putz#e2c5a8",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c2b49a"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Draesekestraße 5 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "hke1.glb",
+  "bau": "Haus zwischen Reinhold-Becker-Straße 1 und 5. Kein Foto, Umriss, Höhen und Vorbau nach dem LoD2, weiße Wände und rotes Dach nach dem Luftbild. ANNAHME: Fenster, Haustür im Vorbau; ohne jeden Schmuck",
+  "tris": {
+   "nah": 2524,
+   "mittel": 1780,
+   "fern": 302,
+   "kollision": 48
+  },
+  "materials": [
+   "Dach#a65846",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Holzdunkel",
+   "Putz",
+   "Putz#c9c6bc",
+   "Putz#d6d4cc",
+   "Rinne",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ho12.glb",
+  "bau": "Hofmannstraße 12. Foto Hofmannstraße 12 08-2012.jpg. Weiße Villa mit dunklen Sandsteinquadern und grünen Fenstern, Schweifgiebel in der Straßenfront, an der rechten Ecke zweigeschossige steinerne Loggia mit Terrasse, hohe Schiefermansarde mit Haubengauben. ANNAHME: Garten- und Nordostseite, Südwestfront hinter dem Baum",
+  "tris": {
+   "nah": 12875,
+   "mittel": 6333,
+   "fern": 888,
+   "kollision": 36
+  },
+  "materials": [
+   "Dachbahn",
+   "Eisengrau",
+   "Fenstergruen",
+   "Gittercreme",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c8c8c4",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefer#8d8b84",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#7f7560",
+   "Stein#9f947b",
+   "Stein#b5ab95",
+   "Tuergruen"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Hofmannstraße 12 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ho21.glb",
+  "bau": "Hofmannstraße 21. Foto Hofmannstraße 21 08-2012.jpg. Hellgraues dreigeschossiges Eckhaus mit braunen Fenstern, an der vorgezogenen Ecke Balkon und Dachaufsatz mit flachem Giebel, im ersten Obergeschoss wechselnd Dreiecks- und gerade Verdachungen, links Achse mit Doppelfenstern und Balkon. ANNAHME: Sockel hinter der Hecke, Gartenseiten",
+  "tris": {
+   "nah": 10001,
+   "mittel": 6331,
+   "fern": 862,
+   "kollision": 116
+  },
+  "materials": [
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#94602f",
+   "Gusseisen",
+   "Holzdunkel",
+   "Putz",
+   "Putz#d3d2c8",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#a8a193"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Hofmannstraße 21 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ho23.glb",
+  "bau": "Hofmannstraße 23. Foto Hofmannstraße 23 08-2012.jpg. Weißes dreigeschossiges Haus mit gequadertem Erdgeschoss, Mittelrisalit mit steilem Dreiecksgiebel, drei kleinen Rundbogenfenstern und Aufsätzen, beiderseits Balkone im ersten Obergeschoss, rotes Steildach. ANNAHME: Garten- und Nordostseite",
+  "tris": {
+   "nah": 8828,
+   "mittel": 5131,
+   "fern": 739,
+   "kollision": 111
+  },
+  "materials": [
+   "Dach#a35c4d",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d3d2cb",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#a9a295",
+   "Stein#c3bcab"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Hofmannstraße 23 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ho37.glb",
+  "bau": "Hofmannstraße 37 und 39. Foto Hofmannstraße 37-39 08-2012.jpg. Doppelhaus in hellem Grau, zwei hohe geschweifte Giebel mit vortretendem Mittelfeld unter Bogengesims und drei kleinen Dachfenstern, dazwischen Loggien in drei Geschossen mit Ziegeldach über dem zweiten, rotes Steildach. ANNAHME: Garten- und Nordostseite, Nr. 39 spiegelgleich",
+  "tris": {
+   "nah": 9411,
+   "mittel": 6617,
+   "fern": 1195,
+   "kollision": 195
+  },
+  "materials": [
+   "Dach#a5574a",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#a7b3b0",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b0a294",
+   "Putz#d0c9c2",
+   "Rinne",
+   "Sandstein",
+   "Stein#bbb2a6"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Hofmannstraße 37-39 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ho41.glb",
+  "bau": "Hofmannstraße 41. Foto Hofmannstraße 41 08-2012.jpg. Olivbraunes Haus mit weißen Sprossenfenstern, hoher Giebel mit geschweiften Dachkanten und Ziegelbord, dahinter Dachturm mit Walmdach, an der linken Ecke zweigeschossiger hellgelber Anbau mit Dachraum darüber. ANNAHME: Front hinter dem Nadelbaum, Garten- und Nordostseite",
+  "tris": {
+   "nah": 4693,
+   "mittel": 3373,
+   "fern": 665,
+   "kollision": 128
+  },
+  "materials": [
+   "Dach#ae6045",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3a4046",
+   "Glatt#93604e",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#a89a78",
+   "Putz#c9c1a6",
+   "Putz#d2c9a3",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Stein#a99c80"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Hofmannstraße 41 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ho46.glb",
+  "bau": "Hofmannstraße 46. Foto Hofmannstraße 46 08-2012.jpg. Hellgelbe Villa mit reichem Schweifgiebel über einem eingeschossigen Vorbau, zweiter kleiner Giebel daneben, Ecktürmchen mit roter Haube, rechts Standerker mit dunklem Holzaufbau, rote Mansarde. ANNAHME: Garten- und Nordostseite, Traufhöhe einheitlich",
+  "tris": {
+   "nah": 8754,
+   "mittel": 5550,
+   "fern": 780,
+   "kollision": 108
+  },
+  "materials": [
+   "Dach#a8563c",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Putz",
+   "Putz#cfc89f",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c6b98f"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Hofmannstraße 46 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ho47.glb",
+  "bau": "Hofmannstraße 47. Foto Hofmannstraße 47 08-2012.jpg. Weiße symmetrische Villa, in der Mitte zweigeschossige dunkle Holzloggia unter vorgezogenem Giebeldach mit Bretterverkleidung, weit überstehende flache Dachkanten, Fenster mit Gesimsverdachung. Bewuchs an der Loggia weggelassen. ANNAHME: Garten- und Seitenfronten",
+  "tris": {
+   "nah": 4874,
+   "mittel": 3840,
+   "fern": 442,
+   "kollision": 48
+  },
+  "materials": [
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#6a6864",
+   "Glatt#8c8a86",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d2d3cc",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c2bdae"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Hofmannstraße 47 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "hs1.glb",
+  "bau": "Heinrich-Schütz-Straße 1. Foto Heinrich-Schütz-Straße 1 03-2013.jpg. Rosafarbene Villa in barocken Formen, Gartenfront mit zwei Eckpavillons unter rotbraunen Mansarddächern, dazwischen halbrunder Vorbau mit hohen Fenstern, Bogentür, Freitreppe und weißem Balkongeländer, dahinter breites Dachfenster. ANNAHME: Straßen- und Südseite, Dach dort als umlaufende Mansarde, Turmkappe nach dem LoD2",
+  "tris": {
+   "nah": 5683,
+   "mittel": 3332,
+   "fern": 586,
+   "kollision": 115
+  },
+  "materials": [
+   "Dach#8f4d43",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gittergrau",
+   "GlasHaus",
+   "Glatt#e0dfda",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#c9c4bb",
+   "Putz#d3a08e",
+   "Putz#e6b39f",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#dcdad4"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Heinrich-Schütz-Straße 1 03-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "hs11.glb",
+  "bau": "Heinrich-Schütz-Straße 11. Foto Heinrich-Schütz-Straße 11 09-2012.jpg. Dreigeschossiges graugrünes Eckhaus, davor eingeschossiger Gastraum aus rotbraunem Fachwerk mit gelben Klinkerfeldern und Rundbogenfenstern auf Sandsteinsockel, am Eingang Holzbalkon. Firmenschilder weggelassen. ANNAHME: Straßenfront, Dachgauben, Hofseite",
+  "tris": {
+   "nah": 9238,
+   "mittel": 5848,
+   "fern": 998,
+   "kollision": 109
+  },
+  "materials": [
+   "Dach#8d4f40",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#6a2f24",
+   "Glatt#74402e",
+   "Holzdunkel",
+   "Klinker#c1995c",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c9cab3",
+   "Rinne",
+   "Sandstein",
+   "Sockel#c4b28c",
+   "Sockelstein",
+   "Stein#bcae90"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Heinrich-Schütz-Straße 11 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "hs6.glb",
+  "bau": "Heinrich-Schütz-Straße 6. Foto Heinrich-Schütz-Straße 6 08-2012.jpg. Grauweiße Villa, links drei Achsen, rechts vorgezogenes Feld mit drei Rundbogenfenstern, Kniestock mit kleinen Öffnungen, helles Geländer auf der Traufe. ANNAHME: übrige Seiten",
+  "tris": {
+   "nah": 6353,
+   "mittel": 4742,
+   "fern": 414,
+   "kollision": 24
+  },
+  "materials": [
+   "Fensterrot",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#34383b",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#cfc9ba",
+   "Putz#d2ccba",
+   "Putz#d9d5c8",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#ccc3aa"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Heinrich-Schütz-Straße 6 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "hs8.glb",
+  "bau": "Heinrich-Schütz-Straße 8. Foto Heinrich-Schütz-Straße 8 08-2012.jpg. Weiße Villa mit Schiefermansarde und dunkelbrauner zweigeschossiger Holzveranda mit Andreaskreuzen, Dreiecksverdachungen im Erdgeschoss, Eckpilaster. ANNAHME: übrige Seiten",
+  "tris": {
+   "nah": 6675,
+   "mittel": 4751,
+   "fern": 757,
+   "kollision": 52
+  },
+  "materials": [
+   "Dach#9a4a36",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Holztuer",
+   "Putz",
+   "Putz#d6cdb9",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#cbc1a8"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Heinrich-Schütz-Straße 8 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "j12.glb",
+  "bau": "Jüngststraße 12. Foto Jüngststraße 12 08-2012.jpg. Pfirsichfarbene Villa mit dreigeschossigen Ecken unter flachem Dach (gekuppelte Rundbogenfenster), dazwischen verschieferte Mansarde, rechts Risalit mit Balkon. ANNAHME: Garten- und Nordostseite",
+  "tris": {
+   "nah": 6408,
+   "mittel": 3704,
+   "fern": 550,
+   "kollision": 48
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Putz",
+   "Putz#d9ac8b",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#d3c8b2"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Jüngststraße 12 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "j14.glb",
+  "bau": "Jüngststraße 14. Foto Jüngststraße 14 08-2012.jpg. Eckhaus mit dreigeschossigem, abgeschrägtem Kopf, Balkon über der Ladentür, dunkelbraune Gliederung auf hellgrauer Wand, seitlich rote Mansarde mit Gauben. Ladenschilder weggelassen. ANNAHME: Hofseiten",
+  "tris": {
+   "nah": 7014,
+   "mittel": 4328,
+   "fern": 798,
+   "kollision": 60
+  },
+  "materials": [
+   "Dach#7c4540",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterrot",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#574b43",
+   "Gusseisen",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c2c2bc",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Stein#776c60"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Jüngststraße 14 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "j17.glb",
+  "bau": "Jüngststraße 17. Foto Jüngststraße 17 09-2012.jpg. Langes hellgelbes Mietshaus mit dreigeschossigen Endrisaliten unter Schweifgiebeln, dazwischen fünf Achsen mit abwechselnden Verdachungen und Schiefermansarde. ANNAHME: linker Risalit wie der rechte, Hof- und Gartenseiten",
+  "tris": {
+   "nah": 9602,
+   "mittel": 6394,
+   "fern": 902,
+   "kollision": 80
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d3cca8",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c8c4ae"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Jüngststraße 17 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "j22.glb",
+  "bau": "Jüngststraße 22. Foto Jüngststraße 22 08-2012.jpg. Mietshaus mit breitem Giebel zur Straße, oben braunes Fachwerk mit Fenstergruppe, links verglaste rotbraune Holzveranda, rechts offene Holzbalkone, kleines Vordach über dem Eingang. ANNAHME: linke Veranda oben (hinter dem Baum), Seiten- und Hoffronten",
+  "tris": {
+   "nah": 10804,
+   "mittel": 7167,
+   "fern": 1085,
+   "kollision": 211
+  },
+  "materials": [
+   "Dach#a3573e",
+   "Eisengrau",
+   "Fensterrot",
+   "GlasHaus",
+   "Glatt#74363a",
+   "Glatt#7b5a48",
+   "Holzbraun",
+   "Holztuer",
+   "Putz",
+   "Putz#ccc6b8",
+   "Rinne",
+   "Sockelstein",
+   "Stein#c9b898"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Jüngststraße 22 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "j24.glb",
+  "bau": "Jüngststraße 24. Foto Jüngststraße 24 08-2012.jpg. Weißes Mietshaus mit großem Schweifgiebel, links Vorbau mit gemauertem Bogen, darüber offene rotbraune Holzloggia, rechts Fachwerkerker im Dachgeschoss, rote Ziegelmansarde. ANNAHME: Seiten- und Hoffronten",
+  "tris": {
+   "nah": 11333,
+   "mittel": 7084,
+   "fern": 952,
+   "kollision": 112
+  },
+  "materials": [
+   "Dach#a25446",
+   "Dachbahn",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#5f282b",
+   "Glatt#7d3438",
+   "Gusseisen",
+   "Holzbraun",
+   "Holzdunkel",
+   "Putz",
+   "Putz#c6c3b8",
+   "Putz#cecdc9",
+   "Rinne",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Jüngststraße 24 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "j25.glb",
+  "bau": "Jüngststraße 25. Foto Jüngststraße 25 09-2012.jpg. Roter Klinker mit Sandsteinquadern, Giebelrisalit mit eingezogenen Flanken und Aufsatz, Doppelfenster, hohe Schiefermansarde. ANNAHME: Garten- und Seitenfronten. Traufe nach dem Foto, das LoD2 gibt die Mansardkante als Traufe an",
+  "tris": {
+   "nah": 8970,
+   "mittel": 4570,
+   "fern": 686,
+   "kollision": 80
+  },
+  "materials": [
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinker#a4523a",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#cdbd97"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Jüngststraße 25 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "j27.glb",
+  "bau": "Jüngststraße 27. Foto Jüngststraße 27 09-2012.jpg. Oranger Klinker mit Sandsteingliederung, Erker mit steinernem Balkon, darüber Bogentür und schmaler Giebel mit Pfeileraufsatz, gekuppelte Fenster, Schiefermansarde mit Gauben. ANNAHME: Garten- und Seitenfronten",
+  "tris": {
+   "nah": 8714,
+   "mittel": 4878,
+   "fern": 790,
+   "kollision": 60
+  },
+  "materials": [
+   "Altstein#cdbd97",
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinker#b05a37",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockel#b9ab86",
+   "Sockelstein",
+   "Stein#cdbd97"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Jüngststraße 27 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "lh1.glb",
+  "bau": "Ludwig-Hartmann-Straße 1. Foto Ludwig-Hartmann-Straße 1.JPG. Eckhaus mit rundbogigem Erdgeschoss, schmale dreigeschossige Ecke mit Eingang, Freitreppe und Balkon, Schiefermansarde mit dichter Gaubenreihe. ANNAHME: Rückseite und Treppenhausvorbau",
+  "tris": {
+   "nah": 7143,
+   "mittel": 3793,
+   "fern": 581,
+   "kollision": 40
+  },
+  "materials": [
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#4a545c",
+   "Gusseisen",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cbb9a0",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#b9ab90"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Ludwig-Hartmann-Straße 1.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "lh11.glb",
+  "bau": "Ludwig-Hartmann-Straße 11. Foto Ludwig-Hartmann-Straße 11.JPG. Heller dreigeschossiger Bau, zwei schmale Risalite mit Rundbogenloggia und dunklem Holzbalkon im obersten Geschoss unter weit überstehenden steilen Giebeldächern, an der Seite Blendfenster. ANNAHME: Rückseite und Nordostseite, Erdgeschoss hinter den Bäumen",
+  "tris": {
+   "nah": 9014,
+   "mittel": 6286,
+   "fern": 996,
+   "kollision": 72
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#5a352b",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c6c5bf",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#a89f8b"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Ludwig-Hartmann-Straße 1.JPG (Giorgio Michele, CC0)",
+   "Ludwig-Hartmann-Straße 11.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "lh16.glb",
+  "bau": "Ludwig-Hartmann-Straße 16. Foto Ludwig-Hartmann-Straße 16 08-2012.jpg. Zweigeschossige Villa in Weiß mit mintgrünem Mittelteil, links verglaste Loggien über beide Geschosse mit Balustrade, Gauben mit Sandsteinrahmen. ANNAHME: rechter Teil hinter dem Baum, Garten- und Nordostseite",
+  "tris": {
+   "nah": 5347,
+   "mittel": 3453,
+   "fern": 439,
+   "kollision": 40
+  },
+  "materials": [
+   "Altstein#b5a98f",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#7a4a34",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#a8dab7",
+   "Putz#ccd3d1",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#b5a98f"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Ludwig-Hartmann-Straße 1.JPG (Giorgio Michele, CC0)",
+   "Ludwig-Hartmann-Straße 16 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "lh18.glb",
+  "bau": "Ludwig-Hartmann-Straße 18. Foto Ludwig-Hartmann-Straße 18 Dresden.JPG. Ockerfarbene Villa mit hellen Wandstreifen, rotem Mansarddach mit kleinen Bogengauben, an der Seite geschweifter Giebel mit Rundfenster über dem Eingangsvorbau, grüne Fensterläden und Relieftafel. ANNAHME: Garten- und Südwestseite",
+  "tris": {
+   "nah": 4625,
+   "mittel": 3047,
+   "fern": 520,
+   "kollision": 66
+  },
+  "materials": [
+   "Dach#a8604f",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fenstergruen",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d8b388",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Stein#8d857a",
+   "Stein#8f8c84",
+   "Stein#a5a196",
+   "Stein#a9a396",
+   "Stein#bdb8ae"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Ludwig-Hartmann-Straße 1.JPG (Giorgio Michele, CC0)",
+   "Ludwig-Hartmann-Straße 18 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "lh19.glb",
+  "bau": "Ludwig-Hartmann-Straße 19. Foto Ludwig-Hartmann-Straße 19.JPG. Rechts zweigeschossiger Putzwürfel unter flachem, weit überstehendem Zeltdach mit Sandsteinerker an der Seite, links Flügel mit zwei Fachwerkgiebeln unter Schiefer. Lage nach dem Denkmalpunkt. ANNAHME: Höhen der Giebel (im LoD2 eingeebnet), Garten- und Nordostseite",
+  "tris": {
+   "nah": 3678,
+   "mittel": 2594,
+   "fern": 494,
+   "kollision": 80
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#c9c7bd",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#b0a58c"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Ludwig-Hartmann-Straße 1.JPG (Giorgio Michele, CC0)",
+   "Ludwig-Hartmann-Straße 19.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "lh20.glb",
+  "bau": "Ludwig-Hartmann-Straße 20. Foto Ludwig-Hartmann-Straße 20 Dresden.JPG. Eingeschossige Villa mit Schiefermansarde, in der Mitte zweigeschossiger vieleckiger Vorbau mit Freitreppe, umlaufendem Balustradenbalkon und zurückgesetztem Obergeschoss vor einem höheren Mittelbau mit Attika. ANNAHME: Fenster der seitlichen Teile (hinter Bäumen), Garten- und Seitenfronten",
+  "tris": {
+   "nah": 3838,
+   "mittel": 2670,
+   "fern": 582,
+   "kollision": 59
+  },
+  "materials": [
+   "Altstein#c9c7ba",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Putz",
+   "Putz#c0ccb6",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c9c7ba"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Ludwig-Hartmann-Straße 20 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "lh23.glb",
+  "bau": "Ludwig-Hartmann-Straße 23. Fotos Ludwig-Hartmann-Straße 23.JPG, Ludwig-Hartmann-Straße 23, Dresden (2165).jpg. Hellgrün verputzte Villa, links zweigeschossige verglaste Holzveranda mit grünen Bogenfeldern, daneben Risalit mit flachem Dreiecksgiebel und drei Steinaufsätzen, rechte Kante gequadert. ANNAHME: Garten- und Seitenfronten",
+  "tris": {
+   "nah": 5629,
+   "mittel": 3757,
+   "fern": 376,
+   "kollision": 45
+  },
+  "materials": [
+   "Dach#7b5548",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#47493a",
+   "Glatt#5e604c",
+   "Glatt#7fa58a",
+   "Glatt#8f9080",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c3cbb0",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#8b8e62",
+   "Stein#bdb387",
+   "Stein#bdb496",
+   "Stein#cbc9bb"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Ludwig-Hartmann-Straße 23, Dresden (2165).jpg (Kalispera Dell, CC BY 3.0)",
+   "Ludwig-Hartmann-Straße 23.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "lh26.glb",
+  "bau": "Ludwig-Hartmann-Straße 26. Foto Ludwig-Hartmann-Straße 26 08-2012.jpg. Weiße Villa mit geschweiftem Giebel und Kugelaufsatz, links breite Loggienbögen in beiden Geschossen, im Erdgeschoss Rundbogenfenster, blaugrüne Fensterrahmen, rotes Ziegeldach. ANNAHME: Garten- und Nordostseite",
+  "tris": {
+   "nah": 8221,
+   "mittel": 4430,
+   "fern": 476,
+   "kollision": 63
+  },
+  "materials": [
+   "Dach#a4553f",
+   "Dachbahn",
+   "Fenstertuerkis",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d1d0ca",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#b3a78f"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Ludwig-Hartmann-Straße 26 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "lh30.glb",
+  "bau": "Ludwig-Hartmann-Straße 30. Foto Ludwig-Hartmann-Straße 30 Dresden.JPG. Blassgrüne Villa mit Mittelrisalit, im Erdgeschoss Muschelbögen und Dreiecksgiebel über den Fenstern, im Obergeschoss gerade Verdachungen auf Konsolen, Eckquader im Erdgeschoss. Hausinschrift weggelassen. ANNAHME: Eingang an der Nordostseite, Garten- und Südwestseite",
+  "tris": {
+   "nah": 5160,
+   "mittel": 3912,
+   "fern": 446,
+   "kollision": 68
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gittergrau",
+   "GlasHaus",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#bdc9c1",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#a89f80",
+   "Stein#c6bf9f"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Ludwig-Hartmann-Straße 30 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "lh36.glb",
+  "bau": "Ludwig-Hartmann-Straße 36. Foto Ludwig-Hartmann-Straße 36 08-2012.jpg. Hellgelbes zweigeschossiges Haus unter hohem rotem Mansarddach mit breitem Dachaufbau und ziegelgedecktem Traufgesims, an der Seite dreigeschossige Balkonanlage aus Stahl. ANNAHME: Garten- und Nordostseite",
+  "tris": {
+   "nah": 6179,
+   "mittel": 4699,
+   "fern": 669,
+   "kollision": 64
+  },
+  "materials": [
+   "Dach#a45a49",
+   "Fensterweiss",
+   "Gittergrau",
+   "GlasHaus",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#b7ae8f",
+   "Putz#d6cfb2",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Stein#bdb59a"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Ludwig-Hartmann-Straße 36 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "lh45.glb",
+  "bau": "Ludwig-Hartmann-Straße 45. Foto Ludwig-Hartmann-Straße 45.JPG. Großes Eckhaus in hellem Gelb mit rotem Mansarddach, breiter Giebel mit Lünettenfenster zur Nebenstraße, zweiter geschweifter Giebel in der Straßenfront, dazwischen Gaubenreihe. Zwei Bauteile der Karte. Beschriftungen weggelassen. ANNAHME: Süd- und Hofseite, Achsen hinter den Bäumen",
+  "tris": {
+   "nah": 12528,
+   "mittel": 8698,
+   "fern": 1188,
+   "kollision": 68
+  },
+  "materials": [
+   "Dach#9c5341",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Holzdunkel",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d9cca8",
+   "Rinne",
+   "Sockelstein",
+   "Stein#cdc2a4"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Ludwig-Hartmann-Straße 45.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "lh5.glb",
+  "bau": "Ludwig-Hartmann-Straße 5. Foto Ludwig-Hartmann-Straße 5.JPG. Beiderseits zweigeschossige verglaste Vorbauten mit roten Rahmen und Dachbalkon, in der Mitte Giebel mit Rundbogenfenster über dem Eingang unter gewölbtem Blechdach, weit überstehendes Walmdach. ANNAHME: Garten- und Nordostseite",
+  "tris": {
+   "nah": 7597,
+   "mittel": 5384,
+   "fern": 813,
+   "kollision": 72
+  },
+  "materials": [
+   "Dach#8a4b3c",
+   "Eisengrau",
+   "Fensterrot",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Holzrot",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cdbd97",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefer#8a9096",
+   "Sockelstein",
+   "Stein#c3b592"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Ludwig-Hartmann-Straße 5.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "lh7.glb",
+  "bau": "Ludwig-Hartmann-Straße 7. Foto Ludwig-Hartmann-Straße 7.JPG. Rosafarbener dreigeschossiger Bau mit Mittelrisalit, beiderseits offene weiße Holzloggien über zwei Geschosse mit Balkon darüber. ANNAHME: Rückseite, rechte Loggia (hinter dem Baum) wie die linke",
+  "tris": {
+   "nah": 12116,
+   "mittel": 8102,
+   "fern": 994,
+   "kollision": 64
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c79f8a",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#b9ab93"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Ludwig-Hartmann-Straße 7.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "lh9.glb",
+  "bau": "Ludwig-Hartmann-Straße 9. Fotos Ludwig-Hartmann-Straße 9.JPG, 2024-08-03 Ludwig-Hartmann-Straße 9, Dresden-Neugruna.jpg. Ockerfarbener dreigeschossiger Bau, an beiden Enden der Straßenfront vieleckige Standerker aus grauem Holz mit großen Fenstern unter weit überstehendem Dach. ANNAHME: Rückseite und Nordostseite",
+  "tris": {
+   "nah": 11411,
+   "mittel": 7219,
+   "fern": 927,
+   "kollision": 84
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#8d9193",
+   "Glatt#a9adad",
+   "Holzbraun",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d0a77a",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#a39a88"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "2024-08-03 Ludwig-Hartmann-Straße 9, Dresden-Neugruna.jpg (Maschienenbau, CC BY-SA 4.0)",
+   "Ludwig-Hartmann-Straße 9.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "m1.glb",
+  "bau": "Maystraße 1. Foto Maystraße 1 09-2012.jpg. Apricotfarbenes Eckhaus mit abgeschrägter, dreigeschossiger Ecke, Balkone auf Konsolen, Schiefermansarde. ANNAHME: Mitte der Straßenfront (hinter einer Birke), Rückseiten",
+  "tris": {
+   "nah": 7504,
+   "mittel": 4626,
+   "fern": 651,
+   "kollision": 36
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterrot",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Putz",
+   "Putz#deb587",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#d6ba95"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Maystraße 1 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "m11.glb",
+  "bau": "Maystraße 11. Foto Maystraße 11 09-2012.jpg. Heller Putzbau mit weit überstehendem dunklem Holzdach, über den Fenstern des Kniestocks kleine Bogengiebel, in der Mitte ein großer mit Drillingsfenstern unter Dreiecksverdachungen. ANNAHME: rechter Teil des Erdgeschosses (hinter Büschen), Garten- und Südostseite",
+  "tris": {
+   "nah": 5927,
+   "mittel": 3894,
+   "fern": 701,
+   "kollision": 58
+  },
+  "materials": [
+   "Fensterdunkel",
+   "GlasHaus",
+   "Holzdunkel",
+   "Putz",
+   "Putz#cfcdc6",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#aaa088"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Maystraße 11 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "m17.glb",
+  "bau": "Maystraße 17. Foto Maystraße 17 09-2012.jpg. Schmaler Putzbau mit Kranzgesims und zwei Fensterachsen mit geraden Verdachungen, rechts anschließend zweigeschossige verglaste Veranda aus rotbraunem Holz mit grünen Oberlichtern. ANNAHME: Garten- und Südostseite",
+  "tris": {
+   "nah": 3648,
+   "mittel": 2636,
+   "fern": 346,
+   "kollision": 36
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#6a3437",
+   "Glatt#7f9470",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c6c9bf",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#b8ae95"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Maystraße 17 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "m21.glb",
+  "bau": "Maystraße 21. Foto Maystraße 21 09-2012.jpg. Rotes Eckhaus mit Schieferdach: zur Hofmannstraße ein zweigeschossiger Giebelrisalit mit rundbogigen Fenstern im Erdgeschoss, daneben niedrige Traufseiten, Giebelwand zur Maystraße. ANNAHME: Lage nach Denkmalpunkt und Umriss, linker Teil der Front und Gartenseiten",
+  "tris": {
+   "nah": 4077,
+   "mittel": 1966,
+   "fern": 237,
+   "kollision": 58
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#4a3a36",
+   "Glatt#6e3a30",
+   "Putz",
+   "Putz#aa6a5a",
+   "Putz#c1765e",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Stein#c3b698"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Maystraße 21 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "m3.glb",
+  "bau": "Maystraße 3. Foto Maystraße 3 09-2012.jpg. Zartrosa Villa, davor zweigeschossige gesägte Holzveranda mit weitem Bogen und Giebel, je eine Achse daneben mit Dreiecksverdachung unten und gerader oben, Eckquader. ANNAHME: Seiten und Garten. Dachneigung nach dem Foto, das LoD2 ist steiler",
+  "tris": {
+   "nah": 6911,
+   "mittel": 4771,
+   "fern": 660,
+   "kollision": 40
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#4d3122",
+   "Glatt#74492f",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#e1b9aa",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#cfc3a4"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Maystraße 3 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "m30.glb",
+  "bau": "Maystraße 30. Foto Maystraße 30 09-2012.jpg. Kleine helle Villa: links Pavillon mit breitem Dachüberstand, Drillings- und Doppelfenster, rechts zurückgesetzter Flügel, am Pavillon links Holzbalkon über einer Laube. Schriftzug weggelassen. ANNAHME: Gartenseiten",
+  "tris": {
+   "nah": 3186,
+   "mittel": 2346,
+   "fern": 498,
+   "kollision": 52
+  },
+  "materials": [
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Holztuer",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#cccbc4",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#b9ae90"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Maystraße 30 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "m4.glb",
+  "bau": "Maystraße 4. Foto Maystraße 4 08-2012.jpg. Eingeschossige helle Villa mit hoher Schiefermansarde und Rundgauben, Mittelbau mit Erker, Balkon, drei Bogenfenstern, Segmentgiebel und Aufsatz mit fünf Rundfenstern unter einer Haube. ANNAHME: Höhen nach dem Foto (das LoD2 führt den Erker nur als Schräge), Seiten und Garten",
+  "tris": {
+   "nah": 8066,
+   "mittel": 4877,
+   "fern": 737,
+   "kollision": 48
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzdunkel",
+   "Putz",
+   "Putz#d2cbb8",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#b9b29f",
+   "Stein#d6d0be"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Maystraße 4 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "m5.glb",
+  "bau": "Maystraße 5. Foto Maystraße 5 09-2012.jpg. Weiße Villa mit zurückgesetztem, verschiefertem Dachgeschoss unter flachem Dach, Doppelachse mit Dreiecksverdachungen, rechts zweigeschossig verglaste Loggia, links Türmchen mit spitzem Helm. ANNAHME: Garten- und Nordostseite, Fenster des Dachgeschosses",
+  "tris": {
+   "nah": 7115,
+   "mittel": 5843,
+   "fern": 548,
+   "kollision": 63
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterweiss",
+   "Gittergrau",
+   "GlasHaus",
+   "Glatt#3a4046",
+   "Putz",
+   "Putz#c4c4bf",
+   "Putz#cbcbc7",
+   "Rinne",
+   "Schiefer",
+   "Schiefer#8b9296",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c2bda9"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Maystraße 5 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "m6.glb",
+  "bau": "Maystraße 6. Foto Maystraße 6 08-2012.jpg. Landhaus mit hohem, unten ausschwingendem Giebel zur Straße über einem polygonalen Vorbau, seitlich niedrige Trauffronten mit weißen Klappläden, unten Bogenfenster. ANNAHME: linke Hälfte der Straßenfront (hinter Bäumen) wie die rechte, übrige Seiten. Der Giebel fehlt im LoD2 und folgt dem Foto",
+  "tris": {
+   "nah": 5886,
+   "mittel": 3487,
+   "fern": 523,
+   "kollision": 153
+  },
+  "materials": [
+   "Dach#96685a",
+   "Fensterweiss",
+   "GlasHaus",
+   "Putz",
+   "Putz#cdcfc0",
+   "Putz#d2d2c8",
+   "Rinne",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Maystraße 6 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "m8.glb",
+  "bau": "Maystraße 8. Foto Maystraße 8 08-2012.jpg. Villa aus gelbem Klinker und Sandstein, links Pavillon mit Drillingsfenster und flachem Zeltdach, rechts Turm mit steiler Schieferpyramide, dazwischen Fachwerk, ganz links Anbau mit Balustrade. ANNAHME: Garten- und Seitenfronten, Turmhöhe nach dem Foto (im LoD2 gekappt)",
+  "tris": {
+   "nah": 7901,
+   "mittel": 4581,
+   "fern": 737,
+   "kollision": 64
+  },
+  "materials": [
+   "Altstein#cdbf9c",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzrot",
+   "Klinker#c4975a",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#cbbfa6",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#cdbf9c"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Maystraße 8 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "oe10.glb",
+  "bau": "Oehmestraße 10. Foto Oehmestraße 10 08-2012.jpg. Eckhaus aus gelbem Klinker mit roten Klinkerstreifen, dreigeschossiger Eckkopf mit abgeschrägter Kante, Eingang und Balkon, oben Fenster unter Rundbogengiebeln, sonst Schiefermansarde. ANNAHME: Straßenfront hinter dem Baum, Garten- und Nordostseite",
+  "tris": {
+   "nah": 5308,
+   "mittel": 3426,
+   "fern": 752,
+   "kollision": 36
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinker#a9644f",
+   "Klinker#c09a68",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c3b08c",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c5bfae"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Oehmestraße 10 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "oe12.glb",
+  "bau": "Oehmestraße 12. Foto Oehmestraße 12 08-2012.jpg. Rosa Villa, auf allen Seiten dreigeschossige Risalite mit flachem Dach, dazwischen Schiefermansarde mit Doppelgauben, zur Straße Balkon über zwei Achsen, Dreiecksgiebel über den unteren Fenstern. ANNAHME: Garten- und Nordostseite wie die gezeigten",
+  "tris": {
+   "nah": 7707,
+   "mittel": 5279,
+   "fern": 814,
+   "kollision": 80
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dac3b0",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#b1a593"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Oehmestraße 12 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "oe3.glb",
+  "bau": "Oehmestraße 3. Foto Oehmestraße 3 08-2012.jpg. Cremefarbene Villa, in der Mitte dreigeschossiger Risalit mit breitem Rundgiebel, beiderseits Schiefermansarde mit Rundbogengauben, links Balkon im Obergeschoss. ANNAHME: rechter Teil hinter dem Baum wie links, Garten- und Seitenfronten",
+  "tris": {
+   "nah": 6559,
+   "mittel": 4044,
+   "fern": 514,
+   "kollision": 40
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#e2d2b2",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#bdae90"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Oehmestraße 3 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "oe6.glb",
+  "bau": "Oehmestraße 6. Foto Oehmestraße 6 08-2012.jpg. Bräunliche unsanierte Villa, links Risalit mit breiten dreiteiligen Fenstern und Dreiecksgiebel, daneben zurückgesetzt der Balkon, an der linken Seite offene Loggia im Obergeschoss, Kranzgesims auf Konsolen. ANNAHME: rechter Teil und Erdgeschoss hinter der Hecke, Garten- und Nordostseite",
+  "tris": {
+   "nah": 7235,
+   "mittel": 4803,
+   "fern": 530,
+   "kollision": 40
+  },
+  "materials": [
+   "Altstein#a3937a",
+   "Dachbahn",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b39f82",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#a3937a"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Oehmestraße 6 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "rb1.glb",
+  "bau": "Reinhold-Becker-Straße 1. Foto Reinhold-Becker-Straße 1 08-2012.jpg. Weiße Villa unter hohem Ziegelwalm, vorspringender Eckbau, in der Nische daneben ein runder Erker mit dunkler Blechhaube, tiefere Südwestseite mit grünen Läden und langer Schleppgaube, heller Schornstein auf dem First. ANNAHME: Garten- und Nordostseite, Erdgeschoss hinter der Mauer",
+  "tris": {
+   "nah": 5170,
+   "mittel": 3742,
+   "fern": 620,
+   "kollision": 72
+  },
+  "materials": [
+   "Dach#b2633f",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#8fb0a2",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#d3cdbd",
+   "Putz#d8d8d3",
+   "Rinne",
+   "Schiefer#3a4045",
+   "Sockelstein",
+   "Stein#b5a88e"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Reinhold-Becker-Straße 1 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "rb10.glb",
+  "bau": "Reinhold-Becker-Straße 10. Foto Reinhold-Becker-Straße 10 08-2012.jpg. Weiße Villa, links Giebelflügel mit vieleckigem Erkervorbau und Balkon, darüber Doppelfenster unter Bogenverdachung und weit überstehender Giebel mit dunklen Streben, rechts zurückgesetzter Teil mit dunkler Holzveranda in zwei Geschossen. ANNAHME: Veranda hinter dem Nadelbaum, Garten- und Seitenfronten",
+  "tris": {
+   "nah": 6791,
+   "mittel": 4689,
+   "fern": 758,
+   "kollision": 72
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterweiss",
+   "Gittergrau",
+   "GlasHaus",
+   "Glatt#3d3c37",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d8d9d7",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Stein#c9c6bb"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Reinhold-Becker-Straße 10 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "rb12.glb",
+  "bau": "Reinhold-Becker-Straße 12. Foto Reinhold-Becker-Straße 12 08-2012.jpg. Blassrosa Putzbau mit Schieferdach im Schweizer Stil: tannengrüne Windbretter mit durchbrochenem Brettfeld in der Giebelspitze, flacher Quergiebel zur Straße, grüne Fenster in Sandsteinrahmen. ANNAHME: rechter Teil der Straßenfront hinter Bäumen, Hof- und Nordostseite",
+  "tris": {
+   "nah": 3645,
+   "mittel": 2355,
+   "fern": 401,
+   "kollision": 43
+  },
+  "materials": [
+   "Fenstertuerkis",
+   "GlasHaus",
+   "Glatt#2d554b",
+   "Glatt#4c5559",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b7a69b",
+   "Putz#cdbcb0",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#6b6f74",
+   "Schiefergrat",
+   "Stein#bcb39f"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Reinhold-Becker-Straße 12 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "rb22.glb",
+  "bau": "Reinhold-Becker-Straße 22. Foto Reinhold-Becker-Straße 22.jpg. Helle Villa mit hohem, hohl geschweiftem Giebel, bräunlichen Quadern an allen Kanten, rundbogigen Fenstern im Erdgeschoss und kleinem Eingangsvorbau unter Schieferhaube an der rechten Seite. ANNAHME: Garten- und Südwestseite, Lage des Vorbaus längs der Seitenfront",
+  "tris": {
+   "nah": 7888,
+   "mittel": 4661,
+   "fern": 616,
+   "kollision": 93
+  },
+  "materials": [
+   "Dach#8f4b3c",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holztuer",
+   "Putz",
+   "Putz#cecfc2",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#a5937a",
+   "Stein#a88f80"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Reinhold-Becker-Straße 22.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "rb5.glb",
+  "bau": "Reinhold-Becker-Straße 5. Fotos Tolkewitzer Straße 2011-09 022.jpg, Tolkewitzer Straße 2011-09 024.jpg, Bruecke-Most-Villa Dresden.JPG, Reinhold-Becker-Straße 5, Dresden (2686).jpg. Orangefarbene Villa mit weißen Ecklisenen. Zur Tolkewitzer Straße breiter Mansardgiebel mit grauem Schieferbehang und vorgezogener ockergelber Dachuntersicht, Vorbau mit Drillingsfenster und Balusterbalkon, dahinter gerundeter Erker mit drei kleinen Fenstern. Zeltdach, im Nordwesten quadratischer Turm mit dreistufigem Helm, im Nordosten Anbau mit runder Dachterrasse, im Südosten Altan. Stuckgirlanden weggelassen. ANNAHME: Fenster der Nordwest- und Nordostseite, Form des Schweifgiebels unter dem Turm (nur von der Seite zu sehen), Windfang, Erdgeschoss im Südosten",
+  "tris": {
+   "nah": 11565,
+   "mittel": 8143,
+   "fern": 1131,
+   "kollision": 108
+  },
+  "materials": [
+   "Altstein#cdb98c",
+   "Dach#6e3f34",
+   "Dach#9a4a36",
+   "Dachbahn",
+   "Fensterweiss",
+   "Gittergrau",
+   "GlasHaus",
+   "Glatt#444a50",
+   "Glatt#4a3630",
+   "Glatt#5a4030",
+   "Glatt#5d4a38",
+   "Glatt#8f979c",
+   "Glatt#d3a04c",
+   "Holzbraun",
+   "Holzdunkel",
+   "Putz",
+   "Putz#c0973f",
+   "Putz#c9bfae",
+   "Putz#d9d2c0",
+   "Putz#dc9e51",
+   "Rinne",
+   "Schiefer",
+   "Schiefer#5a5d60",
+   "Schiefer#9c9a94",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#8f8a7e",
+   "Stein#a8a59d",
+   "Stein#d8d0bc"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Bruecke-Most-Villa Dresden.JPG (Blasewitzer1, Public domain)",
+   "Reinhold-Becker-Straße 5, Dresden (2686).jpg (Kalispera Dell, CC BY 3.0)",
+   "Tolkewitzer Straße 2011-09 022.jpg (Don-kun, Kolossos, CC BY-SA 3.0)",
+   "Tolkewitzer Straße 2011-09 024.jpg (Don-kun, Kolossos, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "rb7.glb",
+  "bau": "Ecklaube Tolkewitzer Straße / Reinhold-Becker-Straße. Fotos Ecklaube Tolkewitzer Straße-Reinhold-Becker-Straße Blasewitz 1.JPG, Ecklaube Tolkewitzer Straße-Reinhold-Becker-Straße Blasewitz 2.JPG, Reinhold-Becker-Straße 7 09-2012.jpg. Offene, fast schwarze Holzlaube auf einer Sandsteinmauer, gestrecktes Achteck, die breite Seite zur Kreuzung, Schindeldach mit kleinem Aufsatz. Lage nach Luftbild und Straßenachsen. ANNAHME: Rückseite wie vorn",
+  "tris": {
+   "nah": 2288,
+   "mittel": 1168,
+   "fern": 652,
+   "kollision": 24
+  },
+  "materials": [
+   "Dachbahn",
+   "Glatt#3a342f",
+   "Glatt#8f8f80",
+   "Holzdunkel",
+   "Putz",
+   "Quaderstein",
+   "Schiefer#666c62",
+   "Sockel#85806f"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Ecklaube Tolkewitzer Straße-Reinhold-Becker-Straße Blasewitz 1.JPG (Brücke-Osteuropa, CC0)",
+   "Ecklaube Tolkewitzer Straße-Reinhold-Becker-Straße Blasewitz 2.JPG (Brücke-Osteuropa, CC0)",
+   "Reinhold-Becker-Straße 7 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "rb8.glb",
+  "bau": "Reinhold-Becker-Straße 8. Foto Reinhold-Becker-Straße 8 08-2012.jpg. Helle Villa, in der Mitte steinerner Vorbau mit zwei breiten dunklen Fenstern, darüber offene dunkle Holzveranda mit Dachterrasse, Schieferdach mit weißen Giebelgauben, Eckquader. ANNAHME: Achsen hinter den Bäumen, Garten- und Seitenfronten",
+  "tris": {
+   "nah": 6744,
+   "mittel": 4968,
+   "fern": 672,
+   "kollision": 32
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#4a4340",
+   "Glatt#d4d8d2",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d9d9d4",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Stein#c4b9a2",
+   "Stein#cbc5b6"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Reinhold-Becker-Straße 8 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "s11.glb",
+  "bau": "Schaufußstraße 11, 11b, 11c. Foto Schaufußstraße 11-11c 08-2012.jpg. Weißes Reihenhaus aus drei Teilen unter gemeinsamem Ziegelwalm, braune Klappläden, breite Giebelgaube über der Mitte, zwei Dreiecksgauben, offener Vorbau mit Pfeilern und Ziegeldach. ANNAHME: Garten- und Schmalseiten",
+  "tris": {
+   "nah": 3362,
+   "mittel": 2606,
+   "fern": 634,
+   "kollision": 76
+  },
+  "materials": [
+   "Dach#a8523c",
+   "Dachbahn",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3a3f42",
+   "Glatt#50575c",
+   "Glatt#5a4640",
+   "Glatt#84908b",
+   "Glatt#a8743a",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d8d8d2",
+   "Rinne",
+   "Sandstein",
+   "Sockel#a99c8c",
+   "Sockelstein",
+   "Stein#d6cfb4"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Schaufußstraße 11-11c 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sb13.glb",
+  "bau": "Sebastian-Bach-Straße 13. Foto Sebastian-Bach-Straße 13 09-2012.jpg. Unsanierter brauner Putzbau mit weit ausladendem Gesims unter dem helleren Attikageschoss, halbrunder Sandsteinvorbau mit hohen Fenstern und Balusterbrüstung. ANNAHME: linker Teil hinter der Fichte, Garten- und Seitenfronten",
+  "tris": {
+   "nah": 6287,
+   "mittel": 4171,
+   "fern": 635,
+   "kollision": 51
+  },
+  "materials": [
+   "Altstein#bba981",
+   "Dach#9c5744",
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#a5916c",
+   "Putz#b9a076",
+   "Putz#cbb98f",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#bba981"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Sebastian-Bach-Straße 13 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sb15.glb",
+  "bau": "Sebastian-Bach-Straße 15. Foto Sebastian-Bach-Straße 15 09-2012.jpg. Gelbes Haus mit rotem Satteldach, Mittelrisalit mit eigenem Giebel und gekuppelten Fenstern, beiderseits je eine Achse mit steinerner Giebelgaube, Giebelseite mit zwei Achsen in drei Geschossen. Spaliere weggelassen. ANNAHME: Garten- und Nordostseite",
+  "tris": {
+   "nah": 3493,
+   "mittel": 2589,
+   "fern": 496,
+   "kollision": 74
+  },
+  "materials": [
+   "Dach#a35c43",
+   "Dachbahn",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dcca82",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#b9ab82"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Sebastian-Bach-Straße 15 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sb17.glb",
+  "bau": "Sebastian-Bach-Straße 17. Foto Sebastian-Bach-Straße 17 01-2013.jpg. Graubraune unsanierte Villa, Mittelrisalit mit zwei Achsen unter Dreiecksverdachungen, seitlich Segmentverdachungen, über der Traufe verschieferter Dachaufbau mit Giebel und dreiteiligem Fenster. ANNAHME: Garten- und Seitenfronten",
+  "tris": {
+   "nah": 4416,
+   "mittel": 3292,
+   "fern": 412,
+   "kollision": 66
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#a89d8a",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#968c79"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Sebastian-Bach-Straße 17 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sb18.glb",
+  "bau": "Sebastian-Bach-Straße 18. Foto Sebastian-Bach-Straße 18 08-2012.jpg. Weiße Villa mit steilem Schieferdach: links Flügel mit rotbraunem Holzgiebel, an der rechten Ecke Loggia mit Spitzbögen unter schlankem Turmhelm, kleine Dreiecksgauben. ANNAHME: Erdgeschoss (hinter Büschen), Garten- und Südwestseite",
+  "tris": {
+   "nah": 7016,
+   "mittel": 4006,
+   "fern": 934,
+   "kollision": 140
+  },
+  "materials": [
+   "Fensterdunkel",
+   "Fensterrot",
+   "GlasHaus",
+   "Glatt#55302a",
+   "Glatt#6f3f35",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#cfcfca",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#b8b1a1"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Sebastian-Bach-Straße 18 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sb2.glb",
+  "bau": "Sebastian-Bach-Straße 2. Fotos Sebastian-Bach-Straße 2 08-2012.jpg (Giebel zur Straße), Pavillon Sebastian-Bach-Straße 2 Blasewitz 1.JPG, Pavillon Sebastian-Bach-Straße 2 Blasewitz 2.JPG (Gartenhäuschen auf der Mauer an der Tolkewitzer Straße). Schlichtes Haus mit steilem Ziegeldach, sandfarbener Giebel mit zwei weiß gefassten Fenstern. Lage des Häuschens nach dem Luftbild (weiße Ortgangkante). ANNAHME: Fenster unterhalb des Giebels (auf dem Foto zugewachsen), Längsseiten, Tiefe des Häuschens; die Laubsägearbeit in seinem Giebel ist vereinfacht",
+  "tris": {
+   "nah": 2917,
+   "mittel": 2321,
+   "fern": 337,
+   "kollision": 64
+  },
+  "materials": [
+   "Dach#8b5a48",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2c1f1b",
+   "Glatt#3b302d",
+   "Glatt#6b5a55",
+   "Glatt#6e4034",
+   "Glatt#74645f",
+   "Glatt#8f9aa2",
+   "Glatt#a39a93",
+   "Glatt#a7a9a6",
+   "Glatt#c3c5c1",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cbb39c",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#66735f",
+   "Sockel#67655f",
+   "Sockel#77746d",
+   "Sockelstein",
+   "Stein#d3cec3"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Pavillon Sebastian-Bach-Straße 2 Blasewitz 1.JPG (Brücke-Osteuropa, CC0)",
+   "Pavillon Sebastian-Bach-Straße 2 Blasewitz 2.JPG (Brücke-Osteuropa, CC0)",
+   "Sebastian-Bach-Straße 2 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sb22.glb",
+  "bau": "Sebastian-Bach-Straße 22. Foto Sebastian-Bach-Straße 22 08-2012.jpg. Helles Haus mit zartem Grünton, Risalit und Giebelseite unter steilen Satteldächern mit weit überstehenden dunklen Dachkanten, Fenster mit cremefarbenen Rahmen, an der Giebelseite Veranda mit weißer Brüstung. Bewuchs weggelassen. ANNAHME: Garten- und Südwestseite",
+  "tris": {
+   "nah": 5028,
+   "mittel": 3544,
+   "fern": 738,
+   "kollision": 90
+  },
+  "materials": [
+   "Dach#8f5142",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#46403c",
+   "Putz",
+   "Putz#d3d9d5",
+   "Sockelstein",
+   "Stein#d3c9a4"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Sebastian-Bach-Straße 22 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sb24.glb",
+  "bau": "Sebastian-Bach-Straße 24. Foto Sebastian-Bach-Straße 24 08-2012.jpg. Weiße Villa mit steilem rotem Mansarddach, an der Südwestseite Schweifgiebel über Zierfries und großem Rundbogenfenster, daneben Doppelgaube, an der Ostecke dreigeschossiger Turm mit Pyramidendach und zwei Spitzen. ANNAHME: Garten- und Nordostseite, Achsen am Turm",
+  "tris": {
+   "nah": 5901,
+   "mittel": 3934,
+   "fern": 580,
+   "kollision": 56
+  },
+  "materials": [
+   "Dach#a85f4c",
+   "Dachbahn",
+   "Fenstergruen",
+   "Fensterweiss",
+   "Gittergrau",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d4d3cd",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#b5a98c",
+   "Stein#c9bfa4"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Sebastian-Bach-Straße 24 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sb3.glb",
+  "bau": "Sebastian-Bach-Straße 3. Foto Sebastian-Bach-Straße 3 09-2012.jpg. Apricotfarbene Villa mit genuteten Hausecken, davor dunkle Holzveranda mit Bogenstellung und Altan, Brüstungen mit Andreaskreuzen, Schiefermansarde mit weißer Doppelgaube unter Muschelgiebel und zwei einzelnen Gauben. ANNAHME: Garten- und Seitenfronten",
+  "tris": {
+   "nah": 6610,
+   "mittel": 4070,
+   "fern": 651,
+   "kollision": 44
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3a3832",
+   "Glatt#3b3d3e",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c0976a",
+   "Putz#caa879",
+   "Putz#dfb67f",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Stein#c9b48f",
+   "Stein#dcd2bd"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Sebastian-Bach-Straße 3 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sb4.glb",
+  "bau": "Sebastian-Bach-Straße 4, Vorderhaus. Foto Sebastian-Bach-Straße 4 08-2012.jpg. Fast weißes Haus mit Ziegeldach, Stichbogenfenster mit weißen Fensterfaschen, in der Mitte ein breites Zwerchhaus mit geradem Abschluss, davor eine tannengrüne Holzveranda mit Bögen und Balkon darüber. ANNAHME: Fenster des Erdgeschosses hinter der Hecke, Nordost- und Hofseite",
+  "tris": {
+   "nah": 4378,
+   "mittel": 2780,
+   "fern": 468,
+   "kollision": 64
+  },
+  "materials": [
+   "Dach#a2573f",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2c5a4e",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d6d2c6",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#d9d7d0"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Sebastian-Bach-Straße 4 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sb4n.glb",
+  "bau": "Sebastian-Bach-Straße 4, kleines Giebelhaus im Vorgarten. Foto Sebastian-Bach-Straße 4 08-2012.jpg (links). Weißer Giebel zur Straße mit zwei sandsteingefassten Fenstern unter flachem Ziegelüberstand. ANNAHME: Erdgeschoss (auf dem Foto hinter Hecke und Sonnenschirm) und Längsseiten",
+  "tris": {
+   "nah": 1259,
+   "mittel": 735,
+   "fern": 147,
+   "kollision": 20
+  },
+  "materials": [
+   "Dach#a2573f",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#c9c6bd",
+   "Holzdunkel",
+   "Putz",
+   "Putz#d9d7cf",
+   "Rinne",
+   "Sockelstein",
+   "Stein#cdbf9c"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Sebastian-Bach-Straße 4 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sb5.glb",
+  "bau": "Sebastian-Bach-Straße 5. Foto Sebastian-Bach-Straße 5 09-2012.jpg. Cremegelbe Villa mit flachem Mittelrisalit, davor zweigeschossige braune Holzveranda mit offenem Obergeschoss, Schiefermansarde mit hell gerahmten Gauben, in der Mitte eine breite. ANNAHME: Garten- und Seitenfronten",
+  "tris": {
+   "nah": 5350,
+   "mittel": 3978,
+   "fern": 624,
+   "kollision": 32
+  },
+  "materials": [
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#4b3630",
+   "Glatt#604640",
+   "Putz",
+   "Putz#c3bb9c",
+   "Putz#d2cbab",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Stein#c3b999"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Sebastian-Bach-Straße 5 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sb6.glb",
+  "bau": "Sebastian-Bach-Straße 6. Foto Sebastian-Bach-Straße 6 08-2012.jpg. Niedriges ziegelrotes Haus, Giebel zur Straße mit weißem Ortgang und zwei breit sandsteingefassten Fenstern mit braunen Rahmen, gemauerter Schornstein. Dachaufbauten nach dem Luftbild (zwei Schleppgauben nach Südwesten, eine nach Nordosten). ANNAHME: Erdgeschoss, Längsseiten",
+  "tris": {
+   "nah": 1673,
+   "mittel": 909,
+   "fern": 207,
+   "kollision": 20
+  },
+  "materials": [
+   "Dach#a85c42",
+   "GlasHaus",
+   "Glatt#d3d0c8",
+   "Holzbraun",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b8442f",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#d6cfba"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Sebastian-Bach-Straße 6 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sb8.glb",
+  "bau": "Sebastian-Bach-Straße 8. Foto Sebastian-Bach-Straße 6 08-2012.jpg (links im Bild), dazu das Luftbild. Neubau mit weißen Wänden, das oberste Geschoss rotbraun mit kleinen quadratischen Fenstern in Zweiergruppen, flaches dunkelbraunes Satteldach mit weitem Überstand. ANNAHME: untere Geschosse, Straßen- und Südwestseite",
+  "tris": {
+   "nah": 5592,
+   "mittel": 3608,
+   "fern": 532,
+   "kollision": 20
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#46312d",
+   "Holzdunkel",
+   "Putz",
+   "Putz#d3d5d8",
+   "Rinne",
+   "Schiefer#5a5350",
+   "Schiefergrat",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Sebastian-Bach-Straße 6 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sf18.glb",
+  "bau": "Schaufußstraße 18. Foto Schaufußstraße 18 08-2012.jpg. Weißes Haus, dessen Front als breiter Mansardgiebel bis unter die gemusterte Traufkante reicht, im Erdgeschoss Kastenerker mit braunem Holzbalkon, durchgehender Blumenkasten unter den Dachfenstern. Hausinschrift weggelassen. ANNAHME: linke Kante hinter dem Baum, Garten- und Seitenfronten",
+  "tris": {
+   "nah": 6104,
+   "mittel": 4572,
+   "fern": 682,
+   "kollision": 80
+  },
+  "materials": [
+   "Dach#a4584a",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5b3a30",
+   "Glatt#e0ddd4",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d6d6d3",
+   "Rinne",
+   "Sandstein",
+   "Sockel#a39a88",
+   "Stein#9a958c",
+   "Stein#aaa598"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Schaufußstraße 18 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sf19.glb",
+  "bau": "Schaufußstraße 19. Foto Schaufußstraße 19 09-2013.JPG. Große Villa im italienischen Stil: gequaderter Mittelbau mit Säulenvorhalle, Terrasse und drei Rundbogenfenstern, seitlich rosafarbene Blöcke mit Eckquadern und Dreiecksverdachungen, an der Südwestseite Vorbau mit drei hohen Bogenfenstern, weit überstehende flache Schieferdächer auf Kragbalken. ANNAHME: linker Teil hinter dem Baum, Garten- und Nordostseite",
+  "tris": {
+   "nah": 9464,
+   "mittel": 6064,
+   "fern": 707,
+   "kollision": 95
+  },
+  "materials": [
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#4a4038",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#d8bd88",
+   "Putz#e6cbb0",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#aa9f80",
+   "Stein#c3b795",
+   "Stein#cfc3a3",
+   "Stein#d2ba8b"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Schaufußstraße 19 09-2013.JPG (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sf20.glb",
+  "bau": "Schaufußstraße 20. Foto Schaufußstraße 20 08-2012.jpg. Rotes Klinkerhaus mit hellen Steinbändern, Risalit mit hohem Schweifgiebel, rechts zweigeschossige verglaste Veranda aus dunklem Holz, braune Mansarde mit spitzen Gauben. ANNAHME: Garten- und Seitenfronten",
+  "tris": {
+   "nah": 7707,
+   "mittel": 4483,
+   "fern": 790,
+   "kollision": 56
+  },
+  "materials": [
+   "Dach#66584e",
+   "Dachbahn",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#493a34",
+   "Holzdunkel",
+   "Klinker#9f5f55",
+   "Putz",
+   "Rinne",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#6e655c",
+   "Stein#8f7c66",
+   "Stein#b5aa92",
+   "Stein#cdc2a6"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Schaufußstraße 20 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sf22.glb",
+  "bau": "Schaufußstraße 22. Foto Schaufußstraße 22 08-2012.jpg. Schwesterhaus der Nummer 20 in gelbem Klinker mit roter Mansarde, Schweifgiebel zur Straße und kleinerer Giebel an der linken Seitenfront. ANNAHME: Garten- und Nordostseite",
+  "tris": {
+   "nah": 5913,
+   "mittel": 4049,
+   "fern": 630,
+   "kollision": 54
+  },
+  "materials": [
+   "Dach#a9553b",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinker#bd9659",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#6e655c",
+   "Stein#8f7c66",
+   "Stein#b9b2a2",
+   "Stein#cbbd97"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Schaufußstraße 22 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sf29.glb",
+  "bau": "Schaufußstraße 29. Foto Schaufußstraße 29 08-2012.jpg. Kleine Villa mit Klinkergiebel über verputztem Erdgeschoss, weit überstehendes Dach mit Sprengwerk und Zinkspitze, zwei Fenstertüren unter kleinen Helmdächern, rechts niedriger Flügel mit Holzveranda. ANNAHME: Garten- und Seitenfronten",
+  "tris": {
+   "nah": 3216,
+   "mittel": 2112,
+   "fern": 413,
+   "kollision": 62
+  },
+  "materials": [
+   "Dach#8a5342",
+   "Dachbahn",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Holzdunkel",
+   "Klinker#a05c42",
+   "Putz",
+   "Putz#cfbb90",
+   "Rinne",
+   "Schiefer",
+   "Schiefer#8b9296",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#cbc5b4"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Schaufußstraße 29 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sf3.glb",
+  "bau": "Schaufußstraße 3. Foto Schaufußstraße 3 08-2012.jpg. Cremefarbene Villa mit rotem Mansarddach, Fachwerkgiebel unter weit überstehendem Schwebedach mit Balkon, rechts zweigeschossige offene Holzloggia. ANNAHME: Fenster unter dem Giebel (hinter dem Baum), Garten- und Seitenfronten",
+  "tris": {
+   "nah": 6735,
+   "mittel": 4353,
+   "fern": 671,
+   "kollision": 32
+  },
+  "materials": [
+   "Dach#a5533a",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d2caae",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c3b48c"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Schaufußstraße 3 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sf31.glb",
+  "bau": "Schaufußstraße 31. Foto Schaufußstraße 31 08-2012.jpg. Weißes dreigeschossiges Mietshaus, an beiden Enden Risalite mit Balkonen und niedrigen Schweifgiebeln mit Kugeln und Aufsatz, dazwischen drei Achsen, im ersten Obergeschoss die mittlere mit Segmentverdachung, grüne Fenster. ANNAHME: rechter Risalit hinter dem Baum wie links, Garten- und Seitenfronten",
+  "tris": {
+   "nah": 11183,
+   "mittel": 6199,
+   "fern": 686,
+   "kollision": 48
+  },
+  "materials": [
+   "Fenstergruen",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d5d5d1",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c3bdaa",
+   "Stein#cbc8bd"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Schaufußstraße 31 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sf33.glb",
+  "bau": "Schaufußstraße 33. Foto Schaufußstraße 33 09-2012.jpg. Mintgrünes dreigeschossiges Mietshaus, rechts zwei Achsen mit breiten Balkonen auf Konsolen, darüber steinerner Dachaufsatz mit Fenster, Bogengiebel und Kugeln, im ersten Obergeschoss abwechselnde Verdachungen. ANNAHME: Garten- und Nordostseite",
+  "tris": {
+   "nah": 9264,
+   "mittel": 5198,
+   "fern": 596,
+   "kollision": 32
+  },
+  "materials": [
+   "Fensterrot",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cfe0d6",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#bdb5a2"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Schaufußstraße 33 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sf35.glb",
+  "bau": "Schaufußstraße 35. Foto Schaufußstraße 35 08-2012.jpg. Blassgrünes dreigeschossiges Eckhaus, an der Ecke höherer Kopf mit steilem Schieferhelm und großen Fenstertüren im Erdgeschoss, zur Seitenstraße Balkone vor einer Doppelachse, grüne Fenster. ANNAHME: Straßenfront hinter dem Baum, Garten- und Nordostseite, Umriss des Helms",
+  "tris": {
+   "nah": 8493,
+   "mittel": 4882,
+   "fern": 732,
+   "kollision": 48
+  },
+  "materials": [
+   "Fenstergruen",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d9dfcb",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c2b999"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Schaufußstraße 35 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sf5.glb",
+  "bau": "Schaufußstraße 5 und 7. Foto Schaufußstraße 5-7 08-2012.jpg. Doppelhaus unter hohem rotem Walmdach, links hellgraue, rechts cremefarbene Hälfte, je ein breiter Dachaufbau mit geschweiften Flanken und eigenem Dach, links Bogen des Hauseingangs, rechts Loggien, linke Seitenwand im Obergeschoss mit Ziegeln behängt. Bewuchs weggelassen. ANNAHME: Eingang der rechten Hälfte, Garten- und Südwestseite",
+  "tris": {
+   "nah": 6166,
+   "mittel": 4448,
+   "fern": 728,
+   "kollision": 76
+  },
+  "materials": [
+   "Dach#ab5a40",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#a9a9aa",
+   "Putz#c6c7ca",
+   "Putz#e0d5b8",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#b9a99c"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Schaufußstraße 5-7 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sf6.glb",
+  "bau": "Schaufußstraße 6. Foto Schaufußstraße 6 08-2012.jpg. Eingeschossiges Haus aus orangerotem Klinker mit Sandsteingliederung und roten Bögen, Giebelrisalit mit steinernen Schrägen, Rundfenster und Aufsatz, daneben Dach mit dunklen Holzgauben unter kleinen Ziegelhelmen, heller Kamin. ANNAHME: rechte Hälfte der Straßenfront, Garten- und Nordostseite",
+  "tris": {
+   "nah": 5853,
+   "mittel": 3485,
+   "fern": 480,
+   "kollision": 77
+  },
+  "materials": [
+   "Dach#a85f4f",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Klinker#9c4636",
+   "Klinker#a04a38",
+   "Klinker#b0704c",
+   "Klinker#c0804f",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#c9c4bd",
+   "Rinne",
+   "Sandstein",
+   "Stein#bdb39c"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Schaufußstraße 6 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sf8.glb",
+  "bau": "Schaufußstraße 8. Foto Schaufußstraße 8 08-2012.jpg. Pfirsichfarbene Villa mit weißlichen Gewänden und flachem Dach, davor dunkelgrüne zweigeschossige Holzveranda mit Bogenstellung und kleinem Giebel. ANNAHME: Front hinter dem Nadelbaum, Garten- und Nordostseite",
+  "tris": {
+   "nah": 5487,
+   "mittel": 4430,
+   "fern": 582,
+   "kollision": 64
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#53574a",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cdc6bb",
+   "Putz#e3ba91",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#d3cdc3"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Schaufußstraße 8 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sf9.glb",
+  "bau": "Schaufußstraße 9. Foto Schaufußstraße 9 08-2012.jpg. Heller Putzbau mit drei Achsen, breitem Fachwerkaufbau über der Traufe, daneben dunkle Holzloggien in zwei Geschossen mit Altan und rechts eine schmale Achse unter spitzem Zeltdach. ANNAHME: Garten- und Seitenfronten, Achse unter dem Zeltdach",
+  "tris": {
+   "nah": 6336,
+   "mittel": 4160,
+   "fern": 686,
+   "kollision": 56
+  },
+  "materials": [
+   "Dach#a8583a",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3c3a38",
+   "Glatt#4a453f",
+   "Holzdunkel",
+   "Putz",
+   "Putz#b9b1a0",
+   "Putz#d0c7b4",
+   "Rinne",
+   "Schiefergrat",
+   "Stein#b3a87e"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Schaufußstraße 9 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "si1.glb",
+  "bau": "Simrockstraße 1. Foto Simrockstraße 1 08-2012.jpg. Blassblaues Wohnhaus der zwanziger Jahre auf rotbraunem Klinkersockel, weit ausladende gekehlte Traufe, darüber auf jeder Seite ein breiter verputzter Dachaufbau mit eigenem Ziegelwalm, hohes rotes Walmdach. Nach dem Luftbild: Aufbauten auch an den Gartenseiten. ANNAHME: Fenster der Garten- und Schmalseiten",
+  "tris": {
+   "nah": 5936,
+   "mittel": 4080,
+   "fern": 592,
+   "kollision": 16
+  },
+  "materials": [
+   "Dach#bd5f45",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinker#7d4b40",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c0cacd",
+   "Rinne",
+   "Sandstein",
+   "Stein#dcd9cd"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Simrockstraße 1 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "si2.glb",
+  "bau": "Simrockstraße 2. Foto Simrockstraße 2 08-2012.jpg. Dreigeschossiges Mietshaus aus rotem Klinker mit reicher Sandsteingliederung, Achsen paarweise an den Seiten, im ersten Obergeschoss Doppelgiebel über den Paaren, breiter Sandsteinfries unter der Traufe. ANNAHME: Erdgeschoss hinter den Sträuchern, Garten- und Nordwestseite",
+  "tris": {
+   "nah": 5180,
+   "mittel": 3700,
+   "fern": 444,
+   "kollision": 46
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinker#b8685d",
+   "Putz",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#cbc0a4"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Simrockstraße 2 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sp1.glb",
+  "bau": "Spohrstraße 1. Foto Spohrstraße 1 08-2012.jpg. Weiße Villa mit rotem Ziegeldach, Mittelrisalit mit Schweifgiebel und Fächerfeld über dem Drillingsfenster, rechts steinerne Loggien, seitlich zweiter Schweifgiebel und Vordach. ANNAHME: Nord- und Ostseite",
+  "tris": {
+   "nah": 8773,
+   "mittel": 5207,
+   "fern": 784,
+   "kollision": 72
+  },
+  "materials": [
+   "Altstein#c9b78f",
+   "Dach#8e3c2d",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Putz",
+   "Putz#d8cdb6",
+   "Rinne",
+   "Sockelstein",
+   "Stein#c9b78f"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Spohrstraße 1 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "sp3.glb",
+  "bau": "Spohrstraße 3. Fotos Spohrstraße 3 08-2012.jpg, Dresden Spohrstraße 3 (17.6.2.40.090296). Große weiße Villa, rotes Mansarddach mit Spitzhelmgauben, Renaissancegiebel über drei Balkonen, runder Eckturm mit rotem Zwiebelhelm, dunkelgrüner Holzvorbau. ANNAHME: Nord- und Ostseite",
+  "tris": {
+   "nah": 14112,
+   "mittel": 8024,
+   "fern": 1070,
+   "kollision": 100
+  },
+  "materials": [
+   "Dach#8b3a2c",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#33473a",
+   "Gusseisen",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d8cfba",
+   "Rinne",
+   "Sandstein",
+   "Sandsteingrau",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c6b48d"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Spohrstraße 3 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t13.glb",
+  "bau": "Tolkewitzer Straße 13. Fotos Tolkewitzer Straße 13 08-2012.jpg, Dresden Tolkewitzer Straße 13 (17.6.2.40.090757). Dreigeschossiger Putzbau mit Rundbogenfenstern im Erdgeschoss, neugotischem Giebel und rotem Zahnfries. ANNAHME: Seiten zum Hof, Anbau als offene Holzveranda",
+  "tris": {
+   "nah": 13385,
+   "mittel": 7255,
+   "fern": 924,
+   "kollision": 81
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterrot",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Holzrot",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dacead",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c8bea6"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 13 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t18.glb",
+  "bau": "Tolkewitzer Straße 18. Foto Tolkewitzer Straße 18 08-2012.jpg. Zweigeschossiger heller Putzbau mit sieben Achsen, graue Steingewände, oben gerade Verdachungen und in der Mitte ein Blindfenster mit Dreiecksgiebel, unten Ladenfenster und zwei Türen, auf dem Ziegeldach drei breite Gauben mit rotem Biberschwanzbehang und je zwei Fenstern. Werbetafeln weggelassen. ANNAHME: Fenster der Rückseite und des Südostgiebels",
+  "tris": {
+   "nah": 3658,
+   "mittel": 2546,
+   "fern": 342,
+   "kollision": 22
+  },
+  "materials": [
+   "Dach#8a4337",
+   "Dach#8f4f3f",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#a9a496",
+   "Putz#cdc8b8",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#8f8a7c"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 18 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t22.glb",
+  "bau": "Tolkewitzer Straße 22. Foto Tolkewitzer Straße 2011-09 019.jpg. Eckhaus mit dreigeschossigem abgeschrägtem Kopf, flachem Dach mit dünnem Geländer, seitlich Schiefermansarde. ANNAHME: vom Baum verdeckter linker Teil, Hofseiten",
+  "tris": {
+   "nah": 11102,
+   "mittel": 6624,
+   "fern": 916,
+   "kollision": 60
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterdunkel",
+   "Gittergrau",
+   "GlasHaus",
+   "Klinker#94583f",
+   "Putz",
+   "Putz#d9cdb1",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Stein#b5a78e"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 2011-09 019.jpg (Don-kun, Kolossos, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t32.glb",
+  "bau": "Tolkewitzer Straße 32. Foto Tolkewitzer Straße 32 08-2012.jpg. Villa in Sandsteinton, Mittelrisalit mit drei Rundbogenfenstern, Balkon auf Konsolen und drittem Geschoss mit Attika. ANNAHME: Erdgeschoss (hinter Sträuchern), Seiten und Garten",
+  "tris": {
+   "nah": 5884,
+   "mittel": 3669,
+   "fern": 741,
+   "kollision": 109
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Putz",
+   "Putz#cab88d",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#b8aa8b"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 32 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t33.glb",
+  "bau": "Tolkewitzer Straße 33. Foto Tolkewitzer Straße 33 08-2012.jpg. Dreigeschossiger Mittelrisalit mit flachem Giebel, seitlich Balkone auf Konsolen und Balkongauben mit Bogengiebel in der Mansarde. ANNAHME: Seiten und Rückseite schlicht, mit gleicher Traufe",
+  "tris": {
+   "nah": 8017,
+   "mittel": 4324,
+   "fern": 876,
+   "kollision": 143
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dacaa4",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#8f7c62",
+   "Stein#bdb49e"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 33 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t34.glb",
+  "bau": "Tolkewitzer Straße 34 und Draesekestraße 1. Fotos Tolkewitzer Straße 2011-09 017.jpg, Draesekestraße 1 Tolkewitzer 34 Dresden 2021-02-14 6.jpg. Eckerker aus Sandstein auf Konsolen mit steilem Helm. ANNAHME: Südost- und Gartenseite",
+  "tris": {
+   "nah": 15730,
+   "mittel": 6873,
+   "fern": 1095,
+   "kollision": 156
+  },
+  "materials": [
+   "Altstein#c3b79e",
+   "Eisengrau",
+   "Fenstergruen",
+   "GlasHaus",
+   "Holzrot",
+   "Klinker#a3583c",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#8d8370",
+   "Stein#c3b79e",
+   "Tuergruen"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Draesekestraße 1 Tolkewitzer 34 Dresden 2021-02-14 6.jpg (Z thomas, CC BY-SA 4.0)",
+   "Tolkewitzer Straße 2011-09 017.jpg (Don-kun, Kolossos, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t35.glb",
+  "bau": "Tolkewitzer Straße 35. Foto Tolkewitzer Straße 2011-09 015.jpg. Grüner Putz, weiße Quaderstreifen, abgeschrägte Ecke mit zwei Balkonen, vier Gauben mit Spitzhelm. ANNAHME: Rückseite und Nordostgiebel, Lage der Achsen am hinteren Ende der Seitenfront",
+  "tris": {
+   "nah": 11647,
+   "mittel": 5561,
+   "fern": 1000,
+   "kollision": 147
+  },
+  "materials": [
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#a7b89d",
+   "Putz#b3b0a4",
+   "Putz#d2d1ca",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#a9a9a4",
+   "Stein#cbc5b6"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 2011-09 015.jpg (Don-kun, Kolossos, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t37.glb",
+  "bau": "Tolkewitzer Straße 37. Foto Tolkewitzer Straße 37 08-2012.jpg. Zwerchhaus mit Balkonen vor zwei Geschossen und geknicktem Giebel, Klinkerbögen über den Fenstern, Schiefermansarde. ANNAHME: rechtes Drittel der Straßenfront (vom Baum verdeckt), Seiten und Rückseite",
+  "tris": {
+   "nah": 7497,
+   "mittel": 4349,
+   "fern": 748,
+   "kollision": 64
+  },
+  "materials": [
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d8c5a0",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c9c0ac"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 37 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t38.glb",
+  "bau": "Straßenbahnhof Tolkewitzer Straße 38, Halle. Foto Tolkewitzer Straße 2011-09 013.jpg. Betonwerkstein mit Segmentbogengiebel, Reihen spitz geschlossener Öffnungen und breiter Einfahrt, Oberlichter mit Rautengitter auf dem Tonnendach. ANNAHME: Rück- und Nordseite wie die sichtbare Seite, Tiefe der offenen Einfahrt",
+  "tris": {
+   "nah": 10224,
+   "mittel": 5640,
+   "fern": 668,
+   "kollision": 16
+  },
+  "materials": [
+   "Dach#8f8d86",
+   "Glatt#33383c",
+   "Glatt#3b3935",
+   "Glatt#6d675b",
+   "Glatt#a9b1b2",
+   "Glatt#d2d1cb",
+   "Putz",
+   "Rinne",
+   "Sockel#968e7e",
+   "Stein#8f897b",
+   "Stein#a99f8a"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 2011-09 013.jpg (Don-kun, Kolossos, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t38k.glb",
+  "bau": "Kopfbau des Straßenbahnhofs. Foto Tolkewitzer Straße 2011-09 013.jpg. Zwei Geschosse aus hellem Bruchstein, breiter flacher Giebel mit Dachüberstand, gekuppelte Fenster, unten verglaste Tore. Kleiner Anbau zur Halle mit eigenem Walm nach dem Luftbild. ANNAHME: linkes Drittel spiegelbildlich, Rück- und Seitenfronten, Dachdeckung",
+  "tris": {
+   "nah": 4436,
+   "mittel": 2946,
+   "fern": 442,
+   "kollision": 48
+  },
+  "materials": [
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Holzbraun",
+   "Holzdunkel",
+   "Holztuer",
+   "Putz",
+   "Rinne",
+   "Schiefer#5f5c59",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#b9ad92",
+   "Stein#c6bba1"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 2011-09 013.jpg (Don-kun, Kolossos, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t39.glb",
+  "bau": "Tolkewitzer Straße 39. Foto Tolkewitzer Straße 2011-09 014.jpg. Breiter geschweifter Mittelgiebel mit Muschelaufsatz, Balkon über beide Achsen, seitlich Mansarde mit Doppelgauben. ANNAHME: linke Achse der Mitte (vom Baum verdeckt), Seiten und Rückseite",
+  "tris": {
+   "nah": 6606,
+   "mittel": 4047,
+   "fern": 672,
+   "kollision": 115
+  },
+  "materials": [
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dcc592",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefer#5b534c",
+   "Schiefergrat",
+   "Stein#9b7a45",
+   "Stein#cdc3a2"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 2011-09 014.jpg (Don-kun, Kolossos, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t41.glb",
+  "bau": "Tolkewitzer Straße 41. Foto Tolkewitzer Straße 41 08-2012.jpg. Heller Putzbau mit Volutengiebeln beiderseits der abgeschrägten Ecke, dahinter schlanker Turm mit offener Laterne. ANNAHME: vom Baum verdeckte Mitte der Südwestfront, Nord- und Ostseite",
+  "tris": {
+   "nah": 13679,
+   "mittel": 7599,
+   "fern": 955,
+   "kollision": 148
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterrot",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#5e2a2c",
+   "Gusseisen",
+   "Putz",
+   "Putz#d0cdc4",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefer#4e5255",
+   "Schiefer#75797a",
+   "Schiefer#8b8d8c",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#77796f",
+   "Stein#b3a488"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 41 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t42.glb",
+  "bau": "Tolkewitzer Straße 42 und 44. Foto Tolkewitzer Straße 42–44, Dresden (2297).jpg. Doppelhaus der Wohnanlage von 1924 bis 1926: cremefarbener Putz auf braunem Steinsockel, dunkelgrüne Klappläden, rotes Band unter dem zweiten Obergeschoss, zur Gartenseite zwei Vorbauten mit Loggia und Blumenfenster, hohes Walmdach mit weißen Spitzgauben. Zweiter Vorbau und Gauben der Straßenseite nach dem Luftbild. ANNAHME: Straßenseite und Nordwestseite",
+  "tris": {
+   "nah": 11004,
+   "mittel": 8144,
+   "fern": 1176,
+   "kollision": 44
+  },
+  "materials": [
+   "Dach#b0553f",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2f5448",
+   "Glatt#9c5a45",
+   "Glatt#dcdad2",
+   "Holzbraun",
+   "Klinker#bf8f5e",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#e0d7bf",
+   "Rinne",
+   "Sandstein",
+   "Sockel#8d7058",
+   "Sockelstein",
+   "Stein#cdc3a8"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t46.glb",
+  "bau": "Tolkewitzer Straße 46. Foto Tolkewitzer Straße 46 Dresden.JPG. Klinkervilla mit Sandsteinbändern und Eckquadern, Doppelfenster mit Balkon in der Mitte, Schiefermansarde mit Steingauben. ANNAHME: Garten- und Südseite. Das Dach ist nach dem Foto als Mansarde gebaut, das LoD2 führt dort ein Walmdach",
+  "tris": {
+   "nah": 6866,
+   "mittel": 3848,
+   "fern": 446,
+   "kollision": 32
+  },
+  "materials": [
+   "Fensterdunkel",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinker#ab5d42",
+   "Putz",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c0b08c"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 46 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t47.glb",
+  "bau": "Tolkewitzer Straße 47. Foto Tolkewitzer Straße 2011-09 011.jpg von Norden. Polygonaler Turmerker mit geschweiftem Spitzhelm, Giebel mit Obelisken, rotbraunes Ziegeldach, Vordach am Eingang. ANNAHME: Straßen- und Südfront schlicht mit gleichem Giebel im Westen, belegt ist dort nur der Obelisk über dem First",
+  "tris": {
+   "nah": 7688,
+   "mittel": 5006,
+   "fern": 1011,
+   "kollision": 72
+  },
+  "materials": [
+   "Dach#7f4433",
+   "Dach#8a4a36",
+   "Dachbahn",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Holzrot",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d9ceb2",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#b9a888"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 2011-09 011.jpg (Don-kun, Kolossos, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t49.glb",
+  "bau": "Tolkewitzer Straße 49. Fotos Dresden Tolkewitzer Straße 49 (17.6.2.40.090292), Tolkewitzer Straße 49.JPG, Tolkewitzer Straße 49 Ecklaube Blasewitz.JPG. Landhaus mit Ziegelwalmdach, Klebdach zwischen den Geschossen, grünblauen Läden und dunkler Holzveranda an der Ecke. Dazu die Ecklaube auf der Gartenmauer, Lage nach dem Luftbild. ANNAHME: Nord- und Ostseite",
+  "tris": {
+   "nah": 6229,
+   "mittel": 4332,
+   "fern": 932,
+   "kollision": 97
+  },
+  "materials": [
+   "Dach#9c5843",
+   "Dachbahn",
+   "Fenstertuerkis",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2f201c",
+   "Glatt#34332f",
+   "Glatt#3a2823",
+   "Glatt#dcdad2",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cdc7ba",
+   "Putz#d8c9b0",
+   "Rinne",
+   "Sandstein",
+   "Sockel#bdb3a0",
+   "Stein#b3a894",
+   "Stein#cfc5b2"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 49 Ecklaube Blasewitz.JPG (Brücke-Osteuropa, CC0)",
+   "Tolkewitzer Straße 49.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t53.glb",
+  "bau": "Tolkewitzer Straße 53. Foto Tolkewitzer Straße 53.JPG. Rosa Villa mit großen Einzelfenstern auf hohem Sockel, zweigeschossiger Mittelrisalit mit flachem Walmdach. ANNAHME: Seiten und Gartenseite",
+  "tris": {
+   "nah": 2624,
+   "mittel": 1884,
+   "fern": 602,
+   "kollision": 102
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Holztuer",
+   "Putz",
+   "Putz#c7796e",
+   "Putz#d08075",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#d3cbbf"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 53.JPG (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "t54.glb",
+  "bau": "Tolkewitzer Straße 54. Foto Tolkewitzer Straße 54 08-2012.jpg. Eingeschossige Villa mit dreiseitigem Quadervorbau unter sehr steilem Helm. ANNAHME: Gartenseite. Die grüne Holzveranda reicht wie im LoD2 bis zur Traufe des Hauses",
+  "tris": {
+   "nah": 4952,
+   "mittel": 2946,
+   "fern": 898,
+   "kollision": 154
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#4b665b",
+   "Glatt#5f7f73",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#bfb99f",
+   "Putz#cdbb88",
+   "Putz#cdd0d0",
+   "Putz#d3d3ce",
+   "Putz#d9c79f",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Stein#9b9d9c",
+   "Stein#a8a290",
+   "Stein#b0a893"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tolkewitzer Straße 54 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ta10.glb",
+  "bau": "Tauscherstraße 10. Foto Tauscherstraße 10 08-2012.jpg. Hellgelbe Villa mit rotem Mansarddach und Rundbogengauben, in der Mitte dreigeschossiger Vorbau mit Doppelfenstern und Ziegelstreifen, beiderseits massive Balkone vor je zwei Achsen. ANNAHME: Garten- und Nordostseite",
+  "tris": {
+   "nah": 6516,
+   "mittel": 4370,
+   "fern": 960,
+   "kollision": 88
+  },
+  "materials": [
+   "Dach#ab583b",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b9ab8d",
+   "Putz#c4b27d",
+   "Putz#dcc78b",
+   "Rinne",
+   "Sandstein",
+   "Stein#c2b48f"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tauscherstraße 10 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ta11.glb",
+  "bau": "Tauscherstraße 11. Fotos Tauscherstraße 11 08-2012.jpg. Dreigeschossiges gelbes Miethaus mit Ziegelwalmdach, dunkles Gurtgesims unter dem zweiten Obergeschoss, helle Spitzbogenfelder über den Fenstern des ersten, Risalit mit weißem Gebälk und flachem Mittelgiebel. ANNAHME: Nordost- und Hofseite",
+  "tris": {
+   "nah": 7288,
+   "mittel": 4980,
+   "fern": 744,
+   "kollision": 42
+  },
+  "materials": [
+   "Dach#9c5240",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#6f6a5c",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d6c088",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#8f8a78",
+   "Stein#d8d6ce"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tauscherstraße 11 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ta14.glb",
+  "bau": "Tauscherstraße 14. Foto Tauscherstraße 14 08-2012.jpg. Cremefarbene Villa, Mittelrisalit mit drei Fenstertüren und Eisenbalkon, darüber Zwillingsfenster mit Rundbogen unter weit überstehendem Giebel mit dunklem Schnitzwerk, Seitenteile mit kleinen Fenstern unter der Traufe. ANNAHME: Garten- und Seitenfronten",
+  "tris": {
+   "nah": 5793,
+   "mittel": 3696,
+   "fern": 546,
+   "kollision": 24
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#4d403b",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dfd1ad",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein",
+   "Stein#cab58a"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tauscherstraße 14 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ta20.glb",
+  "bau": "Tauscherstraße 20. Fotos Tauscherstraße 18 Blasewitz, Dresden, Germany - panoramio (2511).jpg, Tauscherstraße 18 Blasewitz, Dresden, Germany - panoramio (2605).jpg (links hinter der Nummer 18). Zweigeschossige Villa mit hellem Putz und dunklen Fenstern, in der Mitte der Straßenfront vieleckiger Erker über beide Geschosse mit eigenem Schieferwalm, seitlich davon flache Blechdächer, dahinter das Hauptdach. ANNAHME: linkes Feld der Straßenfront spiegelbildlich, Garten- und Nordostseite, Vorbau im Südwesten",
+  "tris": {
+   "nah": 3798,
+   "mittel": 2742,
+   "fern": 438,
+   "kollision": 60
+  },
+  "materials": [
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#8a5a50",
+   "Holzbraun",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d1cab9",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#656a6e",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#d6ceb9"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tauscherstraße 18 Blasewitz, Dresden, Germany - panoramio (2511).jpg (Kalispera Dell, CC BY 3.0)",
+   "Tauscherstraße 18 Blasewitz, Dresden, Germany - panoramio (2605).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ta27.glb",
+  "bau": "Tauscherstraße 27. Fotos Tolkewitzer Straße 2011-09 009.jpg, Tauscherstraße 27 09-2012.jpg und Tolkewitzer Straße 42–44, Dresden (2297).jpg (rechter Bildrand). Ockergelbes Haus der Wohnanlage von 1924 bis 1926 mit dunkelgrünen Klappläden, umlaufendem rotem Musterband unter der Traufe, Rundbogenfenstern an den Ecken und breiten Dachaufbauten unter flachem Giebel. Nach dem Luftbild: Aufbau auch an der Nordostseite, drei Gauben hinten. ANNAHME: Erdgeschoss hinter der Hecke, Fenster der Gartenseite",
+  "tris": {
+   "nah": 10974,
+   "mittel": 7654,
+   "fern": 828,
+   "kollision": 16
+  },
+  "materials": [
+   "Dach#ab5a48",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2f5448",
+   "Glatt#b06a50",
+   "Glatt#d8d4c6",
+   "Glatt#e0cfa4",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dfc997",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#8d979c",
+   "Sockel#8d7058",
+   "Stein#c8b98f"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tauscherstraße 27 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Tolkewitzer Straße 2011-09 009.jpg (Don-kun, Kolossos, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ta32.glb",
+  "bau": "Tauscherstraße 32. Foto Tauscherstraße 32 08-2012.jpg. Großes blassgelbes Mietshaus mit weit überstehendem dunklem Dachrand, links breiter Vorbau mit hohem Giebel, vier Fenstern im zweiten Obergeschoss und ziegelverkleideter Spitze, rechts Drillingsfenster und zweigeschossiger Eckvorbau mit Dachterrasse. ANNAHME: Garten- und Nordostseite",
+  "tris": {
+   "nah": 6967,
+   "mittel": 4931,
+   "fern": 817,
+   "kollision": 96
+  },
+  "materials": [
+   "Dach#ab5c41",
+   "Dachbahn",
+   "Fenstergruen",
+   "GlasHaus",
+   "Glatt#3f3d36",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c6bb98",
+   "Putz#dbd0ab",
+   "Rinne",
+   "Sandstein",
+   "Stein#c3b48e"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tauscherstraße 32 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ta34.glb",
+  "bau": "Tauscherstraße 34. Foto Tauscherstraße 34 09-2012.jpg. Ockergelbe Villa, in der Mitte große braune Holzloggia in zwei Geschossen unter weit vorgezogenem Giebel mit Schnitzwerk, Seitenachsen mit Dreiecksverdachung. ANNAHME: Garten- und Seitenfronten",
+  "tris": {
+   "nah": 5340,
+   "mittel": 3607,
+   "fern": 559,
+   "kollision": 59
+  },
+  "materials": [
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#452b23",
+   "Glatt#5d3c30",
+   "Glatt#7d868a",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dbab5a",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c2ae7c"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tauscherstraße 34 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ta44.glb",
+  "bau": "Tauscherstraße 44. Foto Tauscherstraße 44 08-2012.jpg. Ockerfarbene Villa mit hohem Schieferdach: links achteckiges Türmchen, in der Mitte Fachwerkturm über dem Eingang mit Freitreppe und Vordach, beiderseits lange Schleppgauben. ANNAHME: Front hinter dem Baum links vom Eingang, Garten- und Seitenfronten",
+  "tris": {
+   "nah": 5739,
+   "mittel": 3902,
+   "fern": 808,
+   "kollision": 84
+  },
+  "materials": [
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gittergrau",
+   "GlasHaus",
+   "Holzbraun",
+   "Holzdunkel",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c29a5a",
+   "Putz#d3a253",
+   "Rinne",
+   "Sandstein",
+   "Sandsteingrau",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#bdb08c",
+   "Stein#c4b792"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tauscherstraße 44 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ta7.glb",
+  "bau": "Tauscherstraße 7. Foto Tauscherstraße 7 08-2012.jpg. Ockergelbe Villa, dreigeschossiger Mittelrisalit mit zwei breiten Balkonen, der obere mit grünem Behang, darauf Attika mit Muschelaufsatz und Knäufen, Seitenachsen unter Schieferwalmdach mit kleinem Dreiecksfenster. Hausinschrift weggelassen. ANNAHME: linke Achse hinter der Fichte wie rechts, Garten- und Seitenfronten",
+  "tris": {
+   "nah": 5903,
+   "mittel": 3431,
+   "fern": 502,
+   "kollision": 48
+  },
+  "materials": [
+   "Dachbahn",
+   "Fenstergruen",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#444c52",
+   "Glatt#4a6b5c",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dfae62",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockel#b9ad94",
+   "Stein#a9a18d",
+   "Stein#cdc6b3"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tauscherstraße 7 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ta8.glb",
+  "bau": "Tauscherstraße 8. Foto Tauscherstraße 8 08-2012.jpg. Blassgelbe Villa, rechts Giebelrisalit mit Rundfenster im Dreiecksgiebel, davor massiver Balkon auf Konsolen über einer Terrasse, links zwei Achsen mit rotbraunen Fenstern und verschiefertem Dachaufbau. ANNAHME: Garten- und Seitenfronten, Anbau hinten",
+  "tris": {
+   "nah": 4668,
+   "mittel": 3402,
+   "fern": 564,
+   "kollision": 64
+  },
+  "materials": [
+   "Altstein#ab9b76",
+   "Dachbahn",
+   "Fensterrot",
+   "Gittergrau",
+   "GlasHaus",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#b9b08c",
+   "Putz#cfc69c",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Stein#ab9b76"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tauscherstraße 8 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ta9.glb",
+  "bau": "Tauscherstraße 9. Foto Tauscherstraße 9.jpg. Cremefarbene Villa mit einem Hauptgeschoss über hohem Sockel, Mittelrisalit mit Zwillingsfenster unter weit vorgezogenem Flachgiebel mit dunkelrotem Schnitzwerk, davor Balkon, in den Seitenteilen kleine Rundfenster unter der Traufe, Schiefersatteldach. ANNAHME: Garten- und Nordostseite, Fenster im Sockel",
+  "tris": {
+   "nah": 3853,
+   "mittel": 2565,
+   "fern": 406,
+   "kollision": 32
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterrot",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#5e352f",
+   "Gusseisen",
+   "Putz",
+   "Putz#c4b79a",
+   "Putz#ddd0b1",
+   "Schiefer",
+   "Stein#b9ad94"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tauscherstraße 9.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ta9b.glb",
+  "bau": "Tauscherstraße 9b. Foto Tauscherstraße 9b 08-2012.jpg. Helles Mietshaus mit rotem Mansarddach, langer verputzter Dachaufbau über der Straßenfront, braune Fensterläden im Obergeschoss, an der Ecke Erkervorbau mit Terrasse und darüber geschwungener Balkon auf dünner Stütze. ANNAHME: Garten- und Nordostseite",
+  "tris": {
+   "nah": 4659,
+   "mittel": 3359,
+   "fern": 591,
+   "kollision": 36
+  },
+  "materials": [
+   "Dach#994838",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5d4238",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dad2bd",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#c6bda7"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Tauscherstraße 9.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Tauscherstraße 9b 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "vs4.glb",
+  "bau": "Voglerstraße 4. Foto Voglerstraße 4 08-2012.jpg. Blassgelbe Villa mit symmetrischer Front, in der Mitte leicht vorgezogen mit Dreierfenstern, oben halbrunder Aufsatz über der Verdachung, unten Dreiecksverdachungen, rechts zweigeschossige verglaste Veranda in Mintgrün. ANNAHME: linke Achse hinter dem Baum wie rechts, Sockel hinter der Hecke, Garten- und Südwestseite",
+  "tris": {
+   "nah": 4294,
+   "mittel": 3050,
+   "fern": 374,
+   "kollision": 32
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#a3c4b2",
+   "Glatt#b7d3c3",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#cfcabb",
+   "Putz#e4dfc4",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#b9b29c"
+  ],
+  "script": "tools/blasewitz/ost/haeuser.py",
+  "fotos": [
+   "Voglerstraße 4 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ }
+]

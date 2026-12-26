@@ -1,0 +1,3797 @@
+[
+ {
+  "file": "aussehen.json, modelle.json",
+  "inhalt": "Vorgaben für den Fassadenbau je Haus und Verzeichnis der eigenen Modelle",
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "quellen": "nach frei lizenzierten Fotos bei Wikimedia Commons beschrieben, keine Bilder enthalten",
+  "fotos": [
+   "Barteldesplatz 3 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Gautschweg 4 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Händelallee Ecke Goetheallee, Dresden (1752).jpg (Kalispera Dell, CC BY 3.0)",
+   "Käthe-Kollwitz-Ufer 87, Dresden (1593).jpg (Kalispera Dell, CC BY 3.0)",
+   "Regerstraße 11 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Regerstraße 26 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Schulgebäude Wägnerstraße 24-24 Dresden.JPG (Paulae, CC BY-SA 3.0)",
+   "Wägnerstraße 1 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Wägnerstraße 10 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Wägnerstraße 17 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Wägnerstraße 23 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Wägnerstraße 25 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)",
+   "Wägnerstraße 5 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ]
+ },
+ {
+  "file": "bar2.glb",
+  "bau": "Barteldesplatz 2. Foto Barteldesplatz 2.jpg von Südwesten. ANNAHME: Nordwest-, Nordost- und Südostseite, Erdgeschoss der linken Holzveranda hinter dem Gesträuch",
+  "tris": {
+   "nah": 8104,
+   "mittel": 4008,
+   "fern": 749,
+   "kollision": 76
+  },
+  "materials": [
+   "Dach#8f5a47",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3c4a3c",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dedad0",
+   "Rinne",
+   "Sandstein",
+   "Sockel#aca595",
+   "Stein#aca595"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Barteldesplatz 2.jpg (Blasewitzer1, Public domain)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "bar4.glb",
+  "bau": "Barteldesplatz 4. Foto Barteldesplatz 4 08-2012.jpg von Südwesten. ANNAHME: Nordwest- und Nordostseite, Südostseite nach der Straßenseite",
+  "tris": {
+   "nah": 7055,
+   "mittel": 4500,
+   "fern": 848,
+   "kollision": 104
+  },
+  "materials": [
+   "Dach#b3664a",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3a2a27",
+   "Glatt#3f7a5c",
+   "Holzbraun",
+   "Putz",
+   "Putz#d9c59c",
+   "Putz#f0bf7a",
+   "Rinne",
+   "Schiefer#7d838a",
+   "Schiefergrat",
+   "Stein#a9a392"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Barteldesplatz 4 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "ber14.glb",
+  "bau": "Berggartenstraße 14. Fotos Berggartenstraße 14 Dresden 2021-04-09 1.jpg von Osten, 2.jpg von Nordosten, 3.jpg von Norden. Der Efeu an der Nordecke ist weggelassen. ANNAHME: Gartenseite im Südwesten, Erdgeschoss der Nordwestseite",
+  "tris": {
+   "nah": 4999,
+   "mittel": 3883,
+   "fern": 715,
+   "kollision": 89
+  },
+  "materials": [
+   "Altstein#a5a097",
+   "Dach#87503f",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#1f4a3c",
+   "Glatt#a47a3a",
+   "Glatt#e4e0d4",
+   "Holztuer",
+   "Klinker#8a4a38",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#9a8a70",
+   "Putz#b3863f",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Berggartenstraße 14 Dresden 2021-04-09 1.jpg (Z thomas, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "eic5.glb",
+  "bau": "Eichstraße 5. Foto Eichstraße 5 08-2012.jpg von Nordwesten. ANNAHME: Nordost- und Südostseite",
+  "tris": {
+   "nah": 4944,
+   "mittel": 3044,
+   "fern": 492,
+   "kollision": 40
+  },
+  "materials": [
+   "Dach#5d6871",
+   "Dachbahn",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cbdba8",
+   "Rinne",
+   "Sandstein",
+   "Stein#c6c0ad"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Eichstraße 5 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "eic6.glb",
+  "bau": "Eichstraße 6. Foto Eichstraße 6.jpg von Süden. ANNAHME: Nordost- und Nordwestseite",
+  "tris": {
+   "nah": 5514,
+   "mittel": 3168,
+   "fern": 494,
+   "kollision": 32
+  },
+  "materials": [
+   "Dach#5a535d",
+   "Dachbahn",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#34493f",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b3afa0",
+   "Putz#e2dfd2",
+   "Rinne",
+   "Sandstein",
+   "Stein#b9b3a0"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Eichstraße 6.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "eic8.glb",
+  "bau": "Eichstraße 8. Foto Eichstraße 8.jpg von Osten. ANNAHME: Südwest- und Nordwestseite, Kellerfenster hinter den Sträuchern",
+  "tris": {
+   "nah": 3952,
+   "mittel": 2320,
+   "fern": 421,
+   "kollision": 45
+  },
+  "materials": [
+   "Dach#5b6067",
+   "Fensterdunkel",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#efdca8",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Stein#82523f"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Eichstraße 8.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "for11.glb",
+  "bau": "Forsthausstraße 11. Foto Forsthausstr11 dresden.jpg von Westen. ANNAHME: Nord-, Süd- und Ostseite",
+  "tris": {
+   "nah": 5194,
+   "mittel": 3563,
+   "fern": 626,
+   "kollision": 50
+  },
+  "materials": [
+   "Dach#525d67",
+   "Dachbahn",
+   "GlasHaus",
+   "Glatt#2f535c",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d0d1ca",
+   "Rinne",
+   "Sandstein",
+   "Stein#aa9f86"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Forsthausstr11 dresden.jpg (Z thomas, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "for9.glb",
+  "bau": "Forsthausstraße 9. Foto Forsthausstr9 dresden.jpg von Westen. ANNAHME: Nord-, Süd- und Ostseite",
+  "tris": {
+   "nah": 4654,
+   "mittel": 3186,
+   "fern": 500,
+   "kollision": 32
+  },
+  "materials": [
+   "Altstein#a99d82",
+   "Dach#525d67",
+   "Dachbahn",
+   "GlasHaus",
+   "Glatt#5a352c",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cfd1cb",
+   "Putzcreme",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#a99d82"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Forsthausstr9 dresden.jpg (Z thomas, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "fri1.glb",
+  "bau": "Friedensplatz 1. Foto Friedensplatz 1 10-2012.jpg von Westen, zur Hälfte hinter Bäumen. ANNAHME: Mitte der Westseite, Nord-, Süd- und Ostseite mit dem Rundbau",
+  "tris": {
+   "nah": 7194,
+   "mittel": 4056,
+   "fern": 761,
+   "kollision": 108
+  },
+  "materials": [
+   "Dach#7d838a",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#cfcdc0",
+   "Holzbraun",
+   "Putz",
+   "Putz#dcdcd5",
+   "Rinne",
+   "Sandstein",
+   "Sandsteingrau",
+   "Sockel#cbc9bc",
+   "Sockelstein",
+   "Stein#cbc9bc"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Friedensplatz 1 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "fri2.glb",
+  "bau": "Friedensplatz 2, Landhaus. Foto Friedensplatz 2 01-2013.jpg von Westen. ANNAHME: Nord-, Süd- und Ostseite, Ziegelton unter dem Schnee nach dem Luftbild",
+  "tris": {
+   "nah": 4270,
+   "mittel": 2916,
+   "fern": 536,
+   "kollision": 48
+  },
+  "materials": [
+   "Blech",
+   "Dach#a5604a",
+   "Eisengrau",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#8fa6b8",
+   "Holzbraun",
+   "Holzdunkel",
+   "Holztuer",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#cbccc8",
+   "Schiefergrat",
+   "Sockel#8a7b69",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Friedensplatz 2 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "fri4.glb",
+  "bau": "Friedensplatz 4. Foto Friedensplatz 4 10-2012.jpg von Osten. ANNAHME: Nord-, West- und Südseite",
+  "tris": {
+   "nah": 6937,
+   "mittel": 4601,
+   "fern": 1038,
+   "kollision": 80
+  },
+  "materials": [
+   "Blech",
+   "Dach#59605f",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#4a2b25",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#8f8c86",
+   "Putz#a5706a",
+   "Putz#c4a466",
+   "Rinne",
+   "Sandstein",
+   "Stein#b9b6a4"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Friedensplatz 4 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "fri5.glb",
+  "bau": "Friedensplatz 5. Foto Friedensplatz 5 10-2012.jpg von Südosten. ANNAHME: Nord- und Westseite, Erdgeschoss hinter der Hecke",
+  "tris": {
+   "nah": 5595,
+   "mittel": 3345,
+   "fern": 601,
+   "kollision": 56
+  },
+  "materials": [
+   "Altstein#c8c1a6",
+   "Dach#5f6467",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cfc9ae",
+   "Putz#d0a28c",
+   "Putz#d9d3c2",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#c8c1a6"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Friedensplatz 5 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "fri6.glb",
+  "bau": "Friedensplatz 6. Foto Friedensplatz 6 10-2012.jpg von Osten. ANNAHME: Nord- und Westseite, flacher Westteil nach dem Luftbild",
+  "tris": {
+   "nah": 3948,
+   "mittel": 2620,
+   "fern": 486,
+   "kollision": 72
+  },
+  "materials": [
+   "Blech",
+   "Dach#b8674f",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#4a352c",
+   "Glatt#8a979c",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d2cfb2",
+   "Sandstein",
+   "Sockel#c2bda2",
+   "Stein#c2bda2"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Friedensplatz 6 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "gau2.glb",
+  "bau": "Gautschweg 2. Foto Gautschweg 2 08-2012.jpg von Süden. ANNAHME: Nord- und Ostseite",
+  "tris": {
+   "nah": 6732,
+   "mittel": 4785,
+   "fern": 1161,
+   "kollision": 205
+  },
+  "materials": [
+   "Altstein#b0a888",
+   "Dach#8e4c39",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3f6a58",
+   "Glatt#76a090",
+   "Holzbraun",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c4bd9f",
+   "Rinne",
+   "Sandstein",
+   "Sockel#b0a888",
+   "Sockelstein",
+   "Stein#b0a888"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Gautschweg 2 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "gfr11.glb",
+  "bau": "Gustav-Freytag-Straße 11. Foto Gustav-Freytag-Straße 11 09-2012.jpg von Westen. ANNAHME: Nordwest-, Nordost- und Südostseite, Fenster hinter dem Baum",
+  "tris": {
+   "nah": 4767,
+   "mittel": 3307,
+   "fern": 560,
+   "kollision": 64
+  },
+  "materials": [
+   "Dach#a5573a",
+   "Dach#b2613c",
+   "Dachbahn",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cfc8b2",
+   "Putz#d8d0b4",
+   "Putz#e6e1cb",
+   "Rinne",
+   "Sandstein"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Gustav-Freytag-Straße 11 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "gfr15.glb",
+  "bau": "Gustav-Freytag-Straße 15. Foto Gustav-Freytag-Straße 15 09-2012.jpg von Westen. ANNAHME: Nordost- und Südostseite, Erdgeschoss links hinter dem Baum",
+  "tris": {
+   "nah": 4547,
+   "mittel": 3247,
+   "fern": 358,
+   "kollision": 20
+  },
+  "materials": [
+   "Dach#6e625c",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#bfd6a5",
+   "Rinne",
+   "Sandstein",
+   "Sockel#c4b28c",
+   "Stein#c4b28c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Gustav-Freytag-Straße 15 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "gfr21.glb",
+  "bau": "Gustav-Freytag-Straße 21. Foto Gustav-Freytag-Straße 21 09-2012.jpg von Südwesten. ANNAHME: Nordwest-, Nordost- und Südostseite",
+  "tris": {
+   "nah": 6219,
+   "mittel": 4955,
+   "fern": 869,
+   "kollision": 32
+  },
+  "materials": [
+   "Dach#54525a",
+   "Dachbahn",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#7a3a34",
+   "Glatt#a8413f",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#e4d2c4",
+   "Putz#e6e1da",
+   "Rinne",
+   "Sandstein",
+   "Sockel#c3b69c",
+   "Stein#c3b69c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Gustav-Freytag-Straße 21 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "gfr23.glb",
+  "bau": "Gustav-Freytag-Straße 23. Foto Gustav-Freytag-Straße 23 09-2012.jpg von Westen. ANNAHME: Nordost- und Südostseite, linke Hälfte der Nordwestseite hinter der Birke",
+  "tris": {
+   "nah": 9089,
+   "mittel": 6313,
+   "fern": 923,
+   "kollision": 131
+  },
+  "materials": [
+   "Blech",
+   "Dach#a55e49",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#7d5550",
+   "Glatt#96474a",
+   "Glatt#d9d9d5",
+   "Holzbraun",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b9b19f",
+   "Putz#c79a35",
+   "Putz#d9d2bd",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockel#a59b88",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Gustav-Freytag-Straße 23 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "gfr25.glb",
+  "bau": "Gustav-Freytag-Straße 25, Schweizerhaus. Foto Gustav-Freytag-Straße 25 09-2012.jpg von Südwesten. ANNAHME: Nordwest-, Nordost- und Südostseite, Tiefe der Veranda",
+  "tris": {
+   "nah": 4894,
+   "mittel": 3696,
+   "fern": 618,
+   "kollision": 32
+  },
+  "materials": [
+   "Dach#6f7674",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#93604a",
+   "Glatt#a9672f",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#e6e2da",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c2bdb0"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Gustav-Freytag-Straße 25 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "gfr28.glb",
+  "bau": "Gustav-Freytag-Straße 28. Foto Gustav-Freytag-Straße 28.jpg von Nordosten. ANNAHME: Südost-, Südwest- und Nordwestseite",
+  "tris": {
+   "nah": 4775,
+   "mittel": 3719,
+   "fern": 547,
+   "kollision": 41
+  },
+  "materials": [
+   "Dach#777872",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#5c4040",
+   "Klinker#54423a",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#dfdac2",
+   "Rinne",
+   "Sandstein",
+   "Sockel#b9b4a4",
+   "Stein#a19c90",
+   "Stein#b9b4a4"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Gustav-Freytag-Straße 28.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "gfr7.glb",
+  "bau": "Gustav-Freytag-Straße 7. Foto Gustav-Freytag-Straße 7 09-2012.jpg von Westen. ANNAHME: Nordost- und Südostseite, Erdgeschoss hinter dem Baum",
+  "tris": {
+   "nah": 5942,
+   "mittel": 3744,
+   "fern": 612,
+   "kollision": 64
+  },
+  "materials": [
+   "Blech",
+   "Dach#5d626c",
+   "Dachbahn",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#e2d3b8",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockel#c9bda2",
+   "Sockelstein",
+   "Stein#c9bda2"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Gustav-Freytag-Straße 7 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "gfr8.glb",
+  "bau": "Gustav-Freytag-Straße 8. Foto Gustav-Freytag-Straße 8 08-2012.jpg von Osten. ANNAHME: Südwest- und Nordwestseite, Erdgeschoss der Veranda",
+  "tris": {
+   "nah": 3798,
+   "mittel": 2814,
+   "fern": 516,
+   "kollision": 48
+  },
+  "materials": [
+   "Dach#6d7276",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5a3b2e",
+   "Glatt#dedcd2",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#a0957a",
+   "Sandstein",
+   "Schiefer"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Gustav-Freytag-Straße 8 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe11.glb",
+  "bau": "Goetheallee 11. Foto Goetheallee 11 Dresden.JPG von Süden. ANNAHME: Nord- und Westseite, linkes Drittel hinter den Bäumen, Tiefe der Holzveranda an der Ostseite",
+  "tris": {
+   "nah": 9960,
+   "mittel": 5910,
+   "fern": 1092,
+   "kollision": 246
+  },
+  "materials": [
+   "Dach#5c4b44",
+   "Fensterrot",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzrot",
+   "Klinker#c0804c",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockel#b3b0a6",
+   "Sockelstein",
+   "Stein#b3b0a6"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 11 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe13.glb",
+  "bau": "Goetheallee 13. Foto Goetheallee 13 Dresden.JPG von Süden. ANNAHME: Nord-, Ost- und Westseite. Dach mit Walm nach Foto und Luftbild, das LoD2 zeigt an der Straße einen Giebel",
+  "tris": {
+   "nah": 6771,
+   "mittel": 4489,
+   "fern": 559,
+   "kollision": 51
+  },
+  "materials": [
+   "Altstein#b2b0a4",
+   "Dach#54504c",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2c2f31",
+   "Klinker#bf7f4b",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d8cba4",
+   "Putz#d8d5c8",
+   "Putzcreme",
+   "Rinne",
+   "Sandstein",
+   "Sockel#b2b0a4",
+   "Sockelstein",
+   "Stein#b2b0a4"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 13 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe14.glb",
+  "bau": "Goetheallee 14, Villa Jacoby. Foto Goetheallee 14 Dresden.JPG von Nordosten. ANNAHME: Süd- und Westseite, Lage der Freitreppe",
+  "tris": {
+   "nah": 9429,
+   "mittel": 6205,
+   "fern": 1149,
+   "kollision": 138
+  },
+  "materials": [
+   "Altstein#b09a70",
+   "Blech",
+   "Dach#8d4f3d",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Putz",
+   "Putz#c4a675",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockel#b09a70",
+   "Stein#b09a70"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 14 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe15.glb",
+  "bau": "Goetheallee 15. Foto Goetheallee 15.JPG von Süden. ANNAHME: Nord- und Ostseite, Tiefe der Veranda an der Westseite",
+  "tris": {
+   "nah": 9236,
+   "mittel": 6288,
+   "fern": 873,
+   "kollision": 62
+  },
+  "materials": [
+   "Altstein#aea893",
+   "Blech",
+   "Dach#504f50",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterrot",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5e3a36",
+   "Holzbraun",
+   "Holztuer",
+   "Putz",
+   "Putz#c1bda6",
+   "Rinne",
+   "Sockel#aea893",
+   "Stein#aea893"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 15.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe19.glb",
+  "bau": "Goetheallee 19 und 21, Doppelhaus. Foto Goetheallee 19-21 Dresden.JPG von Südwesten. ANNAHME: Nordseite, Ost- und Westflügel. Das Dach folgt dem Foto: ziegelgedeckte Mansarde mit flachem Walm darüber",
+  "tris": {
+   "nah": 7891,
+   "mittel": 5539,
+   "fern": 881,
+   "kollision": 92
+  },
+  "materials": [
+   "Dach#94563f",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#7c8f80",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c0c2be",
+   "Putz#c6c8c4",
+   "Rinne",
+   "Sandstein",
+   "Stein#aeb0a8"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 19-21 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe20.glb",
+  "bau": "Goetheallee 20. Foto Goetheallee 20 Dresden.JPG von Norden. ANNAHME: Ost-, West- und Südseite",
+  "tris": {
+   "nah": 13813,
+   "mittel": 8102,
+   "fern": 884,
+   "kollision": 100
+  },
+  "materials": [
+   "Altstein#b3b2aa",
+   "Dach#5d4a42",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#46504a",
+   "Holzbraun",
+   "Holztuer",
+   "Putz",
+   "Putz#c3c5c2",
+   "Rinne",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#b3b2aa"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 20 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe22.glb",
+  "bau": "Goetheallee 22. Foto Goetheallee 22 Dresden 2.JPG von Nordosten. ANNAHME: Süd- und Westseite. Bauplastik des Giebels als glatte Voluten",
+  "tris": {
+   "nah": 15339,
+   "mittel": 8660,
+   "fern": 1066,
+   "kollision": 144
+  },
+  "materials": [
+   "Altstein#b2aa98",
+   "Dach#494c51",
+   "Dachbahn",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#59666e",
+   "Gusseisen",
+   "Holzdunkel",
+   "Klinker#ab6340",
+   "Klinkerbogen",
+   "Putz",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#b2aa98"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 22 Dresden 2.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe23.glb",
+  "bau": "Goetheallee 23. Foto Goetheallee23schräg.jpg von Süden. ANNAHME: Nord- und Ostseite; Seitenflügel im Westen mit schlichtem Fachwerk. Der Jugendstilschmuck ist als glatte Felder gebaut",
+  "tris": {
+   "nah": 8651,
+   "mittel": 5652,
+   "fern": 868,
+   "kollision": 139
+  },
+  "materials": [
+   "Altstein#aa9a78",
+   "Blech",
+   "Dach#95482f",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Holzrot",
+   "Putz",
+   "Putz#c9c0a9",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockel#aa9a78",
+   "Sockelstein",
+   "Stein#aa9a78"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee23schräg.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe24.glb",
+  "bau": "Goetheallee 24, Villa Muttersegen. Foto Blasewitz Goetheallee 24.JPG von Norden. ANNAHME: Süd- und Ostseite. Die Malereien sind als ockerfarbene Felder angedeutet",
+  "tris": {
+   "nah": 15469,
+   "mittel": 8618,
+   "fern": 1016,
+   "kollision": 87
+  },
+  "materials": [
+   "Altstein#a0906c",
+   "Blech",
+   "Dach#5e463c",
+   "Eisengrau",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Holzrot",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b39a62",
+   "Putz#cbbd98",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockel#8a7a5c",
+   "Sockelstein",
+   "Stein#8a7a5c",
+   "Stein#a0906c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Blasewitz Goetheallee 24.JPG (DynaMoToR at German Wikipedia, Public domain)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe25.glb",
+  "bau": "Goetheallee 25 und 27, Doppelhaus. Foto Goetheallee 25-27 Dresden 2.JPG von Südwesten. ANNAHME: Nord-, Ost- und Westseite. Dach nach dem Foto: links quer stehender Giebel, rechts Walm; das LoD2 zeigt nur grobe Flächen",
+  "tris": {
+   "nah": 4348,
+   "mittel": 3304,
+   "fern": 858,
+   "kollision": 104
+  },
+  "materials": [
+   "Altstein#b8b09a",
+   "Dach#7a5747",
+   "Dach#a65f41",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2f4a3f",
+   "Glatt#8a4d44",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#918873",
+   "Putz#a9a598",
+   "Putz#e0b47e",
+   "Rinne",
+   "Sandstein",
+   "Sockel#b8b09a",
+   "Stein#b8b09a"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 25-27 Dresden 2.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe28.glb",
+  "bau": "Goetheallee 28. Foto Villa Lürmann Goetheallee 28 Dresden.JPG von Osten (Vogesenweg). ANNAHME: Nord-, West- und Südseite, rechtes Drittel der Ostseite hinter der Fichte. Stuck um das Ovalfenster als glatter Rahmen",
+  "tris": {
+   "nah": 4654,
+   "mittel": 3245,
+   "fern": 540,
+   "kollision": 126
+  },
+  "materials": [
+   "Dach#6b4c44",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cdc09c",
+   "Rinne",
+   "Sandstein",
+   "Sockel#a9a28c",
+   "Stein#a9a28c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Villa Lürmann Goetheallee 28 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe28a.glb",
+  "bau": "Goetheallee 28a, Stadtvilla von 1995. Kein Foto gefunden. Nach Luftbild und Karte: rotes Zeltdach mit hellem Blech auf der Spitze, je Seite eine breite und zwei schmale Gauben, Rundvorbau zur Straße. ANNAHME: alle Fenster und der Putzton",
+  "tris": {
+   "nah": 7615,
+   "mittel": 5159,
+   "fern": 877,
+   "kollision": 115
+  },
+  "materials": [
+   "Blech",
+   "Dach#a5634a",
+   "Fensterweiss",
+   "GlasHaus",
+   "Putz",
+   "Putz#a9a294",
+   "Putz#d9cba6",
+   "Putz#e6dfcc",
+   "Rinne"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe29.glb",
+  "bau": "Goetheallee 29. Fotos Goetheallee 29 Dresden 1.JPG und Goetheallee 29, Dresden (786).jpg von Südwesten. ANNAHME: Nord- und Ostseite, Fenster der Westseite hinter dem Vorbau",
+  "tris": {
+   "nah": 7686,
+   "mittel": 4894,
+   "fern": 764,
+   "kollision": 111
+  },
+  "materials": [
+   "Dach#b4694a",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#41352f",
+   "Glatt#5a3a2c",
+   "Glatt#a5483a",
+   "Klinker#a5573f",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#c3c4b6",
+   "Putz#ced0c4",
+   "Putz#e2d9cc",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Schieferschuppen#41352f"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 29 Dresden 1.JPG (Paulae, CC BY-SA 3.0)",
+   "Goetheallee 29, Dresden (786).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe29a.glb",
+  "bau": "Kleiner Anbau östlich an Goetheallee 29, auf den Fotos des Hauses rechts angeschnitten: heller Putz, Bogenöffnung, Ziegeldach. ANNAHME: Rückseite",
+  "tris": {
+   "nah": 413,
+   "mittel": 252,
+   "fern": 42,
+   "kollision": 22
+  },
+  "materials": [
+   "Dach#b4694a",
+   "Fensterweiss",
+   "GlasHaus",
+   "Putz",
+   "Putz#c3c4b6",
+   "Putz#ced0c4",
+   "Rinne"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe3.glb",
+  "bau": "Goetheallee 3. Fotos Goetheallee 3, Dresden (1771).jpg von Südwesten und (1763).jpg von Nordwesten. ANNAHME: Ostseite, Erdgeschoss hinter den Sträuchern",
+  "tris": {
+   "nah": 9990,
+   "mittel": 7982,
+   "fern": 762,
+   "kollision": 120
+  },
+  "materials": [
+   "Dach#84452f",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#dcdcd6",
+   "Holzbraun",
+   "Putz",
+   "Putz#c9bfa4",
+   "Putz#cfc3a0",
+   "Putz#dccb98",
+   "Schiefergrat"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 3, Dresden (1771).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe30.glb",
+  "bau": "Goetheallee 30. Fotos Goetheallee 30, Dresden (929).jpg und Goetheallee 30 Dresden 2022-03-09 1.jpg von Norden und Nordosten. ANNAHME: Süd- und Westseite",
+  "tris": {
+   "nah": 2693,
+   "mittel": 1905,
+   "fern": 359,
+   "kollision": 54
+  },
+  "materials": [
+   "Blech",
+   "Dach#7f5b4c",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#33291f",
+   "Holztuer",
+   "Klinker#8a5646",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#d6caa3",
+   "Rinne",
+   "Sandstein",
+   "Sockel#968c78",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 30 Dresden 2022-03-09 1.jpg (Z thomas, CC BY-SA 4.0)",
+   "Goetheallee 30, Dresden (929).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe34.glb",
+  "bau": "Goetheallee 34. Foto Goetheallee 34 Dresden 2.JPG von Nordosten. ANNAHME: Nordwest-, Südwest- und Südostseite, Mitte hinter der Fichte",
+  "tris": {
+   "nah": 4047,
+   "mittel": 3123,
+   "fern": 594,
+   "kollision": 81
+  },
+  "materials": [
+   "Dach#5d4c49",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2f3b36",
+   "Glatt#6d4038",
+   "Putz",
+   "Putz#c6c9ca",
+   "Rinne",
+   "Sockel#b9bbb8",
+   "Stein#b9bbb8"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 34 Dresden 2.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe36.glb",
+  "bau": "Goetheallee 36, Villa Bartheldes. Foto Villa Bartheldes Goetheallee 36 Dresden 1.JPG von Osten. ANNAHME: Nordwest- und Südwestseite",
+  "tris": {
+   "nah": 8220,
+   "mittel": 4384,
+   "fern": 609,
+   "kollision": 123
+  },
+  "materials": [
+   "Dach#707173",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#dcbd58",
+   "Rinne",
+   "Sandstein",
+   "Sockel#aea995",
+   "Stein#aea995"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Villa Bartheldes Goetheallee 36 Dresden 1.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe37.glb",
+  "bau": "Goetheallee 37. Foto Goetheallee 37 Dresden.JPG von Süden. ANNAHME: Nord- und Ostseite, Fenster der Westseite",
+  "tris": {
+   "nah": 4463,
+   "mittel": 3173,
+   "fern": 517,
+   "kollision": 53
+  },
+  "materials": [
+   "Blech",
+   "Dach#5d5048",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#b7aba2",
+   "Putz#cfd1d0",
+   "Putz#d6d8d7",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 37 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe39.glb",
+  "bau": "Goetheallee 39. Fotos Goetheallee 39, Dresden (813).jpg und (820).jpg von Südwesten und Südosten. ANNAHME: Nord- und Ostseite, hintere Achsen der Westseite. Die Fahnen vor der Front entfallen",
+  "tris": {
+   "nah": 5148,
+   "mittel": 3700,
+   "fern": 758,
+   "kollision": 90
+  },
+  "materials": [
+   "Blech#6b3a34",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#333a3e",
+   "Glatt#5a2f2a",
+   "Holztuer",
+   "Klinker#a5573f",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#cdb086",
+   "Putz#d3b993",
+   "Putz#dbc3a0",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#363a42",
+   "Sockel#a88c62",
+   "Sockelstein",
+   "Stein#a88c62"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 39, Dresden (813).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe4.glb",
+  "bau": "Goetheallee 4. Foto Villa Königswald - Goetheallee 4 Dresden-Blasewitz.jpg von Nordosten. ANNAHME: West- und Südseite, Erdgeschoss des Seitenbaus hinter dem Efeu",
+  "tris": {
+   "nah": 10544,
+   "mittel": 6684,
+   "fern": 792,
+   "kollision": 81
+  },
+  "materials": [
+   "Altstein#aaa99e",
+   "Blech",
+   "Dach#5b5a57",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#8d8c84",
+   "Glatt#9c8058",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#bcbeb8",
+   "Rinne",
+   "Sandstein",
+   "Sockel#aaa99e",
+   "Sockelstein",
+   "Stein#aaa99e"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Villa Königswald - Goetheallee 4 Dresden-Blasewitz.jpg (Xaver X. Dreißig, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe41.glb",
+  "bau": "Goetheallee 41. Foto Goetheallee 41 Dresden.JPG von Süden. ANNAHME: West-, Ost- und Nordseite. Stuckgehänge weggelassen",
+  "tris": {
+   "nah": 6319,
+   "mittel": 4261,
+   "fern": 590,
+   "kollision": 56
+  },
+  "materials": [
+   "Dach#a55b3e",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2c2f31",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c9c6c3",
+   "Putz#d2d0cb",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#bdbab3"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 41 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe43.glb",
+  "bau": "Goetheallee 43, Klinkervilla mit Kuppelturm. Fotos Goetheallee 43 Dresden.JPG und Goetheallee 43, Dresden (823).jpg von Süden. ANNAHME: Nord- und Ostseite",
+  "tris": {
+   "nah": 8657,
+   "mittel": 4464,
+   "fern": 706,
+   "kollision": 48
+  },
+  "materials": [
+   "Dach#b65a3c",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#477a6c",
+   "Glatt#5b3a30",
+   "Holztuer",
+   "Klinker#a65a43",
+   "Klinkerbogen",
+   "Putz",
+   "Rinne",
+   "Schiefergrat",
+   "Sockel#bfb299",
+   "Sockelstein",
+   "Stein#bfb299"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 43 Dresden.JPG (Paulae, CC BY-SA 3.0)",
+   "Goetheallee 43, Dresden (823).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe43a.glb",
+  "bau": "Neuer Anbau westlich an Goetheallee 43: Glasfassade, davor Metalllamellen. Fotos wie Goetheallee 43. ANNAHME: West- und Nordseite",
+  "tris": {
+   "nah": 1700,
+   "mittel": 1292,
+   "fern": 162,
+   "kollision": 24
+  },
+  "materials": [
+   "Blech#8f9696",
+   "Blech#a7adac",
+   "Blech#b4bab8",
+   "Dachbahn",
+   "GlasHaus",
+   "Glatt#2b363b",
+   "Glatt#cfd4d2",
+   "Putz",
+   "Putz#b4beb2"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe47.glb",
+  "bau": "Goetheallee 47, Villa Dittmayer. Foto Villa Dittmayer Goetheallee 47 Dresden 2.jpg von Südwesten. ANNAHME: Nordwest-, Nordost- und Südostseite, Eingang im kleinen Vorbau der Nordwestseite",
+  "tris": {
+   "nah": 8279,
+   "mittel": 5373,
+   "fern": 905,
+   "kollision": 151
+  },
+  "materials": [
+   "Dach#9c5a3c",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Holztuer",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#b4c1ac",
+   "Putz#cbc7b6",
+   "Rinne",
+   "Sandstein",
+   "Sockel#c4c2b2",
+   "Sockelstein",
+   "Stein#c4c2b2"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Villa Dittmayer Goetheallee 47 Dresden 2.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe49.glb",
+  "bau": "Goetheallee 49. Foto Goetheallee 49 Dresden 1.JPG von Südwesten. ANNAHME: Nord- und Ostseite, rechtes Drittel der Südseite hinter der Säuleneibe, Durchmesser des Spitzturms",
+  "tris": {
+   "nah": 10789,
+   "mittel": 5563,
+   "fern": 791,
+   "kollision": 98
+  },
+  "materials": [
+   "Dach#9a553f",
+   "Fensterrot",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#573731",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cfc3a6",
+   "Putz#d3c9b6",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockel#aba391",
+   "Stein#aba391"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 49 Dresden 1.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe51.glb",
+  "bau": "Goetheallee 51. Foto Goetheallee 51 Dresden 3.JPG von Süden. ANNAHME: West- und Nordseite, Holzwerk der Ostseite nur angedeutet",
+  "tris": {
+   "nah": 6594,
+   "mittel": 4701,
+   "fern": 716,
+   "kollision": 57
+  },
+  "materials": [
+   "Dach#9d4c40",
+   "Fensterrot",
+   "GlasHaus",
+   "Glatt#6b332d",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c6b48d",
+   "Rinne",
+   "Sandstein",
+   "Sockel#a8a08a",
+   "Stein#a8a08a"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 51 Dresden 3.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe53.glb",
+  "bau": "Goetheallee 53, kleines Fachwerkhaus. Foto Goetheallee 53 Dresden 2.JPG von Süden. ANNAHME: Nord- und Westseite, Erdgeschoss der Straßenseite hinter der Mauer",
+  "tris": {
+   "nah": 4103,
+   "mittel": 2911,
+   "fern": 505,
+   "kollision": 65
+  },
+  "materials": [
+   "Dach#46474c",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#2e2a27",
+   "Klinker#a88c60",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#c9a27a",
+   "Rinne",
+   "Sandstein",
+   "Sockel#a59d8a",
+   "Stein#a59d8a"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 53 Dresden 2.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe55.glb",
+  "bau": "Goetheallee 55, Villa Weigang, Gartenseite zum Elbufer. Foto Dresden, villa weigang.jpg von Nordwesten. ANNAHME: Ostseite und Straßenseite im Süden (Giebelform nach dem LoD2, Fensterachsen, Gesims). Malereien sind als ockerfarbene Felder angedeutet",
+  "tris": {
+   "nah": 14320,
+   "mittel": 7867,
+   "fern": 939,
+   "kollision": 155
+  },
+  "materials": [
+   "Altstein#a18c6b",
+   "Blech",
+   "Dach#96432f",
+   "Dachbahn",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b08d4a",
+   "Putz#cdbb9a",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockel#87694f",
+   "Sockelstein",
+   "Stein#a18c6b"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Dresden, villa weigang.jpg (Lysippos, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe61.glb",
+  "bau": "Goetheallee 61. Foto Goetheallee 61 Dresden.JPG von Westen. ANNAHME: Nordwest-, Nordost- und Südostseite",
+  "tris": {
+   "nah": 3988,
+   "mittel": 2740,
+   "fern": 463,
+   "kollision": 82
+  },
+  "materials": [
+   "Dach#9b553f",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Holztuer",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#cdb39d",
+   "Rinne",
+   "Sandstein",
+   "Sockel#b3b0a2",
+   "Sockelstein",
+   "Stein#b3b0a2"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 61 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe63.glb",
+  "bau": "Goetheallee 63. Foto Goetheallee 63 Dresden.JPG von Westen, Erdgeschoss hinter der Hecke. ANNAHME: Erdgeschoss, Nordost- und Südostseite, Maß des gerundeten Glaserkers",
+  "tris": {
+   "nah": 4340,
+   "mittel": 2894,
+   "fern": 540,
+   "kollision": 32
+  },
+  "materials": [
+   "Dach#63656a",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#8e4c37",
+   "Glatt#8fa6b8",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#8b8983",
+   "Putz#d9dad6",
+   "Rinne",
+   "Sandstein",
+   "Sockel#a9a79d"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 63 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe7.glb",
+  "bau": "Goetheallee 7. Foto Goetheallee 7 Dresden.JPG von Süden. ANNAHME: Nord-, West- und Ostseite, rechter Vorbau hinter der Weide. Das LoD2-Dach beginnt zu hoch, das Dach folgt Foto und Luftbild (rote Schrägen um eine flache Mitte)",
+  "tris": {
+   "nah": 8765,
+   "mittel": 6204,
+   "fern": 1083,
+   "kollision": 68
+  },
+  "materials": [
+   "Dach#96543f",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Holzrot",
+   "Klinker#9a5443",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d3b26c",
+   "Putz#d6c391",
+   "Rinne",
+   "Sandstein",
+   "Sockel#b5a47c",
+   "Stein#b5a47c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 7 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe8.glb",
+  "bau": "Goetheallee 8. Foto Goetheallee 8 Dresden.JPG von Norden. ANNAHME: West-, Süd- und Ostseite, Erdgeschoss hinter den Rhododendren",
+  "tris": {
+   "nah": 9982,
+   "mittel": 6117,
+   "fern": 989,
+   "kollision": 120
+  },
+  "materials": [
+   "Altstein#a8a499",
+   "Blech",
+   "Dach#50494a",
+   "Dachbahn",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#26282a",
+   "Holzbraun",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#bdbebb",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Stein#a8a499"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 8 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "goe9.glb",
+  "bau": "Goetheallee 9. Foto Goetheallee 9 Dresden.JPG von Südwesten. ANNAHME: Nord- und Ostseite",
+  "tris": {
+   "nah": 12044,
+   "mittel": 6948,
+   "fern": 1074,
+   "kollision": 121
+  },
+  "materials": [
+   "Dach#96543f",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#603a33",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cbbfa9",
+   "Putz#d5cec2",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Stein#aca48f"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Goetheallee 9 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "hae1.glb",
+  "bau": "Händelallee 1. Fotos Händelallee 1 Dresden.jpg von Nordwesten und Händelallee 1, Dresden (1759).jpg von Westen. ANNAHME: Süd- und Ostseite, drittes Geschoss des östlichen Teils hinter den Bäumen",
+  "tris": {
+   "nah": 5236,
+   "mittel": 3640,
+   "fern": 612,
+   "kollision": 72
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#cfccbe",
+   "Glatt#d8d5c8",
+   "Holzbraun",
+   "Holztuer",
+   "Klinker#a5523c",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#bdb596",
+   "Putz#c1b99c",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#565b62",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Händelallee 1 Dresden.jpg (Ricardalovesmonuments, CC BY-SA 4.0)",
+   "Händelallee 1, Dresden (1759).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "hae10.glb",
+  "bau": "Händelallee 10. Foto Händelallee 10 10-2012.jpg von Osten. ANNAHME: Nord-, West- und Südseite, Straßenseite hinter der Blaufichte",
+  "tris": {
+   "nah": 3458,
+   "mittel": 1902,
+   "fern": 304,
+   "kollision": 65
+  },
+  "materials": [
+   "Dach#606062",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#dadad4",
+   "Gusseisen",
+   "Klinker#8d5b49",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Sockel#c2b592",
+   "Stein#c2b592"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Händelallee 10 10-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "hae2.glb",
+  "bau": "Händelallee 2. Foto Händelallee 2 Dresden.JPG von Osten. ANNAHME: Nord-, West- und Südseite, linkes Viertel der Ostseite (vom Baum verdeckt). Stuckfelder als glatte Rechtecke",
+  "tris": {
+   "nah": 5569,
+   "mittel": 3925,
+   "fern": 625,
+   "kollision": 95
+  },
+  "materials": [
+   "Dach#a4604a",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Putz",
+   "Putz#d0c8c4",
+   "Rinne",
+   "Sandstein",
+   "Sockel#c6c0b6",
+   "Sockelstein",
+   "Stein#c6c0b6"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Händelallee 2 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "hae4.glb",
+  "bau": "Händelallee 4. Foto Händelallee 4 Dresden.JPG von Nordosten. ANNAHME: Süd- und Westseite, Mitte des Erdgeschosses hinter den Bäumen, Fenster im blechgedeckten Aufbau",
+  "tris": {
+   "nah": 3289,
+   "mittel": 2359,
+   "fern": 402,
+   "kollision": 72
+  },
+  "materials": [
+   "Dach#8c5c4d",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5b4d44",
+   "Glatt#74806f",
+   "Glatt#9ba0a5",
+   "Glatt#a4aab2",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c6c1b3",
+   "Rinne",
+   "Sandstein",
+   "Sockel#aaa597",
+   "Stein#aaa597"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Händelallee 4 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "hae6.glb",
+  "bau": "Händelallee 6. Foto Händelallee 6 Dresden.JPG von Osten. ANNAHME: Nord-, West- und Südseite, linkes Ende der Straßenseite hinter der Tanne. Bemalte Friesfelder als glatte braune Flächen",
+  "tris": {
+   "nah": 7369,
+   "mittel": 4469,
+   "fern": 598,
+   "kollision": 35
+  },
+  "materials": [
+   "Altstein#c3bca8",
+   "Dach#5c6068",
+   "Dach#7c828a",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Putz",
+   "Putz#7d5a3c",
+   "Putz#cd9f45",
+   "Rinne",
+   "Schiefergrat",
+   "Sockel#c3bca8",
+   "Stein#c3bca8"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Händelallee 6 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "hae8.glb",
+  "bau": "Händelallee 8, Villa Kraft. Foto Villa Kraft Händelallee 8 Dresden.jpg von Osten. ANNAHME: Nord-, West- und Südseite. Dach nach dem Foto als Walm hinter dem Schweifgiebel",
+  "tris": {
+   "nah": 7396,
+   "mittel": 4328,
+   "fern": 458,
+   "kollision": 72
+  },
+  "materials": [
+   "Altstein#aaa598",
+   "Dach#5f554d",
+   "Dach#a2553e",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Putz",
+   "Putz#c9c8c5",
+   "Rinne",
+   "Sockel#aaa598",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Villa Kraft Händelallee 8 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "hb2.glb",
+  "bau": "Hans-Böhm-Straße 2. Foto Hans-Böhm-Straße 2 05-2013.jpg von Osten. ANNAHME: Nordwest- und Südwestseite, Teile der Straßenseite hinter dem Baum. Mansarde nach dem Foto, das LoD2 führt die Wände bis zum Dachknick",
+  "tris": {
+   "nah": 4727,
+   "mittel": 3657,
+   "fern": 657,
+   "kollision": 76
+  },
+  "materials": [
+   "Dach#ab5a40",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3f7f64",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cdbf93",
+   "Rinne",
+   "Sandstein",
+   "Sockel#c3b48c",
+   "Sockelstein",
+   "Stein#c3b48c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Hans-Böhm-Straße 2 05-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "hb3.glb",
+  "bau": "Hans-Böhm-Straße 3. Foto Hans-Böhm-Straße 3 09-2012.jpg von Westen. ANNAHME: Süd- und Ostseite",
+  "tris": {
+   "nah": 11547,
+   "mittel": 7302,
+   "fern": 1012,
+   "kollision": 86
+  },
+  "materials": [
+   "Altstein#bcb6a2",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holztuer",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#c6c2b0",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockel#bcb6a2",
+   "Sockelstein",
+   "Stein#bcb6a2"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Hans-Böhm-Straße 3 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku75.glb",
+  "bau": "Käthe-Kollwitz-Ufer 75. Fotos Käthekollwitzufer75 dresden.JPG (2011) und Käthe-Kollwitz-Ufer 75, Dresden (1444).jpg von Norden. ANNAHME: Ost-, Süd- und Westseite, rechter Teil der Nordseite hinter den Nadelbäumen",
+  "tris": {
+   "nah": 6983,
+   "mittel": 4943,
+   "fern": 883,
+   "kollision": 107
+  },
+  "materials": [
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#333a3e",
+   "Glatt#4c463e",
+   "Glatt#d6d2c6",
+   "Holzbraun",
+   "Klinker#8a5244",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cfc7b0",
+   "Putz#d9d3c0",
+   "Putzcreme",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#4b4a48",
+   "Schiefer#5f666e",
+   "Sockel#b3a78c",
+   "Sockelstein",
+   "Stein#b3a78c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthe-Kollwitz-Ufer 75, Dresden (1444).jpg (Kalispera Dell, CC BY 3.0)",
+   "Käthekollwitzufer75 dresden.JPG (Z thomas, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku76.glb",
+  "bau": "Käthe-Kollwitz-Ufer 76. Foto Käthekollwitzufer76 dresden.JPG von Nordwesten, zum Teil hinter einem Baum. ANNAHME: Fenster rechts im Obergeschoss, Süd- und Ostseite",
+  "tris": {
+   "nah": 10593,
+   "mittel": 5570,
+   "fern": 972,
+   "kollision": 174
+  },
+  "materials": [
+   "Dach#7b3d33",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#cdb57f",
+   "Rinne",
+   "Sandstein",
+   "Stein#9a8f79"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthekollwitzufer76 dresden.JPG (Z thomas, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku79.glb",
+  "bau": "Käthe-Kollwitz-Ufer 79. Foto Käthekollwitzufer79 dresden.JPG von Nordwesten. ANNAHME: Süd- und Ostseite, linkes Drittel der Nordfront (vom Baum verdeckt). Der Pavillon an der Gartenmauer fehlt",
+  "tris": {
+   "nah": 10036,
+   "mittel": 6511,
+   "fern": 967,
+   "kollision": 172
+  },
+  "materials": [
+   "Dach#96482f",
+   "Eisengrau",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Holzbraun",
+   "Holztuer",
+   "Putz",
+   "Putz#d6c9a4",
+   "Rinne",
+   "Schiefergrat",
+   "Sockel#b0a07e",
+   "Sockelstein",
+   "Stein#b0a07e"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthekollwitzufer79 dresden.JPG (Z thomas, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku80.glb",
+  "bau": "Käthe-Kollwitz-Ufer 80. Foto Käthekollwitzufer80 dresden.JPG von Norden. ANNAHME: Süd-, Ost- und Westseite. Das Relief im Segmentgiebel ist als schlichte Kartusche gebaut",
+  "tris": {
+   "nah": 5131,
+   "mittel": 3479,
+   "fern": 561,
+   "kollision": 73
+  },
+  "materials": [
+   "Dach#6f473a",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holztuer",
+   "Putz",
+   "Putz#c0c9a6",
+   "Rinne",
+   "Sockel#a08d72",
+   "Sockelstein",
+   "Stein#a08d72",
+   "Stein#d9d4c0"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthekollwitzufer80 dresden.JPG (Z thomas, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku81.glb",
+  "bau": "Käthe-Kollwitz-Ufer 81. Foto Käthekollwitzufer81 dresden.JPG von Norden. ANNAHME: Süd- und Westseite",
+  "tris": {
+   "nah": 5712,
+   "mittel": 4032,
+   "fern": 649,
+   "kollision": 122
+  },
+  "materials": [
+   "Dach#5b4a44",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#33706a",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#957b52",
+   "Putz#c39a50",
+   "Rinne",
+   "Sandstein",
+   "Sandsteingrau",
+   "Sockelstein",
+   "Stein#94805c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthekollwitzufer81 dresden.JPG (Z thomas, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku82.glb",
+  "bau": "Käthe-Kollwitz-Ufer 82. Foto Käthekollwitzufer82 dresden2.JPG von Norden. ANNAHME: Süd-, Ost- und Westseite",
+  "tris": {
+   "nah": 16147,
+   "mittel": 8391,
+   "fern": 1113,
+   "kollision": 260
+  },
+  "materials": [
+   "Altstein#b3a585",
+   "Dach#8a4637",
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cbc6b6",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockel#b3a585",
+   "Sockelstein",
+   "Stein#b3a585"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthekollwitzufer82 dresden2.JPG (Z thomas, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku83.glb",
+  "bau": "Käthe-Kollwitz-Ufer 83. Foto Käthekollwitzufer83 dresden.JPG von Norden. ANNAHME: Süd- und Ostseite",
+  "tris": {
+   "nah": 7337,
+   "mittel": 4383,
+   "fern": 825,
+   "kollision": 65
+  },
+  "materials": [
+   "Altstein#c3b797",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Gusseisen",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d2ccbc",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#c3b797"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthekollwitzufer83 dresden.JPG (Z thomas, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku84.glb",
+  "bau": "Käthe-Kollwitz-Ufer 84, Verwaltungsbau mit Saal. Fotos 20080125280DR und 20080125285DR von Westen und Südwesten, 19880514400AR von Südwesten. ANNAHME: Nord- und Ostseite des Verwaltungsbaus wie die Westseite, der Flügel zur Elbe zweigeschossig mit denselben Fensterbändern",
+  "tris": {
+   "nah": 8042,
+   "mittel": 6106,
+   "fern": 1192,
+   "kollision": 88
+  },
+  "materials": [
+   "Blech#7d9786",
+   "Dachbahn",
+   "GlasHaus",
+   "Glatt#2e2622",
+   "Glatt#2f3436",
+   "Glatt#39434a",
+   "Glatt#4a2c26",
+   "Glatt#514a44",
+   "Gusseisen",
+   "Klinker#6f4636",
+   "Klinker#8a5a46",
+   "Klinker#dcdad4",
+   "Klinkerbogen",
+   "Putz",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku85.glb",
+  "bau": "Käthe-Kollwitz-Ufer 85. Foto Käthe-Kollwitz-Ufer 85c, Dresden (1460).jpg von Nordosten. ANNAHME: Süd- und Westseite, die beiden hinteren Achsen der Ostseite",
+  "tris": {
+   "nah": 5965,
+   "mittel": 3753,
+   "fern": 611,
+   "kollision": 75
+  },
+  "materials": [
+   "Dach#865240",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#2a323a",
+   "Glatt#34453b",
+   "Glatt#5c5544",
+   "Glatt#6d7176",
+   "Glatt#a3281c",
+   "Gusseisen",
+   "Klinker#a04a38",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#dfc083",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockel#9a9484",
+   "Sockelstein",
+   "Stein#b5b09c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthe-Kollwitz-Ufer 85c, Dresden (1460).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku86.glb",
+  "bau": "Käthe-Kollwitz-Ufer 86. Foto Käthekollwitzufer86 dresden.JPG von Nordwesten. ANNAHME: Süd- und Ostseite",
+  "tris": {
+   "nah": 6393,
+   "mittel": 4090,
+   "fern": 796,
+   "kollision": 129
+  },
+  "materials": [
+   "Blech",
+   "Dach#854535",
+   "Eisengrau",
+   "GlasHaus",
+   "Glatt#6e4a30",
+   "Holzbraun",
+   "Holzdunkel",
+   "Holztuer",
+   "Klinker#8a4736",
+   "KlinkerDunkel",
+   "Putz",
+   "Putz#d5cbb0",
+   "Rinne",
+   "Sandsteingrau",
+   "Schiefergrat",
+   "Sockel#bdaa82",
+   "Sockelstein",
+   "Stein#bdaa82"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthekollwitzufer86 dresden.JPG (Z thomas, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku88.glb",
+  "bau": "Käthe-Kollwitz-Ufer 88, Villa zur Lippe. Foto Käthekollwitzufer88 dresden2.JPG von Norden. ANNAHME: Süd-, Ost- und Westseite. Das Wappen im Giebel ist als schlichte Kartusche gebaut",
+  "tris": {
+   "nah": 15588,
+   "mittel": 8550,
+   "fern": 1178,
+   "kollision": 258
+  },
+  "materials": [
+   "Altstein#ad9676",
+   "Dach#8c4436",
+   "Fensterweiss",
+   "GlasHaus",
+   "Putz",
+   "Putz#bea488",
+   "Rinne",
+   "Sandsteingrau",
+   "Schiefergrat",
+   "Sockel#ad9676",
+   "Stein#ad9676"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthekollwitzufer88 dresden2.JPG (Z thomas, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku89.glb",
+  "bau": "Käthe-Kollwitz-Ufer 89. Fotos Käthe-Kollwitz-Ufer 89, Dresden (1488).jpg und (1830).jpg von Norden und Nordwesten, 20080125240DR von Süden. ANNAHME: Ostseite. Der Schriftzug über der Haustür entfällt",
+  "tris": {
+   "nah": 10937,
+   "mittel": 7121,
+   "fern": 958,
+   "kollision": 117
+  },
+  "materials": [
+   "Blech#74777a",
+   "Dach#54342f",
+   "Dach#8c3a2c",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#83473a",
+   "Gusseisen",
+   "Holzbraun",
+   "Holztuer",
+   "Klinker#b4603f",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#e4e2dc",
+   "Rinne",
+   "Sockel#b0945f",
+   "Sockelstein",
+   "Stein#c3b69c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthe-Kollwitz-Ufer 89, Dresden (1488).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku90.glb",
+  "bau": "Käthe-Kollwitz-Ufer 90. Foto Käthekollwitzufer90 dresden.JPG von Nordwesten. ANNAHME: Süd- und Ostseite",
+  "tris": {
+   "nah": 5897,
+   "mittel": 3913,
+   "fern": 793,
+   "kollision": 137
+  },
+  "materials": [
+   "Altstein#a5926f",
+   "Dach#833f31",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Holzdunkel",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#bfa679",
+   "Rinne",
+   "Sandstein",
+   "Schieferschuppen",
+   "Sockel#a5926f",
+   "Sockelstein",
+   "Stein#a5926f"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthekollwitzufer90 dresden.JPG (Z thomas, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku91.glb",
+  "bau": "Käthe-Kollwitz-Ufer 91. Foto Käthekollwitzufer91 dresden.JPG von Norden. Der flache Vorbau des LoD2 vor dem linken Giebel ist auf dem Foto nicht vorhanden und entfällt. ANNAHME: Süd- und Ostseite",
+  "tris": {
+   "nah": 9563,
+   "mittel": 6348,
+   "fern": 1178,
+   "kollision": 174
+  },
+  "materials": [
+   "Blech",
+   "Dach#7a4034",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d3c5a4",
+   "Putzcreme",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockel#b9a682",
+   "Sockelstein",
+   "Stein#b9a682"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthekollwitzufer91 dresden.JPG (Z thomas, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku92.glb",
+  "bau": "Käthe-Kollwitz-Ufer 92, Villa Morgenstern (1896/97). Foto Käthekollwitzufer92 dresden.JPG (2011) von Norden. ANNAHME: Süd- und Ostseite, Fenster der Westseite hinter dem Turm",
+  "tris": {
+   "nah": 7514,
+   "mittel": 3974,
+   "fern": 667,
+   "kollision": 88
+  },
+  "materials": [
+   "Fensterdunkel",
+   "GlasHaus",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cdbf9b",
+   "Putzcreme",
+   "Rinne",
+   "Sandstein",
+   "Sandsteingrau",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Ziegeldach"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthekollwitzufer92 dresden.JPG (Z thomas, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku96.glb",
+  "bau": "Käthe-Kollwitz-Ufer 96. Fotos Käthe-Kollwitz-Ufer 96, Dresden (1493).jpg von Nordosten und (1477).jpg von Norden. ANNAHME: Südwest- und Südostseite",
+  "tris": {
+   "nah": 5870,
+   "mittel": 3788,
+   "fern": 588,
+   "kollision": 106
+  },
+  "materials": [
+   "Blech",
+   "Dach#a4594c",
+   "Dachbahn",
+   "Fensterdunkel",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#74a5a0",
+   "Glatt#7ba19c",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#dba24c",
+   "Putz#e6cb92",
+   "Sandstein"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Käthe-Kollwitz-Ufer 96, Dresden (1493).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku97.glb",
+  "bau": "Käthe-Kollwitz-Ufer 97. Foto Dresden-HS-Kirchenmusik.jpg von Norden. ANNAHME: Süd- und Ostseite. Die Schrifttafel an der Westwand ist leer",
+  "tris": {
+   "nah": 4120,
+   "mittel": 3040,
+   "fern": 565,
+   "kollision": 117
+  },
+  "materials": [
+   "Dach#97503a",
+   "Fensterweiss",
+   "GlasHaus",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cda458",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Stein#c6b996",
+   "Stein#d8d0ba"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Dresden-HS-Kirchenmusik.jpg (User:Kolossos, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "kku98.glb",
+  "bau": "Käthe-Kollwitz-Ufer 98, neuerer Wohnbau. Foto Dresden, Käthe-Kollwitz-Ufer 98, 17.6.2.40-090782.jpg von Nordosten. ANNAHME: übrige Seiten mit denselben Fensterformaten",
+  "tris": {
+   "nah": 9057,
+   "mittel": 7409,
+   "fern": 513,
+   "kollision": 52
+  },
+  "materials": [
+   "Blech",
+   "Blech#8a8f92",
+   "Dachbahn",
+   "GlasHaus",
+   "Glatt#2d3336",
+   "Glatt#5d6468",
+   "Glatt#6b4c38",
+   "Glatt#b9946c",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#8f9290",
+   "Putz#d5d6d4",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Dresden, Käthe-Kollwitz-Ufer 98, 17.6.2.40-090782.jpg (Albrecht Voß, CC BY-SA 4.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg1.glb",
+  "bau": "Regerstraße 1. Foto Regerstraße 1 03-2013.jpg von Westen. ANNAHME: Nord-, Ost- und Südseite",
+  "tris": {
+   "nah": 6242,
+   "mittel": 3718,
+   "fern": 580,
+   "kollision": 88
+  },
+  "materials": [
+   "Dach#7a4238",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Holzdunkel",
+   "Klinker#8d7755",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b9b2a0",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Stein#a89b80"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 1 03-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg14.glb",
+  "bau": "Regerstraße 14. Foto Regerstraße 14 09-2012.jpg von Südosten. ANNAHME: Südwest-, Nordwest- und Nordostseite, Tiefe des Turms und der Dachterrasse. Wendeltreppe auf dem Dach weggelassen",
+  "tris": {
+   "nah": 9195,
+   "mittel": 5499,
+   "fern": 738,
+   "kollision": 48
+  },
+  "materials": [
+   "Altstein#aaa48c",
+   "Blech",
+   "Dach#4e5257",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#6e7f8c",
+   "Glatt#8d989c",
+   "Glatt#a9b0b0",
+   "Glatt#b9c0c0",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#cdc6c2",
+   "Rinne",
+   "Sockel#aaa48c",
+   "Sockelstein",
+   "Stein#aaa48c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 14 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg15.glb",
+  "bau": "Regerstraße 15. Foto Regerstraße 15 09-2012.jpg von Nordwesten. ANNAHME: Nordost-, Südost- und Südwestseite. Relief im Dachgiebel als glattes Steinfeld",
+  "tris": {
+   "nah": 7135,
+   "mittel": 4575,
+   "fern": 696,
+   "kollision": 92
+  },
+  "materials": [
+   "Dach#474d50",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#2f4540",
+   "Glatt#5a3237",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#c6c6c3",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockel#a39c84",
+   "Stein#a39c84"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 15 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg16.glb",
+  "bau": "Regerstraße 16. Foto Regerstraße 16 09-2012.jpg von Südosten. ANNAHME: Südwest-, Nordwest- und Nordostseite",
+  "tris": {
+   "nah": 7433,
+   "mittel": 4721,
+   "fern": 659,
+   "kollision": 75
+  },
+  "materials": [
+   "Dach#5a5d61",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#496a60",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#a9acac",
+   "Putz#cbcdce",
+   "Putz#d6d8d8",
+   "Rinne",
+   "Sandstein",
+   "Sockel#bcb193",
+   "Stein#bcb193"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 16 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg22.glb",
+  "bau": "Regerstraße 22. Foto Regerstraße 22 09-2012.jpg von Südosten. ANNAHME: Südwest-, Nordwest- und Nordostseite, rechte Hälfte des Erdgeschosses hinter dem Strauch. Der Vorbau des LoD2 ist die Holzveranda und als solche gebaut",
+  "tris": {
+   "nah": 5884,
+   "mittel": 4397,
+   "fern": 779,
+   "kollision": 80
+  },
+  "materials": [
+   "Dach#4c5256",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#4a2f2b",
+   "Glatt#cfcdc2",
+   "Klinker#a9593f",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cdbf8f",
+   "Rinne",
+   "Sandstein",
+   "Sockel#bbad88",
+   "Stein#bbad88"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 22 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg24.glb",
+  "bau": "Regerstraße 24. Foto Regerstraße 24 09-2012.jpg von Süden. ANNAHME: Nordwest- und Nordostseite, rechte Hälfte der Straßenseite hinter der Kiefer. Die Büste über der Balkontür ist als schlichte Kartusche angelegt",
+  "tris": {
+   "nah": 4488,
+   "mittel": 3357,
+   "fern": 453,
+   "kollision": 76
+  },
+  "materials": [
+   "Dach#51555b",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5d6d66",
+   "Gusseisen",
+   "Putz",
+   "Putz#9c9886",
+   "Putz#c5c5bd",
+   "Rinne",
+   "Sockel#b0a893",
+   "Sockelstein",
+   "Stein#b0a893"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 24 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg27.glb",
+  "bau": "Regerstraße 27. Foto Regerstraße 27 09-2012.jpg von Nordwesten. ANNAHME: Nordost-, Südost- und Südwestseite, linker Anbau hinter der Zypresse",
+  "tris": {
+   "nah": 9279,
+   "mittel": 5378,
+   "fern": 781,
+   "kollision": 80
+  },
+  "materials": [
+   "Blech",
+   "Dach#b05a3e",
+   "Fensterrot",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#70513d",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cfbd84",
+   "Putzcreme",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockel#bca673",
+   "Sockelstein",
+   "Stein#bca673"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 27 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg28.glb",
+  "bau": "Regerstraße 28. Foto Regerstraße 28 09-2012.jpg von Süden. ANNAHME: Nordwest- und Nordostseite. Der rechte Teil des Grundrisses ist im Erdgeschoss die Glasveranda, das Obergeschoss steht zurück",
+  "tris": {
+   "nah": 4537,
+   "mittel": 2883,
+   "fern": 468,
+   "kollision": 32
+  },
+  "materials": [
+   "Dach#55585c",
+   "Dachbahn",
+   "Fensterdunkel",
+   "Fensterrot",
+   "GlasHaus",
+   "Glatt#4d312e",
+   "Putz",
+   "Putz#b9b9b4",
+   "Putz#cfcfcb",
+   "Rinne",
+   "Sockel#b8aa86",
+   "Stein#b8aa86"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 28 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg29.glb",
+  "bau": "Regerstraße 29. Fotos Regerstraße 29 Dresden 2020-04-22 2.jpg und Regerstraße 29 Dresden 2020-04-22 .jpg von Süden, Regerstraße 29, Dresden (516).jpg von Nordwesten, Regerstraße 29, Dresden (522).jpg von Westen. Das LoD2 zieht das Dach der Nordseite bis auf den Boden, Mansarde und Walme sind deshalb nach den Fotos gebaut. ANNAHME: Ostseite, linkes Drittel der Nordseite, Neigung über der Mansarde. Ohne das Glasdach über der Treppe",
+  "tris": {
+   "nah": 5808,
+   "mittel": 3516,
+   "fern": 658,
+   "kollision": 96
+  },
+  "materials": [
+   "Altstein#a9a498",
+   "Blech",
+   "Dachbahn",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5a2a22",
+   "Gusseisen",
+   "Klinker#7d3f2e",
+   "Klinker#a88a5c",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#6e7678",
+   "Schiefergrat",
+   "Sockel#a9a498",
+   "Stein#a9a498",
+   "Stein#c8c0ae"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 29 Dresden 2020-04-22 .jpg (Z thomas, CC BY-SA 4.0)",
+   "Regerstraße 29 Dresden 2020-04-22 2.jpg (Z thomas, CC BY-SA 4.0)",
+   "Regerstraße 29, Dresden (516).jpg (Kalispera Dell, CC BY 3.0)",
+   "Regerstraße 29, Dresden (522).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg3.glb",
+  "bau": "Regerstraße 3. Foto Regerstraße 3 09-2012.jpg von Nordwesten. ANNAHME: Südwest-, Südost- und Nordostseite",
+  "tris": {
+   "nah": 4885,
+   "mittel": 3085,
+   "fern": 323,
+   "kollision": 21
+  },
+  "materials": [
+   "Dach#4b4e52",
+   "Fensterrot",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#cdb387",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#4a4d52",
+   "Sockel#a3a294",
+   "Stein#a3a294"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 3 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg32.glb",
+  "bau": "Regerstraße 32. Foto Regerstraße 32 09-2012.jpg von Südosten. ANNAHME: Südwest-, Nordwest- und Nordostseite, unterer Teil des Erdgeschosses hinter Rhododendren",
+  "tris": {
+   "nah": 8222,
+   "mittel": 4302,
+   "fern": 520,
+   "kollision": 32
+  },
+  "materials": [
+   "Dach#53626c",
+   "Dachbahn",
+   "GlasHaus",
+   "Glatt#333a40",
+   "Glatt#3a4a50",
+   "Glatt#3c4349",
+   "Glatt#8e989c",
+   "Klinker#80584c",
+   "Putz",
+   "Putz#cbab78",
+   "Rinne",
+   "Sockel#a8a8a4",
+   "Stein#a8a8a4"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 32 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg36.glb",
+  "bau": "Regerstraße 36. Foto Regerstraße 36 09-2012.jpg von Süden. ANNAHME: Nordwest- und Nordostseite, linke Hauswand hinter der Zypresse",
+  "tris": {
+   "nah": 3555,
+   "mittel": 2449,
+   "fern": 375,
+   "kollision": 32
+  },
+  "materials": [
+   "Dach#4e5560",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#523733",
+   "Putz",
+   "Putz#cbc9b9",
+   "Rinne",
+   "Stein#bdb8a2"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 36 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg38.glb",
+  "bau": "Regerstraße 38. Foto Regerstraße 38.jpg von Süden. ANNAHME: Nordwest- und Nordostseite. Schriftzug und Jahreszahl der Straßenseite weggelassen, die Glasveranda ohne Rankpflanzen",
+  "tris": {
+   "nah": 5234,
+   "mittel": 3702,
+   "fern": 494,
+   "kollision": 48
+  },
+  "materials": [
+   "Dach#484c54",
+   "GlasHaus",
+   "Glatt#2f5a49",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#d3d3d0",
+   "Rinne",
+   "Sandstein",
+   "Stein#cdc2a2"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 38.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg6.glb",
+  "bau": "Regerstraße 6. Foto Regerstraße 6 09-2012.jpg von Südosten. ANNAHME: Südwest-, Nordwest- und Nordostseite, rechtes Drittel und linkes Erdgeschoss der Straßenseite hinter Bäumen. Stuckranken im Giebel weggelassen, die Kragung des Fachwerks vereinfacht",
+  "tris": {
+   "nah": 5179,
+   "mittel": 3506,
+   "fern": 554,
+   "kollision": 56
+  },
+  "materials": [
+   "Dach#94523f",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzdunkel",
+   "Putz",
+   "Putz#d0b552",
+   "Rinne",
+   "Sockel#aaa690",
+   "Stein#aaa690"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 6 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "reg8.glb",
+  "bau": "Regerstraße 8, Ecke Goetheallee. Foto Regerstraße 8 01-2013.jpg von Südwesten. ANNAHME: Nordwest-, Nordost- und Südostseite. Dach auf dem Foto verschneit, Dachton nach dem Luftbild",
+  "tris": {
+   "nah": 6128,
+   "mittel": 4468,
+   "fern": 684,
+   "kollision": 56
+  },
+  "materials": [
+   "Dach#565a5f",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#4b565b",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d2c9b0",
+   "Rinne",
+   "Sandstein",
+   "Sockel#bba87c",
+   "Stein#bba87c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Regerstraße 8 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "tra16.glb",
+  "bau": "Traubestraße 16, Eckhaus. Foto Traubestraße 16 Dresden.JPG von Osten. ANNAHME: Nordwest- und Südwestseite",
+  "tris": {
+   "nah": 6604,
+   "mittel": 4308,
+   "fern": 750,
+   "kollision": 129
+  },
+  "materials": [
+   "Dach#8f463c",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "Putz",
+   "Putz#c9ba94",
+   "Putz#e0ddd2",
+   "Rinne"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Traubestraße 16 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "tra3.glb",
+  "bau": "Traubestraße 3. Foto Traubestraße 3.JPG von Westen. ANNAHME: Nordost- und Südostseite, linke Hälfte hinter dem Baum",
+  "tris": {
+   "nah": 5446,
+   "mittel": 3316,
+   "fern": 562,
+   "kollision": 78
+  },
+  "materials": [
+   "Altstein#cbbf9f",
+   "Blech",
+   "Dach#5d6268",
+   "Fensterdunkel",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Klinker#c49462",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Rinne",
+   "Sandstein",
+   "Sandsteingrau",
+   "Sockel#cbbf9f",
+   "Stein#cbbf9f"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Traubestraße 3.JPG (Giorgio Michele, CC0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "tra8.glb",
+  "bau": "Traubestraße 8. Foto Traubestraße 8 08-2012.jpg von Osten. ANNAHME: Nordwest- und Südwestseite, Maß des Holzerkers hinter dem Baum",
+  "tris": {
+   "nah": 8237,
+   "mittel": 5907,
+   "fern": 933,
+   "kollision": 111
+  },
+  "materials": [
+   "Blech",
+   "Dach#5c5c60",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#4b322a",
+   "Holztuer",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d6cdb4",
+   "Rinne",
+   "Sandstein",
+   "Sockel#a9a18c",
+   "Sockelstein",
+   "Stein#b9b199"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Traubestraße 8 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "vog1.glb",
+  "bau": "Vogesenweg 1, Ecke Käthe-Kollwitz-Ufer. Foto Vogesenweg1 dresden.JPG von Norden. ANNAHME: Südseite, hintere Achsen der Westseite",
+  "tris": {
+   "nah": 14633,
+   "mittel": 8313,
+   "fern": 1128,
+   "kollision": 127
+  },
+  "materials": [
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Holzrot",
+   "Klinker#bb9660",
+   "Putz",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockel#a79677",
+   "Stein#a79677"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Vogesenweg1 dresden.jpg (Z thomas, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "vog2.glb",
+  "bau": "Vogesenweg 2. Foto Vogesenweg 2 Dresden.jpg von Osten. ANNAHME: Schweifgiebel der Nordseite nach der Seitenansicht auf dem Foto, West- und Südseite schlicht",
+  "tris": {
+   "nah": 9729,
+   "mittel": 6057,
+   "fern": 832,
+   "kollision": 84
+  },
+  "materials": [
+   "Altstein#b0a084",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holztuer",
+   "Klinker#b0875a",
+   "Putz",
+   "Rinne",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockel#b0a084",
+   "Sockelstein",
+   "Stein#b0a084"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Vogesenweg 2 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "vog4.glb",
+  "bau": "Vogesenweg 4. Foto Villa Vogesenweg 4 Dresden.JPG von Osten. ANNAHME: Nord-, West- und Südseite. Das LoD2 führt am Giebel die Höhe des Baums davor, der Giebel folgt dem Foto. Bauplastik als glatter Stein",
+  "tris": {
+   "nah": 7143,
+   "mittel": 4590,
+   "fern": 985,
+   "kollision": 135
+  },
+  "materials": [
+   "Altstein#aa9c7c",
+   "Dach#54423a",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Holzbraun",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#c2ad6e",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Sandsteingrau",
+   "Schiefergrat",
+   "Stein#aa9c7c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Villa Vogesenweg 4 Dresden.JPG (Paulae, CC BY 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "vog6.glb",
+  "bau": "Vogesenweg 6. Foto Vogesenweg 6 Dresden.JPG von Nordwesten. Loggia und Erker neben dem Turm fehlen im Kartenumriss und sind ergänzt. ANNAHME: Tiefe der beiden Vorbauten, Nordost-, Südwest- und Südostseite",
+  "tris": {
+   "nah": 4765,
+   "mittel": 3448,
+   "fern": 632,
+   "kollision": 78
+  },
+  "materials": [
+   "Altstein#aeb0a8",
+   "Blech",
+   "Dach#5f6872",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#c9ccca",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b9bbb6",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#aeb0a8"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Vogesenweg 6 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "vog8.glb",
+  "bau": "Anbau der Tennishalle am Vogesenweg. Das LoD2 führt ihn mit 20 m Höhe, auf dem Luftbild ist er niedriger als die Halle daneben und wirft keinen Turmschatten. ANNAHME: Putz, zwei Fenster, flaches Ziegeldach",
+  "tris": {
+   "nah": 484,
+   "mittel": 340,
+   "fern": 54,
+   "kollision": 16
+  },
+  "materials": [
+   "Dach#8f5a46",
+   "Fensterweiss",
+   "GlasHaus",
+   "Putz",
+   "Putz#cfc8b6",
+   "Rinne",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "wae12.glb",
+  "bau": "Wägnerstraße 12. Foto Wägnerstraße 12 09-2012.jpg von Nordosten. ANNAHME: Südwest- und Nordwestseite, Südostseite nur im Anschnitt sichtbar",
+  "tris": {
+   "nah": 6854,
+   "mittel": 4663,
+   "fern": 1013,
+   "kollision": 120
+  },
+  "materials": [
+   "Dach#6b4b45",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3b2d29",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#b08c4c",
+   "Putz#d8c9a4",
+   "Putz#dbab55",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#5f6167",
+   "Schiefergrat",
+   "Sockel#a89f8c",
+   "Stein#a89f8c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Wägnerstraße 12 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "wae14.glb",
+  "bau": "Wägnerstraße 14, Villa Elisabeth. Foto Wägnerstraße 14.jpg von Südosten (Paulusplatz). ANNAHME: Nordost- und Nordwestseite, Flügel im Westen nur zum Teil sichtbar",
+  "tris": {
+   "nah": 8666,
+   "mittel": 5663,
+   "fern": 1086,
+   "kollision": 106
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5a6065",
+   "Glatt#83707a",
+   "Glatt#cfc5c7",
+   "Glatt#d9d2d3",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#a9a59a",
+   "Putz#d9ced1",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#55595e",
+   "Schiefer#6b6a68",
+   "Schiefergrat",
+   "Sockel#a8a18f",
+   "Stein#a8a18f"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Wägnerstraße 14.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "wae16.glb",
+  "bau": "Wägnerstraße 16. Foto Wägnerstraße 16 links.jpg von Osten (Ecke Thielaustraße). ANNAHME: Nordwest- und Südwestseite schlicht, Nordostseite hinter der Fichte nach dem Muster der Straßenecke, steile Dachfläche an der Rückseite gedeckt wie das übrige Dach",
+  "tris": {
+   "nah": 16656,
+   "mittel": 8879,
+   "fern": 1183,
+   "kollision": 123
+  },
+  "materials": [
+   "Altstein#66735f",
+   "Dach#5f5a5c",
+   "Dachbahn",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Holzbraun",
+   "Holzdunkel",
+   "Klinker#54423a",
+   "Klinker#a5644c",
+   "Klinker#dba048",
+   "Putz",
+   "Schiefergrat",
+   "Sockelstein",
+   "Stein#66735f",
+   "Stein#a59d8b"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Wägnerstraße 16 links.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "wae18.glb",
+  "bau": "Wägnerstraße 18. Foto Wägnerstraße 18 von links.jpg von Osten. ANNAHME: Südost-, Südwest- und Nordwestseite, Erdgeschoss der Mitte hinter Tor und Hecke, Ausladung der Erker",
+  "tris": {
+   "nah": 16263,
+   "mittel": 7604,
+   "fern": 1175,
+   "kollision": 84
+  },
+  "materials": [
+   "Dach#a65f48",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#4a2f2f",
+   "Gusseisen",
+   "Holzbraun",
+   "Putz",
+   "Putz#86b39c",
+   "Putz#b9c9b4",
+   "Rinne",
+   "Schiefergrat",
+   "Sockel#a9a28d",
+   "Stein#a9a28d"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Wägnerstraße 18 von links.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "wae19.glb",
+  "bau": "Wägnerstraße 19. Foto Wägnerstraße 19 09-2012.jpg von Südwesten. ANNAHME: Nordwest-, Nordost- und Südostseite, rechtes Drittel der Straßenseite hinter dem Baum",
+  "tris": {
+   "nah": 7064,
+   "mittel": 4832,
+   "fern": 679,
+   "kollision": 76
+  },
+  "materials": [
+   "Dach#66696a",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#6d4a3c",
+   "Glatt#86483a",
+   "Glatt#cfc3a2",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#ebd094",
+   "Rinne",
+   "Sandstein",
+   "Sockel#b5ab93",
+   "Stein#b5ab93"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Wägnerstraße 19 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "wae21.glb",
+  "bau": "Wägnerstraße 21. Foto Wägnerstraße 21.jpg von Westen (Ecke Eichstraße). ANNAHME: Nordost- und Südostseite, Südwestseite nach der Ansicht an der Eichstraße",
+  "tris": {
+   "nah": 9784,
+   "mittel": 5232,
+   "fern": 794,
+   "kollision": 76
+  },
+  "materials": [
+   "Altstein#b9a77f",
+   "Dach#7e4238",
+   "Dachbahn",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#2f2623",
+   "Glatt#54402f",
+   "Glatt#7d6236",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d3d3cf",
+   "Putz#dcdcd8",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Stein#b9a77f"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Wägnerstraße 21.jpg (adornix, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "wae27.glb",
+  "bau": "Wägnerstraße 27. Foto Wägnerstraße 27 09-2012.jpg von Süden. ANNAHME: Nordwest- und Nordostseite, Gartenseite des Seitengiebels. Der Schriftzug im Giebel ist weggelassen",
+  "tris": {
+   "nah": 8124,
+   "mittel": 3908,
+   "fern": 664,
+   "kollision": 80
+  },
+  "materials": [
+   "Dachbahn",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#3f3738",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d2d0c8",
+   "Putz#e3e1da",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#747b84",
+   "Sockel#b1a78e",
+   "Stein#b1a78e"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Wägnerstraße 27 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "wae3.glb",
+  "bau": "Wägnerstraße 3. Foto Wägnerstraße 3 09-2012.jpg von Südwesten. Das Dach war 2012 rot gedeckt, das Luftbild 2025 zeigt es dunkelgrau. ANNAHME: Nordost- und Südostseite, Gauben der Südostseite nach dem Luftbild",
+  "tris": {
+   "nah": 5561,
+   "mittel": 3573,
+   "fern": 674,
+   "kollision": 62
+  },
+  "materials": [
+   "Dach#66666a",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#6e675c",
+   "Glatt#7f9488",
+   "Glatt#8fae9c",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#8f8980",
+   "Putz#93826a",
+   "Putz#a59c8d",
+   "Putz#ac8a5c",
+   "Putz#c0b398",
+   "Putz#c6b592",
+   "Rinne",
+   "Sandstein",
+   "Sockel#9b978c",
+   "Stein#9b978c"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Wägnerstraße 3 09-2012.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "wae6.glb",
+  "bau": "Wägnerstraße 6, Villa Fabrisius. Foto Wägnerstraße 6 Dresden.JPG von Osten, Mitte hinter der Birke. ANNAHME: Südwest- und Nordwestseite, Form der beiden Schweifgiebel zwischen den sichtbaren Spitzen und Schultern",
+  "tris": {
+   "nah": 14728,
+   "mittel": 7532,
+   "fern": 1001,
+   "kollision": 66
+  },
+  "materials": [
+   "Altstein#aeaa99",
+   "Dach#6e4a40",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#6d3630",
+   "Putz",
+   "Putz#b3bfae",
+   "Putz#c3c8ba",
+   "Rinne",
+   "Schiefer#7d8a86",
+   "Schiefergrat",
+   "Sockel#aeaa99",
+   "Sockelstein",
+   "Stein#aeaa99"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Wägnerstraße 6 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "wal1.glb",
+  "bau": "Waldparkstraße 1, Villa Siems. Foto Villa Siems Waldparkstraße 1 Dresden 1.jpg von Südwesten. ANNAHME: Nordwest-, Nordost- und Südostseite, Giebelspitze hinter der Kiefer",
+  "tris": {
+   "nah": 4953,
+   "mittel": 3682,
+   "fern": 594,
+   "kollision": 72
+  },
+  "materials": [
+   "Blech",
+   "Dach#484c54",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Klinker#c29a50",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cfbcb1",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Stein#aca189"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Villa Siems Waldparkstraße 1 Dresden 1.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "wal11.glb",
+  "bau": "Waldparkstraße 11. Foto Waldparkstraße 11 Dresden.JPG von Süden. ANNAHME: Nordwest-, Nordost- und Südostseite. Die Figuren auf der Terrasse sind weggelassen",
+  "tris": {
+   "nah": 3507,
+   "mittel": 2399,
+   "fern": 607,
+   "kollision": 103
+  },
+  "materials": [
+   "Dach#75655d",
+   "Dachbahn",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#5a4c42",
+   "Glatt#8d8478",
+   "Glatt#a8642c",
+   "Holztuer",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#a7a496",
+   "Putz#a8946f",
+   "Putz#c9c0a6",
+   "Rinne",
+   "Sandstein",
+   "Schiefer#7f868b",
+   "Sockelstein",
+   "Stein#a7a496",
+   "Stein#d8d6cb"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Waldparkstraße 11 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "wal3.glb",
+  "bau": "Waldparkstraße 3. Foto Waldparkstraße 3 Dresden.JPG von Südwesten. ANNAHME: Nordwest-, Nordost- und Südostseite. Fenster im Erdgeschoss, auf dem Foto hinter geschlossenen Rollläden, wie im Obergeschoss",
+  "tris": {
+   "nah": 6035,
+   "mittel": 3447,
+   "fern": 455,
+   "kollision": 52
+  },
+  "materials": [
+   "Dach#50514e",
+   "Fensterrot",
+   "GlasHaus",
+   "Glatt#2f3033",
+   "Holzbraun",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#cbc3b5",
+   "Rinne",
+   "Sandstein",
+   "Stein#bfa372"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Waldparkstraße 3 Dresden.JPG (Paulae, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "wal6.glb",
+  "bau": "Waldparkstraße 6. Foto Waldparkstraße 6 01-2013.jpg von Norden. ANNAHME: Südost- und Südwestseite, linke Hälfte der Straßenseite hinter der Fichte (gleicher Takt), Lage des Eckbalkons am schrägen Vorbau der Ostecke",
+  "tris": {
+   "nah": 3868,
+   "mittel": 2752,
+   "fern": 486,
+   "kollision": 60
+  },
+  "materials": [
+   "Dach#85888a",
+   "Dachbahn",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#3a332f",
+   "Glatt#46605d",
+   "Klinker#7c4b40",
+   "Klinkerbogen",
+   "Putz",
+   "Putz#c6c5c0",
+   "Rinne",
+   "Sandstein",
+   "Stein#b5b0a4"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Waldparkstraße 6 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "wal7.glb",
+  "bau": "Waldparkstraße 7. Foto Waldparkstraße 7.jpg von Südwesten. ANNAHME: Nordwest-, Nordost- und Südostseite, linkes Ende der Straßenseite hinter der Eibe. Dachhöhen nach dem Foto, das LoD2 führt den Hauptbau zu hoch",
+  "tris": {
+   "nah": 4777,
+   "mittel": 3309,
+   "fern": 728,
+   "kollision": 58
+  },
+  "materials": [
+   "Blech",
+   "Dach#b05c42",
+   "Dachbahn",
+   "Fensterdunkel",
+   "GlasHaus",
+   "Glatt#3b322b",
+   "Holzbraun",
+   "Holzdunkel",
+   "Klinkerbogen",
+   "Klinkerrot",
+   "Putz",
+   "Putz#d6c5a0",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Stein#b99f72"
+  ],
+  "script": "tools/blasewitz/ufer/haeuser.py",
+  "fotos": [
+   "Waldparkstraße 7.jpg (Giorgio Michele, CC BY-SA 3.0)"
+  ],
+  "quellen": "Grundriss und Dach LoD2, Gelände DGM1: © GeoSN, dl-de/by-2-0. Ansichten nach den genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten"
+ }
+]

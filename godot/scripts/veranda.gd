@@ -455,7 +455,7 @@ static func _deckung(farbe: String) -> Material:
 	_schloss.lock()
 	if not _deckungen.has(farbe):
 		var c := Color.html(farbe)
-		var m: ShaderMaterial = StadtteilBauten._mats["Biberschwanz" if c.r - c.b > 0.075 else "Schieferschuppen"].duplicate()
+		var m := RenderUtil.kopie(StadtteilBauten._mats["Biberschwanz" if c.r - c.b > 0.075 else "Schieferschuppen"])
 		var l := c.srgb_to_linear()
 		var v := Vector3(l.r, l.g, l.b)
 		m.set_shader_parameter("c_hell", v * 1.35)

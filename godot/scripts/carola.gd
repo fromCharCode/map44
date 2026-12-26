@@ -10,6 +10,7 @@ extends Node3D
 ## Brückensystem: s = Weg auf der Achse nach Norden (0 am Rathenauplatz zwischen den Sandsteingruppen), t = Meter rechts davon.
 ## Modellsystem der Netze: Ursprung in Strommitte (s 305,4), x = t, -z = s auf der Geraden; die Bögen stecken in den Netzen.
 
+const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
 const RoadFix := preload("res://scripts/road_fix.gd")
 
 const AN := true                 # historische Brücke an oder aus
@@ -1339,7 +1340,7 @@ static func _stoff(name_: String) -> Material:
 			fs.set_shader_parameter("tile_m", TexLib.tile_size("stone_face"))
 			return fs
 		"elbstein", "elbstein_gesims", "elbstein_reihe", "elbstein_gesims_reihe":
-			var ss := BridgeMasonry.material().duplicate() as ShaderMaterial
+			var ss := RenderUtil.kopie(BridgeMasonry.material())
 			ss.set_shader_parameter("fresh_col", Vector3(0.490, 0.394, 0.276))
 			ss.set_shader_parameter("aged_col", Vector3(0.296, 0.228, 0.162))
 			ss.set_shader_parameter("crust_col", Vector3(0.085, 0.074, 0.064))
@@ -1350,8 +1351,6 @@ static func _stoff(name_: String) -> Material:
 				ss.set_shader_parameter("age", 0.36 if name_.begins_with("elbstein_gesims") else 0.29)
 				# Baluster, Pfosten und Konsolen teilen sich ein Netz. Jeder Einbauort bekommt seinen eigenen Stein: Verschiebung um
 				# ganze Werkstücke (1,35 m, siehe joints_x für Bauart 4) nach der Lage des Exemplars
-				var sh := Shader.new()
-				sh.code = ss.shader.code.replace(REIHE_ALT, REIHE_NEU).replace(PATINA_ALT, PATINA_NEU)
-				ss.shader = sh
+				ss.shader = WERKSTOFF_VORRAT.eigener(ss.shader.code.replace(REIHE_ALT, REIHE_NEU).replace(PATINA_ALT, PATINA_NEU))
 			return ss
 	return ElbBridges._make(name_, STOFF)

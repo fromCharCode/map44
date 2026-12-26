@@ -40,7 +40,7 @@ var terrain: Terrain
 
 func build(t: Terrain, city: Dictionary) -> void:
 	terrain = t
-	_cars(city["parked"], _wall_grid(city.get("barriers", [])))
+	_cars(city["parked"], _wall_grid((city.get("barriers", []) as Array) + _garden_lines(t)), _tree_grid(city.get("trees", [])))
 	_details(city["manholes"], city["grates"])
 
 
@@ -61,6 +61,44 @@ static func prewarm() -> void:
 
 func _cell(x: float, z: float) -> Vector2i:
 	return Vector2i(floori((x + 1000.0) / CELL), floori((z + 1000.0) / CELL))
+
+
+## Gartenzäune und Hecken der Kachel (vorgarten.gd) in der Form der Kartenmauern
+static func _garden_lines(t: Terrain) -> Array:
+	var out: Array = []
+	var path := Vorgarten.DIR + Tile.key_at(t.center.x, t.center.y) + ".json"
+	if not Vorgarten.enabled or not FileAccess.file_exists(path):
+		return out
+	var all: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	for e: Array in (all if all is Array else []):
+		var pts: Array = []
+		for i in range(0, (e[4] as Array).size() - 1, 2):
+			pts.append([e[4][i], e[4][i + 1]])
+		out.append({"kind": "wall", "pts": pts})
+	return out
+
+
+## Baumstämme je 8-m-Feld. dressing.gd hat die Bäume vorher bereinigt
+static func _tree_grid(trees: Array) -> Dictionary:
+	var out := {}
+	for b: Array in trees:
+		var key := Vector2i(floori(float(b[0]) / 8.0), floori(float(b[1]) / 8.0))
+		if not out.has(key):
+			out[key] = PackedVector2Array()
+		out[key].append(Vector2(b[0], b[1]))
+	return out
+
+
+## Steht ein Stamm in der Grundfläche (dazu 15 cm für die halbe Stammdicke)?
+static func _in_tree(trees: Dictionary, pos: Vector3, yaw: float, size: Vector3) -> bool:
+	var to_car := Transform3D(Basis(Vector3.UP, yaw), pos).affine_inverse()
+	for cx in range(floori((pos.x - 2.9) / 8.0), floori((pos.x + 2.9) / 8.0) + 1):
+		for cz in range(floori((pos.z - 2.9) / 8.0), floori((pos.z + 2.9) / 8.0) + 1):
+			for b: Vector2 in trees.get(Vector2i(cx, cz), PackedVector2Array()):
+				var p := to_car * Vector3(b.x, pos.y, b.y)
+				if absf(p.x) < size.x * 0.5 + 0.15 and absf(p.z) < size.z * 0.5 + 0.15:
+					return true
+	return false
 
 
 ## Mauerabschnitte je 16-m-Feld (Anfang und Ende abwechselnd), jeder in allen Feldern, in deren Nähe er liegt
@@ -105,7 +143,7 @@ static func _in_wall(walls: Dictionary, pos: Vector3, yaw: float, size: Vector3)
 	return false
 
 
-func _cars(parked: Array, walls: Dictionary) -> void:
+func _cars(parked: Array, walls: Dictionary, trees: Dictionary) -> void:
 	var nums := {}                                 # [file, cell] -> Anzahl
 	for pk in parked:
 		var file: String = MODELS[int(pk[3]) % MODELS.size()]
@@ -114,8 +152,8 @@ func _cars(parked: Array, walls: Dictionary) -> void:
 		var pos := Vector3(pk[0], 0, pk[1])
 		var size: Vector3 = SIZES.get(file, Vector3(1.8, 1.4, 4.4))
 		var fit := _fit_ground(pos, float(pk[2]), size)
-		if not fit[1] or _in_wall(walls, pos, float(pk[2]), size):
-			continue                               # Böschung, Straßenende oder Mauer: hier könnte kein Auto stehen
+		if not fit[1] or _in_wall(walls, pos, float(pk[2]), size) or _in_tree(trees, pos, float(pk[2]), size):
+			continue                               # Böschung, Straßenende, Mauer, Zaun oder Baum: hier könnte kein Auto stehen
 		var cell := _cell(pos.x, pos.z)
 		var key := [file, cell]
 		var li: int = nums.get(key, 0)

@@ -511,6 +511,13 @@ void fragment() {
 		L.a *= vec3(0.88, 1.02, 0.95);
 		vec3 tint = oc_blur / max(l1, 0.02);
 		L.a *= mix(vec3(1.0), clamp(tint, vec3(0.75), vec3(1.3)), 0.3) * mix(1.0, macro, 0.5);
+		// Elbwiesen: Mahdstreifen und feuchte Rinnen nach Luftbild, Grünkanal 181 bis 255 um 218 (tools/blasewitz/raum/wiese.py)
+		vec4 mt = textureGather(surf_tex, huv, 1) * 255.0;
+		if (min(min(mt.x, mt.y), min(mt.z, mt.w)) > 180.5) {
+			vec2 f = fract(huv * vec2(textureSize(surf_tex, 0)) - 0.5);
+			float mahd = (mix(mix(mt.w, mt.z, f.x), mix(mt.x, mt.y, f.x), f.y) - 218.0) / 37.0;
+			L.a *= mix(vec3(1.0), mahd > 0.0 ? vec3(1.34, 1.16, 1.00) : vec3(0.70, 0.83, 0.80), abs(mahd));
+		}
 		L.r = 0.95;
 		// Halme greifen über den Rand: Übergang nach Höhe statt durchscheinender Schleier
 		float gw = m1.r + (L.h - 0.5) * 0.8 * (1.0 - abs(m1.r * 2.0 - 1.0));

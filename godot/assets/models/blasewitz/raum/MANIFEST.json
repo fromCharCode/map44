@@ -1,0 +1,54 @@
+[
+ {
+  "file": "zaeune_weg.json",
+  "content": "Zäune aus der Karte, die durch die Einfriedung eines Hauses ersetzt oder gekürzt werden, und Mauern der Karte ohne Höhe, die als Sockel mit Zaun stehen",
+  "tool": "tools/blasewitz/raum/einfriedung.py",
+  "source": "OpenStreetMap (barrier)",
+  "license": "ODbL 1.0"
+ },
+ {
+  "file": "../../../stadtteile/gaerten/414_5654.json, 414_5656.json, 416_5654.json, 416_5656.json",
+  "content": "Züge der Einfriedungen, Pforten und Einfahrten mit Bauart, Steinton und Anstrich",
+  "tool": "tools/blasewitz/raum/einfriedung.py mit aussehen.json und aussparen.json",
+  "source": "Grundstücke und Wege: OpenStreetMap. Gebäude: GeoSN, LoD2. Aussehen von 263 Einfriedungen abgelesen an Fotos auf Wikimedia Commons, keine Bilddaten übernommen. Bei Häusern mit eigenem Modell stehen die Fotos im MANIFEST des Modells (../ufer, ../platz, ../loschwitzer, ../ost), die übrigen hier: Kalispera Dell, CC BY 3.0: Elberadweg in Dresden-Blasewitz (2097).jpg, Mendelssohnallee 26, Dresden (300).jpg; VSchagow, CC BY-SA 4.0: 2022120420 Schillerplatz und Karasstrasse von Loschwitzer Strasse her 2022.jpg; Giorgio Michele, CC BY-SA 3.0: Alemannenstraße 1 01-2013.jpg, Hüblerstraße 21a 02-2013.jpg, Kretschmerstraße 12 09-2012.jpg, Prellerstraße 32 01-2013.jpg, Prellerstraße 38 09-2012.jpg; Giorgio Michele, CC BY-SA 3.0: Berggartenstraße 10 08-2012.jpg, Berggartenstraße 2 08-2012.jpg, Berggartenstraße 20 08-2012.jpg, Draesekestraße 12 08-2012.jpg, Draesekestraße 5 08-2012.jpg, Hüblerstraße 31 08-2012.jpg, Hüblerstraße 39 02-2013.jpg, Jüngststraße 24 08-2012.jpg, Loschwitzer Straße 12-14 05-2013.jpg, Loschwitzer Straße 15 10-2012.jpg, Loschwitzer Straße 17 09-2012.jpg, Loschwitzer Straße 2 05-2013.jpg, Loschwitzer Straße 3 10-2012.jpg, Loschwitzer Straße 34 05-2013.jpg, Loschwitzer Straße 36 05-2013.jpg, Loschwitzer Straße 39 10-2012.jpg, Loschwitzer Straße 4 10-2012.jpg, Loschwitzer Straße 41 10-2012.jpg, Loschwitzer Straße 42 05-2013.jpg, Loschwitzer Straße 5 10-2012.jpg, Loschwitzer Straße 50 10-2012.jpg, Loschwitzer Straße 54 01-2013.jpg, Loschwitzer Straße 7 10-2012.jpg, Maystraße 17 09-2012.jpg, Maystraße 34 08-2012.jpg, Naumannstraße 2 01-2013.jpg, Oehmestraße 14 08-2012.jpg, Tolkewitzer Straße 13 08-2012.jpg, Tolkewitzer Straße 33 08-2012.jpg, Tolkewitzer Straße 41 08-2012.jpg, Tolkewitzer Straße 50 08-2012.jpg, Tolkewitzer Straße 54 08-2012.jpg; Paulae, CC BY-SA 3.0: Goetheallee 11 Dresden.JPG, Goetheallee 37 Dresden.JPG, Händelallee 2 Dresden.JPG, Loschwitzer Straße 27 Dresden.JPG, Loschwitzer Straße 31 Dresden 1.JPG, Loschwitzer Straße 33 Dresden.JPG, Loschwitzer Straße 35 Dresden 1.JPG, Loschwitzer Straße 38 Dresden.JPG, Villa Dittmayer Goetheallee 47 Dresden 2.JPG, Villa Freisleben Loschwitzer Straße 19 Dresden.JPG, Villa St. Petersburg Loschwitzer Straße 21 Dresden.JPG; Z thomas, CC BY 3.0: Käthekollwitzufer76 dresden.JPG, Käthekollwitzufer80 dresden.JPG, Käthekollwitzufer81 dresden.JPG, Käthekollwitzufer82 dresden2.JPG, Käthekollwitzufer83 dresden.JPG, Käthekollwitzufer88 dresden2.JPG, Käthekollwitzufer90 dresden.JPG, Käthekollwitzufer91 dresden.JPG, Käthekollwitzufer92 dresden.JPG; Kolossos, CC BY 3.0: Loschwitzerstraße13.jpg, Loschwitzerstraße18.jpg, Loschwitzerstraße24.jpg, Loschwitzerstraße40.jpg; Don-kun und Kolossos, CC BY-SA 3.0: Tolkewitzer Straße 2011-09 014.jpg, Tolkewitzer Straße 2011-09 015.jpg, Tolkewitzer Straße 2011-09 017.jpg; Albrecht Voß, CC BY-SA 4.0: Dresden, Loschwitzer Straße 21, 17.6.2.40-090710.jpg, Dresden, Loschwitzer Straße 31, 17.6.2.40-090714.jpg, Dresden, Loschwitzer Straße 4, 17.6.2.40-090611.jpg; Z thomas, CC BY-SA 4.0: Draesekestraße 1 Tolkewitzer 34 Dresden 2021-02-14 6.jpg, Einfriedung goetheallee 14a b Dresden 2022-03-09 5.jpg; SchiDD, CC BY-SA 4.0: DD-Naumannstr-04-1.jpg; adornix, CC BY-SA 3.0: Hüblerstraße 24.jpg, Villa Mendelssohnallee 26-2.jpg; Kolossos, CC BY-SA 3.0: Dresden-HS-Kirchenmusik.jpg; Z thomas, CC BY-SA 3.0: Vogesenweg1 dresden.jpg",
+  "license": "OpenStreetMap: ODbL 1.0. GeoSN: Datenlizenz Deutschland Namensnennung 2.0. Fotos: wie genannt, nur als Vorlage zum Ansehen",
+  "assumption": "Bauart, Steinton, Farbe und Hecke der nicht fotografierten Grundstücke sind nach dem Vorbild der Nachbarn gestreut. Die Lage folgt der Kante zwischen Gehweg und Garten. Mauern der Karte ohne Höhe und Werkstoff sind ein Sandsteinsockel von 0,6 m mit Zaun bis 1,4 m. Vor Häusern ohne Foto und ohne Denkmaltext bleibt der Zaun der Karte, vor einer Haustür hat er eine Pforte. Die Hecke am Elberadweg ist im Foto auf 2,2 m Höhe geschätzt. Freie Enden knicken höchstens 12 m weit zum Haus hin ab, auch das ist angenommen. Bei Loschwitzer Straße 2, 12-14 und 42 ist die Zuordnung des Fotos zum Haus unsicher, bei Nr. 7 die Hausnummer. Häuser ab 1990, Büros und Läden ohne gemessene Hecke haben keinen Zaun zur Straße"
+ },
+ {
+  "file": "waldpark.json",
+  "content": "Stämme im Waldpark, die nach dem Winterbild Kiefern oder Laubbäume sind",
+  "tool": "tools/blasewitz/raum/waldpark.py",
+  "source": "Luftbilder der Landeshauptstadt Dresden (WMS Digitale Orthophotos, Befliegung 13.03.2026, dazu 2021), Nutzung ohne Entgelt, nur zum Ablesen",
+  "license": "Fees none laut Dienstbeschreibung",
+  "assumption": "Alle Nadelbäume im Waldpark gelten als Waldkiefern"
+ },
+ {
+  "file": "../../../strasse/belag/414_5656.json, 416_5656.json und ../../../strasse/wege/414_5656.json, 416_5656.json",
+  "content": "Mahdstreifen der Elbwiese (Grünkanal ab 181), schmale Trittpfade, Wiese und Asphaltgehweg am Nordrand des Käthe-Kollwitz-Ufers",
+  "tool": "tools/blasewitz/raum/wiese.py nach tools/wegebelag.py und tools/wegraender.py",
+  "source": "Luftbilder der Landeshauptstadt Dresden (WMS Digitale Orthophotos, Befliegung 13.03.2026, dazu 2021), Nutzung ohne Entgelt, nur zum Ablesen. Wege: OpenStreetMap",
+  "license": "OpenStreetMap: ODbL 1.0. Luftbild: Fees none laut Dienstbeschreibung",
+  "assumption": "Trittpfade sind einheitlich 1,2 m breit, der nördliche Gehweg am Käthe-Kollwitz-Ufer einheitlich 2,3 m"
+ },
+ {
+  "file": "../*/*.sammel.res",
+  "content": "Mittlere und ferne Stufe jedes Hauses mit zusammengelegten Flächen, gerechnet aus der gleichnamigen GLB (Prüfsumme in der Datei)",
+  "tool": "tools/blasewitz/raum/sammelnetze.gd",
+  "source": "eigene Modelle dieses Projekts",
+  "license": "wie das jeweilige Modell"
+ },
+ {
+  "file": "bewuchs_frei.json",
+  "content": "Zellen des Bewuchsbilds (2 m), auf denen nichts wächst, weil dort ein Parkplatz oder befestigter Boden liegt",
+  "tool": "tools/blasewitz/raum/rasen.py",
+  "source": "OpenStreetMap (Parkplätze) und Luftbild der Kachel (GeoSN, digitale Orthophotos)",
+  "license": "OpenStreetMap: ODbL 1.0. GeoSN: Datenlizenz Deutschland Namensnennung 2.0"
+ },
+ {
+  "file": "../../../strasse/belag/414_5656.json, 416_5654.json, 416_5656.json",
+  "content": "Boden der Grundstücke in Blasewitz: Rasen, Pflaster und Asphalt im Rotkanal, in 416_5656 nur geschlossene Lücken",
+  "tool": "tools/blasewitz/raum/rasen.py nach tools/grundflaechen.py",
+  "source": "Luftbild der Kachel (GeoSN, digitale Orthophotos), Nutzung und Wege: OpenStreetMap",
+  "license": "OpenStreetMap: ODbL 1.0. GeoSN: Datenlizenz Deutschland Namensnennung 2.0"
+ }
+]

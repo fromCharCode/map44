@@ -1,0 +1,99 @@
+[
+ {
+  "file": "bruestung.glb",
+  "bau": "Winkelförmige Brüstung aus Kunststein am Rand der Elbwiese, Lothringer Weg. ANNAHME: Westhälfte der langen Wand spiegelgleich zur Osthälfte, Wasserseite wie die Landseite",
+  "tris": {
+   "nah": 1510,
+   "mittel": 1068,
+   "fern": 84,
+   "kollision": 36
+  },
+  "materials": [
+   "Altstein#97908a",
+   "Altstein#a8967c",
+   "Stein"
+  ],
+  "script": "tools/blasewitz/ufer/vorland.py",
+  "fotos": [
+   "Käthe-Kollwitz-Ufer, Dresden (1459).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Gelände DGM1: © GeoSN, dl-de/by-2-0. Lage nach dem Luftbild der Landeshauptstadt Dresden und © OpenStreetMap-Mitwirkende (ODbL). Nach den genannten Fotos nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "gartenmauer.glb",
+  "bau": "Sandsteinmauer der Gärten zwischen Villa Marie und Zufahrt am Elberadweg, oben dunkler Lattenzaun, am Südende ein Pfeiler. Das Stück an der Zufahrt folgt im Luftbild der Gartengrenze. ANNAHME: Es sieht aus wie die Wegseite",
+  "tris": {
+   "nah": 4870,
+   "mittel": 734,
+   "fern": 276,
+   "kollision": 84
+  },
+  "materials": [
+   "Glatt#40372a",
+   "Quader#988a73",
+   "Stein"
+  ],
+  "script": "tools/blasewitz/ufer/vorland.py",
+  "fotos": [
+   "Villa Marie (Dresden) (2137).jpg (Kalispera Dell, CC BY 3.0)",
+   "Hinweisschild in Dresden-Blasewitz (2109).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Gelände DGM1: © GeoSN, dl-de/by-2-0. Lage nach dem Luftbild der Landeshauptstadt Dresden und © OpenStreetMap-Mitwirkende (ODbL). Nach den genannten Fotos nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "poller.glb",
+  "bau": "Drei Poller und Verbotsschild am Rand des Elberadwegs, wo er die Zufahrt verlässt. ANNAHME: Ort auf rund 2 m aus dem Standort des Fotos",
+  "tris": {
+   "nah": 586,
+   "mittel": 76,
+   "fern": 54,
+   "kollision": 48
+  },
+  "materials": [
+   "Eisengrau",
+   "Gusseisen",
+   "Reklamerot",
+   "Reklameweiss",
+   "Rinne",
+   "Schildschwarz",
+   "Stein"
+  ],
+  "script": "tools/blasewitz/ufer/vorland.py",
+  "fotos": [
+   "Elberadweg in Dresden-Blasewitz (2097).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Gelände DGM1: © GeoSN, dl-de/by-2-0. Lage nach dem Luftbild der Landeshauptstadt Dresden und © OpenStreetMap-Mitwirkende (ODbL). Nach den genannten Fotos nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "bank.glb",
+  "bau": "Bank mit drei Sitz- und zwei Lehnenbohlen auf einem Fleck Granitpflaster, der bis an den Wegrand reicht. Nullpunkt am Wegrand, -z zeigt zum Weg",
+  "tris": {
+   "nah": 158,
+   "mittel": 158,
+   "fern": 34,
+   "kollision": 24
+  },
+  "materials": [
+   "Glatt#3c372f",
+   "Glatt#5a5048",
+   "Gusseisen",
+   "Pflaster#8f8981",
+   "Stein"
+  ],
+  "script": "tools/blasewitz/ufer/vorland.py",
+  "fotos": [
+   "Parkbank am Elberadweg in Dresden-Blasewitz (2103).jpg (Kalispera Dell, CC BY 3.0)",
+   "Parkbank am Elberadweg in Dresden-Blasewitz (2105).jpg (Kalispera Dell, CC BY 3.0)"
+  ],
+  "quellen": "Gelände DGM1: © GeoSN, dl-de/by-2-0. Lage nach dem Luftbild der Landeshauptstadt Dresden und © OpenStreetMap-Mitwirkende (ODbL). Nach den genannten Fotos nachgebaut, keine Bilder enthalten"
+ },
+ {
+  "file": "stuecke.json",
+  "inhalt": "Orte der Bänke am Elberadweg, Laternen und Säulenbäume am Käthe-Kollwitz-Ufer",
+  "script": "tools/blasewitz/ufer/vorland.py",
+  "fotos": [
+   "Dresden, Käthe-Kollwitz-Ufer, Elbwiesen, 17.6.2.40-090784.jpg (Albrecht Voß, CC BY-SA 4.0)"
+  ],
+  "quellen": "Luftbild der Landeshauptstadt Dresden vom März 2026, © OpenStreetMap-Mitwirkende (ODbL)"
+ }
+]

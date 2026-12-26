@@ -1,0 +1,1342 @@
+{
+ "DESNATPU1000CnbD": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 8,
+  "wall": "cfcbb8",
+  "trim": "c3bca6",
+  "st": 2
+ },
+ "DESNATPU1000F8oh": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 4,
+  "wall": "d9bf7f",
+  "trim": "cbc1a4",
+  "st": 2,
+  "stein": 1,
+  "quader": 1,
+  "verdachung": 2,
+  "achsen": [
+   [
+    127,
+    4
+   ]
+  ]
+ },
+ "DESNATPU1000Ia7u": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 3,
+  "wall": "d3cdb0",
+  "trim": "bdb596",
+  "st": 2
+ },
+ "DESNATPU1000BuNT": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 8,
+  "wall": "d5d5d1",
+  "trim": "c6c3b9",
+  "st": 2
+ },
+ "DESNATPU1000FnFN": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 8,
+  "wall": "d5d3cd",
+  "trim": "c6c0b4",
+  "st": 2,
+  "klinker": 1,
+  "achsen": [
+   [
+    124,
+    2
+   ]
+  ]
+ },
+ "DESNATPU1000Fvg6": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 1,
+  "style": 0,
+  "era": 8,
+  "wall": "b98d74",
+  "trim": "c3b79f",
+  "st": 2
+ },
+ "DESNATPU1000CyB1": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 7,
+  "wall": "d6d5cf",
+  "trim": "c9c5ba",
+  "st": 3
+ },
+ "DESNATPU1000E8JJ": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 1,
+  "style": 0,
+  "era": 8,
+  "wall": "d6cfb0",
+  "trim": "c4b48f",
+  "st": 2
+ },
+ "DESNATPU1000ECLU": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 1,
+  "style": 0,
+  "era": 8,
+  "wall": "d6cfb0",
+  "trim": "c4b48f",
+  "st": 2
+ },
+ "DESNATPU1000BD5P": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 1,
+  "style": 0,
+  "era": 8,
+  "wall": "d6cfb0",
+  "trim": "c4b48f",
+  "st": 2
+ },
+ "DESNATPU1000FT9z": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 1,
+  "style": 0,
+  "era": 8,
+  "wall": "d6cfb0",
+  "trim": "c4b48f",
+  "st": 2
+ },
+ "DESNATPU1000Gf1s": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 8,
+  "wall": "a9bfa0",
+  "trim": "c6c8b8",
+  "st": 3,
+  "klinker": 1
+ },
+ "DESNATPU1000DF8w": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 8,
+  "wall": "a9bfa0",
+  "trim": "c6c8b8",
+  "st": 3,
+  "klinker": 1
+ },
+ "DESNATPU1000HNVC": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 2,
+  "wall": "d9c17c",
+  "trim": "b9a678",
+  "st": 2,
+  "achsen": [
+   [
+    131,
+    4
+   ]
+  ]
+ },
+ "DESNATPU1000GdDY": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 2,
+  "wall": "d9c17c",
+  "trim": "b9a678",
+  "st": 2,
+  "achsen": [
+   [
+    131,
+    4
+   ]
+  ]
+ },
+ "DESNATPU1000IK6F": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 3,
+  "wall": "a59880",
+  "trim": "b5a98e",
+  "st": 2,
+  "stein": 1,
+  "achsen": [
+   [
+    118,
+    4
+   ]
+  ]
+ },
+ "DESNATPU1000C7Vs": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 8,
+  "wall": "d6d3c6",
+  "trim": "c9c2ae",
+  "st": 3
+ },
+ "DESNATPU1000Gwzm": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 8,
+  "wall": "dcbf7c",
+  "trim": "cdb887",
+  "st": 3
+ },
+ "DESNATPU1000J2kZ": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 8,
+  "wall": "dcbf7c",
+  "trim": "cdb887",
+  "st": 3
+ },
+ "DESNATPU1000F95C": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 8,
+  "wall": "d3834f",
+  "trim": "cdb494",
+  "st": 3
+ },
+ "DESNATPU1000GPao": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 7,
+  "wall": "b5a386",
+  "trim": "d2ccbc",
+  "st": 2
+ },
+ "DESNATPU1000G7ON": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 8,
+  "wall": "c8c4b0",
+  "trim": "bdb59b",
+  "st": 2
+ },
+ "DESNATPU1000GGkZ": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 8,
+  "wall": "c8c4b0",
+  "trim": "bdb59b",
+  "st": 2
+ },
+ "DESNATPU1000D7Ar": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 8,
+  "wall": "c8c4b0",
+  "trim": "bdb59b",
+  "st": 2
+ },
+ "DESNATPU1000DA4f": {
+  "balkon": [],
+  "erker": [],
+  "zwerch": [],
+  "turm": false,
+  "laeden": 0,
+  "style": 0,
+  "era": 3,
+  "wall": "a99c84",
+  "trim": "9c9078",
+  "st": 2,
+  "stein": 1
+ },
+ "DESNATPU1000GU4o": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000EI9K": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000JQGS": {
+  "wall": "bcc6aa",
+  "dachregel": 1
+ },
+ "DESNATPU1000HTPE": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000HsfV": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000CRQm": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000H34P": {
+  "wall": "d3ae8d",
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000HW4k": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000BtbQ": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000HQWJ": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000CCM7": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000FVat": {
+  "wall": "bcc6aa",
+  "dachregel": 1
+ },
+ "DESNATPU1000HZDb": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000B4yh": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000Eu05": {
+  "wall": "ccb9a4",
+  "dachregel": 1
+ },
+ "DESNATPU1000DuBg": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000GXwQ": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000G2LX": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000Jd1e": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000IRNw": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000BAXY": {
+  "wall": "bcc6aa",
+  "dachregel": 1
+ },
+ "DESNATPU1000Fqm2": {
+  "wall": "d2b57c",
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000Jd6e": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000D3P0": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000J8C4": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000CdhT": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000Ffjz": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000BgBb": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000DrNX": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000IJLH": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000Fa4v": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000GGz7": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000IR1w": {
+  "wall": "d3ae8d",
+  "dachregel": 1
+ },
+ "DESNATPU1000GkNa": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000JYVs": {
+  "wall": "d3ae8d",
+  "dachregel": 1
+ },
+ "DESNATPU1000D5gL": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000FmCN": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATP1Xl0008Uh": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000GPL0": {
+  "wall": "b7bfc2",
+  "dachregel": 1
+ },
+ "DESNATPU1000GFtJ": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000DtIa": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000GkwY": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000EDWY": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000ECNF": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000GfW3": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000Dg9w": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000BFo6": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATP1Xl0008hp": {
+  "wall": "c6b594",
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000Ffju": {
+  "wall": "c6b594",
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000FS4w": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000CBRG": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000J7KS": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000JVLb": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATGMzV0000XS": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000J05f": {
+  "wall": "bcc6aa",
+  "dachregel": 1
+ },
+ "DESNATPU1000IFWB": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000CFxj": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000IPqA": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000HwmS": {
+  "wall": "cda593",
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000FxlG": {
+  "wall": "c1c0b8",
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000BS7f": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000EPks": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000E6g8": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000JOZB": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000Gwk1": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000GI5m": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000Cf9o": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000B6q0": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATP15e0002Ar": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000DOtc": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000I8pi": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000JMNU": {
+  "wall": "d3ae8d",
+  "dachregel": 1
+ },
+ "DESNATPU1000DBkU": {
+  "wall": "bcc6aa",
+  "dachregel": 1
+ },
+ "DESNATPU1000ICFX": {
+  "wall": "ccb9a4",
+  "dachregel": 1
+ },
+ "DESNATPU1000GYtm": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000H68d": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000DQuJ": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000EvAO": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000Az1l": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000IaCO": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000H2Ui": {
+  "wall": "d3ae8d",
+  "dachregel": 1
+ },
+ "DESNATPU1000CLM7": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000BGkN": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000ESvr": {
+  "wall": "d8c68c",
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000AxWB": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000GJ4t": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000GWw2": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000IOrF": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000GLe8": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000FBJ2": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000Bqlk": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000FvHz": {
+  "wall": "bcc6aa",
+  "dachregel": 1
+ },
+ "DESNATP15e0002AQ": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000Dc23": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000GBmG": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000BJkH": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000GWFz": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000CiCu": {
+  "wall": "bcc6aa",
+  "dachregel": 1
+ },
+ "DESNATPU1000HUkh": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000DiIO": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000EdHw": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000EEsu": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000FAmb": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000FMJN": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATP15e0002EH": {
+  "wall": "d3ae8d",
+  "dachregel": 1
+ },
+ "DESNATPU1000GXzg": {
+  "wall": "b7bfc2",
+  "dachregel": 1
+ },
+ "DESNATPU1000F5Fa": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000Hh0Q": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000B2il": {
+  "wall": "bcc6aa",
+  "dachregel": 1
+ },
+ "DESNATPU1000BK3l": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000FHPj": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000EEiy": {
+  "wall": "ccb9a4",
+  "dachregel": 1
+ },
+ "DESNATPU1000Cr2J": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000F13T": {
+  "wall": "bcc6aa",
+  "dachregel": 1
+ },
+ "DESNATPU1000IBXQ": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000IqzI": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000FtII": {
+  "wall": "d3ae8d",
+  "dachregel": 1
+ },
+ "DESNATP15e0002Ax": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000CqnO": {
+  "wall": "c1c0b8",
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000C2gL": {
+  "wall": "d6cdb0",
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000Dt38": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000DRFA": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000GzVT": {
+  "wall": "d3ae8d",
+  "dachregel": 1
+ },
+ "DESNATPU1000CBfT": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000CHIw": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000J41J": {
+  "wall": "ccb9a4",
+  "dachregel": 1
+ },
+ "DESNATPU1000CaaN": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000HnEW": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000CuuB": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000FDGA": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000BU0D": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000CGsn": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000HLdP": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000EGA1": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000GqzS": {
+  "wall": "b7bfc2",
+  "dachregel": 1
+ },
+ "DESNATPU1000DZIw": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000E5N2": {
+  "wall": "ccb9a4",
+  "dachregel": 1
+ },
+ "DESNATPU1000GHPW": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000JUVf": {
+  "wall": "bcc6aa",
+  "dachregel": 1
+ },
+ "DESNATPU1000Igvq": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000ITLY": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000BI2h": {
+  "wall": "bcc6aa",
+  "dachregel": 1
+ },
+ "DESNATPU1000Gs6D": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000FyBM": {
+  "wall": "cda593",
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000HqsE": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000CrTL": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000Bvut": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000B3Zf": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000B7ds": {
+  "wall": "d3ae8d",
+  "dachregel": 1
+ },
+ "DESNATPU1000G1Rw": {
+  "wall": "d3ae8d",
+  "dachregel": 1
+ },
+ "DESNATPU1000GLfJ": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000JLBL": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000HD2X": {
+  "wall": "ccb9a4",
+  "dachregel": 1
+ },
+ "DESNATPU1000FI9C": {
+  "wall": "bcc6aa",
+  "dachregel": 1
+ },
+ "DESNATPU1000BsV9": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000IWKr": {
+  "wall": "d3ae8d",
+  "dachregel": 1
+ },
+ "DESNATPU1000B4Pn": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000Gj8g": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000ByQz": {
+  "wall": "ccb9a4",
+  "dachregel": 1
+ },
+ "DESNATPU1000FB59": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000GX1u": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000BVpx": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000EkOL": {
+  "wall": "bcc6aa",
+  "dachregel": 1
+ },
+ "DESNATP1Xl00084L": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000DkbI": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000Hffx": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000DH9Q": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000FwX2": {
+  "wall": "bcc6aa",
+  "dachregel": 1
+ },
+ "DESNATPU1000DIjz": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000D7dB": {
+  "wall": "d8c68c",
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000B9HL": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000B8Tq": {
+  "wall": "d3ae8d",
+  "dachregel": 1
+ },
+ "DESNATPU1000HmCP": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000H4wW": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000B1j5": {
+  "wall": "b7bfc2",
+  "dachregel": 1
+ },
+ "DESNATPU1000G4s4": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000CQvk": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000IQFA": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000J1Qg": {
+  "wall": "b7bfc2",
+  "dachregel": 1
+ },
+ "DESNATPU1000GYTz": {
+  "wall": "d3ae8d",
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000Eusp": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000G6jd": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000FxuV": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000H0dV": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000I4JT": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000Hqkj": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000BSW7": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000FDIL": {
+  "wall": "d3ae8d",
+  "dachregel": 1
+ },
+ "DESNATPU1000GmSA": {
+  "wall": "b7bfc2",
+  "dachregel": 1
+ },
+ "DESNATPU1000IfWV": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000FITv": {
+  "wall": "ccb9a4",
+  "dachregel": 1
+ },
+ "DESNATPU1000FXve": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000GM13": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000IqOJ": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000GdJ9": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000EE1I": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000HkTo": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000B19G": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000IsfX": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000D68G": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000IfJF": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000GsOT": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000EVro": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000G0AK": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000DfrY": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000Hrzi": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000E3ws": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000CPEv": {
+  "wall": "ccb9a4",
+  "dachregel": 1
+ },
+ "DESNATPU1000Is5T": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000ElOF": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000GNvi": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000G8gH": {
+  "wall": "d8c68c",
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000IYhC": {
+  "wall": "ccb9a4",
+  "dachregel": 1
+ },
+ "DESNATPU1000B6Dw": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000DGOi": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000FATm": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000E45A": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000BVBe": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000ESHC": {
+  "wall": "cbd0ba",
+  "dachregel": 1
+ },
+ "DESNATPU1000FHyd": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000BFHU": {
+  "wall": "bcc6aa",
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000GZzk": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATP1Xl00085m": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000CWMi": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000BuMi": {
+  "wall": "cda593",
+  "dachregel": 1
+ },
+ "DESNATPU1000BZIk": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000H7hN": {
+  "wall": "d8c68c",
+  "dachregel": 1
+ },
+ "DESNATPU1000CWdG": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000Ic9m": {
+  "wall": "c1c0b8",
+  "dachregel": 1
+ },
+ "DESNATPU1000F5sn": {
+  "wall": "c6b594",
+  "dachregel": 1
+ },
+ "DESNATPU1000FQdU": {
+  "wall": "d2b57c",
+  "dachregel": 1
+ },
+ "DESNATPU1000GKNA": {
+  "wall": "d6cdb0",
+  "dachregel": 1
+ },
+ "DESNATPU1000Eaea": {
+  "wall": "d0d0ca",
+  "dachregel": 1
+ },
+ "DESNATPU1000HEmp": {
+  "wall": "d3ae8d",
+  "dachregel": 1
+ },
+ "DESNATP15e0002Bm": {
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATP1Xl0008hO": {
+  "y0": 0.64,
+  "dachregel": 1
+ },
+ "DESNATPU1000C4I0": {
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000C7fY": {
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000DO1H": {
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000DYQJ": {
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000FCCg": {
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000GFkh": {
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000IAz6": {
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000ICrZ": {
+  "y0": 0.84,
+  "dachregel": 1
+ },
+ "DESNATPU1000IiFV": {
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000IiYc": {
+  "st": 2,
+  "dachregel": 1
+ },
+ "DESNATPU1000JFPq": {
+  "st": 2,
+  "dachregel": 1
+ }
+}

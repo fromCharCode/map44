@@ -604,6 +604,12 @@ func _build_cell(key: Vector2i, items: Array) -> void:
 
 		# Giebelflächen oberhalb der Traufe (LoD2): gleiche Oberfläche wie die Wand, ohne Fenster
 		var gb = b.get("gables")
+		var wedges: Array = []                     # Giebeldreiecke im Dachwerkstoff, nur an Häusern mit dem Merkmal dachkeil
+		if b.has("dachkeil") and pitched and gb is Array and (gb as Array).size() >= 11 and not b.get("elev", false):
+			var split := _split_wedges(walls, p, front, gb, ref, col, k2, k3)
+			gb = split[0]
+			wedges = split[1]
+			b["dachkeil"] = wedges.size() / 11
 		if gb != null and gb.size() >= 11:
 			var g: Array = gb
 			walls.cur0 = Vector4(0.0, float(style + 8 * era), seed01, 100.0)
@@ -645,7 +651,7 @@ func _build_cell(key: Vector2i, items: Array) -> void:
 			if higher and g.size() < 4000 and not b.has("_strip"):
 				_gable_coping(trim, g, ref, Color(0.42, 0.44, 0.45, 5.5 / 8.0), 0.14, true)      # Dachrandblech
 			_gable_returns(walls, g, ref, gref, float(p["h"]), col)
-			if not b.get("elev", false):
+			if not b.get("elev", false) and not (b.has("dachkeil") and pitched):      # dort hat _split_wedges die Fenster schon gesetzt
 				FacadeGables.windows(self, walls, p, front, g, ref, col, k2, k3)
 
 		# --- Dach ---
@@ -692,6 +698,9 @@ func _build_cell(key: Vector2i, items: Array) -> void:
 					rn.append(n)
 					rc.append(rcol)
 				ri.append_array([k, k + 1, k + 2])
+			for q in range(0, wedges.size() - 10, 11):
+				_roof_tri(rv, rn, rc, ri, Vector3(wedges[q + 2], ref + wedges[q + 3], wedges[q + 4]), Vector3(wedges[q + 5], ref + wedges[q + 6], wedges[q + 7]),
+					Vector3(wedges[q + 8], ref + wedges[q + 9], wedges[q + 10]), rcol, Vector3(wedges[q], 0.0, wedges[q + 1]))
 			# Gauben auf Altbau-/Barock-/Zeilenbau-Dächern
 			var rinfo = b.get("rinfo")
 			if grounded and (p.get("lots", false) or p.has("mansard") or FacadeVorgaben.on(p, "gauben")
@@ -970,6 +979,48 @@ func _near_zwerch(q: Vector2) -> bool:
 		if absf(d.dot(e)) < float(z[2]) + 0.95 and absf(d.cross(e)) < 5.0:
 			return true
 	return false
+
+
+func _split_wedges(walls: Surf, p: Dictionary, runs: Array, g: Array, ref: float, col: Color, k2: Vector4, k3: Vector4) -> Array:
+	## Merkmal dachkeil: Setzt die Giebelfenster und teilt die Giebeldreiecke in [Wand, Dach]. Die Vermessung schneidet Walme und Mansarden oft
+	## senkrecht ab, übrig bleiben helle Putzkeile über dem Gesims. Flächen ohne Fenster kommen deshalb zum Dach. Wand bleiben Brandwände,
+	## gerade Wandstücke höherer Flügel und die schmalen Füllstreifen unter der Dachkante.
+	var era: int = p["era"]
+	var style: int = p["style"]
+	if era in [16, 17] or style == 7 or style == 5 and era >= 10 or int(p["flags"]) & BuildingFix.F_NOWIN:
+		return [g, []]                                            # Kirchen, Schloss, Hallen: Dort ist die Wand ohne Fenster richtig
+	var gref: float = p["gref"]
+	var brand := FacadeGables.has_brand(p, runs)
+	var planes := {}
+	for q in range(0, g.size() - 10, 11):                         # gleiche Ebenen wie FacadeGables.faces
+		var key := Vector3i(roundi(float(g[q]) * 12.0), roundi(float(g[q + 1]) * 12.0), roundi((float(g[q + 2]) * float(g[q]) + float(g[q + 4]) * float(g[q + 1])) / 0.4))
+		if not planes.has(key):
+			planes[key] = []
+		(planes[key] as Array).append_array(g.slice(q, q + 11))
+	var wall: Array = []
+	var roof: Array = []
+	for t: Array in planes.values():
+		var before := walls.v.size()
+		FacadeGables.windows(self, walls, p, runs, t, ref, col, k2, k3)
+		var f: FacadeGables.Face = FacadeGables.faces(t, ref, gref)[0]
+		var wide := f.hi.x - f.lo.x
+		var high := f.hi.y - f.lo.y
+		var keep := walls.v.size() > before or high < 0.35 or wide < 0.05
+		if not keep and brand:
+			keep = FacadeGables.is_brand(runs, f.n, Vector3((f.o + f.e * (f.lo.x + f.hi.x) * 0.5).x, 0.0, (f.o + f.e * (f.lo.x + f.hi.x) * 0.5).y))
+		if not keep and f.area > 0.8 * wide * high:
+			# Fast volles Rechteck: Wand. Nur schmale Stücke mit schräger Oberkante (Vieleck unter einem Kegeldach) gehören zum Dach
+			var left := -INF
+			var right := -INF
+			for u: PackedVector2Array in f.tris:
+				for q in u:
+					if q.x < f.lo.x + 0.1:
+						left = maxf(left, q.y)
+					if q.x > f.hi.x - 0.1:
+						right = maxf(right, q.y)
+			keep = wide > 2.6 or absf(left - right) < 0.3
+		(wall if keep else roof).append_array(t)
+	return [wall, roof]
 
 
 func _gable_returns(walls: Surf, g: Array, ref: float, gref: float, h: float, col: Color) -> void:

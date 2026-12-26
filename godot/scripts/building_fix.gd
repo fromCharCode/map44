@@ -564,11 +564,43 @@ static func _seat(b: Dictionary) -> void:
 				ga[i + k] = eave - 0.01
 
 
+static func _garage(b: Dictionary) -> void:
+	## Bäume über Garagen stehen in der Laservermessung als Dach: Pyramiden von 4 bis 8 m Höhe auf einem Bau von 2,4 m. Einzelne kleine
+	## Garagen behalten ihre Dachform, gestaucht auf eine übliche Neigung (höchstens ein Drittel der kurzen Seite, nie über 2 m).
+	## b["nebenbau"] setzt ein Stadtteilskript an Bauten, die nicht als Garage eingetragen sind (blasewitz_dach.gd).
+	if not String(b.get("kind", "")) in ["garages", "garage", "carport", "shed"] and not b.get("nebenbau", false):
+		return
+	var rf = b.get("roof")
+	var ring: Array = b["rings"][0]
+	if not rf is Array or (rf as Array).size() < 9 or rf[0] is Array or ring.size() < 3 or _area(ring) > 90.0:
+		return
+	var eave := float(b["eave"])
+	var rise := 0.0
+	for i in range(1, (rf as Array).size(), 3):
+		rise = maxf(rise, float(rf[i]) - eave)
+	if rise < 3.2:
+		return
+	var box := Rect2(Vector2(ring[0][0], ring[0][1]), Vector2.ZERO)
+	for q: Array in ring:
+		box = box.expand(Vector2(q[0], q[1]))
+	var f := clampf(minf(box.size.x, box.size.y) / 3.0, 0.4, 2.0) / rise
+	for i in range(1, (rf as Array).size(), 3):
+		if float(rf[i]) > eave:
+			rf[i] = eave + (float(rf[i]) - eave) * f
+	var ga = b.get("gables")
+	if ga is Array:
+		for i in range(0, (ga as Array).size() - 10, 11):
+			for k in [3, 6, 9]:
+				if float(ga[i + k]) > eave:
+					ga[i + k] = eave + (float(ga[i + k]) - eave) * f
+
+
 static func _group(parts: Array, gnd: Ground) -> void:
 	var strips := []
 	for b: Dictionary in parts:
 		if not b.has("_e0"):
 			b["_e0"] = b["eave"]
+		_garage(b)
 		_seat(b)                                          # vor lift: an Kanten, die unten bleiben, gilt die alte Traufe
 		if parts.size() > 1:
 			var own := _strip_of(b, parts)
@@ -1094,7 +1126,7 @@ static func _plan(b: Dictionary, style: int, era: int, gref: float, h: float, fh
 		wall = _aged(wall)
 		if not pf.has("wall") and not b.has("_measured") and not b.get("wall_osm", false) and style in [0, 3]:
 			wall = _pastel(wall)
-	if mono:
+	if mono or float(lk.get("sauber", 0)) > 0.0:       # sauber: laut Foto saniert (Vorgaben der Stadtteile)
 		flags |= F_CLEAN
 	if kind in ["office", "public", "commercial", "school", "university", "government", "hospital", "civic", "college", "retail", "train_station"]:
 		flags |= F_OFFICE

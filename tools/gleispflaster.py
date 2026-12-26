@@ -24,7 +24,9 @@ HALB, RAMPE, WEIT = 1.5, 3.0, 3.2
 N = 2000
 # Rechtecke [x0, z0, x1, z1] in Metern der Karte, in denen alle Straßenbahngleise im Asphalt liegen. Nur eintragen, was im Luftbild
 # geprüft ist. Löbtau (Luftbild März 2026, 16 Stellen): Kesselsdorfer, Löbtauer, Freiberger, Rudolf-Renner- und Tharandter Straße
-ASPHALT = [[-3040, 140, -1000, 2200]]
+# Blasewitz und Striesen (Luftbild März 2026, 17 Stellen): Blasewitzer Straße ab der Augsburger, Königsheimplatz, Loschwitzer Straße,
+# Schillerplatz, Tolkewitzer, Ludwig-Hartmann- und Schandauer Straße
+ASPHALT = [[-3040, 140, -1000, 2200], [3500, -420, 6200, 1350]]
 
 
 def strecken(tiles, t):

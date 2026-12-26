@@ -1,0 +1,711 @@
+[
+ {
+  "file": "modelle.json, tueren.json",
+  "inhalt": "Verzeichnis der eigenen Modelle und ihre Hauseingänge",
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "quellen": "nach frei lizenzierten Fotos bei Wikimedia Commons beschrieben (Autor, Lizenz und Seite je Haus im Feld fotos), keine Bilder enthalten",
+  "annahme": "Rückseiten; Merkmale, die auf den Fotos nicht zu sehen sind, bleiben weg"
+ },
+ {
+  "file": "haus_Angelsteg5.glb",
+  "bau": "Angelsteg 5 (1890er), Eckhaus zur Naumannstraße mit Zwiebelhaube, Sandstein an Ecke und Risaliten, dazwischen Putz. Fotos Angelsteg 5.jpg und Dresden, Angelsteg 5, 17.6.2.40-090742.jpg: beide Straßenseiten. ANNAHME: Hofseite, verdeckte Fenster links im Erdgeschoss",
+  "tris": {
+   "nah": 16770,
+   "mittel": 8214,
+   "fern": 1190,
+   "kollision": 122
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Goldkugel",
+   "Gusseisen",
+   "Holztuer",
+   "Putz",
+   "Putzcreme",
+   "QuaderGelb",
+   "Rinne",
+   "Sandstein",
+   "SandsteinGelb",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Angelsteg 5.jpg (adornix, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Angelsteg_5.jpg)",
+   "Dresden, Angelsteg 5, 17.6.2.40-090742.jpg (Albrecht Voß, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dresden,_Angelsteg_5,_17.6.2.40-090742.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Huebler1.glb",
+  "bau": "Hüblerstraße 1 (1898/99), Eckhaus am Schillerplatz, verwitterter Sandstein, zwei Eckerker unter Kupferhauben, Dachreiter. Fotos Hüblerstraße 1 08-2012.jpg (Hüblerstraße), Dresden, Schillerplatz 15, 17.6.2.40-090752.jpg und Schillerplatz 15 08-2012.jpg (Platzseite). ANNAHME: Hofseite, Einzelheiten der kurzen Nordseite",
+  "tris": {
+   "nah": 17523,
+   "mittel": 8511,
+   "fern": 1125,
+   "kollision": 133
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#33493d",
+   "Glatt#64655f",
+   "Gusseisen",
+   "Holztuer",
+   "KlinkerZiegel",
+   "Kupfergruen",
+   "Ladengrau",
+   "Putz",
+   "Putz#cfcabd",
+   "QuaderDunkel",
+   "Rinne",
+   "Sandstein",
+   "SandsteinDunkel",
+   "Schiefergrat",
+   "Sockelstein",
+   "WerkDunkel",
+   "Ziegeldach"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Dresden, Schillerplatz 15, 17.6.2.40-090752.jpg (Albrecht Voß, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dresden,_Schillerplatz_15,_17.6.2.40-090752.jpg)",
+   "Hüblerstraße 1 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Hüblerstraße_1_08-2012.jpg)",
+   "Schillerplatz 15 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Schillerplatz_15_08-2012.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Huebler2.glb",
+  "bau": "Hüblerstraße 2 (1901/02), Putzbau mit rundem Eckturm unter Kegeldach und weißer Laterne, Volutengiebel zur Hüblerstraße. Fotos Hüblerstraße 2 Dresden 2020-04-28 2.jpg (Ecke, beide Seiten schräg), Dresden, Hüblerstraße 2, 17.6.2.40-090746.jpg. ANNAHME: Nordseite jenseits der Ecke, linker Teil der Südseite, Hofseite",
+  "tris": {
+   "nah": 13664,
+   "mittel": 8017,
+   "fern": 1053,
+   "kollision": 89
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#64655f",
+   "Holztuer",
+   "KlinkerZiegel",
+   "Ladengrau",
+   "Markise",
+   "Putz",
+   "Putz#ddd3c0",
+   "Putzcreme",
+   "Putzweiss",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefergrat",
+   "Sockelstein",
+   "Ziegelbraun",
+   "Ziegeldach"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Dresden, Hüblerstraße 2, 17.6.2.40-090746.jpg (Albrecht Voß, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dresden,_Hüblerstraße_2,_17.6.2.40-090746.jpg)",
+   "Hüblerstraße 2 Dresden 2020-04-28 2.jpg (Z thomas, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Hüblerstraße_2_Dresden_2020-04-28_2.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Huebler3.glb",
+  "bau": "Hüblerstraße 3 (1898/99), großer Volutengiebel mit Muschelfeldern, vieleckiger Erker, Balkonachsen an beiden Enden. Foto Hüblerstraße 3 08-2012.jpg: ganze Straßenfront schräg. ANNAHME: Hofseite, Ladenteilung hinter den Autos",
+  "tris": {
+   "nah": 8710,
+   "mittel": 4239,
+   "fern": 709,
+   "kollision": 49
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#64655f",
+   "Glatt#a8967a",
+   "Gusseisen",
+   "Holztuer",
+   "KlinkerZiegel",
+   "Ladengrau",
+   "Putz",
+   "Putz#cfcabd",
+   "QuaderDunkel",
+   "Rinne",
+   "Sandstein",
+   "SandsteinDunkel",
+   "Schiefer",
+   "Sockelstein",
+   "WerkDunkel",
+   "Ziegeldach"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Hüblerstraße 3 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Hüblerstraße_3_08-2012.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Loschwitzer54.glb",
+  "bau": "Loschwitzer Straße 54 (1880er), drei Achsen rosa Klinker, runde Mittelgaube mit Haube. Fotos Loschwitzer Straße 54 01-2013.jpg und Loschwitzer Straße 56 01-2013.jpg. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 2853,
+   "mittel": 1573,
+   "fern": 319,
+   "kollision": 35
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Goldocker",
+   "Holzrot",
+   "Holztuer",
+   "Klinker#a8665c",
+   "Putz",
+   "Putzcreme",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "SandsteinGelb",
+   "Schiefergrat",
+   "Sockelstein",
+   "Ziegelbraun"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Loschwitzer Straße 54 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Loschwitzer_Straße_54_01-2013.jpg)",
+   "Loschwitzer Straße 56 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Loschwitzer_Straße_56_01-2013.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Loschwitzer56.glb",
+  "bau": "Loschwitzer Straße 56 (1880er), fünf Achsen, cremefarbener Putz, Schiefermansarde mit drei Doppelgauben. Foto Loschwitzer Straße 56 01-2013.jpg: ganze Straßenfront. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 3413,
+   "mittel": 2123,
+   "fern": 361,
+   "kollision": 51
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#565a5a",
+   "Gusseisen",
+   "Holzrot",
+   "Holztuer",
+   "KlinkerZiegel",
+   "Ladengrau",
+   "Markise",
+   "Putz",
+   "Putzcreme",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Loschwitzer Straße 56 01-2013.jpg (Giorgio Michele, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Loschwitzer_Straße_56_01-2013.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Loschwitzer58.glb",
+  "bau": "Loschwitzer Straße 58 (1904), Jugendstil, zwei ungleiche Zwerchhäuser mit Schieferhauben, dazwischen Mansarde, blaue Fenster. Foto Loschwitzer Straße 58.jpg: ganze Straßenfront. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 12101,
+   "mittel": 6163,
+   "fern": 955,
+   "kollision": 127
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterpetrol",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Gusseisen",
+   "Holzbraun",
+   "KlinkerZiegel",
+   "Putz",
+   "Putz#cfcabd",
+   "Putzcreme",
+   "Quaderstein",
+   "Rinne",
+   "Sandstein",
+   "SandsteinGelb",
+   "Sandsteingrau",
+   "Schiefer",
+   "Sockelstein",
+   "Tuergruen"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Loschwitzer Straße 58.jpg (adornix, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Loschwitzer_Straße_58.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Naumann7.glb",
+  "bau": "Naumannstraße 7 (1892), fünf Achsen Sandstein, Balkon auf Konsolen über der Mitte. Foto 2022113029 Naumannstrasse 7 Zentralperspektive 2022.jpg: ganze Straßenfront. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 6454,
+   "mittel": 3454,
+   "fern": 587,
+   "kollision": 39
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#a8967a",
+   "Gusseisen",
+   "Holzrot",
+   "Holztuer",
+   "KlinkerZiegel",
+   "Putz",
+   "Putz#8b857a",
+   "QuaderGelb",
+   "Rinne",
+   "Sandstein",
+   "SandsteinGelb",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "2022113029 Naumannstrasse 7 Zentralperspektive 2022.jpg (VSchagow, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2022113029_Naumannstrasse_7_Zentralperspektive_2022.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Schiller1.glb",
+  "bau": "Schillerplatz 1 (1894/95), Hälfte des Doppelmietshauses mit Fachwerkgiebel, zwei Loggienrisaliten und Rundbogenläden. Foto Schillerplatz 1-2.jpg: ganze Straßenfront. Die flache Knickung der Mittelfront (0,35 m) ist begradigt. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 16024,
+   "mittel": 8016,
+   "fern": 1088,
+   "kollision": 83
+  },
+  "materials": [
+   "Eisengrau",
+   "Fenstergruen",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#33493d",
+   "Glatt#565a5a",
+   "Glatt#a8967a",
+   "Holzbraun",
+   "Holzrot",
+   "Holztuer",
+   "KlinkerSchiller",
+   "Kupfergruen",
+   "Putz",
+   "Putz#8b857a",
+   "PutzHell",
+   "QuaderGelb",
+   "Rinne",
+   "Sandstein",
+   "SandsteinGelb",
+   "Schiefergrat",
+   "Sockelstein",
+   "Ziegeldach"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Schillerplatz 1-2.jpg (adornix, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Schillerplatz_1-2.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Schiller10.glb",
+  "bau": "Schillerplatz 10, langer eingeschossiger Bau am Weg zum Elbufer: weißer Putz über rotem Fliesensockel, drei große Fenster an der Stirn, Ziegelwalm. Foto Schillerplatz 10 Dresden 2020-05-30.jpg: Stirn und Westseite schräg. ANNAHME: Ostseite",
+  "tris": {
+   "nah": 1940,
+   "mittel": 1324,
+   "fern": 155,
+   "kollision": 31
+  },
+  "materials": [
+   "Eisengrau",
+   "Fenstersalbei",
+   "Fensterweiss",
+   "Fliesenrot",
+   "GlasHaus",
+   "Holztuer",
+   "Putz",
+   "Putz#cfcabd",
+   "PutzHell",
+   "Rinne",
+   "Sandstein",
+   "Sockelstein",
+   "Ziegeldach"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Schillerplatz 10 Dresden 2020-05-30.jpg (Z thomas, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Schillerplatz_10_Dresden_2020-05-30.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Schiller12.glb",
+  "bau": "Schillerplatz 12: historischer Gasthof (zwei Geschosse, Walmdach mit Fledermausgauben) und Einkaufszentrum von 1998 in rotbraunem Klinker mit gläsernem Staffelgeschoss. Fotos Schillerplatz 12 03-2013.jpg (Gasthof), Dresden, Schillerplatz 12, 17.6.2.40-090754.jpg (Tolkewitzer Straße), Orthophoto 2025 (Dächer). Das LoD2 führt alles als einen Block, Umrisse und Dächer sind neu gesetzt. ANNAHME: Rundung am Platz nach dem Muster der Tolkewitzer Front, Höfe, Ostflügel",
+  "tris": {
+   "nah": 20601,
+   "mittel": 8315,
+   "fern": 1585,
+   "kollision": 117
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#7d8184",
+   "Gusseisen",
+   "Holzbraun",
+   "Klinker#8f5f4c",
+   "Ladengrau",
+   "Putz",
+   "Putz#cfcabd",
+   "Putz#e2d2a4",
+   "PutzHell",
+   "Putzcreme",
+   "Rinne",
+   "Sandstein",
+   "Sandsteingrau",
+   "Sockelstein",
+   "Ziegeldach"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Dresden, Schillerplatz 12, 17.6.2.40-090754.jpg (Albrecht Voß, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dresden,_Schillerplatz_12,_17.6.2.40-090754.jpg)",
+   "Schillerplatz 12 03-2013.jpg (Giorgio Michele, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Schillerplatz_12_03-2013.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Schiller14.glb",
+  "bau": "Schillerplatz 14, zweigeschossiges Haus mit Schiefermansarde, weißer Putz, gekuppelte Fenster in grauem Sandstein. Foto Schillerplatz 14 08-2012.jpg: ganze Straßenfront. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 3547,
+   "mittel": 2099,
+   "fern": 370,
+   "kollision": 40
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#64655f",
+   "Gusseisen",
+   "Holzbraun",
+   "Holztuer",
+   "KlinkerZiegel",
+   "Ladengrau",
+   "Putz",
+   "Putz#cfcabd",
+   "Rinne",
+   "Sandstein",
+   "Sandsteingrau",
+   "Schiefer",
+   "Sockelstein",
+   "Tuerblau"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Schillerplatz 14 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Schillerplatz_14_08-2012.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Schiller15.glb",
+  "bau": "Schillerplatz 15 (1898/99), großer gestufter Volutengiebel, rechts Balkonachse unter offener Altane, weiße Brandwand zu Nr. 14. Fotos Schillerplatz 15 08-2012.jpg, Dresden, Schillerplatz 15, 17.6.2.40-090752.jpg. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 6707,
+   "mittel": 3987,
+   "fern": 584,
+   "kollision": 37
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "GlasHaus",
+   "Glatt#64655f",
+   "Holzrot",
+   "Holztuer",
+   "Putz",
+   "Putz#cfcabd",
+   "QuaderDunkel",
+   "Rinne",
+   "Sandstein",
+   "SandsteinDunkel",
+   "Sockelstein",
+   "WerkDunkel",
+   "Ziegeldach"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Dresden, Schillerplatz 15, 17.6.2.40-090752.jpg (Albrecht Voß, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dresden,_Schillerplatz_15,_17.6.2.40-090752.jpg)",
+   "Schillerplatz 15 08-2012.jpg (Giorgio Michele, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Schillerplatz_15_08-2012.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Schiller2.glb",
+  "bau": "Schillerplatz 2 (1894/95), Eckhälfte mit achteckigem Werksteinerker unter Kupferhaube. Fotos Schillerplatz 1-2.jpg und (linker Rand) 2022113032 Schillerplatz 3 Zentralperspektive 2022.jpg. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 6969,
+   "mittel": 4063,
+   "fern": 900,
+   "kollision": 62
+  },
+  "materials": [
+   "Eisengrau",
+   "Fenstergruen",
+   "Fensterweiss",
+   "GlasHaus",
+   "Holzbraun",
+   "Holzrot",
+   "Holztuer",
+   "KlinkerSchiller",
+   "Kupfergruen",
+   "Putz",
+   "Putz#8b857a",
+   "QuaderGelb",
+   "Rinne",
+   "Sandstein",
+   "SandsteinGelb",
+   "Schiefergrat",
+   "Sockelstein",
+   "Ziegeldach"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "2022113032 Schillerplatz 3 Zentralperspektive 2022.jpg (VSchagow, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2022113032_Schillerplatz_3_Zentralperspektive_2022.jpg)",
+   "Schillerplatz 1-2.jpg (adornix, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Schillerplatz_1-2.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Schiller3.glb",
+  "bau": "Schillerplatz 3 (1894/95), sieben Achsen mit Treppengiebel über dem Mittelrisalit und verglastem Standerker. Foto 2022113032 Schillerplatz 3 Zentralperspektive 2022.jpg: ganze Straßenfront. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 10163,
+   "mittel": 5114,
+   "fern": 863,
+   "kollision": 53
+  },
+  "materials": [
+   "Blech",
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fenstergruen",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#a8967a",
+   "Gusseisen",
+   "Holzrot",
+   "Holztuer",
+   "KlinkerOrange",
+   "KlinkerZiegel",
+   "Putz",
+   "QuaderGelb",
+   "Rinne",
+   "Sandstein",
+   "SandsteinGelb",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "2022113032 Schillerplatz 3 Zentralperspektive 2022.jpg (VSchagow, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2022113032_Schillerplatz_3_Zentralperspektive_2022.jpg)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Schiller4.glb",
+  "bau": "Schillerplatz 4 (1890 bis 1892): Schweifgiebel mit Muschelbekrönung am linken Ende, fünf Achsen, kleiner Bogengiebel rechts. Fotos Schillerplatz4 dresden.JPG, Schillerplatz4 5 dresden2.JPG und (linker Rand) 2022113032 Schillerplatz 3 Zentralperspektive 2022.jpg. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 12004,
+   "mittel": 5692,
+   "fern": 891,
+   "kollision": 104
+  },
+  "materials": [
+   "Eisengrau",
+   "Fenstergruen",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#9c978b",
+   "Gusseisen",
+   "KlinkerOrange",
+   "KlinkerZiegel",
+   "Putz",
+   "QuaderGelb",
+   "Rinne",
+   "Sandstein",
+   "SandsteinGelb",
+   "Schiefer",
+   "Sockelstein",
+   "Tuergruen"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "2022113032 Schillerplatz 3 Zentralperspektive 2022.jpg (VSchagow, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2022113032_Schillerplatz_3_Zentralperspektive_2022.jpg)",
+   "Schillerplatz4 5 dresden2.JPG (Z thomas, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Schillerplatz4_5_dresden2.JPG)",
+   "Schillerplatz4 dresden.JPG (Z thomas, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Schillerplatz4_dresden.JPG)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Schiller5.glb",
+  "bau": "Schillerplatz 5 (1891/92), siebenachsig, geschweifter Mittelgiebel. Fotos Schillerplatz4 5 dresden2.JPG, Schillerplatz6 7 dresden.JPG (linker Rand). ANNAHME: Hofseite, Ladenteilung hinter den Bäumen",
+  "tris": {
+   "nah": 10953,
+   "mittel": 5416,
+   "fern": 802,
+   "kollision": 162
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#565a5a",
+   "Glatt#9c978b",
+   "Gusseisen",
+   "Holztuer",
+   "KlinkerOrange",
+   "KlinkerZiegel",
+   "Ladengrau",
+   "Putz",
+   "QuaderGelb",
+   "Rinne",
+   "Sandstein",
+   "SandsteinGelb",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Schillerplatz4 5 dresden2.JPG (Z thomas, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Schillerplatz4_5_dresden2.JPG)",
+   "Schillerplatz6 7 dresden.JPG (Z thomas, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Schillerplatz6_7_dresden.JPG)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Schiller6.glb",
+  "bau": "Schillerplatz 6 (1894/95), siebenachsig mit Bogennische über dem Eingang und Giebel mit offener Bekrönung. Foto Schillerplatz6 7 dresden.JPG: ganze Straßenfront schräg. ANNAHME: Hofseite",
+  "tris": {
+   "nah": 11423,
+   "mittel": 5508,
+   "fern": 748,
+   "kollision": 49
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterdunkel",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#33493d",
+   "Glatt#a8967a",
+   "Gusseisen",
+   "Holztuer",
+   "KlinkerOrange",
+   "KlinkerZiegel",
+   "Putz",
+   "QuaderGelb",
+   "Rinne",
+   "Sandstein",
+   "SandsteinGelb",
+   "Schiefer",
+   "Sockelstein"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Schillerplatz6 7 dresden.JPG (Z thomas, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Schillerplatz6_7_dresden.JPG)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ },
+ {
+  "file": "haus_Schiller7.glb",
+  "bau": "Schillerplatz 7 (1892/93), Eckhaus an der Loschwitzer Brücke: Achteckerker mit Kupferhelm zwischen zwei steilen Zeltdächern, je ein Schweifgiebel am Platz und zur Brücke. Fotos Schillerplatz7 dresden2.JPG und Dresden, Schillerplatz 7, 17.6.2.40-090750.jpg: beide Straßenseiten. Das LoD2 führt den verglasten Vorbau zur Brücke als hohen Bauteil, Umriss und Dach sind deshalb neu gesetzt. ANNAHME: Hofseite, Teilung des Vorbaus, Erdgeschoss dahinter",
+  "tris": {
+   "nah": 23380,
+   "mittel": 8702,
+   "fern": 1167,
+   "kollision": 83
+  },
+  "materials": [
+   "Eisengrau",
+   "Fensterweiss",
+   "Gitterfern",
+   "GlasHaus",
+   "Glatt#33493d",
+   "Glatt#565a5a",
+   "Glatt#9c978b",
+   "Gusseisen",
+   "Holzrot",
+   "Holztuer",
+   "KlinkerOrange",
+   "KlinkerZiegel",
+   "Kupfergruen",
+   "Putz",
+   "QuaderGelb",
+   "Rinne",
+   "Sandstein",
+   "SandsteinGelb",
+   "Schiefer",
+   "Schiefergrat",
+   "Sockelstein",
+   "Ziegeldach"
+  ],
+  "script": "tools/blasewitz/platz/haeuser.py",
+  "fotos": [
+   "Dresden, Schillerplatz 7, 17.6.2.40-090750.jpg (Albrecht Voß, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dresden,_Schillerplatz_7,_17.6.2.40-090750.jpg)",
+   "Schillerplatz7 dresden2.JPG (Z thomas, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Schillerplatz7_dresden2.JPG)"
+  ],
+  "quellen": "Grundriss und Dach LoD2: © GeoSN, dl-de/by-2-0; Ansichten nach den im Text genannten Fotos bei Wikimedia Commons nachgebaut, keine Bilder enthalten",
+  "annahme": "Fenster und Stoff der Rückseiten und Hofwände, Tiefe der Loggien"
+ }
+]

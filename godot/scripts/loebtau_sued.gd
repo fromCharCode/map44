@@ -461,7 +461,7 @@ static func _ton(stoff: String, vorbild: Material) -> Material:
 	_sperre.unlock()
 	if da != null:
 		return da
-	var neu := (StadtteilBauten._mats[TOENE.get(stoff, stoff)] as ShaderMaterial).duplicate() as ShaderMaterial
+	var neu := RenderUtil.kopie(StadtteilBauten._mats[TOENE.get(stoff, stoff)] as ShaderMaterial)
 	neu.set_shader_parameter("jung", (0.9 if TOENE.has(stoff) else 0.8) + float(StadtteilBauten.STEIN[TOENE.get(stoff, stoff)][3].get("jung", 0.24)) - 0.24)
 	if TOENE.has(stoff):
 		var f := (vorbild as BaseMaterial3D).albedo_color.srgb_to_linear()

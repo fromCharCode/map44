@@ -1,0 +1,8 @@
+{
+ "Villa Ilgen, Loschwitzer Straße 37 mit Hintergebäude": {"gid": ["DESNATPU1000IFTF", "DESNATPU1000Buux"], "umriss": [[4827.6, -210.6], [4830.2, -205.4], [4883.3, -193.1], [4894, -238], [4907, -233], [4912, -240], [4886, -261], [4876, -269], [4866, -257]]},
+ "Villa Ilgen, Holzpavillon": {"gid": [], "umriss": [[4877.5, -272.3], [4879.4, -270.7], [4882.0, -273.9], [4880.2, -275.4]]},
+ "Gartenhäuschen, Sebastian-Bach-Straße 2": {"gid": [], "umriss": [[5518.2, 118.7], [5516.1, 114.6], [5512.0, 117.4], [5513.3, 119.8]]},
+ "Ecklaube, Tolkewitzer Straße und Reinhold-Becker-Straße": {"gid": [], "umriss": [[5549.7, 204.5], [5552.5, 202.8], [5555.4, 203.7], [5556.6, 206.8], [5555.3, 207.8], [5550.3, 206.2]]},
+ "Ecklaube, Tolkewitzer Straße 49": {"gid": [], "umriss": [[5864.1, 717.0], [5865.5, 712.7], [5870.3, 713.9], [5869.4, 718.5]]},
+ "Gartenmauer mit Lattenzaun am Elberadweg (blasewitz_ufer.gd)": {"gid": [], "umriss": [[5483.6, -216.2], [5466.8, -251.0], [5465.6, -253.6], [5462.5, -252.6], [5453.2, -242.2], [5455.6, -239.6], [5462.0, -246.4], [5478.6, -214.2]]}
+}

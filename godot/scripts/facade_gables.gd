@@ -386,12 +386,14 @@ static func windows(bld: Buildings, walls: Buildings.Surf, p: Dictionary, runs: 
 		var cols: Array = []                                  # [Stelle, Raumnummer, eigenes Raster]
 		var used: Array = []
 		var brand := false
+		var blind := false
 		for run: Dictionary in runs:
 			for s: Dictionary in run["segs"]:
 				var iv := _over(f, s)
 				if iv.y - iv.x < 0.1:
 					continue
 				if run.get("blind", false):
+					blind = true
 					used.append(iv)                               # belegt fensterlos (Vorgabe wand)
 					continue
 				var party: bool = s.get("party", false) and s["nowin"]
@@ -456,6 +458,49 @@ static func windows(bld: Buildings, walls: Buildings.Surf, p: Dictionary, runs: 
 						frames -= 1
 					left -= 1
 					done += 1
+		if done == 0 and not brand and not blind and left > 1:
+			var n := _under_ridge(bld, walls, f, p, sk, k3, gref, y0, fh, ww, small, cols.is_empty())
+			left -= n
+			done += n
 		if probe != null and f.area > 25.0:
 			var mid := f.o + f.e * (f.lo.x + f.hi.x) * 0.5
 			(probe as Array).append([f.area, done, brand, mid, f.hi.x - f.lo.x, f.hi.y - f.lo.y, "Stil %d/%d Achsen %d belegt %d Unterkante %.1f" % [style, era, cols.size(), used.size(), f.lo.y]])
+
+
+static func _under_ridge(bld: Buildings, walls: Buildings.Surf, f: Face, p: Dictionary, sk: Array, k3: Vector4, gref: float, y0: float, fh: float, ww: float, h: float, bare: bool) -> int:
+	## Freier Dreiecksgiebel, in den keine Achse der Wand darunter passt (gerade Achsenzahl, steiles schmales Dach): Fenster mittig unter dem First,
+	## im untersten Geschoss zwei nebeneinander, wenn die Schräge das zulässt. Ohne sie stand jeder dritte Giebel als kahles Dreieck da.
+	var high := f.hi.y - f.lo.y
+	if high < h + 1.3 or f.area > (0.85 if bare else 0.72) * (f.hi.x - f.lo.x) * high:      # bare: gar keine Achse, auch halbe Giebel (Knick in der Mitte)
+		return 0
+	var mid := 0.0
+	var m := 0
+	var cx := 0.0
+	var sum := 0.0
+	for t: PackedVector2Array in f.tris:
+		for q in t:
+			if q.y > f.hi.y - 0.15:
+				mid += q.x
+				m += 1
+		var ta := absf((t[1] - t[0]).cross(t[2] - t[0]))
+		cx += (t[0].x + t[1].x + t[2].x) / 3.0 * ta
+		sum += ta
+	mid /= float(m)
+	cx /= maxf(sum, 0.01)
+	var w := minf(ww, 1.15)
+	var seg := {"a": f.o, "e": f.e, "nrm": f.n}
+	var first := y0 + float(ceili((f.lo.y + 0.3 - y0) / fh)) * fh      # Geschosshöhe des Hauses, sonst knapp über der Traufe
+	if not f.fits(mid, first, w, h) and not f.fits(cx, first, w, h):
+		first = f.lo.y + 0.85
+	if not f.fits(mid, first, w, h):
+		mid = cx                                                      # First am Rand der Fläche: Schwerpunkt statt First
+	var n := 0
+	for r in 2:
+		var yb := first + float(r) * fh
+		var off := w * 0.5 + 0.55
+		var at: Array = [mid - off, mid + off] if r == 0 and f.fits(mid - off, yb, w, h) and f.fits(mid + off, yb, w, h) else [mid]
+		for x: float in at:
+			if f.fits(x, yb, w, h) and _behind(bld, f, x) <= gref + yb + 0.4:
+				bld._window_quad(walls, sk[0], p, sk[2], k3, seg, x, gref + yb, w, h, 0.13, 47 + n * 3 + r * 11)
+				n += 1
+	return n

@@ -452,7 +452,7 @@ func _light_pools() -> void:
 		Nahteile.an(self).legen(teil, lx)
 		all.append_array(lx)
 	# Dahinter die Flecken der ganzen Kachel in einem Aufruf, sonst liegen ferne Straßen nachts im Dunkeln
-	var fm: ShaderMaterial = m.duplicate()
+	var fm := RenderUtil.kopie(m)
 	fm.set_shader_parameter("begin", Vector2(450.0, 520.0))
 	var fq := PlaneMesh.new()
 	fq.size = Vector2(1.6, 1.6)

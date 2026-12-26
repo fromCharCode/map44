@@ -1,0 +1,214 @@
+{
+ "416_5656": [
+  {
+   "datei": "haus_Angelsteg5",
+   "ort": [
+    5324.2,
+    1.5,
+    -125.6
+   ],
+   "weg": [
+    "DESNATPU1000DoiM"
+   ]
+  },
+  {
+   "datei": "haus_Huebler1",
+   "ort": [
+    5358.7,
+    1.57,
+    -72.3
+   ],
+   "weg": [
+    "DESNATPU1000BCqf"
+   ]
+  },
+  {
+   "datei": "haus_Huebler2",
+   "ort": [
+    5325.1,
+    1.63,
+    -83.9
+   ],
+   "weg": [
+    "DESNATPU1000FCif"
+   ]
+  },
+  {
+   "datei": "haus_Huebler3",
+   "ort": [
+    5339.3,
+    1.81,
+    -60.7
+   ],
+   "weg": [
+    "DESNATPU1000EEhq"
+   ]
+  },
+  {
+   "datei": "haus_Loschwitzer54",
+   "ort": [
+    5281.5,
+    1.2,
+    -89.4
+   ],
+   "weg": [
+    "DESNATPU1000ELYo"
+   ]
+  },
+  {
+   "datei": "haus_Loschwitzer56",
+   "ort": [
+    5290.9,
+    1.21,
+    -88.1
+   ],
+   "weg": [
+    "DESNATPU1000CGNQ"
+   ]
+  },
+  {
+   "datei": "haus_Loschwitzer58",
+   "ort": [
+    5306.4,
+    1.32,
+    -88.7
+   ],
+   "weg": [
+    "DESNATPU1000IFVN"
+   ]
+  },
+  {
+   "datei": "haus_Naumann7",
+   "ort": [
+    5337.1,
+    1.37,
+    -118.5
+   ],
+   "weg": [
+    "DESNATPU1000ChYy"
+   ]
+  },
+  {
+   "datei": "haus_Schiller1",
+   "ort": [
+    5357.5,
+    1.39,
+    -115.6
+   ],
+   "weg": [
+    "DESNATPU1000Dxvn"
+   ]
+  },
+  {
+   "datei": "haus_Schiller10",
+   "ort": [
+    5478.7,
+    0.28,
+    -114.7
+   ],
+   "weg": [
+    "DESNATPU1000FDsH"
+   ]
+  },
+  {
+   "datei": "haus_Schiller12",
+   "ort": [
+    5441.2,
+    2.09,
+    -71.1
+   ],
+   "weg": [
+    "DESNATPU1000IogJ"
+   ]
+  },
+  {
+   "datei": "haus_Schiller14",
+   "ort": [
+    5385.7,
+    2.06,
+    -57.9
+   ],
+   "weg": [
+    "DESNATPU1000B8QC"
+   ]
+  },
+  {
+   "datei": "haus_Schiller15",
+   "ort": [
+    5375.0,
+    1.8,
+    -65.2
+   ],
+   "weg": [
+    "DESNATPU1000G0NV"
+   ]
+  },
+  {
+   "datei": "haus_Schiller2",
+   "ort": [
+    5378.4,
+    1.61,
+    -120.2
+   ],
+   "weg": [
+    "DESNATPU1000JUFu"
+   ]
+  },
+  {
+   "datei": "haus_Schiller3",
+   "ort": [
+    5391.9,
+    1.81,
+    -128.9
+   ],
+   "weg": [
+    "DESNATPU1000EkNb"
+   ]
+  },
+  {
+   "datei": "haus_Schiller4",
+   "ort": [
+    5408.3,
+    2.22,
+    -138.4
+   ],
+   "weg": [
+    "DESNATPU1000EiSv"
+   ]
+  },
+  {
+   "datei": "haus_Schiller5",
+   "ort": [
+    5425.5,
+    2.65,
+    -148.5
+   ],
+   "weg": [
+    "DESNATPU1000IaSE"
+   ]
+  },
+  {
+   "datei": "haus_Schiller6",
+   "ort": [
+    5442.2,
+    2.07,
+    -158.9
+   ],
+   "weg": [
+    "DESNATPU1000H89O"
+   ]
+  },
+  {
+   "datei": "haus_Schiller7",
+   "ort": [
+    5459.5,
+    3.85,
+    -176.3
+   ],
+   "weg": [
+    "DESNATPU1000DagR",
+    "DESNATP13q0001UA"
+   ]
+  }
+ ]
+}

@@ -128,7 +128,7 @@ static func stream_material() -> Material:
 	var m := TexLib.get_shared("stream_rock")
 	if m != null:
 		return m
-	var sm: ShaderMaterial = _material().duplicate()
+	var sm := RenderUtil.kopie(_material())
 	sm.set_shader_parameter("stream", true)
 	return TexLib.shared_material("stream_rock", sm)
 
@@ -139,7 +139,7 @@ static func pebble_material() -> Material:
 	var m := TexLib.get_shared("stream_pebble")
 	if m != null:
 		return m
-	var sm: ShaderMaterial = _material().duplicate()
+	var sm := RenderUtil.kopie(_material())
 	sm.set_shader_parameter("dry", true)
 	return TexLib.shared_material("stream_pebble", sm)
 

@@ -4,6 +4,7 @@ extends Node3D
 ## dazu Dampf, Rauch und Feuer je Wagen. Entsteht beim ersten Treffer unter dem Elternknoten des Wagens; Krümel und Pfützen
 ## sind Ringe fester Größe, die ältesten werden überschrieben.
 
+const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
 const N_CRUMB := 2400
 const N_FLUID := 700
 const GLOW := Color(1.0, 0.68, 0.36)   # Lichtfarbe des Feuers. Godot rechnet sie linear um: Mit 0,52 und 0,18 blieb am Boden nur Dunkelrot übrig
@@ -375,7 +376,7 @@ static func make_smoke(parent: Node3D, at: Vector3) -> GPUParticles3D:
 	p.local_coords = false
 	p.emitting = false
 	p.randomness = 0.15                       # gleichmäßig nachliefern: Bei 0.5 kamen Teilchen stoßweise, die Fahne zerfiel in Bälle
-	p.process_material = pm
+	p.process_material = WERKSTOFF_VORRAT.teilchen("Qualm", pm)
 	var q := QuadMesh.new()
 	q.size = Vector2(0.75, 0.75)
 	var m := ShaderMaterial.new()
@@ -474,7 +475,7 @@ static func _stream(p: GPUParticles3D, col: Color, amount: float, fast: float) -
 		s.lifetime = 0.8
 		s.local_coords = true
 		s.randomness = 0.2
-		s.process_material = pm
+		s.process_material = WERKSTOFF_VORRAT.teilchen("Strom", pm)
 		var q := QuadMesh.new()
 		q.size = Vector2(0.75, 0.75)
 		var m := ShaderMaterial.new()
@@ -539,7 +540,7 @@ static func make_fire(parent: Node3D, at: Vector3) -> Node3D:
 	p.randomness = 0.35
 	p.local_coords = true
 	p.draw_order = GPUParticles3D.DRAW_ORDER_VIEW_DEPTH
-	p.process_material = pm
+	p.process_material = WERKSTOFF_VORRAT.teilchen("Flammen", pm)
 	var q := QuadMesh.new()
 	q.size = Vector2(1.0, 1.5)               # Seitenverhältnis der gerechneten Bilder
 	q.center_offset = Vector3(0, 0.72, 0)
@@ -607,7 +608,7 @@ static func make_fire(parent: Node3D, at: Vector3) -> Node3D:
 	e.amount = [10, 18, 30, 40][clampi(GameSettings.quality, 0, 3)]
 	e.lifetime = 1.7
 	e.randomness = 0.8
-	e.process_material = ep
+	e.process_material = WERKSTOFF_VORRAT.teilchen("Glut", ep)
 	e.transform_align = GPUParticles3D.TRANSFORM_ALIGN_Z_BILLBOARD_Y_TO_VELOCITY
 	var eq := QuadMesh.new()
 	eq.size = Vector2(0.009, 0.034)
