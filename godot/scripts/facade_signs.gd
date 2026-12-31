@@ -331,6 +331,7 @@ static func mesh_of(net: Net) -> ArrayMesh:
 	arr[Mesh.ARRAY_TEX_UV] = net.uv
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	Ladetakt.netz(arr)
 	mesh.surface_set_material(0, material())
 	return mesh
 

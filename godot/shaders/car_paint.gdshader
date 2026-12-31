@@ -29,7 +29,7 @@ varying flat vec3 base;
 varying flat float metal_amt;
 
 vec3 to_lin(vec3 c) {
-	return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c));
+	return mix(c / 12.92, pow(max((c + 0.055) / 1.055, vec3(0.0)), vec3(2.4)), step(0.04045, c));
 }
 
 float band(float y, float a, float b, float w) {
@@ -148,7 +148,7 @@ void fragment() {
 	vec4 sky = own_sky > 0.0 ? car_sky(mirror) : car_town(mirror);
 	sky.a *= smoothstep(0.35, 0.8, AO) * (1.0 - smoothstep(0.07, 0.35, g));
 	vec3 f0 = mix(vec3(0.04), ALBEDO, METALLIC);
-	EMISSION = sky.rgb * sky.a * (f0 + (1.0 - f0) * pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 5.0));
+	EMISSION = sky.rgb * sky.a * (f0 + (1.0 - f0) * pow(max(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 0.0), 5.0));
 	SPECULAR = 0.5 * (1.0 - sky.a);
 	AO_LIGHT_AFFECT = 0.25;
 }
@@ -165,7 +165,7 @@ void light() {
 	vec3 h = normalize(LIGHT + VIEW);
 	float nh = clamp(dot(NORMAL, h), 0.0, 1.0);
 	float lh = clamp(dot(LIGHT, h), 0.0, 1.0);
-	float f = 0.04 + 0.96 * pow(1.0 - lh, 5.0);
+	float f = 0.04 + 0.96 * pow(max(1.0 - lh, 0.0), 5.0);
 	vec3 rad = LIGHT_COLOR * ATTENUATION * nl;
 	// Klarlack
 	float a = max(ROUGHNESS * ROUGHNESS, 0.0035);
@@ -183,7 +183,7 @@ void light() {
 		float high = max(dot(LIGHT, up), 0.0);
 		vec3 road = LIGHT_COLOR / PI * high * vec3(0.150, 0.149, 0.145) * mix(0.15, 1.0, ATTENUATION);
 		float low = smoothstep(0.03 + ROUGHNESS, -0.12 - ROUGHNESS, dot(reflect(-VIEW, NORMAL), up));
-		float fr = 0.04 + 0.96 * pow(1.0 - nv, 5.0) * (1.0 - 0.7 * ROUGHNESS);
+		float fr = 0.04 + 0.96 * pow(max(1.0 - nv, 0.0), 5.0) * (1.0 - 0.7 * ROUGHNESS);
 		SPECULAR_LIGHT += road * low * fr * SPECULAR_AMOUNT * road_gain.x;
 		DIFFUSE_LIGHT += road * (0.5 - 0.5 * dot(NORMAL, up)) * (1.0 - fr) * road_gain.y;
 	}

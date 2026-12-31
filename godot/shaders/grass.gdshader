@@ -25,6 +25,8 @@ uniform float feld_y = 0.0;                                      // Höhe der Ra
 uniform vec4 feld_rect = vec4(1e7, 1e7, 1.0, 1.0);               // Ecke x, z und Kehrwert der Größe
 uniform float world_size = 2000.0;
 uniform vec2 tile_center = vec2(0.0);
+uniform sampler2D tunnel_tex : filter_linear, repeat_disable;       // Geländeausschnitt der Straßentunnel (tunnels.gd, mask_image)
+uniform bool has_tunnel = false;
 uniform float reach = 1.0;                                       // Sichtweite je Grafikstufe
 
 const int RASEN = 0;
@@ -105,6 +107,13 @@ void vertex() {
 		zier = 1.0;
 	}
 	open *= step(garden, 0.75);
+	if (has_tunnel) {
+		// Wo der Ausschnitt das Gelände wegnimmt, hinge das Gras in der Röhre. 0,4 m Zugabe: Büschel am Rand ragen sonst hinein
+		vec4 tw = textureLod(tunnel_tex, huv, 0.0);
+		float ueber = root.y - tw.r - tw.b;
+		float hoch = tw.a > 1.5 ? tw.a : 4.9;
+		open *= 1.0 - step(0.4, tw.g) * step(-3.5, ueber) * step(ueber, hoch + 0.4);
+	}
 
 	float r1 = CUSTOM0.w;
 	float r2 = veg_hash(root.xz * 13.7);
@@ -280,10 +289,10 @@ void light() {
 	// Halme lassen weniger Licht durch als Laub; das Durchlicht bleibt grün
 	float thin = mix(0.55, 0.22, v_lawn) * (1.0 - v_far * 0.7) * veg_trans(LIGHT_IS_DIRECTIONAL);
 	float ndl = dot(NORMAL, LIGHT);
-	float glow = pow(clamp(-dot(VIEW, LIGHT), 0.0, 1.0), 4.0);
+	float glow = pow(max(clamp(-dot(VIEW, LIGHT), 0.0, 1.0), 0.0), 4.0);
 	float through = clamp(0.35 - ndl * 0.55, 0.0, 1.0) * 0.42 + glow * 0.75;
 	vec3 lc = LIGHT_COLOR * ATTENUATION * 0.31831;
 	DIFFUSE_LIGHT += lc * (vec3(clamp((ndl + 0.18) / 1.39, 0.0, 1.0)) + vec3(0.92, 1.06, 0.62) * through * thin);
 	vec3 h = normalize(LIGHT + VIEW);
-	SPECULAR_LIGHT += lc * pow(clamp(dot(NORMAL, h), 0.0, 1.0), 22.0) * 0.026 * clamp(ndl * 3.0 + 0.3, 0.0, 1.0);
+	SPECULAR_LIGHT += lc * pow(max(clamp(dot(NORMAL, h), 0.0, 1.0), 0.0), 22.0) * 0.026 * clamp(ndl * 3.0 + 0.3, 0.0, 1.0);
 }

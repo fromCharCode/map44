@@ -262,6 +262,7 @@ static func _weg(linie: PackedVector2Array, breit: float, art: String, hoehe: Ca
 	felder[Mesh.ARRAY_INDEX] = folge
 	var netz := ArrayMesh.new()
 	netz.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, felder)
+	Ladetakt.netz(felder)
 	netz.surface_set_material(0, _decke(art))
 	var mi := MeshInstance3D.new()
 	mi.mesh = netz

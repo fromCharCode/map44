@@ -456,6 +456,7 @@ static func _with_lods(model: String, st: SurfaceTool) -> ArrayMesh:
 	out[Mesh.ARRAY_INDEX] = idx
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out, [], lods)
+	Ladetakt.netz(out)
 	return mesh
 
 

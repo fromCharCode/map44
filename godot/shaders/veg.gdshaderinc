@@ -187,7 +187,7 @@ void veg_leaf_light_farbe(vec3 n, vec3 l, vec3 v, vec3 lc, float att, float glos
 	float through = clamp(0.35 - ndl * 0.55, 0.0, 1.0) * 0.42 + glow * glow * glow * glow * 0.75;
 	dif += lc * att * 0.31831 * (vec3(d) + durch * through);
 	vec3 h = normalize(l + v);
-	float s = pow(clamp(dot(n, h), 0.0, 1.0), mix(14.0, 60.0, gloss)) * mix(0.35, 1.3, gloss);
+	float s = pow(max(clamp(dot(n, h), 0.0, 1.0), 0.0), mix(14.0, 60.0, gloss)) * mix(0.35, 1.3, gloss);
 	spc += lc * att * 0.31831 * s * 0.045 * clamp(ndl * 3.0 + 0.3, 0.0, 1.0);
 }
 

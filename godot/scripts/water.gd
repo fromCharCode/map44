@@ -514,6 +514,7 @@ func add_mesh(arr: Array) -> void:
 		material = _material(null)
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	Ladetakt.netz(arr)
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
 	mi.material_override = material

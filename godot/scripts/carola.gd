@@ -895,6 +895,7 @@ func _einfassung(t: Terrain) -> void:
 		var b: Array = felder[zelle]
 		var netz := ArrayMesh.new()
 		netz.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, b)
+		Ladetakt.netz(b)
 		netz.surface_set_material(0, t.material)
 		var mi := MeshInstance3D.new()
 		mi.name = "Rasenbord_%d_%d" % [zelle.x, zelle.y]
@@ -1199,7 +1200,7 @@ func _kollision(teile: Dictionary, daten: Dictionary, fr: Transform3D) -> void:
 			var xf := fr * Transform3D(_lage(l[0], l[1], l[2], float(l[3])), Vector3(float(l[1]), 0.0, -float(l[0])))
 			for zone: int in netze:
 				for stoff: String in netze[zone]:
-					f.append_array(xf * (netze[zone][stoff] as Mesh).get_faces())
+					f.append_array(xf * Ladetakt.flaechen(netze[zone][stoff] as Mesh))
 	var quer := [[-8.3, 1.13], [-8.0, 1.13], [-8.0, GEH], [-4.83, BORD], [-4.80, -0.058], [0.0, 0.0], [4.80, -0.058], [4.83, BORD], [8.0, GEH], [8.0, 1.13], [8.3, 1.13]]
 	var s := -2.0
 	while s < 500.0:

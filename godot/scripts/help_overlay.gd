@@ -27,6 +27,13 @@ const SECTIONS := [
 		["Auftrag 1 / 2 / 3 annehmen", "1 / 2 / 3", "LB + A / X / Y"],
 		["Andere Aufträge / Auftrag abbrechen", "N", "LB + B"],
 	]],
+	["Zu Fuß", [
+		["Aus- und einsteigen", "Eingabe", "Y halten / zu Fuß Y"],
+		["Taxi herbeirufen", "P", "B"],
+		["Gehen / rennen", "W A S D,  + Umschalt", "linker Stick, + A oder RB"],
+		["Springen", "Leertaste", "X"],
+		["Figur wechseln", "F", "Steuerkreuz ↑"],
+	]],
 	["Welt und Anzeige", [
 		["Uhrzeit vor / zurück", "T / G", "Steuerkreuz → / ← (ohne Tempomat)"],
 		["Wetter wechseln", "F6", "–"],
@@ -85,7 +92,7 @@ func _ready() -> void:
 		hb.add_child(c)
 	for si in SECTIONS.size():
 		var sec: Array = SECTIONS[si]
-		var col: VBoxContainer = cols[0] if si == 0 else cols[1]
+		var col: VBoxContainer = cols[0] if si == 0 or sec[0] == "Zu Fuß" else cols[1]
 		var head := Label.new()
 		head.text = String(sec[0])
 		head.add_theme_font_size_override("font_size", 18)

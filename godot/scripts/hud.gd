@@ -18,6 +18,8 @@ var _font: Font
 var minimap: MiniMap
 var show_input := false
 var taxi: TaxiGame
+var walker: Walker
+var can_enter := false             # zu Fuß nah genug an der Tür (main.gd)
 
 
 func _ready() -> void:
@@ -43,6 +45,7 @@ func _process(delta: float) -> void:
 		if _engine_note != "":
 			message(_engine_note, 5.0)
 	minimap.car = car
+	minimap.walker = walker if walker and walker.active else null
 	minimap.traffic = traffic
 	minimap.world = world
 	minimap.visible = show_map
@@ -50,10 +53,44 @@ func _process(delta: float) -> void:
 	_name_t -= delta
 	if _name_t <= 0.0 and car and index:
 		_name_t = 0.5
-		var hit: Dictionary = index.nearest(car.global_position.x, car.global_position.z, 14.0)
+		var here: Vector3 = walker.global_position if walker and walker.active else car.global_position
+		var hit: Dictionary = index.nearest(here.x, here.z, 14.0)
 		street_name = String(hit["road"]["name"]) if not hit.is_empty() else ""
 	fps = Engine.get_frames_per_second()
-	queue_redraw()
+	# Neu gezeichnet wird höchstens 30-mal je Sekunde und nur, wenn sich eine Angabe geändert hat: Jeder Text wird dabei gemessen
+	# und gesetzt, das kostete sonst in jedem Bild so viel wie der halbe Verkehr
+	_draw_t += delta
+	if _draw_t < 1.0 / 30.0:
+		return
+	var st := _state()
+	if st != _shown or _draw_t > 0.5:
+		_shown = st
+		_draw_t = 0.0
+		queue_redraw()
+
+
+var _draw_t := 1.0
+var _shown: Array = []
+
+
+## Alles, was sich in der Anzeige sichtbar ändern kann, so grob gerundet wie es dort steht
+func _state() -> Array:
+	if car == null:
+		return []
+	var st: Array = [get_viewport_rect().size, roundi(car.get_speed_kmh()), roundi(car.get_speed_kmh() * 4.0), int(car.rpm / 20.0), car.gear, car.manual, car.cruise_on, roundi(car.cruise_target * 3.6),
+		absf(car.speed) < 0.3 and car.in_throttle < 0.05 and car.in_brake < 0.05, street_name, fps, info_msg if info_t > 0.0 else "", int(minf(info_t, 1.0) * 30.0),
+		show_input, can_enter, cam_rig.mode if cam_rig else 0, int(env_mgr.hours * 60.0) if env_mgr else 0, int(car.fuel_l * 2.0)]
+	if show_input or (car.damage and car.damage.total > 0.01):
+		st.append(Time.get_ticks_msec())                 # Zeiger und Eingaben laufen stetig mit
+	var foot := walker != null and walker.active
+	if foot:
+		st.append_array([(car.global_position - walker.global_position).snappedf(0.5), snappedf(cam_rig.walk_yaw, 0.01)])
+	if taxi and taxi.enabled:
+		st.append_array([taxi.money, taxi.rated, taxi.shift_money, taxi.state, taxi.trips, taxi.status_line(), taxi.fare, int(taxi.fare_km * 10.0), taxi.offers.size(), taxi.fueling, taxi.on_foot])
+		var tg := taxi.target()
+		if tg != Vector3.ZERO or not taxi.offers.is_empty():
+			st.append_array([tg, car.global_position.snappedf(0.5), snappedf(car.global_rotation.y, 0.01)])
+	return st
 
 
 func _draw() -> void:
@@ -67,7 +104,10 @@ func _draw() -> void:
 	var a0 := deg_to_rad(135.0)
 	var a1 := deg_to_rad(405.0)
 	# in der Cockpit-Ansicht zeigt das Kombiinstrument Tempo, Gang und Tempomat – der Rundtacho wäre doppelt
-	if not (cam_rig != null and cam_rig.mode == 2):
+	var foot := walker != null and walker.active
+	if foot:
+		_draw_foot(vp)
+	elif not (cam_rig != null and cam_rig.mode == 2):
 		draw_circle(c, r + 8.0, Color(0, 0, 0, 0.45))
 		draw_arc(c, r, a0, a1, 48, Color(1, 1, 1, 0.18), 6.0, true)
 		var frac := clampf(kmh / 220.0, 0.0, 1.0)
@@ -92,7 +132,7 @@ func _draw() -> void:
 		if absf(car.speed) < 0.3 and car.in_throttle < 0.05 and car.in_brake < 0.05:
 			g = "N"
 		_text(g, c + Vector2(0, -34), 30, Color(1, 1, 1, 0.9), true)
-	if car.damage and car.damage.total > 0.01:
+	if car.damage and car.damage.total > 0.01 and not foot:
 		var dx := c + Vector2(-60.0, -r - 52.0)
 		draw_rect(Rect2(dx, Vector2(120.0, 7.0)), Color(0, 0, 0, 0.5))
 		var dcol := Color(0.4, 0.9, 0.4).lerp(Color(1.0, 0.25, 0.15), clampf(car.damage.total * 1.6, 0.0, 1.0))
@@ -110,7 +150,7 @@ func _draw() -> void:
 	if street_name != "":
 		_text(street_name, Vector2(vp.x * 0.5, vp.y - 40.0), 26, Color(1, 1, 1, 0.92), true)
 	if cam_rig:
-		_text(CamRig.MODE_NAMES[cam_rig.mode], Vector2(vp.x * 0.5, 30.0), 16, Color(1, 1, 1, 0.45), true)
+		_text(cam_rig.mode_name(), Vector2(vp.x * 0.5, 30.0), 16, Color(1, 1, 1, 0.45), true)
 	_text("%d FPS" % fps, Vector2(60.0, 28.0), 14, Color(1, 1, 1, 0.4), true)
 	if taxi and taxi.enabled:
 		_draw_taxi(vp)
@@ -119,6 +159,23 @@ func _draw() -> void:
 	if info_t > 0.0:
 		_text(info_msg, Vector2(vp.x * 0.5, vp.y * 0.18), 28, Color(1, 1, 1, clampf(info_t, 0.0, 1.0)), true)
 
+
+
+func _draw_foot(vp: Vector2) -> void:
+	## Zu Fuß: Hinweis auf Tür oder Ruf, dazu Richtung und Entfernung des Taxis
+	var to := car.global_position - walker.global_position
+	var dist := Vector2(to.x, to.z).length()
+	var c := Vector2(vp.x - 130.0, vp.y - 96.0)
+	var f := Vector2(-sin(cam_rig.walk_yaw), -cos(cam_rig.walk_yaw))
+	var ang := atan2(f.x * to.z - f.y * to.x, f.x * to.x + f.y * to.z)
+	draw_rect(Rect2(c + Vector2(-100.0, -40.0), Vector2(200.0, 100.0)), Color(0, 0, 0, 0.42))
+	if dist > 6.0:
+		var d := Vector2(sin(ang), -cos(ang))
+		var n := Vector2(-d.y, d.x)
+		var o := c + Vector2(-70.0, -8.0)
+		draw_colored_polygon(PackedVector2Array([o + d * 17.0, o - d * 10.0 + n * 9.0, o - d * 4.0, o - d * 10.0 - n * 9.0]), Color(1.0, 0.85, 0.2))
+	_text(("Taxi  %d m" % int(dist)) if dist < 1000.0 else ("Taxi  %.1f km" % (dist / 1000.0)), c + Vector2(12.0, 0.0), 22, Color(1, 1, 1, 0.92), true)
+	_text("Eingabe: einsteigen" if can_enter else "P: Taxi rufen", c + Vector2(0, 40.0), 17, Color(0.4, 1.0, 0.55) if can_enter else Color(1, 1, 1, 0.75), true)
 
 
 func _draw_taxi(vp: Vector2) -> void:
@@ -139,7 +196,7 @@ func _draw_taxi(vp: Vector2) -> void:
 		_text("Taxameter  %s" % TaxiGame.eur(taxi.fare), Vector2(x0, y0 + 92.0), 24, Color(1.0, 0.3, 0.2))
 		_text("%.1f km" % taxi.fare_km, Vector2(x0 + 250.0, y0 + 92.0), 15, Color(1, 1, 1, 0.7))
 	# Funkaufträge zur Auswahl
-	if taxi.mode_taxi and taxi.state == TaxiGame.FREI and not taxi.offers.is_empty() and car:
+	if taxi.mode_taxi and taxi.state == TaxiGame.FREI and not taxi.offers.is_empty() and car and not taxi.on_foot:
 		var oy := y0 + 74.0
 		draw_rect(Rect2(Vector2(x0 - 10.0, oy - 8.0), Vector2(470.0, 26.0 + 44.0 * float(taxi.offers.size()))), Color(0, 0, 0, 0.5))
 		_text("FUNK  –  1/2/3 annehmen (LB+A/X/Y), N andere (LB+B)", Vector2(x0, oy + 8.0), 12, Color(1, 1, 1, 0.6))

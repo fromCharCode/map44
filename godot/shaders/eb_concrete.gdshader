@@ -277,7 +277,7 @@ void fragment() {
 	if (glow > 0.0) {
 		// Lichtleiste in 1,2 m Höhe, 0,45 m innerhalb der Deckkante: Beleuchtungsstärke einer Linie
 		float d = (uv.y - 0.5) / 1.15;
-		float e = 1.0 / pow(1.0 + d * d, 1.5) * (0.85 + 0.15 * cos(uv.x * 6.2832 / 2.5));
+		float e = 1.0 / pow(max(1.0 + d * d, 0.0), 1.5) * (0.85 + 0.15 * cos(uv.x * 6.2832 / 2.5));
 		em += ALBEDO * glow_col * glow * e * night;
 	}
 	EMISSION = em;

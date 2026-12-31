@@ -141,7 +141,7 @@ void fragment() {
 		innen = mix(vec3(0.16, 0.155, 0.145), vec3(0.50, 0.50, 0.485), smoothstep(-0.10, 0.45, rd.y)) * dach;
 	}
 	float c = clamp(rd.z, 0.0, 1.0);
-	float durchlass = (1.0 - toenung) * (1.0 - 0.12 - 0.88 * pow(1.0 - c, 5.0));
+	float durchlass = (1.0 - toenung) * (1.0 - 0.12 - 0.88 * pow(max(1.0 - c, 0.0), 5.0));
 	float klar = (1.0 - al) * (1.0 - ba);
 	ALBEDO = rahmen * al + band_farbe * ba * (1.0 - al) + (vec3(0.006) + druck) * klar;
 	EMISSION = innen * durch * (durchlass * klar * (1.0 - druck_deckt));
@@ -153,7 +153,7 @@ void fragment() {
 	vec4 haus = gegenueber(v_w, n, t, r, int(clamp(COLOR.g * 4.0, 0.0, 3.0)), tag, lit_frac);
 	if (himmel > 0.5) {
 		SPECULAR = 0.0;
-		EMISSION += mix(mhi_himmel(r), haus.rgb, haus.a) * ((0.121 + 0.879 * pow(1.0 - c, 5.0)) * (1.0 - al));
+		EMISSION += mix(mhi_himmel(r), haus.rgb, haus.a) * ((0.121 + 0.879 * pow(max(1.0 - c, 0.0), 5.0)) * (1.0 - al));
 	} else {
 		SPECULAR = 0.87 * sqrt(max(1.0 - al, 0.02));
 		RADIANCE = haus;

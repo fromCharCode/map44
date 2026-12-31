@@ -120,7 +120,29 @@ func _set_vol(p: AudioStreamPlayer, v: float) -> void:
 	p.volume_db = linear_to_db(maxf(v * volume, 0.00005))
 
 
+var _engine := 1.0             # 0 = Motor abgestellt (Fahrer ist ausgestiegen)
+
+
+func start_engine() -> void:
+	_engine = 0.0
+	_shot("starter", 0.6)
+
+
+func door(open: bool) -> void:
+	## Tür des eigenen Wagens
+	var f := "res://assets/audio/car/door_%s.wav" % ("open" if open else "close")
+	if _oneshots.is_empty() or not ResourceLoader.exists(f):
+		return
+	var p: AudioStreamPlayer = _oneshots[_shot_i % _oneshots.size()]
+	_shot_i += 1
+	p.stream = load(f)
+	p.volume_db = linear_to_db(maxf(0.8 * volume, 0.0001))
+	p.pitch_scale = 1.0
+	p.play()
+
+
 func _mix_set(arr: Array, rpm: float, mix: float) -> void:
+	mix *= _engine
 	var n := arr.size()
 	if n == 0:
 		return
@@ -160,6 +182,7 @@ func _process(delta: float) -> void:
 		return
 	var rpm := maxf(car.rpm, 700.0)
 	var thr := car.in_throttle
+	_engine = move_toward(_engine, 0.0 if car.parked else 1.0, delta * (3.0 if car.parked else 1.6))
 	var spd := absf(car.speed)
 	_load = move_toward(_load, thr, delta * 5.0)
 	var in_gear := (car.gear >= 1 or car.reversing) and spd > 1.2

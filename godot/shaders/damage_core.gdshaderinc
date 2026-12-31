@@ -440,8 +440,8 @@ vec4 dmg_web(vec2 d, float w, float px, float seed) {
 	// Ringe: je Sektor versetzt und zur Sehne begradigt, nach außen seltener
 	float mid = fract(k) - 0.5;
 	float rs = r * (1.0 + 0.28 * mid * mid);
-	float c = pow(rs, 0.62) * 9.5 + 0.55 * dmg_hash(vec2(sect, seed * 3.0 + 8.0));
-	float dc = (0.5 - abs(fract(c) - 0.5)) / (9.5 * 0.62 * pow(rs, -0.38));
+	float c = pow(max(rs, 0.0), 0.62) * 9.5 + 0.55 * dmg_hash(vec2(sect, seed * 3.0 + 8.0));
+	float dc = (0.5 - abs(fract(c) - 0.5)) / (9.5 * 0.62 * pow(max(rs, 1e-4), -0.38));
 	float ring = (1.0 - smoothstep(0.0005, 0.0012 + px, dc)) * (1.0 - smoothstep(reach * 0.35, reach * 0.62, r));
 	ring *= step(0.25, dmg_hash(vec2(floor(c) + 3.0, sect)));
 	float core = 1.0 - smoothstep(0.02 + 0.05 * w, 0.05 + 0.15 * w, r + 0.05 * (texture(dmg_tex, d * 4.0 + seed).g - 0.5));

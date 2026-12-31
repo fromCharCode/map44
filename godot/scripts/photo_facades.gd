@@ -149,6 +149,7 @@ func _make(p: Array) -> void:
 	arr[Mesh.ARRAY_TEX_UV] = uvs
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	Ladetakt.netz(arr)
 	var m := StandardMaterial3D.new()
 	m.albedo_texture = ImageTexture.create_from_image(img)
 	m.albedo_color = Color(0.86, 0.86, 0.86)      # Fotos zeigen besonnte Wände: auf die Rückstrahlung von Putz zurücknehmen

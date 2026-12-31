@@ -410,6 +410,7 @@ static func _lines(parent: Node3D, v: PackedVector3Array, reach: float) -> void:
 	arr[Mesh.ARRAY_VERTEX] = v
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_LINES, arr)
+	Ladetakt.netz(arr)
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.albedo_color = Color(0.06, 0.06, 0.07)                 # wie der Fahrdraht

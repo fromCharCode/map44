@@ -904,9 +904,15 @@ static func _ohne_wassergraben(t: Terrain) -> void:
 			t.material.set_shader_parameter(k, werte[k])
 
 
-func _enter_tree() -> void:
-	if _terrain == null:
+var _geformt := false
+
+
+func boden_formen() -> void:
+	## Kollisionsraster unter Terrassen und Durchfahrten anpassen. Ruft der Kachelfaden am Ende des Baus auf (tile.gd): Beim Einhängen
+	## hielt die Rechnung das Bild bis 42 ms an
+	if _terrain == null or _geformt:
 		return
+	_geformt = true
 	# Umrisse je Ortsteil (250-m-Felder): Altstadt und Elbhang liegen vier Kilometer auseinander
 	var orte := {}
 	var merke := func(x: float, z: float) -> void:
@@ -933,6 +939,12 @@ func _enter_tree() -> void:
 		var platz := Rect2(ecke, Vector2.ONE * float(w - 1)).grow(6.0)
 		if orte.values().any(func(u: Rect2) -> bool: return platz.intersects(u, true)):
 			sh.map_data = _gaenge_absenken(_anpassen(sh.map_data, w, sh.map_depth, ecke.x, ecke.y, 0.0), w, sh.map_depth, ecke)
+
+
+func _enter_tree() -> void:
+	if _terrain == null:
+		return
+	boden_formen()
 	var reg := []
 	for g in GELAENDE["gaenge"]:
 		reg.append([Vector2(g["a"][0], g["a"][1]), Vector2(g["b"][0], g["b"][1]), float(g["breite"]) * 0.5, float(g["a"][2]), float(g["b"][2])])
@@ -1231,7 +1243,7 @@ func _setzen(e: Dictionary, ordner := DIR) -> void:
 			var cs := CollisionShape3D.new()
 			var sh := ConcavePolygonShape3D.new()
 			sh.backface_collision = true
-			sh.set_faces(mi.mesh.get_faces())
+			sh.set_faces(Ladetakt.flaechen(mi.mesh))
 			cs.shape = sh
 			body.add_child(cs)
 			add_child(body)

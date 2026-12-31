@@ -94,7 +94,7 @@ float opening(vec2 q, vec4 b) {
 }
 
 vec3 lin(vec3 c) {
-	return pow(c, vec3(2.2));
+	return pow(max(c, vec3(0.0)), vec3(2.2));
 }
 
 vec3 unpack_col(float f) {
@@ -954,7 +954,7 @@ void fragment() {
 			// Leuchtdichten (linear): Wohnräume im Mittel etwa 0,08 bis 0,3, Lichter bis 0,55, Läden 0,3 bis 0,6. Hellere Fenster
 			// bestimmen die Belichtungsautomatik und verdunkeln die ganze Straße.
 			vec3 room_night = room * lamp * on * br * night * 2.0;
-			float fres = 0.13 + 0.87 * pow(1.0 - clamp(rz, 0.0, 1.0), 5.0);      // Doppelverglasung: vier Glasflächen
+			float fres = 0.13 + 0.87 * pow(max(1.0 - clamp(rz, 0.0, 1.0), 0.0), 5.0);      // Doppelverglasung: vier Glasflächen
 			float through = 0.86 * (1.0 - fres);
 			vec3 behind = (room_day + room_night) * through;
 			vec3 cl_e = cloth_c * fold * lamp * on * br * night * glow * through;
@@ -1035,7 +1035,7 @@ void fragment() {
 				// Isolierglas wirft rund 13 % zurück, Sonnenschutzglas der Glasbauten etwa das Doppelte
 				float r0 = st > 3.5 && st < 4.5 ? 0.24 : 0.13;
 				// Hinter Schaufenstern soll die Auslage lesbar bleiben
-				float k = mk * glass * (r0 + (1.0 - r0) * pow(1.0 - clamp(rz, 0.0, 1.0), 5.0)) * (shop ? 0.67 : 1.0);
+				float k = mk * glass * (r0 + (1.0 - r0) * pow(max(1.0 - clamp(rz, 0.0, 1.0), 0.0), 5.0)) * (shop ? 0.67 : 1.0);
 				// Ersatzwerte: klares Wetter um 13:30 und 23 Uhr, gemessen in car_sky.gd
 				vec3 shade = street_shade.a > 0.5 ? street_shade.rgb : mix(vec3(0.164, 0.203, 0.262), vec3(0.028, 0.021, 0.014), night);
 				vec3 seen = oc * shade;

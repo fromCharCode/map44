@@ -163,6 +163,10 @@ static func fine(over: int) -> int:
 	return 800
 
 
+var _blitzertest := OS.has_environment("DRESDEN_BLITZER_TEST")
+var _rottest := OS.has_environment("DRESDEN_ROT_TEST")
+
+
 func _physics_process(delta: float) -> void:
 	for i in range(_flash.size() - 1, -1, -1):
 		var f: Array = _flash[i]
@@ -179,7 +183,7 @@ func _physics_process(delta: float) -> void:
 			_flash.remove_at(i)
 	if player == null or _cams.is_empty():
 		return
-	if OS.has_environment("DRESDEN_BLITZER_TEST"):       # Selbsttest: mit 70 km/h am ersten Blitzer vorbei
+	if _blitzertest:       # Selbsttest: mit 70 km/h am ersten Blitzer vorbei
 		_test_t += delta
 		for c in _cams:
 			if not c["red"] and _test_t > 4.0 and _test_t < 7.0:
@@ -195,7 +199,7 @@ func _physics_process(delta: float) -> void:
 	var v := player.linear_velocity
 	v.y = 0.0
 	var kmh := v.length() * 3.6
-	if OS.has_environment("DRESDEN_ROT_TEST") and traffic != null:
+	if _rottest and traffic != null:
 		_rot_test(delta)
 		pp = player.global_position
 		v = player.linear_velocity
@@ -241,7 +245,8 @@ func _red_light(delta: float, pp: Vector3, v: Vector3, kmh: float) -> void:
 	## steht (höchstens 45 m vom Knoten), blitzt die Anlage. Bußgeldkatalog: 90 € (Rot bis 1 s), 200 € (länger als 1 s).
 	_rl_cool = maxf(_rl_cool - delta, 0.0)
 	_rl_skip += 1
-	if traffic == null or _rl_skip % 2 == 1:
+	# 15-mal je Sekunde genügt: Selbst bei 200 km/h liegen dann unter 4 m zwischen zwei Prüfungen, das Fenster ist 5 m lang
+	if traffic == null or _rl_skip % 6 != 0:
 		return
 	if kmh < 6.0:
 		return

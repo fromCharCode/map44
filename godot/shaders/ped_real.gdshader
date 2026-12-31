@@ -61,7 +61,7 @@ void fragment() {
 		c = part == 2 ? c_top : (part == 3 ? c_bottom : c_top2);
 		nm.xy = k.rg;
 		ao *= mix(0.35, 1.0, k.b);
-		c *= 0.25 + 0.75 * pow(k.a * 2.0, 1.4);
+		c *= 0.25 + 0.75 * pow(max(k.a * 2.0, 0.0), 1.4);
 		// Gewebe: feine Körnung, die mit der Entfernung verschwindet, statt zu flimmern
 		float weave = sin(UV.x * 5200.0) * sin(UV.y * 5200.0) * (1.0 - smoothstep(0.0003, 0.0008, px));
 		c *= 1.0 + 0.10 * weave + 0.10 * (cc_noise(vec3(UV * 700.0, 7.0)) - 0.5) * near;

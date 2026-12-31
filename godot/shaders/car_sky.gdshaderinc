@@ -80,6 +80,6 @@ vec4 car_low(vec3 dir) {
 vec4 car_rim(vec3 dir, vec3 col, float cs_metal, float cs_rough, float ndv) {
 	vec4 low = car_low(dir);
 	vec3 f0 = mix(vec3(0.04), col, cs_metal);
-	vec3 f = f0 + (max(vec3(1.0 - cs_rough), f0) - f0) * pow(1.0 - ndv, 5.0);
+	vec3 f = f0 + (max(vec3(1.0 - cs_rough), f0) - f0) * pow(max(1.0 - ndv, 0.0), 5.0);
 	return vec4(low.rgb * (f + col * (1.0 - cs_metal) * 0.5) * low.a, low.a);
 }

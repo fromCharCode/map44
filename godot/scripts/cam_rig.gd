@@ -48,8 +48,102 @@ func cycle_mode() -> void:
 	_started = false
 
 
+## --- Zu Fuß ---
+## Dieselbe Kamera folgt der Figur (Verkehr, Detailstufen und Klang kennen nur diese eine). Beim Ein- und Aussteigen gleitet sie
+## in 0,7 s von einem Stand zum anderen.
+var walker: Walker
+var walk_mode := 0                 # 0 hinter der Figur, 1 weiter weg, 2 aus den Augen
+const WALK_NAMES := ["Zu Fuß", "Zu Fuß weit", "Ich-Ansicht"]
+var walk_yaw := 0.0
+var walk_pitch := -0.12
+var _walk_d := 3.0
+var _glide := 0.0
+var _glide_from := Transform3D()
+var _glide_fov := 50.0
+var _ball: SphereShape3D
+
+
+func board(w: Walker) -> void:
+	## w = Figur, der die Kamera folgen soll, null = zurück zum Wagen
+	_glide = 1.0
+	_glide_from = cam.global_transform
+	_glide_fov = cam.fov
+	walker = w
+	_started = false
+	look_yaw = 0.0
+	look_pitch = 0.0
+	if w:
+		walk_yaw = w.facing()
+		walk_pitch = -0.12
+		if target.cockpit:
+			target.cockpit.set_active(false)
+
+
+func mode_name() -> String:
+	return WALK_NAMES[walk_mode] if walker else MODE_NAMES[mode]
+
+
+func _walk_cam(delta: float) -> void:
+	var lx := Input.get_axis("look_left", "look_right")
+	var ly := Input.get_axis("look_down", "look_up")
+	walk_yaw = wrapf(walk_yaw - lx * absf(lx) * 3.0 * delta, -PI, PI)
+	walk_pitch = clampf(walk_pitch + ly * absf(ly) * 2.0 * delta, -1.3, 1.2)
+	walker.cam_yaw = walk_yaw
+	var yaw := walk_yaw + (PI if Input.is_action_pressed("look_back") else 0.0)
+	var eye := walker.eye()
+	var rot := Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, walk_pitch)
+	shake = maxf(shake, walker.kick)
+	walker.kick = 0.0
+	var pos := eye
+	if walk_mode < 2:
+		# leicht über der rechten Schulter; eine Kugel tastet den Weg ab, damit die Kamera nicht in Wände taucht
+		var want := 3.5 if walk_mode == 0 else 5.8
+		var pivot := eye + Vector3(0, 0.12, 0) + rot.x * 0.32
+		var dir := rot.z
+		if _ball == null:
+			_ball = SphereShape3D.new()
+			_ball.radius = 0.18
+		var q := PhysicsShapeQueryParameters3D.new()
+		q.shape = _ball
+		q.collision_mask = 1 | 4
+		q.transform = Transform3D(Basis(), eye)
+		q.motion = pivot - eye
+		var space := get_world_3d().direct_space_state
+		pivot = eye + (pivot - eye) * space.cast_motion(q)[0]
+		q.transform.origin = pivot
+		q.motion = dir * want
+		var free := want * space.cast_motion(q)[0]
+		# Hindernis: sofort heran, danach gemächlich zurück
+		_walk_d = minf(free, lerpf(_walk_d, free, 1.0 - exp(-5.0 * delta)))
+		pos = pivot + dir * maxf(_walk_d, 0.15)
+		last_hit = free < want - 0.05
+	# Steht eine Wand im Rücken, rückt die Kamera bis an den Hinterkopf: dann lieber freie Sicht
+	walker.set_ghost(walk_mode == 2 or _walk_d < 0.75)
+	_t += delta
+	shake = maxf(shake - delta * 0.6, 0.0)
+	cam.global_transform = Transform3D(rot, pos)
+	if shake > 0.001:
+		cam.rotate_object_local(Vector3.RIGHT, _noise.get_noise_2d(_t * 10.0, 0.0) * shake * 2.0)
+		cam.rotate_object_local(Vector3.BACK, _noise.get_noise_2d(0.0, _t * 9.0) * shake * 1.5)
+	cam.near = 0.05
+	cam.fov = 60.0
+
+
+func _glide_step(delta: float) -> void:
+	if _glide <= 0.0:
+		return
+	_glide = maxf(_glide - delta / 0.7, 0.0)
+	var k := smoothstep(0.0, 1.0, _glide)
+	cam.global_transform = cam.global_transform.interpolate_with(_glide_from, k)
+	cam.fov = lerpf(cam.fov, _glide_fov, k)
+
+
 func _process(delta: float) -> void:
 	if target == null:
+		return
+	if walker:
+		_walk_cam(delta)
+		_glide_step(delta)
 		return
 	var xf := target.get_global_transform_interpolated()
 	var fwd := -xf.basis.z
@@ -163,12 +257,17 @@ func _process(delta: float) -> void:
 	if target.cockpit:
 		target.cockpit.set_active(mode == 2)
 	_started = true
+	_glide_step(delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Maus bzw. rechtes Trackpad des Steam Controllers (Desktop-Modus): umsehen
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not get_tree().paused:
 		var rel: Vector2 = (event as InputEventMouseMotion).relative
+		if walker:
+			walk_yaw = wrapf(walk_yaw - rel.x * 0.0032, -PI, PI)
+			walk_pitch = clampf(walk_pitch - rel.y * 0.0026, -1.3, 1.2)
+			return
 		look_yaw = clampf(look_yaw - rel.x * 0.004, -PI, PI)
 		look_pitch = clampf(look_pitch - rel.y * 0.003, -0.5, 0.7)
 		_mouse_t = 0.0

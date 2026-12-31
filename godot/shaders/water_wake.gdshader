@@ -23,9 +23,9 @@ void fragment() {
 	// Scherlinie: läuft an der Körperseite entlang und fächert dahinter auf
 	float after = max(x - body, 0.0);
 	float edge = hw * 0.92 + after * 0.055;
-	float shear = exp(-pow((y - edge) / (0.16 + after * 0.05), 2.0));
+	float shear = exp(-pow(abs((y - edge) / (0.16 + after * 0.05)), 2.0));
 	float core = (1.0 - smoothstep(edge * 0.55, edge + 0.4, y)) * smoothstep(0.0, 1.0, after);
-	float front = exp(-pow((x - 1.0) / 0.45, 2.0)) * (1.0 - smoothstep(hw * 0.6, hw * 1.25, y));
+	float front = exp(-pow(abs((x - 1.0) / 0.45), 2.0)) * (1.0 - smoothstep(hw * 0.6, hw * 1.25, y));
 	float fade = 1.0 - smoothstep(0.35, 1.0, COLOR.b);
 	float f = (shear * 0.75 + core * 0.55) * fade + front * 0.8;
 	float foam = f * smoothstep(0.50, 0.80, tex + f * 0.08);

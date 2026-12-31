@@ -354,6 +354,7 @@ static func _flaeche(t: Terrain, k: Dictionary) -> void:
 		st.generate_tangents()
 		var mi := MeshInstance3D.new()
 		mi.mesh = st.commit()
+		Ladetakt.menge(Ladetakt.NETZ * 2)
 		mi.material_override = stoff
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
@@ -899,6 +900,7 @@ static func _trosse(t: Node3D, a: Vector3, b: Vector3, stoff := 23, dick := 0.01
 				st.add_index(q)
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
+	Ladetakt.menge(Ladetakt.NETZ * 2)
 	mi.material_override = SteamerModel._material("anleger", "koerper")
 	mi.position = a
 	mi.visibility_range_end = 160.0

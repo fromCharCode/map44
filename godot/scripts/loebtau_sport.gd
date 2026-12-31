@@ -77,6 +77,7 @@ func _flaeche(p: Array, hoch: float, stoff: Material, sicht: float) -> MeshInsta
 	teile[Mesh.ARRAY_TEX_UV] = uv
 	var netz := ArrayMesh.new()
 	netz.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, teile)
+	Ladetakt.netz(teile)
 	netz.surface_set_material(0, stoff)
 	var m := MeshInstance3D.new()
 	m.mesh = netz
@@ -117,6 +118,7 @@ func _ballfang(a: Vector3, b: Vector3, h: float, netz := false, ab := 0.0) -> vo
 			_col.append(q[0])
 		var g := MeshInstance3D.new()
 		g.mesh = st.commit()
+		Ladetakt.menge(Ladetakt.NETZ * 2)
 		g.mesh.surface_set_material(0, _zaungitter(f[2]))
 		g.visibility_range_end = 220.0
 		g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

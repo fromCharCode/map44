@@ -29,6 +29,6 @@ void light() {
 	float ndl = max(nl, 0.0);
 	float g = 0.5 / max(mix(2.0 * ndl * nv, ndl + nv, a), 1e-3);
 	float f0 = 0.16 * gloss * gloss;
-	float fr = f0 + (1.0 - f0) * pow(1.0 - max(dot(LIGHT, hv), 0.0), 5.0);
+	float fr = f0 + (1.0 - f0) * pow(max(1.0 - max(dot(LIGHT, hv), 0.0), 0.0), 5.0);
 	SPECULAR_LIGHT += col * ATTENUATION * ndl * (a * a / (PI * d * d)) * g * fr * PI * SPECULAR_AMOUNT * (skin ? 0.8 : 0.5);
 }

@@ -1067,5 +1067,115 @@
    "LampEmit"
   ],
   "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*},Far,Shade}; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen. Teilnummern in UV.x, Verdeckung in UV2.x. Gebaut mit tools/blender/cars_build.py."
+ },
+ "lkw_koffer_12t.glb": {
+  "file": "lkw_koffer_12t.glb",
+  "class": "Verteiler-Lkw 12 t, Kofferaufbau",
+  "length": 9.108,
+  "width": 2.55,
+  "height": 3.6,
+  "bbox_length": 9.197,
+  "bbox_width_with_mirrors": 2.955,
+  "bbox_min": [
+   -1.478,
+   -0.003,
+   -3.834
+  ],
+  "bbox_max": [
+   1.478,
+   3.6,
+   5.363
+  ],
+  "wheelbase": 5.0,
+  "axle_z": {
+   "front": -2.5,
+   "rear": 2.5
+  },
+  "cab_end_z": -1.962,
+  "front_overhang": 1.32,
+  "rear_overhang": 2.788,
+  "track_width": 1.975,
+  "track_width_rear": 1.8,
+  "wheel_radius": 0.433,
+  "wheel_width": 0.265,
+  "center_of_mass_height_hint": 1.15,
+  "tris": 126466,
+  "tris_parts": {
+   "Wheels": 51444,
+   "Body": 60430,
+   "Glass": 2852,
+   "Interior": 9900,
+   "Lights": 1840
+  },
+  "tris_far": 8962,
+  "tris_shade": 2494,
+  "size_bytes": 4386876,
+  "preview_paint": "#2f4a63",
+  "materials": [
+   "CarPaint",
+   "CarDetail",
+   "Glass",
+   "LampEmit"
+  ],
+  "notes": "Knoten Car/{Body,Glass,Interior,Lights,Wheel_FL|FR|RL|RR/{Rim_*,Tire_*},Far,Shade}; Zwillingsräder je Seite ein Knoten; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen des Motorwagens. cab_end_z = Rückwand des Fahrerhauses. Teilnummern in UV.x, Verdeckung in UV2.x. Gebaut mit tools/blender/lkw_build.py."
+ },
+ "lkw_sattelzug.glb": {
+  "file": "lkw_sattelzug.glb",
+  "class": "Sattelzug 40 t, Planenauflieger",
+  "length": 16.49,
+  "width": 2.55,
+  "height": 4.0,
+  "bbox_length": 16.579,
+  "bbox_width_with_mirrors": 3.063,
+  "bbox_min": [
+   -1.532,
+   -0.003,
+   -3.229
+  ],
+  "bbox_max": [
+   1.532,
+   4.0,
+   13.35
+  ],
+  "wheelbase": 3.7,
+  "axle_z": {
+   "front": -1.85,
+   "middle": 1.85,
+   "rear": 8.905
+  },
+  "cab_end_z": -0.843,
+  "front_overhang": 1.365,
+  "rear_overhang": 11.425,
+  "track_width": 2.055,
+  "track_width_rear": 1.82,
+  "wheel_radius": 0.538,
+  "wheel_width": 0.315,
+  "center_of_mass_height_hint": 1.15,
+  "tris": 226512,
+  "tris_parts": {
+   "Wheels": 112756,
+   "Body": 63574,
+   "Glass": 3048,
+   "Interior": 13216,
+   "Lights": 1898,
+   "Rear_Body": 29146,
+   "Rear_Lights": 336,
+   "Hoses": 2538
+  },
+  "tris_far": 14064,
+  "tris_shade": 3850,
+  "size_bytes": 6472296,
+  "preview_paint": "#7d2b22",
+  "materials": [
+   "CarPaint",
+   "CarDetail",
+   "Glass",
+   "LampEmit"
+  ],
+  "notes": "Knoten Car/{Front/{Body,Glass,Interior,Lights,Wheel_FL|FR|ML|MR,Far,Shade,Hoses},Rear/{Rear_Body,Rear_Lights,Wheel_T1L..T3R,Far_Rear,Rear_Shade,HosePlug}}, Rear dreht um den Königszapfen (joint_z); Zwillingsräder je Seite ein Knoten; schaut nach -Z, rechts +X, Ursprung am Boden mittig zwischen den Achsen des Motorwagens. cab_end_z = Rückwand des Fahrerhauses. Teilnummern in UV.x, Verdeckung in UV2.x. Gebaut mit tools/blender/lkw_build.py.",
+  "joint_z": 1.275,
+  "joint_to_rear_axle": 7.63,
+  "trailer_front_z": -1.668,
+  "trailer_wheel_radius": 0.536
  }
 }

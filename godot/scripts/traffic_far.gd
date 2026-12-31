@@ -27,6 +27,10 @@ var holes := PackedInt32Array()              # freie Plätze davor
 var at_set := PackedInt32Array()             # MultiMesh, -1 = nicht gezeichnet
 var at_idx := PackedInt32Array()
 var org := PackedFloat32Array()              # Modell -> Weg von der Vorderachse (TrafficFlow.axles) zurück zum Ursprung
+var tr_of := PackedInt32Array()              # Modell -> erstes MultiMesh seines Aufliegers, -1 = keiner
+var tr_set := PackedInt32Array()             # Auflieger je Fahrzeugplatz, wie at_set und at_idx
+var tr_idx := PackedInt32Array()
+var cabs := 0                                # ab diesem MultiMesh folgen die Auflieger
 var dots := PackedFloat32Array()             # x, z aller Fahrzeuge für die Minikarte
 var _dots_new := PackedFloat32Array()
 var view_r := 1100.0
@@ -72,36 +76,48 @@ static func lamp_material() -> ShaderMaterial:
 
 func setup(models: Array) -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	var trailers := []
+	cabs = models.size() * 3
 	for m in models:
 		var file: String = m[0]
-		var root := (load(CarModel.DIR + file) as PackedScene).instantiate()
+		var root := CarModel.szene(file).instantiate()
 		var far := root.find_child("Far", true, false) as MeshInstance3D
 		var src: Mesh = far.mesh if far != null else null
+		var hook := root.find_child("Far_Rear", true, false) as MeshInstance3D
+		tr_of.append(-1 if hook == null else cabs + trailers.size() * 3)
+		if hook != null:
+			trailers.append(hook.mesh)
 		root.free()
-		org.append(float(m[1]) * 0.31)
-		for ring in 3:
-			var me := _ring_mesh(src, ring, int(m[5])) if src != null else ArrayMesh.new()
-			meshes.append(me)
-			var mm := MultiMesh.new()
-			mm.transform_format = MultiMesh.TRANSFORM_3D
-			mm.use_colors = true
-			mm.use_custom_data = true
-			mm.mesh = me
-			mm.custom_aabb = AABB(Vector3(-1500, -200, -1500), Vector3(3000, 600, 3000))
-			mm.visible_instance_count = 0
-			mms.append(mm)
-			bufs.append(PackedFloat32Array())
-			who.append(PackedInt32Array())
-			used.append(0)
-			holes.append(0)
-			dirty.append(0)
-			var mi := MultiMeshInstance3D.new()
-			mi.multimesh = mm
-			mi.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
-			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ring == 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			mi.visible = false
-			add_child(mi)
-			insts.append(mi)
+		org.append(float(m[7]["o"]) if m.size() > 7 else float(m[1]) * 0.31)
+		_add_rings(src, int(m[5]))
+	for me in trailers:
+		_add_rings(me, -1)
+
+
+func _add_rings(src: Mesh, service: int) -> void:
+	for ring in 3:
+		var me := _ring_mesh(src, ring, service) if src != null else ArrayMesh.new()
+		meshes.append(me)
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.use_custom_data = true
+		mm.mesh = me
+		mm.custom_aabb = AABB(Vector3(-1500, -200, -1500), Vector3(3000, 600, 3000))
+		mm.visible_instance_count = 0
+		mms.append(mm)
+		bufs.append(PackedFloat32Array())
+		who.append(PackedInt32Array())
+		used.append(0)
+		holes.append(0)
+		dirty.append(0)
+		var mi := MultiMeshInstance3D.new()
+		mi.multimesh = mm
+		mi.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if ring == 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.visible = false
+		add_child(mi)
+		insts.append(mi)
 
 
 ## Netz eines Rings: die beim Import erzeugten Vereinfachungsstufen als eigene Netze. Godots automatische Stufe hülfe
@@ -186,8 +202,11 @@ func fit(n: int) -> void:
 		return
 	at_set.resize(n)
 	at_idx.resize(n)
+	tr_set.resize(n)
+	tr_idx.resize(n)
 	for i in range(o, n):
 		at_set[i] = -1
+		tr_set[i] = -1
 
 
 ## Fahrzeug nicht mehr zeichnen (entfernt oder jetzt als AICar in der Szene)
@@ -198,12 +217,19 @@ func hide_slot(i: int) -> void:
 	if k < 0:
 		return
 	at_set[i] = -1
+	_drop(k, at_idx[i])
+	if tr_set[i] >= 0:
+		_drop(tr_set[i], tr_idx[i])
+		tr_set[i] = -1
+
+
+func _drop(k: int, n: int) -> void:
 	var b := bufs[k]
-	var o := at_idx[i] * STRIDE
+	var o := n * STRIDE
 	for q in 12:
 		b[o + q] = 0.0
 	b[o + 7] = -900.0                         # Größe null und weit unter der Karte
-	who[k][at_idx[i]] = -1
+	who[k][n] = -1
 	holes[k] += 1
 	while used[k] > 0 and who[k][used[k] - 1] < 0:
 		used[k] -= 1
@@ -245,7 +271,11 @@ func fill(f: TrafficFlow, cam: Vector3, fwd: Vector2, lights: bool) -> void:
 		if k != want:
 			hide_slot(i)
 			k = want
-			_take(i, k, f.color[i])
+			at_set[i] = k
+			at_idx[i] = _take(i, k, f.color[i])
+			if tr_of[f.model[i]] >= 0:
+				tr_set[i] = tr_of[f.model[i]] + ring
+				tr_idx[i] = _take(i, tr_set[i], f.color[i])
 		var z := a - r
 		var l := z.length()
 		if l < 0.1:
@@ -269,13 +299,37 @@ func fill(f: TrafficFlow, cam: Vector3, fwd: Vector2, lights: bool) -> void:
 		b[o + 10] = z.z
 		b[o + 11] = p.z
 		var st := (BIT_BRAKE if f.brk[i] == 1 else 0) | (BIT_LIGHT if lights else 0)
-		if f.ind[i] < 0:
+		if f.ind[i] == 2:
+			st |= BIT_LEFT | BIT_RIGHT                # Warnblinker
+		elif f.ind[i] < 0:
 			st |= BIT_LEFT
 		elif f.ind[i] > 0:
 			st |= BIT_RIGHT
 		b[o + 17] = float(st)
 		dirty[k] = 1
+		if tr_set[i] >= 0:
+			var art: Dictionary = f.models[f.model[i]][7]
+			_put_trailer(tr_set[i], tr_idx[i], p + z * float(art["j"]), f.tail(i, float(art["t"])), st)
 	_close_up(f, cam, fwd)
+
+
+## Auflieger: Ursprung im Drehpunkt hinge, zeigt mit +Z zur eigenen Achse axle
+func _put_trailer(k: int, n: int, hinge: Vector3, axle: Vector3, st: int) -> void:
+	var z := axle - hinge
+	if z.length_squared() < 0.01:
+		return
+	z = z.normalized()
+	var x := Vector3(z.z, 0.0, -z.x).normalized()
+	var y := z.cross(x)
+	var b := bufs[k]
+	var o := n * STRIDE
+	for r in 3:
+		b[o + r * 4] = x[r]
+		b[o + r * 4 + 1] = y[r]
+		b[o + r * 4 + 2] = z[r]
+		b[o + r * 4 + 3] = hinge[r]
+	b[o + 17] = float(st)
+	dirty[k] = 1
 
 
 ## Ist mehr als ein Viertel der gezeichneten Plätze leer, rückt das letzte Fahrzeug auf den vordersten freien. Nur wenn es außerhalb
@@ -301,7 +355,10 @@ func _close_up(f: TrafficFlow, cam: Vector3, fwd: Vector2) -> void:
 			b[o + 7] = -900.0
 			who[k][to] = i
 			who[k][n] = -1
-			at_idx[i] = to
+			if k < cabs:
+				at_idx[i] = to
+			else:
+				tr_idx[i] = to
 			used[k] = n                       # der Platz davor kann ebenfalls frei sein
 			holes[k] -= 1
 			while used[k] > 0 and who[k][used[k] - 1] < 0:
@@ -310,7 +367,8 @@ func _close_up(f: TrafficFlow, cam: Vector3, fwd: Vector2) -> void:
 			dirty[k] = 1
 
 
-func _take(i: int, k: int, c: Color) -> void:
+## Platz im Puffer k belegen, Rückgabe seine Nummer
+func _take(i: int, k: int, c: Color) -> int:
 	var n := used[k]
 	if holes[k] > 0:
 		n = who[k].find(-1)
@@ -323,9 +381,7 @@ func _take(i: int, k: int, c: Color) -> void:
 				who[k][q] = -1
 		used[k] = n + 1
 	who[k][n] = i
-	at_idx[i] = n
-	at_set[i] = k
-	var o := at_idx[i] * STRIDE
+	var o := n * STRIDE
 	var b := bufs[k]
 	b[o + 12] = c.r
 	b[o + 13] = c.g
@@ -334,6 +390,7 @@ func _take(i: int, k: int, c: Color) -> void:
 	b[o + 16] = seed_of(i)
 	b[o + 18] = 0.0
 	b[o + 19] = 0.0
+	return n
 
 
 static func seed_of(i: int) -> float:

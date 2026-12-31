@@ -152,7 +152,7 @@ void fragment() {
 	float hell = mix(0.16, 0.030, sqrt(clamp(z / tief, 0.0, 1.0))) * (art == 1 ? 2.2 : 1.0) * COLOR.r;
 	vec3 innen = raum * hell * tag + raum * lampe * an * night * (art == 0 ? 0.55 : 0.75) * (1.0 - 0.35 * z / tief);
 	innen += lampe * leuchtet * (0.30 * tag * step(0.5, float(art)) * an + 0.9 * night * an);
-	float fres = 0.13 + 0.87 * pow(1.0 - clamp(cz, 0.0, 1.0), 5.0);
+	float fres = 0.13 + 0.87 * pow(max(1.0 - clamp(cz, 0.0, 1.0), 0.0), 5.0);
 	float durch = 0.86 * (1.0 - fres);
 	vec3 st = stoff_c * falte;
 	EMISSION = mix(innen * durch, st * lampe * an * night * 0.42 * durch, stoff);

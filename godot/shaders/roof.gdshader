@@ -47,7 +47,7 @@ void fragment() {
 	vec2 nm = nrh.xy * 2.0 - 1.0;
 	float fw = max(fwidth(m.x), fwidth(m.y)) + 0.0005;
 
-	vec3 tint = pow(tone.rgb, vec3(2.2));
+	vec3 tint = pow(max(tone.rgb, vec3(0.0)), vec3(2.2));
 	// das Luftbild ist besonnt aufgenommen: zu helle Farben auf glaubhafte Rückstrahlung zurückholen
 	float cap = kind <= 1 || kind == 3 ? 0.17 : (kind == 2 ? 0.095 : (kind == 4 ? 0.30 : (kind == 7 ? 0.34 : (kind == 8 ? 0.30 : 0.13))));
 	if (flat_top) { cap = min(cap, 0.22); }      // auf flachen Dächern liegt Schmutz, auch helle Bahnen und Bleche werden grau

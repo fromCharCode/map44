@@ -250,6 +250,7 @@ static func build(parent: Node3D, terrain: Terrain) -> void:
 	arr[Mesh.ARRAY_TEX_UV] = uv
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	Ladetakt.netz(arr)
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
 	mi.material_override = load("res://assets/materials/bridge_paving_setts.tres")

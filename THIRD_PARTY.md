@@ -22,6 +22,7 @@ Map44 nutzt offene Daten und freie Inhalte. Die Quellenvermerke unten gelten fü
 |---|---|---|
 | Materialtexturen (Putz, Ziegel, Pflaster, Asphalt …) | [ambientCG](https://ambientcg.com), Liste in `godot/assets/textures/LICENSES.md` | CC0 1.0 |
 | Klänge (Motoren, Reifen, Straßenbahn, Stadt …) | [freesound.org](https://freesound.org), Urheber in `godot/assets/audio/LICENSES.md` | CC0 1.0 |
+| Schrift D-DIN (nach DIN 1451) auf den Autobahntafeln, nur im Zeichenskript und als Bild | Datto Inc. | SIL Open Font License 1.1 (`tools/schrift/OFL-D-DIN.txt`) |
 | Schriften Noto Sans / Noto Serif | The Noto Project Authors | SIL Open Font License 1.1 (`godot/assets/fonts/OFL.txt`) |
 | Spiel-Engine | [Godot Engine](https://godotengine.org) | MIT |
 

@@ -147,7 +147,7 @@ func _field_material(t: Terrain) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/grass.gdshader")
 	m.set_shader_parameter("grass_col", TreeModels.tex("veg_grass_col"))
-	for p in ["heightmap", "splat0", "splat1", "surf_tex", "ortho", "noise_tex", "albedo_arr", "world_size", "tile_center"]:
+	for p in ["heightmap", "splat0", "splat1", "surf_tex", "ortho", "noise_tex", "albedo_arr", "world_size", "tile_center", "tunnel_tex", "has_tunnel"]:
 		m.set_shader_parameter(p, t.material.get_shader_parameter(p))
 	if _aue_data.is_empty():
 		_aue_data = JSON.parse_string(FileAccess.get_file_as_string(TreeModels.DIR + "elbwiesen.json"))

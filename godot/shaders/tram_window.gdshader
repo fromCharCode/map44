@@ -94,7 +94,7 @@ void fragment() {
 		c = mix(c, vec4(mix(wall_col, vec3(0.02), band) * 0.6, 0.0), beside);
 	}
 	float ndv = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
-	float trans = 0.55 * (1.0 - pow(1.0 - ndv, 4.0));
+	float trans = 0.55 * (1.0 - pow(max(1.0 - ndv, 0.0), 4.0));
 	if (windshield > 0.5) {
 		trans *= 0.6;
 	}

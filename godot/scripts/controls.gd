@@ -7,6 +7,7 @@ extends RefCounted
 ##   RT Gas · LT Bremse/Rückwärts · linker Stick lenken · rechter Stick umsehen
 ##   RB Handbremse · LB zurückschauen (halten) · A hochschalten · X runterschalten · B zurücksetzen (2× reparieren)
 ##   Y Kamera · L3 Hupe · R3 Automatik/Manuell · Steuerkreuz ↑ Licht, ↓ Karte, ←/→ Tageszeit
+##   Y halten: aussteigen · zu Fuß: linker Stick gehen, A/RB rennen, X springen, Y einsteigen, B Taxi rufen
 ##   Start Pause · Back/View Karte · hintere Griff-Tasten (falls in Steam belegt): Hupe, Handbremse, Reset, Kamera
 
 static func setup() -> void:
@@ -80,6 +81,30 @@ static func setup() -> void:
 	_key("damage_toggle", KEY_F4)
 	_key("repair", KEY_F5)
 	_key("weather", KEY_F6)
+	# --- Zu Fuß (walker.gd): eigene Aktionen, damit Gas und Bremse auf Maustasten und Triggern nicht mitlaufen ---
+	_key("leave_car", KEY_ENTER)                       # aus- und einsteigen (Gamepad: Y halten, zu Fuß Y antippen)
+	_key("leave_car", KEY_KP_ENTER)
+	_key("call_taxi", KEY_P)                           # Taxi herbeirufen
+	_btn("call_taxi", JOY_BUTTON_B)
+	_key("walk_fwd", KEY_W)
+	_key("walk_back", KEY_S)
+	_key("walk_left", KEY_A)
+	_key("walk_right", KEY_D)
+	_key("walk_fwd", KEY_UP)
+	_key("walk_back", KEY_DOWN)
+	_key("walk_left", KEY_LEFT)
+	_key("walk_right", KEY_RIGHT)
+	_axis("walk_fwd", JOY_AXIS_LEFT_Y, -1.0, 0.12)
+	_axis("walk_back", JOY_AXIS_LEFT_Y, 1.0, 0.12)
+	_axis("walk_left", JOY_AXIS_LEFT_X, -1.0, 0.12)
+	_axis("walk_right", JOY_AXIS_LEFT_X, 1.0, 0.12)
+	_key("walk_run", KEY_SHIFT)
+	_btn("walk_run", JOY_BUTTON_A)
+	_btn("walk_run", JOY_BUTTON_RIGHT_SHOULDER)
+	_key("walk_jump", KEY_SPACE)
+	_btn("walk_jump", JOY_BUTTON_X)
+	_key("walk_figure", KEY_F)
+	_btn("walk_figure", JOY_BUTTON_DPAD_UP)
 	# --- Notbehelf: Steam Controller im Desktop-Modus (Steam-Standard: RT = Linksklick, LT = Rechtsklick) ---
 	_mouse("throttle", MOUSE_BUTTON_LEFT)
 	_mouse("brake", MOUSE_BUTTON_RIGHT)

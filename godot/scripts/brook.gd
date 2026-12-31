@@ -252,6 +252,7 @@ static func build(parent: Node3D, t: Terrain) -> void:
 		BridgePen.flush(pens, node, BridgeMasonry.material(), 400.0)
 		var mi := MeshInstance3D.new()
 		mi.mesh = dark.commit()
+		Ladetakt.menge(Ladetakt.NETZ * 2)
 		mi.material_override = _black()
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		node.add_child(mi)

@@ -8,6 +8,7 @@ const ORIGIN_E := 411000.0
 const ORIGIN_N := 5656200.0
 
 const RoadFix := preload("res://scripts/road_fix.gd")
+const Vorplatz := preload("res://scripts/tunnel_vorplatz.gd")
 var key := ""            # "410_5656"
 var e_km := 0
 var n_km := 0
@@ -55,6 +56,7 @@ func build(k: String, noise: ImageTexture) -> void:
 	ElbBridges.attach(self)          # Elbbrücken: Modelle statt LoD2-Körper (scripts/elb_bridges.gd)
 	RoadFix.apply(city, k, Rect2(center_of(e_km, n_km) - Vector2.ONE * SIZE * 0.5, Vector2.ONE * SIZE))     # versetzte Achsen, falsche Breiten (strasse)
 	Underpass.prepare(city, k)       # bruecken: Widerlager und Gehwege unter Brücken (underpass.gd), nach RoadFix wegen city["_fix"]
+	Vorplatz.vor(city, k)            # TUNNEL: Fahrbahn vor den Portalen am Waldschlößchen (tunnel_vorplatz.gd), nach RoadFix wegen city["_fix"]
 	Carola.attach(self)              # carola: Königin-Carola-Brücke von 1895 mit Straßen und Verkehrsnetz (carola.gd)
 	# Verkehr: Lage der Gleise in der Fahrbahn für Straßen und Verkehrsnetz, damit Markierung und Fahrwege dieselbe Aufteilung
 	# haben (LaneLayout). Dazu die Bahnsteigkanten: Neben einer Insel fährt man an der haltenden Bahn vorbei, sonst wartet man
@@ -148,6 +150,7 @@ func build(k: String, noise: ImageTexture) -> void:
 		terrain._job = -1
 	if terrain._s0 == null:
 		terrain._s0 = Image.load_from_file(terrain.data_dir + "splat0.png")
+	Vorplatz.boden(terrain, k)       # TUNNEL: Höhen dazu, vor den Straßen und nach dem Einlesen der Kollision
 	city["walks"] = Peds.side_walks(city, road_index, terrain)       # FAHRZEUGE: Gehwege und Wege über Plätze schon im Ladefaden rechnen
 	if Time.get_ticks_msec() - _t_road_index > 150: print("Kachel %s: road_index %d ms" % [k, Time.get_ticks_msec() - _t_road_index])
 	roads_node = Roads.new()
@@ -179,6 +182,7 @@ func build(k: String, noise: ImageTexture) -> void:
 		return
 	build_step = "walls"
 	var _t_walls := Time.get_ticks_msec()
+	Vorplatz.mauern(terrain, city)
 	walls.build(terrain, city)
 	if Time.get_ticks_msec() - _t_walls > 150: print("Kachel %s: walls %d ms" % [k, Time.get_ticks_msec() - _t_walls])
 
@@ -269,11 +273,55 @@ func build(k: String, noise: ImageTexture) -> void:
 	for schluessel: String in ["buildings", "bridge_meshes", "bridge_arches"]:
 		city.erase(schluessel)
 	# Kinder vorübergehend lösen: der Manager hängt sie zeitbudgetiert wieder ein
+	for m: Node in _mods:
+		if m.has_method("boden_formen"):
+			m.call("boden_formen")
 	var lst: Array = []
-	for m in _mods:
+	for m: Node in _mods:
+		_kollision_teilen(m)
 		var kids: Array = m.get_children()
 		for c in kids:
 			m.remove_child(c)
 		lst.append([m, kids])
 	_mods = lst
 	ok = true
+
+
+const NETZ_FLAECHEN := 2500        # Dreiecke je Kollisionskörper, das Einhängen kostet auf einem M5 Pro 0,5 ms je 1000
+
+
+static func _kollision_teilen(m: Node) -> void:
+	## Große Kollisionsnetze auf mehrere Körper verteilen. Jolt baut den Suchbaum eines Netzes erst beim Einhängen, auf dem
+	## Hauptfaden: Rathaus, Schloss oder ein Straßenzug hielten das Bild bis 24 ms an. Die Teile kommen über mehrere Bilder verteilt
+	for k: Node in m.get_children():
+		if not k is StaticBody3D or k is AnimatableBody3D or k.get_script() != null:
+			continue
+		var koerper: StaticBody3D = k
+		for c: Node in koerper.get_children():
+			var form := c as CollisionShape3D
+			if form == null or not form.shape is ConcavePolygonShape3D or form.disabled:
+				continue
+			var netz: ConcavePolygonShape3D = form.shape
+			var f := netz.get_faces()
+			var je := NETZ_FLAECHEN * 3
+			if f.size() <= je * 3 / 2:
+				continue
+			for ab in range(je, f.size(), je):
+				var teil := ConcavePolygonShape3D.new()
+				teil.backface_collision = netz.backface_collision
+				teil.set_faces(f.slice(ab, ab + je))
+				var cs := CollisionShape3D.new()
+				cs.shape = teil
+				cs.transform = form.transform
+				var neu := StaticBody3D.new()
+				neu.transform = koerper.transform
+				neu.collision_layer = koerper.collision_layer
+				neu.collision_mask = koerper.collision_mask
+				neu.physics_material_override = koerper.physics_material_override
+				for g: StringName in koerper.get_groups():
+					neu.add_to_group(g)
+				for meta: StringName in koerper.get_meta_list():
+					neu.set_meta(meta, koerper.get_meta(meta))
+				neu.add_child(cs)
+				m.add_child(neu)
+			netz.set_faces(f.slice(0, je))

@@ -6,6 +6,7 @@ extends RefCounted
 ## im Verkehr kommen trotzdem von hier. So gelten nah und fern dieselben Regeln, und der Hauptthread bleibt frei.
 
 enum { FREE, FLOW, GUIDED, GHOST }
+enum { CAR, VAN, TRUCK, TRAIN }              # Fahrzeugart (knd): Pkw, Transporter, Lkw, Sattelzug
 const BIG := 1.0e4
 const PLAN_MAX := 12
 ## Anteil der Tagesmenge je Stunde, aus den 41 Dresdner Pegelzählstellen (werktags 2019, abgelesen), Spitzenstunde = 1
@@ -16,6 +17,7 @@ const PEAK_SHARE := 0.085                    # Spitzenstunde / Tageswert (gleich
 
 var net := LaneNet.new()
 var alleys := Alleys.new()
+var mw := MotorwayFlow.new(self)             # Autobahn: Tempo, Rechtsfahrgebot, Überholen, Einfädeln
 var rng := RandomNumberGenerator.new()
 var time := 0.0
 var sig_t := 0.0
@@ -61,6 +63,7 @@ var alat := PackedFloat32Array()
 var react := PackedFloat32Array()
 var yel := PackedFloat32Array()
 var temper := PackedFloat32Array()
+var knd := PackedByteArray()
 var go_t := PackedFloat32Array()
 var wait := PackedFloat32Array()
 var sig_l := PackedInt32Array()              # zuletzt überfahrene Ampelzufahrt
@@ -131,6 +134,8 @@ var c_odo := PackedFloat32Array()            # dessen Streckenstand beim Ausfahr
 
 # Umkreis und Nachschub
 var e_mx := PackedFloat32Array()
+var e_mw := PackedByteArray()                # 1 Hauptfahrbahn der Autobahn, 2 Rampe, 0 alles andere (LaneNet.mw_kind)
+var e_half := PackedFloat32Array()           # halbe Länge langer Autobahnkanten: Dort zählt der Abstand zum nächsten Punkt, nicht zur Mitte
 var e_mz := PackedFloat32Array()
 var e_act := PackedByteArray()
 var e_born := PackedFloat32Array()           # seit wann die Kante bekannt ist: eine neue Kachel bringt ihren Verkehr gleich mit
@@ -166,6 +171,8 @@ func grow(nodes: Array, edges: Array, first_edge: int) -> void:
 	e_cls.resize(edges.size())
 	e_mx.resize(edges.size())
 	e_mz.resize(edges.size())
+	e_half.resize(edges.size())
+	e_mw.resize(edges.size())
 	for ei in range(first_edge, edges.size()):
 		var e: Dictionary = edges[ei]
 		e_born[ei] = time
@@ -175,6 +182,8 @@ func grow(nodes: Array, edges: Array, first_edge: int) -> void:
 		var m: Array = p[p.size() / 2]
 		e_mx[ei] = (float(a[0]) + float(b[0])) * 0.25 + float(m[0]) * 0.5
 		e_mz[ei] = (float(a[1]) + float(b[1])) * 0.25 + float(m[1]) * 0.5
+		e_mw[ei] = LaneNet.mw_kind(e)
+		e_half[ei] = float(e["len"]) * 0.5 if e_mw[ei] == 1 else 0.0
 		var c := classes.find(String(e["cls"]))
 		if c < 0:
 			c = classes.size()
@@ -229,12 +238,13 @@ func _slot() -> int:
 	var n := mode.size()
 	if hi >= n:
 		n += 256
-		for a in [mode, brk, why, ext, w_hard, g_ex, p_end]:
+		for a in [mode, brk, why, ext, w_hard, g_ex, p_end, knd]:
 			a.resize(n)
 		for a in [lane, ahead, behind, pi, ind, lc_d, coop, lead, model, stop_ok, amber, sig_l, g_turn, lc_rev, w_on, rev, lc_from, sh_next, adm, g_hold, goal_l]:
 			a.resize(n)
 		for a in [s, v, acc, cmd, ln, wd, lat, lat_v, d0, dl, dr, fac, vmax, amax, bcomf, tgap, gap0, alat, react, yel, temper, go_t, wait, stop_t, lc_t, lc_w, born, odo, pat, free_t, lat_to, by_t, p_len, goal_s, goal_y, must_go, al_y, al_lat, al_r, al_back]:
 			a.resize(n)
+		mw.resize(n)
 		color.resize(n)
 		plan.resize(n)
 		path.resize(n)
@@ -284,6 +294,7 @@ func add(l: int, at: float, v0: float, length: float, width: float, md: int, spe
 	why[i] = 0
 	lead[i] = -1
 	ext[i] = special
+	knd[i] = CAR
 	born[i] = time
 	d0[i] = BIG
 	dl[i] = 0.0
@@ -299,8 +310,11 @@ func add(l: int, at: float, v0: float, length: float, width: float, md: int, spe
 	return i
 
 
-func driver(i: int, u: float, tmp: float, van: bool) -> void:
-	## Fahrereigenart, gleiche Verteilung wie AICar._make_driver
+func driver(i: int, u: float, tmp: float, kind: int, top := 250.0) -> void:
+	## Fahrereigenart, gleiche Verteilung wie AICar._make_driver. top = Höchsttempo des Wagens (km/h)
+	var van := kind == VAN
+	knd[i] = kind
+	mw.driver(i, u, tmp, kind, top)
 	fac[i] = u
 	temper[i] = tmp
 	amax[i] = lerpf(1.3, 1.9, tmp) if van else lerpf(1.6, 2.8, tmp)
@@ -311,9 +325,29 @@ func driver(i: int, u: float, tmp: float, van: bool) -> void:
 	react[i] = rng.randf_range(0.4, 1.1) if rng.randf() > 0.05 else rng.randf_range(1.6, 2.6)
 	yel[i] = lerpf(4.4, 3.0, tmp)
 	vmax[i] = lerpf(28.0, 38.0, tmp) if van else lerpf(31.0, 47.0, tmp)
+	if kind >= TRUCK:
+		# Lkw: hält das Stadtlimit genauer ein, zieht langsam an, lässt mehr Luft (vorgeschrieben sind 50 m ab 50 km/h) und nimmt Kurven
+		# behutsam, der Sattelzug noch einmal mehr
+		var big := kind == TRAIN
+		fac[i] = minf(u, 1.02)
+		vmax[i] = 24.7
+		amax[i] = lerpf(0.55, 0.85, tmp) if big else lerpf(0.9, 1.3, tmp)
+		bcomf[i] = lerpf(1.4, 1.9, tmp) if big else lerpf(1.6, 2.3, tmp)
+		tgap[i] = lerpf(2.4, 1.6, tmp)
+		gap0[i] = rng.randf_range(2.2, 3.0)
+		alat[i] = lerpf(1.1, 1.5, tmp) if big else lerpf(1.3, 1.8, tmp)
+		yel[i] = lerpf(3.2, 2.5, tmp)
 
 
-func random_driver(i: int, van: bool) -> void:
+## Wunschtempo auf Bahn l
+func wish(i: int, l: int) -> float:
+	if net.l_mw[l] > 0:
+		var w := mw.wish(i, l)
+		return minf(w, vmax[i]) if ext[i] == 1 else w      # Linienbus: höchstens 80 km/h
+	return minf(net.l_v[l] * fac[i], vmax[i])
+
+
+func random_driver(i: int, kind: int, top := 250.0) -> void:
 	var u := rng.randf()
 	var f := 1.0
 	if u < 0.12:
@@ -322,7 +356,7 @@ func random_driver(i: int, van: bool) -> void:
 		f = clampf(rng.randfn(1.01, 0.035), 0.95, 1.08)
 	else:
 		f = rng.randf_range(1.08, 1.20)
-	driver(i, f, clampf((f - 0.85) / 0.3 + rng.randf_range(-0.3, 0.3), 0.0, 1.0), van)
+	driver(i, f, clampf((f - 0.85) / 0.3 + rng.randf_range(-0.3, 0.3), 0.0, 1.0), kind, top)
 
 
 func remove(i: int) -> void:
@@ -378,10 +412,14 @@ func _unlink(i: int) -> void:
 
 
 # --- Fahrtweg -------------------------------------------------------------------------------------------------
-func _pick_turn(de: int, width := 0.0) -> int:
+func _pick_turn(de: int, width := 0.0, i := -1) -> int:
 	var tt := net.turn_to[de]
 	if tt.is_empty():
 		return -1
+	if i >= 0 and knd[i] >= TRUCK and e_mw[de >> 1] > 0:
+		var h := mw.pick(i, de)
+		if h >= 0:
+			return h
 	if width > WIDE:
 		# Lkw meiden Gassen: unter den übrigen Ausfahrten nach denselben Anteilen, ohne andere Ausfahrt bleibt es dabei
 		var sum := 0.0
@@ -441,11 +479,11 @@ func refresh(i: int) -> void:
 						d += float(net.edges[t >> 1]["len"])
 					break
 			continue
-		var nx := _pick_turn(de, wd[i])
+		var nx := _pick_turn(de, wd[i], i)
 		if nx >= 0 and p.size() > 1 and _loops(p, nx):
-			nx = _pick_turn(de, wd[i])
+			nx = _pick_turn(de, wd[i], i)
 			if nx >= 0 and _loops(p, nx):
-				nx = _pick_turn(de, wd[i])
+				nx = _pick_turn(de, wd[i], i)
 		if nx < 0:
 			p_end[i] = 1
 			break
@@ -684,14 +722,21 @@ func _think(i: int, dt: float) -> void:
 		g_hold[i] = -1
 	elif g_hold[i] == l and x > net.c_hold[l] + 0.7:
 		g_hold[i] = -1
-	var vlim := minf(net.l_v[l] * fac[i], vmax[i])
+	var mway := net.l_mw[l]                           # 1 Hauptfahrbahn der Autobahn, 2 Rampe
+	var vlim := wish(i, l)
+	if mway > 0:
+		T = mw.headway(i, l, vi)
+		if knd[i] < TRUCK and vi < vlim * 0.8:
+			am *= 1.5                                    # auffahren: Beschleunigungsstreifen sind zum Beschleunigen da
 	if siren:
 		vlim = maxf(vlim, 9.0)                       # mit Blaulicht auch in der Zufahrt nicht im Schritttempo
-	var look := clampf(vi * T + vi * vi / (1.5 * b) + 28.0, 38.0, 320.0)
+	var look := clampf(vi * T + vi * vi / (1.5 * b) + 28.0, 38.0, 320.0 if mway == 0 else 520.0)
 	if p_len[i] - x < look + 40.0 and p_end[i] == 0 and ext[i] == 0 and mode[i] != GHOST and net.l_de[l] >= 0:
 		refresh(i)                                   # lange Kante: weiterplanen, bevor das Ende des Plans in Sicht kommt
 	var q := vi / maxf(vlim, 0.5)
 	var a := am * (1.0 - q * q * q * q) if q <= 1.0 else -minf((vi - vlim) * 0.8 + 0.1, b)
+	if mway == 1 and q > 1.0:
+		a = maxf(a, -minf((vi - vlim) * 0.3 + 0.1, 1.3))      # vom Gas gehen, nicht auf der freien Strecke bremsen
 	var y := 0
 	var ld := -1
 	var on_conn := net.l_de[l] < 0
@@ -726,6 +771,8 @@ func _think(i: int, dt: float) -> void:
 	if j >= 0:
 		var g := s[j] - ln[j] - x
 		var ai := _idm(vi, g, v[j], T, g0, am, b)
+		if mway > 0:
+			ai = mw.soft(ai, vi, g, j)
 		if ai < a:
 			a = ai
 			y = 1
@@ -742,11 +789,18 @@ func _think(i: int, dt: float) -> void:
 			var g := _rel_pos(i, js) - ln[js]
 			if g < INF and g > -ln[js] - 1.0:
 				var ai := _idm(vi, maxf(g, 0.4), v[js], T * 0.6, g0 * 0.6, am, b)
+				if mway > 0:
+					ai = maxf(mw.soft(ai, vi, g, js), -3.0)      # er ist schon halb hinüber
 				if ai < a:
 					a = ai
 					y = 1
 					ld = js
 		js = sh_next[js]
+	if mway > 0 and not on_conn:
+		var az := mw.squeeze(i, l, x, vi)
+		if az < a:
+			a = az
+			y = 1
 	_in_way = false
 	_inside = false
 	_along = blk_side.has(l) and _alongside(l, x, ln[i])
@@ -809,7 +863,16 @@ func _think(i: int, dt: float) -> void:
 	var k := pi[i] + 1
 	var base := net.len_[l] - x
 	var cur := l
+	var ex := l if net.l_de[l] >= 0 else net.c_to[l]     # letzter Streifen der Hauptfahrbahn auf meinem Weg
 	while base < look:
+		if k >= np and net.l_mw[cur] > 0 and (ext[i] == 0 or net.map_end(cur)):
+			# Autobahn: Am Kartenrand fährt man hinaus (_advance), und wer seine Ausfahrt verpasst, fährt weiter. Gehalten wird nie.
+			if p_end[i] == 1 and not net.map_end(cur):
+				p_end[i] = 0                              # inzwischen ist die Nachbarkachel da, es geht weiter
+				refresh(i)
+			elif p_end[i] == 0 and base < vi * 2.0 + 25.0:
+				_follow_lane(i, cur)
+			break
 		if k >= np:
 			# Zu spät für den Streifenwechsel: Dann geht es eben dorthin, wohin dieser Streifen führt, und zwar ohne Halt.
 			# Wer hier stehen bliebe, sperrte die Ausfahrt der Kreuzung für alle dahinter.
@@ -942,12 +1005,18 @@ func _think(i: int, dt: float) -> void:
 				if az < a:
 					a = az
 					y = 3
-		var vn := minf(net.l_v[nl] * fac[i], vmax[i])
+		var vn := wish(i, nl)
+		var bq := b
+		if mway == 1:
+			if net.l_mw[nl] == 1 and net.l_de[nl] >= 0:
+				ex = nl
+			elif net.l_mw[nl] == 2 and net.de_n[net.l_de[ex]] > net.de_n[net.l_de[l if net.l_de[l] >= 0 else net.c_to[l]]]:
+				bq = b * 1.5                              # noch nicht auf dem Verzögerungsstreifen: erst dort bremsen
 		if vn < vlim:
-			a = minf(a, _ease(vi, vn, base, b))
+			a = minf(a, _ease(vi, vn, base, bq) if mway != 1 or net.l_mw[nl] != 1 else maxf(_ease(vi, vn, base, b), -1.5))
 		sl = net.l_slow[nl]
 		for kk in range(0, sl.size(), 2):
-			a = minf(a, _ease(vi, sqrt(alat[i] * sl[kk + 1]), base + sl[kk], b))
+			a = minf(a, _ease(vi, sqrt(alat[i] * sl[kk + 1]), base + sl[kk], bq))
 		base += net.len_[nl]
 		cur = nl
 		k += 1
@@ -971,15 +1040,22 @@ func _think(i: int, dt: float) -> void:
 			else:
 				coop[i] = -1
 	if not on_conn and goal_l[i] < 0 and (net.l_left[l] >= 0 or net.l_right[l] >= 0):
-		a = _lanes(i, l, x, vi, a, ld, dt)
+		a = mw.lanes(i, l, x, vi, a, dt) if mway == 1 else _lanes(i, l, x, vi, a, ld, dt)
 		if lc_d[i] != 0:
 			blink = lc_d[i]
 	if al:
 		var off := Alleys.aside(self, i)
 		if absf(al_y[i] - off) > 0.4:
 			blink = 1 if al_y[i] > off else -1
-	elif absf(lat[i]) > 0.5 and mode[i] != GUIDED:
+	elif absf(lat[i]) > 0.5 and mode[i] != GUIDED and mw.jam[i] < 3.0:
 		blink = 1 if lat[i] < 0.0 else -1
+	if mway == 1 and not on_conn:
+		var cy := mw.corridor(i, l, vi, dt)
+		if cy != 0.0:
+			lat_to[i] = cy
+			by_t[i] = time + 1.5
+	elif mw.jam[i] > 0.0:
+		mw.jam[i] = 0.0
 	if goal_l[i] == l:
 		# einparken: Blinker, langsamer werden, neben der Lücke zum Rand ziehen und anhalten
 		var gd := goal_s[i] - x
@@ -990,6 +1066,12 @@ func _think(i: int, dt: float) -> void:
 			by_t[i] = time + 30.0
 		if gd < 45.0:
 			blink = 1
+	if mway == 1:
+		# Warnblinker: beim harten Bremsen vor einem Hindernis oder Stauende und solange dahinter noch Schnelle ankommen
+		if y == 1 and vi > 12.0 and a < -2.6 or solid and vi < 12.0:
+			mw.haz[i] = time + 4.0
+		if mw.haz[i] > time and lc_d[i] == 0 and lat[i] == lat_to[i]:
+			blink = 2
 	ind[i] = blink
 	if (y == 3 or y == 4) and vi < 0.5:
 		pat[i] += dt
@@ -1009,7 +1091,7 @@ func _think(i: int, dt: float) -> void:
 	why[i] = y
 	lead[i] = ((-3 if due else -2) if solid else ld) if y == 1 else -1
 	cmd[i] = a
-	if solid and not rail and mode[i] == FLOW and vi < 0.5:
+	if solid and not rail and mode[i] == FLOW and vi < 0.5 and mway != 1:      # auf der Autobahn nie vorbeischieben, dort kommt von hinten jemand
 		pat[i] += dt
 		if pat[i] > 5.0 + 6.0 * (1.0 - temper[i]) and net.l_de[l] >= 0 and _free_beside(i, l, x):
 			by_t[i] = time + 14.0
@@ -1099,11 +1181,16 @@ func _block_acc(l: int, x: float, base: float, vi: float, T: float, g0: float, a
 			# Mein Streifen führt gleich auf das Gleis und die Bahn ist noch neben mir: davor stehen bleiben, bis sie vorbei ist
 			r = minf(r, _idm(vi, maxf(g, 0.1), 0.0, 0.5, g0 * 0.5, am, b))
 			continue
+		if net.l_mw[l] == 1 and o[k + 2] < 1.0:
+			g = maxf(g - STAND_OFF, 0.3)               # so weit davor, dass der Wagen noch auf den Nachbarstreifen hinüberkommt
 		var h := _idm(vi, g, maxf(o[k + 2], 0.0), T, g0, am, b)
 		if h < r:
 			r = h
 			_for_tram = false
 	return r
+
+
+const STAND_OFF := 11.0
 
 
 var _for_tram := false                        # gehalten wird, weil gleich eine Straßenbahn kommt
@@ -1295,8 +1382,13 @@ func _merge(i: int, c: int, dm: float, vi: float, T: float, g0: float, am: float
 	if dm > 130.0:
 		return INF
 	_mg = INF
+	var mine := net.c_from[c]
 	for o in net.c_merge[c]:
 		var lo := net.len_[o]
+		if net.l_mw[c] == 1 and mine >= 0 and net.l_end[mine] == 0 and dm > 40.0:
+			var other := net.c_from[o]
+			if other >= 0 and (net.l_end[other] > 0 or net.l_mw[other] == 2):
+				continue                             # wer auffährt, wartet auf die Lücke. Erst ganz am Ende gilt das Reißverschlussverfahren
 		_merge_scan(i, o, o, lo, dm)
 		var f := net.c_from[o]
 		var d := lo + net.len_[f]
@@ -1316,6 +1408,8 @@ func _merge(i: int, c: int, dm: float, vi: float, T: float, g0: float, am: float
 	if _mg == INF:
 		return INF
 	var a := _idm(vi, maxf(_mg, 0.4), _mv, T * 0.7, g0, am, b)
+	if net.l_mw[c] == 1 and mine >= 0 and net.l_end[mine] == 0:
+		return maxf(a, -2.0)                          # auf dem durchgehenden Streifen geht man vom Gas, mehr nicht
 	return maxf(a, -b * 1.25) if dm > 20.0 else maxf(a, -6.0)
 
 
@@ -2112,6 +2206,10 @@ func _advance(i: int) -> bool:
 		var pa := path[i]
 		var k := pi[i] + 1
 		if k >= pa.size():
+			if net.map_end(l) and mode[i] != GHOST:
+				st["rand"] = int(st.get("rand", 0)) + 1
+				remove(i)                             # Kartenrand: Die Autobahn geht weiter, die Karte nicht
+				return false
 			s[i] = L
 			v[i] = 0.0
 			return true
@@ -2355,11 +2453,18 @@ func rate(de: int) -> float:
 	## Fahrzeuge je Sekunde in dieser Richtung zur jetzigen Stunde
 	if net.no_way_out(de):
 		return 0.0
-	return net.flow_day(de) * hour_share() * level / 3600.0
+	return net.flow_day(de) * share_of(de) * level / 3600.0
+
+
+## Stundenanteil: Die Autobahn hat ihre eigene Ganglinie mit mehr Nachtverkehr
+func share_of(de: int) -> float:
+	return mw.share() if e_mw[de >> 1] > 0 else hour_share()
 
 
 func expected(de: int) -> float:
 	var e: Dictionary = net.edges[de >> 1]
+	if e_mw[de >> 1] > 0:
+		return rate(de) * float(e["len"]) / mw.v_eff(e)
 	return rate(de) * float(e["len"]) / float(LaneNet.V_EFF.get(String(e["cls"]), 6.0))
 
 
@@ -2379,6 +2484,8 @@ func _scan_edges(n: int) -> void:
 		var dx := e_mx[_scan] - center.x
 		var dz := e_mz[_scan] - center.y
 		var d := dx * dx + dz * dz
+		if e_half[_scan] > 0.0:
+			d = pow(maxf(sqrt(d) - e_half[_scan], 0.0), 2.0)
 		if e_act[_scan] == 0:
 			if d < r2 and (net.de_ok[_scan * 2] == 1 or net.de_ok[_scan * 2 + 1] == 1):
 				_activate(_scan)
@@ -2395,7 +2502,8 @@ func _activate(ei: int) -> void:
 	act.append(ei)
 	_dirty[int(net.edges[ei]["a"])] = true
 	_dirty[int(net.edges[ei]["b"])] = true
-	if settled and time - e_born[ei] > 6.0 and not hidden(e_mx[ei], e_mz[ei]):
+	var way := e_half[ei] > 0.0
+	if settled and time - e_born[ei] > 6.0 and not way and not hidden(e_mx[ei], e_mz[ei]):
 		return
 	for de in [ei * 2, ei * 2 + 1]:
 		if net.de_ok[de] == 0:
@@ -2405,7 +2513,12 @@ func _activate(ei: int) -> void:
 		if rng.randf() < want - float(k):
 			k += 1
 		for z in k:
-			place(de, rng.randf(), 0.0)
+			var u := rng.randf()
+			if way and settled and time - e_born[ei] > 6.0:
+				var q := net.at(net.ensure_edge(de), u * float(net.edges[ei]["len"]))
+				if not hidden(q.x, q.z):
+					continue
+			place(de, u, 0.0)
 
 
 func _deactivate(ei: int) -> void:
@@ -2435,18 +2548,26 @@ func place(de: int, u: float, gap: float) -> int:
 	net.ensure_node(net.dir_node(de))
 	net.ensure_edge(de)
 	_fit()
-	var md := pick_model()
-	var m: Array = models[md]
-	var L: float = m[1]
+	var kmw := e_mw[de >> 1]
+	var md := pick_model(String(net.edges[de >> 1]["cls"]))
 	var n := net.de_n[de]
 	var k := rng.randi() % n
+	if int(models[md][4]) >= TRUCK:
+		net.ensure_node(net.dir_node(de))             # erst danach steht fest, welcher Streifen endet
+		k = 0                                         # Lkw gehören nach rechts
+		while k < n - 1 and net.l_end[net.de_lane[de] + k] == 1:
+			k += 1
+		if net.len_[net.de_lane[de] + k] < float(models[md][1]) + 8.0 or (kmw == 2 and int(models[md][4]) == TRAIN and not net.to_motorway(de)):
+			md = pick_model("")                       # zu kurz für ihn, oder die Rampe führt in die Stadt
+	var m: Array = models[md]
+	var L: float = m[1]
 	var l := net.de_lane[de] + k
 	var x := lerpf(minf(L, net.len_[l] * 0.5), net.len_[l] - 0.5, u)
 	if net.len_[l] < (12.0 if u > 0.0 and gap != 4.0 else 6.0) or net.l_ph[l] == -2:
 		return -1                                     # nicht mitten in einer Kreuzung
 	var f := _first_ahead(l, x)
 	var r := behind[f] if f >= 0 else l_last[l]
-	var need := maxf(gap, 2.5)
+	var need := maxf(gap, 2.5) if kmw != 1 else maxf(gap, 24.0)      # bei 130 km/h setzt man niemanden 3 m hinter einen anderen
 	var ga := s[f] - ln[f] - x if f >= 0 else 1.0e4
 	if f < 0:
 		for c in net.l_next[l]:
@@ -2477,8 +2598,20 @@ func place(de: int, u: float, gap: float) -> int:
 	var i := add(l, x, 0.0, L, float(m[2]), FLOW)
 	model[i] = md
 	color[i] = colors[rng.randi() % colors.size()] if models[md].size() < 6 or int(models[md][5]) < 0 else models[md][6]
-	random_driver(i, int(m[4]) == 1)
+	random_driver(i, int(m[4]), TOP.get(String(m[0]), 250.0))
+	if knd[i] >= TRUCK:
+		color[i] = truck_colors[mw.rng.randi() % truck_colors.size()]
 	refresh(i)
+	if kmw == 1:
+		var t := mw.start_lane(i, de)
+		if t != l:
+			var y := minf(x, net.len_[t] - 0.3)
+			var o := _first_ahead(t, y)
+			var h := behind[o] if o >= 0 else l_last[t]
+			if (o < 0 or s[o] - ln[o] - y > need) and (h < 0 or y - L - s[h] > need) and l_blk[t] == 0:
+				_unlink(i)
+				_link(i, t, y)
+				_route(i)
 	if net.l_al[l] == 1 and not alleys.settle(self, i):
 		remove(i)
 		return -1
@@ -2508,8 +2641,14 @@ func place(de: int, u: float, gap: float) -> int:
 				va = v[l_first[t]]
 				break
 			g += net.len_[t]
-			if g > 220.0:
+			if g > (220.0 if kmw != 1 else 480.0):
 				break
+	if kmw > 0:
+		var gb := mw.block(lane[i], s[i], 520.0)
+		if gb < ga:
+			ga = gb - STAND_OFF
+			va = mw.bv
+			need = 60.0
 	if ga < need:
 		remove(i)
 		return -1
@@ -2525,19 +2664,39 @@ func place(de: int, u: float, gap: float) -> int:
 		gl += net.len_[t]
 		if gl > 120.0:
 			break
-	var ve := minf(net.l_v[lane[i]] * fac[i], vmax[i]) * 0.85
+	var ve := wish(i, lane[i]) * (0.85 if kmw == 0 else 0.98)
+	if kmw == 1:
+		ve = minf(ve, mw.entry(i))
 	ve = minf(ve, sqrt(va * va + 3.0 * maxf(ga - 2.5 - va * 0.7, 0.0)))   # Tempo des Vordermanns übernehmen, wenn es fließt
-	v[i] = minf(ve, sqrt(4.0 * maxf(net.len_[lane[i]] - s[i], 0.0)) + 3.0) if net.edges[de >> 1]["cls"] != "motorway" else ve
+	v[i] = minf(ve, sqrt(4.0 * maxf(net.len_[lane[i]] - s[i], 0.0)) + 3.0) if kmw != 1 else ve
 	st["spawn"] += 1
 	return i
 
 
-func pick_model() -> int:
+## Höchsttempo der Modelle (km/h), gerundet nach heutigen Wagen dieser Klassen
+const TOP := {"kleinwagen_modern.glb": 172.0, "kompakt_modern.glb": 206.0, "suv_kompakt.glb": 196.0, "kombi_nord.glb": 228.0,
+	"limousine_ober.glb": 250.0, "suv_gross.glb": 225.0, "elektro_limo.glb": 182.0, "transporter_modern.glb": 158.0, "van.glb": 150.0}
+var truck_colors: Array = [Color.WHITE]
+var _truck_sum := 0.0
+
+
+## Fahrzeugart wählen. Lkw nur auf der Autobahn, ihr Anteil folgt Straße und Uhrzeit. Ohne Klasse: kein Lkw
+func pick_model(cls: String) -> int:
 	if _model_sum <= 0.0:
 		for m in models:
-			_model_sum += float(m[3])
+			if int(m[4]) < TRUCK:
+				_model_sum += float(m[3])
+			else:
+				_truck_sum += 1.0
+	if _truck_sum > 0.0 and MotorwayFlow.HEAVY.has(cls) and mw.rng.randf() < mw.heavy_share(cls):
+		var want := TRAIN if mw.rng.randf() < MotorwayFlow.TRAINS else TRUCK
+		for k in models.size():
+			if int(models[k][4]) == want:
+				return k
 	var u := rng.randf() * _model_sum
 	for k in models.size():
+		if int(models[k][4]) >= TRUCK:
+			continue
 		u -= float(models[k][3])
 		if u <= 0.0:
 			return k
@@ -2558,7 +2717,7 @@ func _sources() -> void:
 	for de in src_t:
 		if time < float(src_t[de]):
 			continue
-		if settled and not hidden_node(net.start_node(de)):
+		if settled and not hidden_node(net.start_node(de)) and not _from_outside(de):
 			src_t[de] = time + 0.5
 			continue
 		var L := net.len_[net.ensure_edge(de)]
@@ -2568,6 +2727,14 @@ func _sources() -> void:
 		else:
 			src_t[de] = time + 0.6
 			break                                     # höchstens ein Fehlversuch je Schritt
+
+
+## Beginnt die Autobahn hier am Kartenrand? Von dort kommt auch dann Verkehr, wenn jemand hinsieht, nur nicht aus nächster Nähe
+func _from_outside(de: int) -> bool:
+	if e_mw[de >> 1] != 1 or net.inc[net.start_node(de)].size() != 1:
+		return false
+	var p: Array = net.nodes[net.start_node(de)]["pos"]
+	return Vector2(float(p[0]), float(p[p.size() - 1])).distance_to(cam_p) > 260.0
 
 
 func hidden_node(n: int) -> bool:
@@ -2603,7 +2770,7 @@ func _source_node(n: int) -> void:
 			src_t.erase(gd)
 			src_r.erase(gd)
 			continue
-		var per := r * hour_share() * level / 3600.0
+		var per := r * share_of(gd) * level / 3600.0
 		src_r[gd] = per
 		if not src_t.has(gd):
 			src_t[gd] = time - log(maxf(rng.randf(), 0.0001)) / maxf(per, 0.00001)
@@ -2623,7 +2790,8 @@ func _balance() -> void:
 		var ei := act[rng.randi() % act.size()]
 		var c := e_cls[ei]
 		var need := cls_len_need[c]
-		if float(cls_have[c]) > need * 0.96 - 0.5 or not hidden(e_mx[ei], e_mz[ei]):
+		var way := e_mw[ei] == 1       # bis 1,5 km lange Kanten: dort zählt die Stelle, nicht die Kantenmitte
+		if float(cls_have[c]) > need * 0.96 - 0.5 or not (way or hidden(e_mx[ei], e_mz[ei])):
 			continue
 		var de := ei * 2 + (rng.randi() & 1)
 		if net.de_ok[de] == 0 or net.no_way_out(de):
@@ -2632,7 +2800,12 @@ func _balance() -> void:
 			continue
 		if rng.randf() * 30.0 > float(net.edges[ei]["len"]) or net.de_ok[de] == 0:
 			continue
-		if place(de, rng.randf(), 9.0) >= 0:
+		var u := rng.randf()
+		if way:
+			var q := net.at(net.ensure_edge(de), u * float(net.edges[ei]["len"]))
+			if not hidden(q.x, q.z):
+				continue
+		if place(de, u, 9.0) >= 0:
 			cls_have[c] += 1
 	for t in 12:
 		var i := rng.randi() % maxi(hi, 1)
@@ -2654,6 +2827,9 @@ func _balance() -> void:
 ## Art 0 = Körper, 1 = Fahrweg einer nahenden Bahn (Zusatz: ihr Streckenstand dort, statt des Tempos die Sekunden bis dahin),
 ## 2 = haltende Bahn mit Fahrgastwechsel (Zusatz: seitlicher Abstand einer Insel), 3 = wie 1, aber noch weit voraus: Die Bahn
 ## sieht nur nach, ob dort jemand steht.
+const PERSON := 9                             # Art eines Hindernisses: jemand zu Fuß, zählt nur auf der Autobahn (sonst regelt es AICar)
+
+
 func set_blockers(list: Array) -> void:
 	for l in blk:
 		l_blk[l] = 0
@@ -2664,6 +2840,7 @@ func set_blockers(list: Array) -> void:
 	rail_soon.clear()
 	rail_onc.clear()
 	tram_gap.clear()
+	mw.any = false
 	var zone := {}                                # querende Bahn -> {Straßenbahn: [Anfang, Ende, Streckenstand der Straßenbahn am Anfang des Stücks, am Ende]}
 	var tails := {}                               # Straßenbahn -> [Mitte und halbe Länge ihrer Wagenteile]
 	var soon: Array = []                          # davon die, die sie in den nächsten Sekunden erreicht: [Bahn, Straßenbahn]
@@ -2689,7 +2866,7 @@ func set_blockers(list: Array) -> void:
 			(tails[int(o[8])] as Array).append(o)
 		var far := 8.0 if kind == 2 else hl + 1.5
 		for l in net.near(x, z, hl + (8.0 if kind == 2 else 2.0)):
-			if l >= l_blk.size():
+			if l >= l_blk.size() or (kind == PERSON and net.l_mw[l] != 1):
 				continue
 			var bx := net.l_box[l]                    # die genaue Rechnung lohnt nur bei wenigen Bahnen
 			if x < bx.position.x - far or z < bx.position.y - far or x > bx.end.x + far or z > bx.end.y + far:
@@ -2810,6 +2987,8 @@ func set_blockers(list: Array) -> void:
 			owner[l] = id
 			blk[l] = a
 			l_blk[l] = 1
+			if net.l_mw[l] > 0:
+				mw.any = true
 	_close_ways(zone, soon, ways, tails)
 	for l: int in same:
 		_await_tail(l, tails[same[l]])
@@ -3142,7 +3321,7 @@ func put(l: int, x: float, L: float, W: float, special: int, need: float) -> int
 				return -1
 	var i := add(l, x, 0.0, L, W, GUIDED, special)
 	model[i] = 0
-	random_driver(i, false)
+	random_driver(i, CAR)
 	return i
 
 
@@ -3168,6 +3347,8 @@ func refill() -> void:
 
 ## Spieler: Fährt er auf einem Streifen, reiht er sich wie jedes andere Fahrzeug in die Liste ein. So hält der Verkehr
 ## Abstand zu ihm, lässt ihn einfädeln und achtet an der Kreuzung auf seine Vorfahrt.
+var fresh := false                           # der Spieler steht plötzlich woanders (traffic.gd)
+var _blk_was: Array = []
 var new_blk = null                           # Hindernisliste für den nächsten Schritt
 var player_in: Array = []                    # [x, z, Richtung x, Richtung z, Tempo, halbe Länge, halbe Breite] oder leer
 var pl := -1
@@ -3232,9 +3413,15 @@ func step(dt: float) -> void:
 	_tick += 1
 	if new_blk != null:
 		set_blockers(new_blk)
+		_blk_was = new_blk
 		new_blk = null
 	_player_step()
 	_scan_edges(1500 if settled else 100000)
+	if fresh or not settled:
+		# Umkreis eben erst besetzt oder der Spieler versetzt: Die Bahnen um ihn sind jetzt erst da
+		fresh = false
+		set_blockers(_blk_was)
+		mw.clear_way()
 	_sources()
 	if _tick % 6 == 0:
 		_count_squares()
@@ -3304,6 +3491,9 @@ func _waits_for(j: int, i: int, polite: bool = false) -> bool:
 ## die Luftlinie zwischen ihnen kürzer als der Achsstand, dann liegt die Hinterachse weiter zurück: Mit dem Weg entlang der Bahn
 ## gerechnet stünde das Heck nach außen über den Streifen hinaus, bis in die Straßenbahn daneben.
 func axles(i: int) -> Array:
+	if knd[i] >= TRUCK and models[model[i]].size() > 7:
+		var t: Dictionary = models[model[i]][7]
+		return [_pt(i, s[i] - float(t["f"]), lat[i]), _pt(i, s[i] - float(t["f"]) - float(t["b"]), _late(i, float(t["b"])))]
 	var over := ln[i] * 0.19
 	var base := ln[i] * 0.62
 	var y := lat[i]
@@ -3321,6 +3511,22 @@ func axles(i: int) -> Array:
 		x -= miss * 1.2
 		r = _pt(i, x, y)
 	return [f, r]
+
+
+## Versatz, den eine d Meter hinter der Vorderachse laufende Achse noch hat: Sie folgt beim Fahrstreifenwechsel später
+func _late(i: int, d: float) -> float:
+	var y := lat[i]
+	return y if y == 0.0 else y + lat_v[i] * signf(y - lat_to[i]) * d / maxf(v[i], 1.0)
+
+
+## Achse des Aufliegers: back = Weg vom Stoßfänger bis dorthin
+func tail(i: int, back: float) -> Vector3:
+	return _pt(i, s[i] - back, _late(i, back))
+
+
+## Steht das Fahrzeug am Ende der Karte?
+func at_map_end(i: int) -> bool:
+	return net.map_end(lane[i]) and s[i] > net.len_[lane[i]] - 1.0
 
 
 func _pt(i: int, x: float, y: float) -> Vector3:
@@ -3347,3 +3553,5 @@ func _pt(i: int, x: float, y: float) -> Vector3:
 		r.x -= (b.z - a.z) / d * y
 		r.z += (b.x - a.x) / d * y
 	return r
+
+

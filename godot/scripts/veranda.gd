@@ -88,6 +88,7 @@ func _setze(b: Dictionary, e: Array) -> void:
 			if s > 0:
 				a[Mesh.ARRAY_TEX_UV] = _t[s]
 			netz.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+			Ladetakt.netz(a)
 			netz.surface_set_material(netz.get_surface_count() - 1, [_holz, StadtteilBauten._mats.get("GlasHaus"), _deckung(b["roof_col"]) if s == 2 else null][s])
 			_v[s] = PackedVector3Array()
 			_n[s] = PackedVector3Array()

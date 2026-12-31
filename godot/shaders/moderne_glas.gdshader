@@ -49,7 +49,7 @@ void fragment() {
 	kipp *= 1.0 - smoothstep(60.0, 220.0, length(v_w - CAMERA_POSITION_WORLD));
 	vec3 gn = normalize(n + t * kipp.x + vec3(0.0, kipp.y, 0.0));
 	float c = clamp(-dot(rd, gn), 0.0, 1.0);
-	float fr = pow(1.0 - c, 5.0);
+	float fr = pow(max(1.0 - c, 0.0), 5.0);
 	float vorn = 0.16 * spiegel * spiegel;
 	float staub = (0.010 + 0.022 * smoothstep(0.30, 0.0, v_p.y)) * (1.0 - 0.7 * wetness);
 	ALBEDO = vec3(0.32, 0.34, 0.32) * staub + druck;

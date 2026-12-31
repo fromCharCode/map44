@@ -66,7 +66,7 @@ vec3 transmit(float h, float mu) {
 
 float hg(float c, float g) {
 	float g2 = g * g;
-	return (1.0 - g2) / (12.5664 * pow(1.0 + g2 - 2.0 * g * c, 1.5));
+	return (1.0 - g2) / (12.5664 * pow(max(1.0 + g2 - 2.0 * g * c, 0.0), 1.5));
 }
 
 vec3 atmosphere(vec3 dir, vec3 ldir, float e0, int steps, out vec3 trans) {
@@ -81,7 +81,7 @@ vec3 atmosphere(vec3 dir, vec3 ldir, float e0, int steps, out vec3 trans) {
 	vec3 sum = vec3(0.0);
 	float t0 = 0.0;
 	for (int i = 0; i < steps; i++) {
-		float t1 = L * pow(float(i + 1) / float(steps), 2.6);
+		float t1 = L * pow(max(float(i + 1) / float(steps), 0.0), 2.6);
 		float dt = t1 - t0;
 		float tm = 0.5 * (t0 + t1);
 		float rr = sqrt(r * r + tm * tm + 2.0 * r * tm * mu);

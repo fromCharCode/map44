@@ -122,7 +122,7 @@ void fragment() {
 	float wh = hash11(lp * 77.0);
 	vec3 lamp = v_art < 0.5 ? vec3(0.80, 0.72, 0.60) : (wh < 0.7 ? vec3(1.0, 0.68, 0.38) : vec3(1.0, 0.80, 0.56));
 	float day = 1.0 - night;
-	float fres = 0.10 + 0.90 * pow(1.0 - clamp(rd.z, 0.0, 1.0), 5.0);
+	float fres = 0.10 + 0.90 * pow(max(1.0 - clamp(rd.z, 0.0, 1.0), 0.0), 5.0);
 	float through = 0.84 * (1.0 - fres);
 	vec3 hinten = room * (mix(0.16, 0.030, sqrt(dz)) * day + lamp * on * br * night * 2.0) * through;
 	vec3 stoff = cloth_c * fold * lamp * on * br * night * mix(0.32, 0.66, sheer * 2.0) * through;

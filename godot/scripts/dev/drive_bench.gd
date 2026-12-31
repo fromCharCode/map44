@@ -27,6 +27,10 @@ var _max_proc := 0.0
 var _abl := false
 var _exp := false
 var _nostream := false
+var _v_alt := Vector3.ZERO       # Tempo im Schritt davor, ein Sprung ist ein Stoß
+var _vmax := 0.0
+var _nah_alt := ""
+var _wart := 0.0
 var _phys := false               # --benchphys: echte Fahrphysik mit Autopilot statt kinematisch
 var _cam: CamRig
 var _jit: Array = []             # je Bild: [dt, cam_pos, cam_fwd, car_pos, car_fwd, shake, hit]
@@ -65,6 +69,14 @@ func start(m: Node, p: PlayerCar, tr: Traffic, w: World, args: Dictionary) -> vo
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
+	if args.has("benchrun"):
+		# eigenes Messskript während der Fahrt: static func run(main) -> String
+		var s := GDScript.new()
+		s.source_code = FileAccess.get_file_as_string(String(args["benchrun"]))
+		s.reload()
+		var erg: Variant = await s.call("run", main)
+		print("BENCHRUN ", erg)
+		get_tree().quit()
 
 
 func _physics_process(delta: float) -> void:
@@ -74,6 +86,10 @@ func _physics_process(delta: float) -> void:
 		if traffic.edges.is_empty():
 			return
 		if not _init_path():
+			_wart += delta
+			if _wart > 20.0:
+				print("DriveBench: keine Straße gefunden bei ", player.global_position, ", Kanten ", traffic.edges.size())
+				get_tree().quit()
 			return
 		_started = true
 		if _phys:
@@ -94,7 +110,7 @@ func _physics_process(delta: float) -> void:
 		_autopilot(delta)
 	else:
 		_s += speed * delta
-	while _s > float(_cum[_cum.size() - 1]) - 60.0:
+	while _s > float(_cum[_cum.size() - 1]) - (460.0 if _phys else 60.0):
 		if not _extend():
 			break
 	if not _phys:
@@ -121,6 +137,29 @@ func _autopilot(delta: float) -> void:
 		ss += 0.5
 	_s = maxf(_s, best_s)
 	var v := absf(player.speed)
+	_vmax = maxf(_vmax, v)
+	if (player.linear_velocity - _v_alt).length() > maxf(1.6, delta * 40.0) and _t > 1.0:
+		print("DriveBench: Stoß %.1f m/s bei t=%.1f, %.0f km/h, Ort (%.1f, %.1f, %.1f), Abstand zum Pfad %.1f m" % [(player.linear_velocity - _v_alt).length(), _t, _v_alt.length() * 3.6, p.x, p.y, p.z, best_d])
+		var kugel := SphereShape3D.new()
+		kugel.radius = 3.2
+		var frage := PhysicsShapeQueryParameters3D.new()
+		frage.shape = kugel
+		frage.transform = Transform3D(Basis(), p + Vector3.UP * 1.2)
+		frage.exclude = [player.get_rid()]
+		var trifft := []
+		for h in player.get_world_3d().direct_space_state.intersect_shape(frage, 12):
+			if h["collider"] is Node:
+				trifft.append(String((h["collider"] as Node).get_path()).get_slice("/root/", 1))
+		var andere := {}
+		for q in trifft:
+			andere[String(q).left(110)] = true
+		print("   Verkehr davor: ", _nah_alt, " Körper: ", andere.keys())
+	_v_alt = player.linear_velocity
+	_nah_alt = ""
+	for c in traffic.cars:
+		var dc := (c as Node3D).global_position.distance_to(p)
+		if dc < 16.0:
+			_nah_alt += "%.1f m mit %.0f km/h  " % [dc, float(c.speed) * 3.6]
 	if best_d > 9.0 or (v < 0.5 and _t > 6.0):
 		_stuck_t += delta
 	else:
@@ -145,14 +184,18 @@ func _autopilot(delta: float) -> void:
 	var delta_w := atan(2.0 * 2.92 * sin(err) / la)
 	var max_a := clampf(atan(10.0 * 2.92 / maxf(v * v, 1.0)) * 2.3, deg_to_rad(2.5), deg_to_rad(34.0))
 	player.in_steer = clampf(delta_w / max_a, -1.0, 1.0)
-	# Wunschtempo: Kurven voraus (Richtungsänderung über 40 m)
-	var a0 := _pos_at(_s, 0)
-	var a1 := _pos_at(_s + 20.0, 0)
-	var a2 := _pos_at(_s + 40.0, 0)
-	var t1 := Vector2(a1.x - a0.x, a1.z - a0.z).normalized()
-	var t2 := Vector2(a2.x - a1.x, a2.z - a1.z).normalized()
-	var turn := absf(t1.angle_to(t2))
-	var v_want := minf(speed, maxf(6.0, sqrt(5.0 * 20.0 / maxf(turn, 0.01))))
+	# Wunschtempo: Kurven bis zum Ende des Bremswegs, davor darf der Wagen nur so schnell sein, wie er mit 5 m/s² noch abbremsen kann
+	var v_want := speed
+	var k := 0.0
+	while k < v * v / 10.0 + 30.0:
+		var a0 := _pos_at(_s + k, 0)
+		var a1 := _pos_at(_s + k + 20.0, 0)
+		var a2 := _pos_at(_s + k + 40.0, 0)
+		var t1 := Vector2(a1.x - a0.x, a1.z - a0.z).normalized()
+		var t2 := Vector2(a2.x - a1.x, a2.z - a1.z).normalized()
+		var vk := maxf(6.0, sqrt(5.0 * 20.0 / maxf(absf(t1.angle_to(t2)), 0.01)))
+		v_want = minf(v_want, sqrt(vk * vk + 10.0 * k))
+		k += 20.0
 	var dv := v_want - v
 	player.in_throttle = clampf(dv * 0.35 + 0.25, 0.0, 1.0) if dv > -0.5 else 0.0
 	player.in_brake = clampf(-dv * 0.15, 0.0, 1.0) if dv < -2.0 else 0.0
@@ -292,7 +335,7 @@ func _append_edge(ei: int, dir: int) -> void:
 	_node = int(e["b"]) if dir == 1 else int(e["a"])
 	for q in pts:
 		var v: Vector3 = q
-		v.y = maxf(v.y, world.height_at(v.x, v.z)) if not bool(e.get("bridge", false)) else v.y
+		v.y = maxf(v.y, world.height_at(v.x, v.z)) if not bool(e.get("bridge", false)) and not bool(e.get("tunnel", false)) else v.y      # über einem Tunnel läge der Pfad auf dem Berg
 		if not _path.is_empty():
 			var last: Vector3 = _path[_path.size() - 1]
 			var d := Vector2(v.x - last.x, v.z - last.z).length()
@@ -331,7 +374,7 @@ func _extend() -> bool:
 		var dotv := tt.dot(t)
 		if dotv < -0.5 and opts.size() > 1:
 			continue
-		var w := (dotv + 1.2) * (2.5 if cls in ["primary", "secondary", "trunk"] else (1.5 if cls == "tertiary" else 1.0))
+		var w := (dotv + 1.2) * (6.0 if cls == "motorway" else 2.5 if cls in ["primary", "secondary", "trunk"] else (1.5 if cls == "tertiary" else 1.0))
 		if cls == "service" or traffic._narrow(e):
 			w *= 0.05
 		if traffic._dead_end(ei, int(o[1])):
@@ -428,7 +471,7 @@ func _report() -> void:
 	var s_cpur := cpur.duplicate()
 	s_cpur.sort()
 	var vs := get_viewport().get_visible_rect().size
-	print("DRIVEBENCH Auflösung %dx%d Skalierung %.2f · %d Bilder in %.0f s · Strecke %.0f m" % [vs.x, vs.y, get_viewport().scaling_3d_scale, n, _t - 3.0, _s])
+	print("DRIVEBENCH Auflösung %dx%d Skalierung %.2f · %d Bilder in %.0f s · Strecke %.0f m · Spitze %.0f km/h" % [vs.x, vs.y, get_viewport().scaling_3d_scale, n, _t - 3.0, _s, _vmax * 3.6])
 	print("  Bildzeit Ø %.2f ms (%.1f FPS) · p50 %.2f · p95 %.2f · p99 %.2f · max %.1f ms · 1%%-Low %.1f FPS" % [avg, 1000.0 / avg, _pct(sorted_dt, 0.5), _pct(sorted_dt, 0.95), _pct(sorted_dt, 0.99), float(sorted_dt[n - 1]), 1000.0 / maxf(low_avg, 0.01)])
 	print("  Ausreißer >25 ms: %d · >50 ms: %d · >100 ms: %d" % [sp25, sp50, sp100])
 	print("  CPU Process Ø %.2f / p95 %.2f ms · Physik Ø %.2f / p95 %.2f ms · Render-CPU Ø %.2f / p95 %.2f ms" % [_avg(procs), _pct(s_proc, 0.95), _avg(phys), _pct(s_phys, 0.95), _avg(cpur), _pct(s_cpur, 0.95)])

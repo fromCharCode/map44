@@ -65,8 +65,8 @@ float drinnen(vec3 w, vec3 n) {
 	float sued = 1.0 - smoothstep(0.9, 1.0, abs(v - 41.5) / 16.6);
 	float mitte = zwischen(v, -34.0, 27.0);
 	// Unterkante der Haut: Bogen über jeder Halle, sonst leuchteten Laufstege und Rinnen auf dem Dach mit
-	float hs = 17.0 + 8.2 * (1.0 - pow(min(abs(v < -3.5 ? v + 49.5 : v - 41.5), 16.0) / 16.0, 2.0));
-	float hm = 17.0 + 16.4 * (1.0 - pow(min(abs(v + 3.5), 29.5) / 29.5, 2.0));
+	float hs = 17.0 + 8.2 * (1.0 - pow(abs(min(abs(v < -3.5 ? v + 49.5 : v - 41.5), 16.0) / 16.0), 2.0));
+	float hm = 17.0 + 16.4 * (1.0 - pow(abs(min(abs(v + 3.5), 29.5) / 29.5), 2.0));
 	float seite = max(nord, sued) * zwischen(s, -130.0, 130.0) * (1.0 - smoothstep(hs - 0.4, hs + 0.4, p.y));
 	float haupt = mitte * zwischen(s, -121.0, 65.2) * (1.0 - smoothstep(hm - 0.4, hm + 0.4, p.y));
 	// Empfangsgebäude: Kuppel und Bogenfenster geben etwas weniger Licht

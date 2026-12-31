@@ -257,6 +257,7 @@ static func boden(tile: Tile, _noise: Texture2D) -> void:
 		a[Mesh.ARRAY_INDEX] = f["i"]
 		var netz := ArrayMesh.new()
 		netz.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		Ladetakt.netz(a)
 		var mi := MeshInstance3D.new()
 		mi.mesh = netz
 		mi.material_override = mat
@@ -672,6 +673,7 @@ static func _halmnetz() -> ArrayMesh:
 			st.set_uv(e)
 			st.add_vertex(Vector3(ort.x, 1.0 - e.y, ort.y))
 	var netz := st.commit()
+	Ladetakt.menge(Ladetakt.NETZ * 2)
 	netz.custom_aabb = AABB(Vector3(-0.5, -0.2, -0.5), Vector3(2.0, 1.8, 2.0))
 	return netz
 
@@ -950,6 +952,7 @@ static func _ohne_fuss(a: Array) -> ArrayMesh:
 	a[Mesh.ARRAY_INDEX] = neu
 	var netz := ArrayMesh.new()
 	netz.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	Ladetakt.netz(a)
 	return netz
 
 

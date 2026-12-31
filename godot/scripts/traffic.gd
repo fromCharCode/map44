@@ -33,12 +33,14 @@ const LVL := [2, 1, 3]       # pri aus junctions.py (0 gleichrangig, 1 wartepfli
 var terrain                # World oder Terrain (height_at)
 var dressing: Dressing
 var player: Node3D
+var walker: Node3D = null      # zu Fuß unterwegs: Um die Figur herum lebt der Verkehr, das Taxi bleibt Hindernis (main.gd)
 var cam: Camera3D
 var nodes: Array = []
 var edges: Array = []
 var _node_keys := {}
 var _graph_keys := {}
 var edge_cells := {}
+var edge_near_cells := {}                      # wie edge_cells, aber jede Kante in allen Feldern, durch die sie läuft (Autobahnkanten sind über 1 km lang)
 var out_edges := {}        # node_id -> [[edge_idx, dir], ...]
 var cars: Array = []       # AICar (inkl. Busse)
 var target_count := 100        # Verkehrsmenge in Prozent der gezählten Wirklichkeit (0 = leer)
@@ -72,6 +74,11 @@ const NEAR_IN := 78.0          # ab hier wird aus einem fernen Fahrzeug ein AICa
 const NEAR_OUT := 98.0
 const MAKE_PER_FRAME := 2      # höchstens so viele Modelle je Bild aufbauen
 const VAN := ["transporter_modern.glb", "van.glb"]
+## Lkw: [Modell, Art]. Wie viele es sind, bestimmt MotorwayFlow nach Straße und Uhrzeit. Fehlt eine Datei, fährt diese Art nicht mit.
+const TRUCKS := [["lkw_koffer_12t.glb", TrafficFlow.TRUCK], ["lkw_sattelzug.glb", TrafficFlow.TRAIN]]
+## Lackfarben der Fahrerhäuser und Aufbauten: Speditionen fahren überwiegend Weiß, dazu Blau, Rot, Gelb, Grün und Silber
+const TRUCK_COLORS := [Color(0.86, 0.87, 0.87), Color(0.86, 0.87, 0.87), Color(0.82, 0.83, 0.84), Color(0.07, 0.17, 0.38), Color(0.5, 0.05, 0.05),
+	Color(0.78, 0.5, 0.04), Color(0.05, 0.24, 0.15), Color(0.5, 0.52, 0.54), Color(0.1, 0.11, 0.12)]
 const RADIUS := 950.0
 var flow := TrafficFlow.new()
 var far: TrafficFar
@@ -108,8 +115,8 @@ func setup(t, dress: Dressing, player_node: Node3D, camera: Camera3D) -> void:
 	far.setup(flow.models)
 
 
-## Fahrzeugarten für den Verkehrsfluss: [Modell, Länge, Breite, Anteil, Transporter, Dienst (-1 keiner), Farbe]. Anteile
-## der Dienste: 3 % Taxis, 0,7 % Streifenwagen, 0,5 % Rettungswagen, 0,25 % Feuerwehr.
+## Fahrzeugarten für den Verkehrsfluss: [Modell, Länge, Breite, Anteil, Art (TrafficFlow.CAR ..), Dienst (-1 keiner),
+## Farbe, bei Lkw dazu die Achsen]. Anteile der Dienste: 3 % Taxis, 0,7 % Streifenwagen, 0,5 % Rettungswagen, 0,25 % Feuerwehr.
 func _flow_models() -> Array:
 	var res: Array = []
 	for m in MODELS:
@@ -117,7 +124,28 @@ func _flow_models() -> Array:
 	for d in [[ServiceCar.Service.TAXI, 0.03], [ServiceCar.Service.POLICE, 0.007], [ServiceCar.Service.AMBULANCE, 0.005], [ServiceCar.Service.FIRE, 0.0025]]:
 		var f := ServiceCar.model_for(int(d[0]))
 		res.append([f, float(LENGTHS.get(f, 4.7)), 2.0 if f in VAN else 1.85, float(d[1]), 1 if f in VAN else 0, int(d[0]), ServiceCar.PAINT[int(d[0])]])
+	var man: Variant = JSON.parse_string(FileAccess.get_file_as_string(CarModel.DIR + "MANIFEST.json"))
+	for t in TRUCKS:
+		var file := String(t[0])
+		if not (man is Dictionary and man.has(file) and ResourceLoader.exists(CarModel.DIR + file)):
+			continue
+		var e: Dictionary = man[file]
+		res.append([file, float(e["length"]), float(e.get("width", 2.55)), 0.0, int(t[1]), -1, Color.WHITE, _truck_axles(e)])
+	flow.truck_colors = TRUCK_COLORS
 	return res
+
+
+## Achsen eines Lkw für das Fernbild, Wege ab Stoßfänger: f = Überhang vorn, b = Radstand, o = Vorderachse bis Ursprung. Mit
+## Auflieger dazu j = Ursprung bis Drehpunkt, t = Stoßfänger bis Aufliegerachse
+static func _truck_axles(e: Dictionary) -> Dictionary:
+	var ax: Dictionary = e["axle_z"]
+	var af := -float(ax["front"])
+	var fe := -float(e["bbox_min"][2])
+	var r := {"f": fe - af, "b": af + float(ax.get("middle", ax.get("rear", af))), "o": af}
+	if e.has("joint_z"):
+		r["j"] = float(e["joint_z"])
+		r["t"] = fe + float(e["joint_z"]) + float(e["joint_to_rear_axle"])
+	return r
 
 
 func next_id() -> int:
@@ -207,6 +235,17 @@ func add_graph(graph: Dictionary, key: String = "") -> void:
 		if not edge_cells.has(ck):
 			edge_cells[ck] = []
 		edge_cells[ck].append(ei)
+		for i in pts.size() - 1:
+			var qa := Vector2(pts[i][0], pts[i][1])
+			var qb := Vector2(pts[i + 1][0], pts[i + 1][1])
+			var teile := maxi(1, ceili(qa.distance_to(qb) / 50.0))
+			for k in teile + 1:
+				var q := qa.lerp(qb, float(k) / teile)
+				var cq := Vector2i(floori(q.x / 100.0), floori(q.y / 100.0))
+				if not edge_near_cells.has(cq):
+					edge_near_cells[cq] = []
+				if (edge_near_cells[cq] as Array).is_empty() or edge_near_cells[cq][-1] != ei:
+					edge_near_cells[cq].append(ei)
 	flow.grow(nodes, edges, base)
 	_index_signals(base, remap.values())
 
@@ -236,6 +275,8 @@ func approach(node_id: int, ei: int, dir: int) -> Array:
 ## Randstreifen 0,5 m): (Randstreifen links, Streifenbreite, Standstreifen rechts) oder ZERO, wenn die Breite keinen
 ## Standstreifen hergibt. Markierung (roads.gd), Spurlage und Spurwechsel der KI richten sich danach.
 static func mw_layout(e: Dictionary) -> Vector3:
+	if e.has("ab"):
+		return e["ab"]                     # gemessen, auch für Rampen (autobahn.gd)
 	if not (String(e["cls"]) in ["motorway", "trunk"]) or int(e["oneway"]) == 0:
 		return Vector3.ZERO
 	var n := maxi(int(e.get("lanes", 1)), 1)
@@ -352,7 +393,7 @@ func _process(delta: float) -> void:
 		_wait_flow()
 		_exchange(_dt)
 		var lights := night > 0.3 or rain > 0.5
-		_task = WorkerThreadPool.add_task(_work.bind(_dt, cam.global_position if cam else player.global_position, flow.cam_f, lights), true, "Verkehr")
+		_task = WorkerThreadPool.add_task(_work.bind(_dt, cam.global_position if cam else center_pos(), flow.cam_f, lights), true, "Verkehr")
 		_dt = 0.0
 	prof_main += Time.get_ticks_usec() - t0
 
@@ -368,9 +409,14 @@ func _work(dt: float, c: Vector3, fwd: Vector2, lights: bool) -> void:
 	prof_steps += 1
 
 
+## Mittelpunkt des Verkehrs: der Wagen oder, wer ausgestiegen ist
+func center_pos() -> Vector3:
+	return walker.global_position if walker else player.global_position
+
+
 ## Zwischen zwei Rechenschritten: Wege der AICar melden, Entscheidungen abholen, Fahrzeuge zwischen nah und fern wechseln
 func _exchange(dt: float) -> void:
-	var ppos := player.global_position
+	var ppos := center_pos()
 	var cpos := cam.global_position if cam else ppos
 	# Abbilder der zuletzt entlassenen Fahrzeuge stehen jetzt im Puffer
 	for c in _leaving:
@@ -388,6 +434,8 @@ func _exchange(dt: float) -> void:
 		flow.cam_f = f2.normalized() if f2.length() > 0.05 else Vector2(0, -1)
 		flow.cam_cos = cos(clampf(deg_to_rad(cam.fov) * 0.95, 1.15, 1.45))
 	flow.hour = Timetable.hours
+	flow.mw.rain = rain
+	flow.net.set_vba(AutobahnTempo.shown(Timetable.hours, rain))
 	flow.sig_t = SignalCtl.clock
 	flow.level = float(target_count) / 100.0
 	if target_count != _level_was:
@@ -418,6 +466,7 @@ func _exchange(dt: float) -> void:
 			_reenter(c, dt)
 	parking.update(dt)
 	_retire(ppos, cpos)
+	_bestand_t += dt
 	_promote_near(cpos, ppos)
 	# Busse, Einsatzfahrten, Fremdunfälle
 	spawn_timer -= dt
@@ -512,10 +561,14 @@ func _near_siren(p: Vector3) -> bool:
 	return false
 
 
+var _bestand_t := 0.0              # Spielzeit, in der ersten Sekunde entsteht der nahe Verkehr auf einmal
+var _bestand_ort := Vector3.ZERO   # Kamera beim letzten Holen, ein Sprung füllt neu
+
+
 func _promote_near(cpos: Vector3, ppos: Vector3) -> void:
 	## Nahe Fahrzeuge des Verkehrsflusses als AICar in die Szene holen, die nächsten zuerst
 	var pv := Vector3.ZERO
-	if player is RigidBody3D:
+	if player is RigidBody3D and walker == null:
 		pv = (player as RigidBody3D).linear_velocity
 	var best: Array = []
 	var sirens: Array = []
@@ -543,8 +596,11 @@ func _promote_near(cpos: Vector3, ppos: Vector3) -> void:
 		return
 	best.sort_custom(func(a, b): return a[0] < b[0])
 	var n := MAKE_PER_FRAME
-	if float(best[0][0]) < 45.0 or cars.is_empty():
+	if _bestand_t < 1.0 or cpos.distance_to(_bestand_ort) > 60.0:
 		n = 12                                          # Neustart oder Kamerasprung: alles auf einmal
+	elif float(best[0][0]) > 60.0:
+		n = 1                                           # weit genug weg, ein Modell kostet 3 bis 6 ms
+	_bestand_ort = cpos
 	for k in mini(n, best.size()):
 		_promote(int(best[k][1]))
 
@@ -562,7 +618,7 @@ func _promote(i: int) -> AICar:
 		add_child(sc)
 		sc.setup_service(self, int(m[5]), 0, 1, 0.0, false, Vector2.INF, i)
 	else:
-		car = AICar.new()
+		car = TruckCar.new() if int(m[4]) >= TrafficFlow.TRUCK else AICar.new()
 		add_child(car)
 		car.setup(self, String(m[0]), col, 0, 1, 0.0, i)
 	car.reset_physics_interpolation()
@@ -674,17 +730,27 @@ func _reenter(c: AICar, _d: float) -> void:
 	c.attach(true)
 
 
+var _pl_at := Vector3.INF      # dort war der Spieler (Wagen oder zu Fuß) beim letzten Mal
+
+
 # --- Hindernisse außerhalb des Verkehrsflusses ----------------------------------------------------
 func _solids_update(dt: float) -> void:
 	## Spieler, Wracks, stehende Einsatzfahrzeuge und Straßenbahnen für AICar (jedes Bild) und Verkehrsfluss (alle 0,2 s)
 	solids.clear()
 	var fl := not ignore_player and player is RigidBody3D
 	flow.player_in = []
+	if not fl:
+		_pl_at = Vector3.INF
 	if fl:
 		var b := player.global_transform.basis
 		var fw := Vector2(-b.z.x, -b.z.z).normalized()
 		var v := (player as RigidBody3D).linear_velocity
 		var q := player.global_position
+		var me := center_pos()
+		if _pl_at == Vector3.INF or me.distance_to(_pl_at) > 8.0 + v.length() * dt * 2.0:
+			flow.fresh = true                            # geladen oder versetzt: Niemand darf so dicht hinter ihm sein, dass er auffährt
+			_solid_t = 0.0
+		_pl_at = me
 		solids.append([player, q.x, q.z, q.y, fw.x, fw.y, 2.35, 0.95, v.x, v.z])
 		player_still = player_still + dt if v.length() < 0.4 and not flow.pl_queue else 0.0
 		var along := v.x * fw.x + v.z * fw.y
@@ -714,7 +780,7 @@ func _solids_update(dt: float) -> void:
 			if tu.dead or tu.bodies.is_empty():
 				continue
 			var hp := (tu.bodies[0] as Node3D).global_position
-			var d := hp.distance_to(player.global_position)
+			var d := hp.distance_to(center_pos())
 			if d > 420.0:
 				continue
 			if d < 200.0 or _near_siren(hp):              # Einsatzfahrten sind auch weiter weg eigene Fahrzeuge und fahren an Schlangen vorbei
@@ -755,6 +821,8 @@ func _solids_update(dt: float) -> void:
 					var bend := Vector2(ahead[k0][2], ahead[k0][3]).angle_to(Vector2(ahead[k1][2], ahead[k1][3])) / (4.0 * float(maxi(k1 - k0, 1)))
 					list.append([f[0], f[1], f[2], f[3], half, 1.5, gone / maxf(tu.speed, 1.5), 1 if gone < keep + 4.0 else 3, id, tu.dist + gone, f[4], bend])
 	if full:
+		for q in Peds.on_road_pts:
+			list.append([q.x, q.z, 0.0, 1.0, 0.4, 1.0, 0.0, TrafficFlow.PERSON, 0, 0.0, q.y])
 		flow.new_blk = list
 
 
@@ -826,13 +894,27 @@ func longest_queue() -> int:
 
 
 ## Fahrzeuge als Punkte auf der Minikarte zeichnen: cp Mitte (Welt), sc Bildpunkte je Meter, rot Drehung
-func draw_dots(on: CanvasItem, cp: Vector3, sc: float, rot: float, center: Vector2, col: Color) -> void:
+func draw_dots(on: CanvasItem, cp: Vector3, sc: float, col: Color) -> void:
+	## Punkte in Kartenmetern um cp, sc sind Bildpunkte je Meter
 	if far == null:
 		return
+	if _dot_tex == null:
+		# Kleine Scheibe als Bild: Gleiche Bilder fasst Godot zu einem Aufruf zusammen, jeder Kreis wäre einer für sich
+		var img := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
+		for y in 16:
+			for x in 16:
+				img.set_pixel(x, y, Color(1, 1, 1, clampf(8.0 - Vector2(x - 7.5, y - 7.5).length(), 0.0, 1.0)))
+		_dot_tex = ImageTexture.create_from_image(img)
+	var reach := 400.0 / sc
+	var r := 2.1 / sc
 	for k in range(0, far.dots.size(), 2):
-		var v := Vector2(far.dots[k] - cp.x, far.dots[k + 1] - cp.z) * sc
-		if absf(v.x) < 400.0 and absf(v.y) < 400.0:
-			on.draw_circle(center + v.rotated(rot), 2.0, col)
+		var x: float = far.dots[k]
+		var z: float = far.dots[k + 1]
+		if absf(x - cp.x) < reach and absf(z - cp.z) < reach:
+			on.draw_texture_rect(_dot_tex, Rect2(x - r, z - r, r * 2.0, r * 2.0), false, col)
+
+
+var _dot_tex: ImageTexture
 
 
 # --- Verkehrsstatistik (Prüfstand): Umgebungsvariable DRESDEN_TRAFFICSTAT=1 ------------------------------
@@ -982,7 +1064,7 @@ func _edge_at(p: Vector3, fwd: Vector3) -> Array:
 	var ck := Vector2i(floori(p.x / 100.0), floori(p.z / 100.0))
 	for dx in range(-1, 2):
 		for dz in range(-1, 2):
-			for ei in edge_cells.get(ck + Vector2i(dx, dz), []):
+			for ei in edge_near_cells.get(ck + Vector2i(dx, dz), []):
 				var e: Dictionary = edges[int(ei)]
 				for dir in [1, -1]:
 					var ow := int(e["oneway"])
@@ -1100,7 +1182,7 @@ func _accident_tick(delta: float, ppos: Vector3) -> void:
 	accident_timer = 20.0                       # kein geeignetes Fahrzeug: gleich noch einmal versuchen
 	var cand := PackedInt32Array()
 	for i in flow.hi:
-		if flow.mode[i] != TrafficFlow.FLOW or flow.v[i] < 5.0 or flow.net.l_de[flow.lane[i]] < 0 or int(flow.models[flow.model[i]][5]) >= 0:
+		if flow.mode[i] != TrafficFlow.FLOW or flow.v[i] < 5.0 or flow.net.l_de[flow.lane[i]] < 0 or int(flow.models[flow.model[i]][5]) >= 0 or flow.knd[i] >= TrafficFlow.TRUCK:
 			continue
 		var p := flow.net.at(flow.lane[i], flow.s[i])
 		var d := p.distance_to(ppos)
@@ -1110,7 +1192,7 @@ func _accident_tick(delta: float, ppos: Vector3) -> void:
 		return
 	var sa := cand[rng.randi_range(0, cand.size() - 1)]
 	var sb := flow.behind[sa]
-	if sb >= 0 and (flow.mode[sb] != TrafficFlow.FLOW or flow.s[sa] - flow.s[sb] > 30.0 or int(flow.models[flow.model[sb]][5]) >= 0):
+	if sb >= 0 and (flow.mode[sb] != TrafficFlow.FLOW or flow.s[sa] - flow.s[sb] > 30.0 or int(flow.models[flow.model[sb]][5]) >= 0 or flow.knd[sb] >= TrafficFlow.TRUCK):
 		sb = -1
 	var a := _promote(sa)
 	var other: AICar = _promote(sb) if sb >= 0 else null
@@ -1669,7 +1751,7 @@ func _edge_near(p: Vector2, dirv: Vector2, maxd: float) -> Array:
 	var best_d := maxd
 	for dx in range(-1, 2):
 		for dz in range(-1, 2):
-			for ei in edge_cells.get(ck + Vector2i(dx, dz), []):
+			for ei in edge_near_cells.get(ck + Vector2i(dx, dz), []):
 				var e: Dictionary = edges[ei]
 				if LaneNet.closed(e):
 					continue                     # Linienwege können noch über eine abgesperrte Fahrbahn führen

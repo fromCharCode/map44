@@ -2,6 +2,7 @@ class_name EnvManager
 extends Node3D
 ## Umgebung: Himmel, Sonne/Mond, Tageszeit, Nebel, Nachbearbeitung.
 
+const BildpunktSchutz := preload("res://scripts/bildpunkt_schutz.gd")
 const LATITUDE := 51.05
 var day_of_year := 150.0       # Ende Mai
 var hours := 15.0
@@ -37,6 +38,8 @@ func _read_tune() -> void:
 			tune[a[0]] = float(a[1])
 const QUALITY_NAMES := ["Niedrig", "Mittel", "Hoch", "Ultra"]
 var quality := 2               # Index in QUALITY_NAMES
+const SPAREN := [1.0, 1.0, 0.91, 0.83, 0.75, 0.67]      # Sparstufe -> Faktor auf die automatische 3D-Auflösung (bildrate.gd)
+var sparen := 0                # 0 = volle Güte, ab 1 Spiegelungen und Streulicht in halber Auflösung
 var render_scale := -1.0       # 3D-Auflösung; < 1 = FSR2-Hochskalierung (ersetzt TAA); -1 = automatisch
 const WEATHER_NAMES := ["Klar", "Bewölkt", "Regen", "Nach dem Regen", "Nebel"]
 # je Wetter: [Nässe, Wolkendecke, Wolkendunkel, Sonne, Umgebungslicht, Dunst, Trübung der Luft]
@@ -70,6 +73,9 @@ var _frage := PhysicsRayQueryParameters3D.new()
 
 
 static func register_globals() -> void:
+	# Stehen in project.godot (shader_globals), damit der Export die Shader vorab übersetzen kann. Hier nur noch, falls sie dort fehlen
+	if ProjectSettings.has_setting("shader_globals/night"):
+		return
 	RenderingServer.global_shader_parameter_add("night", RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	RenderingServer.global_shader_parameter_add("lit_frac", RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 0.3)
 	RenderingServer.global_shader_parameter_add("wetness", RenderingServer.GLOBAL_VAR_TYPE_FLOAT, 0.0)
@@ -159,6 +165,11 @@ func setup(noise: ImageTexture) -> void:
 	world_env = WorldEnvironment.new()
 	world_env.environment = env
 	world_env.camera_attributes = cam_attr
+	if not _is_metal():
+		# Windows und Linux: ungültige Bildpunkte abfangen, bevor Kantenglättung und Glühen sie verteilen
+		var schutz := Compositor.new()
+		schutz.compositor_effects = [BildpunktSchutz.new()]
+		world_env.compositor = schutz
 	add_child(world_env)
 
 	sun = DirectionalLight3D.new()
@@ -241,14 +252,11 @@ func apply_quality(q: int) -> void:
 	env.ssao_enabled = q >= 1
 	env.ssil_enabled = q >= 2
 	env.ssr_enabled = q >= 1
-	env.ssr_max_steps = [32, 48, 96, 160][q]
 	env.volumetric_fog_enabled = q >= 2
 	_apply_viewport()
 	var rs := RenderingServer
 	rs.environment_set_ssao_quality([rs.ENV_SSAO_QUALITY_LOW, rs.ENV_SSAO_QUALITY_LOW, rs.ENV_SSAO_QUALITY_MEDIUM, rs.ENV_SSAO_QUALITY_HIGH][q],
 		q < 3, 0.5, 2, 60.0, 300.0)
-	rs.environment_set_ssil_quality(rs.ENV_SSIL_QUALITY_HIGH if q >= 3 else rs.ENV_SSIL_QUALITY_MEDIUM, true, 0.5, 4, 60.0, 300.0)
-	rs.environment_set_ssr_half_size(q < 3)
 	rs.environment_set_sdfgi_ray_count(rs.ENV_SDFGI_RAY_COUNT_32 if q >= 3 else rs.ENV_SDFGI_RAY_COUNT_16)
 	# schnell einschwingen: beim Fahren rücken die Kaskaden ständig nach
 	rs.environment_set_sdfgi_frames_to_converge(rs.ENV_SDFGI_CONVERGE_IN_15_FRAMES)
@@ -267,7 +275,24 @@ func apply_quality(q: int) -> void:
 	sun.directional_shadow_pancake_size = 300.0
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if q >= 1 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.shadow_enabled = true
+	_sparen_anwenden()
 	clouds.set_quality(q)
+
+
+func _sparen_anwenden() -> void:
+	## Was die Grafikstufe vorgibt, abzüglich dessen, was bildrate.gd auf dieser Karte zurücknimmt
+	var rs := RenderingServer
+	var s := sparen if render_scale <= 0.0 else 0
+	env.ssr_max_steps = mini([32, 48, 96, 160][quality], 96 if s > 0 else 160)
+	rs.environment_set_ssr_half_size(quality < 3 or s > 0)
+	rs.environment_set_ssil_quality(rs.ENV_SSIL_QUALITY_HIGH if quality >= 3 and s == 0 else rs.ENV_SSIL_QUALITY_MEDIUM, true, 0.5, 4, 60.0, 300.0)
+	# Der Schattenfilter gehört nicht hierher: Ihn zu ändern, lässt Godot rund 600 Shaderfassungen neu übersetzen, mitten in der Fahrt
+
+
+func set_sparen(s: int) -> void:
+	sparen = clampi(s, 0, SPAREN.size() - 1)
+	_sparen_anwenden()
+	_apply_viewport()
 
 
 func _gi_an() -> bool:
@@ -286,22 +311,22 @@ func _umgebung() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	## Abdeckung über der Kamera: zwei Strahlen je Schritt, nach einer Zehntelsekunde sind alle 13 Richtungen einmal herum
+	## Abdeckung über der Kamera: ein Strahl je Schritt, nach 0,15 Sekunden sind alle 13 Richtungen einmal herum. Ein Strahl kostet
+	## 0,15 ms, zwei waren das zweitteuerste Skript im Physikschritt
 	if env == null or env.sdfgi_enabled:
 		return
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
 		return
 	var welt := cam.get_world_3d().direct_space_state
-	for i in 2:
-		_strahl = (_strahl + 1) % 13
-		var hoch := deg_to_rad(90.0 if _strahl == 0 else (55.0 if _strahl < 7 else 15.0))
-		var az := TAU * float((_strahl - 1) % 6) / 6.0 + 0.3
-		_frage.from = cam.global_position
-		_frage.to = _frage.from + Vector3(sin(az) * cos(hoch), sin(hoch), cos(az) * cos(hoch)) * (30.0 if _strahl < 7 else 35.0)
-		var t := welt.intersect_ray(_frage)
-		# Fahrzeuge und Personen zählen nicht, sonst läge das eigene Autodach als Decke über der Kamera
-		_treffer[_strahl] = 1.0 if not t.is_empty() and t["collider"] is StaticBody3D and not t["collider"] is AnimatableBody3D else 0.0
+	_strahl = (_strahl + 1) % 13
+	var hoch := deg_to_rad(90.0 if _strahl == 0 else (55.0 if _strahl < 7 else 15.0))
+	var az := TAU * float((_strahl - 1) % 6) / 6.0 + 0.3
+	_frage.from = cam.global_position
+	_frage.to = _frage.from + Vector3(sin(az) * cos(hoch), sin(hoch), cos(az) * cos(hoch)) * (30.0 if _strahl < 7 else 35.0)
+	var t := welt.intersect_ray(_frage)
+	# Fahrzeuge und Personen zählen nicht, sonst läge das eigene Autodach als Decke über der Kamera
+	_treffer[_strahl] = 1.0 if not t.is_empty() and t["collider"] is StaticBody3D and not t["collider"] is AnimatableBody3D else 0.0
 	var oben := _treffer[0] * 2.0
 	var seite := 0.0
 	for k in 6:
@@ -325,6 +350,7 @@ static func upscaler_name() -> String:
 
 func set_render_scale(sc: float) -> void:
 	render_scale = -1.0 if sc <= 0.0 else clampf(sc, 0.5, 1.0)
+	_sparen_anwenden()
 	_apply_viewport()
 
 
@@ -342,7 +368,7 @@ func effective_scale() -> float:
 		return render_scale
 	var vp := get_viewport()
 	var h := vp.get_visible_rect().size.y if vp else 1080.0
-	return auto_scale_for(h)
+	return maxf(auto_scale_for(h) * float(SPAREN[sparen]), 0.5)
 
 
 var _size_hooked := false
@@ -360,6 +386,9 @@ func _apply_viewport() -> void:
 	var up := Viewport.SCALING_3D_MODE_METALFX_TEMPORAL if _is_metal() else Viewport.SCALING_3D_MODE_FSR2
 	vp.scaling_3d_mode = up if fsr else Viewport.SCALING_3D_MODE_BILINEAR
 	vp.scaling_3d_scale = sc
+	# FSR2 schärft nach, in der Vorgabe (0,2) so stark, dass Pflaster, Laub und Gleise beim Fahren glitzern. Gemessen in der
+	# Wilsdruffer Straße: Änderung je Bild 9,0 mit Vorgabe, 7,0 ohne Nachschärfung, 6,3 mit MetalFX auf dem Mac
+	vp.fsr_sharpness = 2.0
 	vp.msaa_3d = Viewport.MSAA_2X if quality == 1 and not fsr else Viewport.MSAA_DISABLED
 	vp.use_taa = quality >= 2 and not fsr
 	# GI (SDFGI/Voxel) in halber Auflösung, sobald intern mehr als ~1300 Zeilen gerechnet werden

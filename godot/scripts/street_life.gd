@@ -100,15 +100,18 @@ func build(t: Terrain, life: Dictionary) -> void:
 		elif String(m[0]) in ["mon_stuermische_wogen", "mon_stille_wasser"]:
 			# Wasserspiel über der Bronzeschale (Schale in 5 m Höhe; _fountain_jet setzt 2,45 m × Maßstab an)
 			_fountain_jet(Vector3(float(m[1]), terrain.height_at(float(m[1]), float(m[2])), float(m[2])), 2.1)
+	var neu := AutobahnSchilder.ersetzt(terrain)      # Autobahn: eigene Beschilderung, die alten Tafeln und Ronden dort entfallen
 	for s in life.get("signs", []):
-		_traffic_sign(s)
+		if not neu.has(Vector2i(floori(float(s[2])), floori(float(s[3])))):
+			_traffic_sign(s)
 	if OS.has_environment("DRESDEN_TRACE"): print("  T _street_names")
 	_street_names(life.get("names", []))      # vor _flush: Pfosten/Tafeln sind MultiMesh-Gruppen
 	if OS.has_environment("DRESDEN_TRACE"): print("  T _flush")
 	_flush()
 	if OS.has_environment("DRESDEN_TRACE"): print("  T _shops")
 	# Aufrufzeile gebaeude: Schilder und Markisen der Läden sitzen jetzt an der Fassade (buildings.gd, FacadeSigns), _shops() entfällt
-	_boards(life.get("boards", []))
+	_boards(life.get("boards", []).filter(func(b: Array) -> bool: return not neu.has(Vector2i(floori(float(b[1])), floori(float(b[2]))))))
+	AutobahnSchilder.bauen(self, terrain)
 	_fuel(life.get("fuel", []))
 	if OS.has_environment("DRESDEN_TRACE"): print("  T _litter")
 	_litter(life.get("litter", []))
@@ -867,6 +870,7 @@ class Surf:
 			arr[Mesh.ARRAY_COLOR] = cc
 			var mesh := ArrayMesh.new()
 			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+			Ladetakt.netz(arr)
 			mesh.surface_set_material(0, m)
 			var box3 := mesh.get_aabb()
 			var mi := MeshInstance3D.new()

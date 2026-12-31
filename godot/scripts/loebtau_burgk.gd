@@ -463,6 +463,7 @@ static func _wurzeln(ab: float, los: float, rinde: Material) -> ArrayMesh:
 static func _flaeche(nm: String, felder: Array, stoff: Material, sicht: float) -> MeshInstance3D:
 	var netz := ArrayMesh.new()
 	netz.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, felder)
+	Ladetakt.netz(felder)
 	netz.surface_set_material(0, stoff)
 	var mi := MeshInstance3D.new()
 	mi.name = nm

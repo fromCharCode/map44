@@ -43,7 +43,7 @@ void fragment() {
 		ln = max(l.x, l.y);
 	}
 	float nv = clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
-	float fr = pow(1.0 - nv, 4.0);
+	float fr = pow(max(1.0 - nv, 0.0), 4.0);
 	float n = vnoise(vec2(wpos.x + wpos.z, UV.y) * vec2(2.3, 1.4));
 	float run = vnoise(vec2((wpos.x + wpos.z) * 9.0, UV.y * 0.7));
 	float d = dirt * (exp(-(UV.y - 0.12) * 3.2) * 0.55 + smoothstep(0.55, 0.9, run) * 0.16 + n * 0.06);

@@ -22,7 +22,7 @@ void vertex() {
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	// Bauteile sind ungleichmäßig skaliert: Normale mit der inversen Transponierten drehen
 	wn = normalize(MODEL_NORMAL_MATRIX * NORMAL);
-	vec3 c = pow(COLOR.rgb, vec3(2.2));
+	vec3 c = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2));
 	tone = vec4(c * min(1.0, 0.58 / max(dot(c, vec3(0.2126, 0.7152, 0.0722)), 0.001)), COLOR.a);
 }
 

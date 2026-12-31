@@ -427,9 +427,15 @@ static func _absenken(h: PackedFloat32Array, w: int, d: int, ecke: Vector2, o: f
 
 
 func _enter_tree() -> void:
-	# Die Kollisionsfelder entstehen erst in Terrain.set_roads aus dem alten Raster und hängen dann unter dem Gelände
-	if _boden == null:
+	boden_formen()
+
+
+func boden_formen() -> void:
+	# Die Kollisionsfelder entstehen erst in Terrain.set_roads aus dem alten Raster und hängen dann unter dem Gelände.
+	# Ruft der Kachelfaden am Ende des Baus auf (tile.gd)
+	if _boden == null or _geformt:
 		return
+	_geformt = true
 	for n in _boden.get_children():
 		var bd := n as StaticBody3D
 		if bd == null or not String(bd.name).begins_with("TerrainBody_"):

@@ -13,6 +13,7 @@ const FAR_DIST := 55.0           # ab hier zeigt der Verkehr das Fernmodell
 const INNER_LOD := 0.36
 static var _glass: ShaderMaterial
 static var shared_emit := {}     # Name -> Array[StandardMaterial3D] (nur Altbestand)
+static var _szenen := {}          # Datei -> PackedScene, vorladen() füllt es im Ladebildschirm
 static var _ai_paint := {}       # Farbe (html) + Art -> Material
 static var _ai_light := {}       # Art -> ShaderMaterial (car_lights.gdshader), "detail" -> ShaderMaterial
 static var ai_emit := {}         # "InteriorEmit"/"DestinationEmit" -> StandardMaterial3D (Bus)
@@ -401,8 +402,24 @@ static func near_alone(root: Node) -> void:
 ## MeshInstance3D.set_instance_shader_parameter: lights_on, brake_on, ind_l, ind_r, run_on, reverse_on).
 ## Rückgabe: {"root", "wheels", "lights": [MeshInstance3D], "size": Vector3 (Kollisionsbox) }
 ## Nah steht das volle Modell (Godots Netz-LOD dünnt es mit der Entfernung aus), ab FAR_DIST das Fernmodell.
+static func szene(file: String) -> PackedScene:
+	if not _szenen.has(file):
+		_szenen[file] = load(DIR + file)
+	return _szenen[file]
+
+
+static func vorladen(dateien: PackedStringArray) -> void:
+	## Alle Modelle des Verkehrs vor Spielbeginn von der Platte holen. Der erste Bus hielt sonst während der Fahrt das Bild 57 ms an
+	for f in dateien:
+		if not _szenen.has(f) and ResourceLoader.exists(DIR + f):
+			ResourceLoader.load_threaded_request(DIR + f)
+	for f in dateien:
+		if not _szenen.has(f) and ResourceLoader.exists(DIR + f):
+			_szenen[f] = ResourceLoader.load_threaded_get(DIR + f)
+
+
 static func make_ai(file: String, paint: Color, num := -1.0) -> Dictionary:
-	var root := (load(DIR + file) as PackedScene).instantiate() as Node3D
+	var root := szene(file).instantiate() as Node3D
 	var pick := func(baked: bool) -> Material: return _shared_paint(paint, baked)
 	if num < 0.0:
 		num = randf()

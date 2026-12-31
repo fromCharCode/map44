@@ -1025,6 +1025,7 @@ func build(parent: Node3D, ter: Terrain) -> PackedVector3Array:
 	arr[Mesh.ARRAY_COLOR] = c
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	Ladetakt.netz(arr)
 	m.surface_set_material(0, ter.material)
 	var mi := MeshInstance3D.new()
 	mi.name = "Kurzdeck"

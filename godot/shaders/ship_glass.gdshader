@@ -23,11 +23,11 @@ void vertex() {
 
 void fragment() {
 	float c = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
-	float fr = 0.04 + 0.96 * pow(1.0 - c, 5.0);
+	float fr = 0.04 + 0.96 * pow(max(1.0 - c, 0.0), 5.0);
 	// leicht verspannte Scheibe: Spiegelbild wellt sich
 	NORMAL = normalize(NORMAL + (dFdx(VERTEX) * 0.0 + vec3(sin(UV.y * 5.0 + UV.x * 3.0), cos(UV.x * 6.0), 0.0) * 0.006));
 	vec3 raum = mix(vec3(0.030, 0.026, 0.022), vec3(0.10, 0.085, 0.06), smoothstep(0.42, 0.5, abs(UV.x - 0.5)));
-	raum *= mix(1.3, 0.6, UV.y);
+	raum *= mix(1.3, 0.6, clamp(UV.y, 0.0, 1.0));
 	ALBEDO = mix(vec3(0.02, 0.026, 0.024), raum, fern);
 	METALLIC = 0.0;
 	ROUGHNESS = 0.045;

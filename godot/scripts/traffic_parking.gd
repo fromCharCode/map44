@@ -198,7 +198,7 @@ func _drive_off() -> void:
 		var i := flow.add(g[2], g[3], 0.0, L, float(flow.models[g[5]][2]), TrafficFlow.FLOW)
 		flow.model[i] = g[5]
 		flow.color[i] = sp[4]
-		flow.random_driver(i, false)
+		flow.random_driver(i, TrafficFlow.CAR)
 		flow.lat[i] = g[4]
 		flow.go_t[i] = -1.6                        # erst blinken, dann anfahren
 		flow.refresh(i)
@@ -242,7 +242,7 @@ func _call_in() -> bool:
 ## Das parkende Modell steht fest. Solange niemand den Wagen sieht und er nur als Rechengröße fährt, darf er es übernehmen.
 func _swappable(j: int, m: int) -> bool:
 	var flow := traffic.flow
-	if flow.mode[j] != TrafficFlow.FLOW or traffic.car_at(j) != null or int(flow.models[flow.model[j]][5]) >= 0 or not flow.hidden_at(j):
+	if flow.mode[j] != TrafficFlow.FLOW or flow.knd[j] >= TrafficFlow.TRUCK or traffic.car_at(j) != null or int(flow.models[flow.model[j]][5]) >= 0 or not flow.hidden_at(j):
 		return false
 	var b := flow.behind[j]
 	return b < 0 or flow.s[j] - float(flow.models[m][1]) - flow.s[b] > 2.5

@@ -70,6 +70,7 @@ static func build(parent: Node3D, terrain: Terrain, waters: Array, arches: Dicti
 		arr[Mesh.ARRAY_INDEX] = b["i"]
 		var mesh := ArrayMesh.new()
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		Ladetakt.netz(arr)
 		mesh.surface_set_material(0, mat)
 		var mi := MeshInstance3D.new()
 		mi.mesh = mesh
@@ -630,6 +631,7 @@ static func _wakes(parent: Node3D, terrain: Terrain, arches: Dictionary, line: P
 		return
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
+	Ladetakt.menge(Ladetakt.NETZ * 2)
 	mi.material_override = wake_material()
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED

@@ -153,7 +153,7 @@ func setzen(root: Node, ort: Vector3) -> void:
 		var cs := CollisionShape3D.new()
 		var sh := ConcavePolygonShape3D.new()
 		sh.backface_collision = true
-		sh.set_faces((netze["kollision"] as Mesh).get_faces())
+		sh.set_faces(Ladetakt.flaechen(netze["kollision"] as Mesh))
 		cs.shape = sh
 		body.add_child(cs)
 		add_child(body)

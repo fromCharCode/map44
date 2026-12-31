@@ -142,12 +142,7 @@ func _exit_tree() -> void:
 	_jobs.clear()
 	_wartend.clear()
 	instance = null
-	# Statisch gehaltene Texturen und Materialien vor dem Herunterfahren loslassen, sonst gibt Godot sie erst nach
-	# dem RenderingServer frei (Absturz beim Beenden, siehe main.gd _release_statics)
-	TreeModels.release()
-	Allotments._mats.clear()
-	preload("res://scripts/park_beds.gd").release()
-	preload("res://scripts/park_gardens.gd").release()
+	# Die statischen Pflanzen-Werkstoffe gibt main.gd (_release_statics) frei: Hier baut der Kachelfaden womöglich noch damit
 	preload("res://scripts/baumscheiben.gd").release()
 	GroundCover._hof_data = null
 
@@ -215,7 +210,8 @@ func _process(delta: float) -> void:
 	if _timer <= 0.0:
 		_timer = 0.2
 		var vp := get_viewport()
-		var temporal := vp.use_taa or vp.scaling_3d_mode == Viewport.SCALING_3D_MODE_FSR2
+		# Wechselndes Rauschmuster nur mit TAA: FSR2 mittelt es wie MetalFX nicht vollständig weg, die Kronen rieseln dann
+		var temporal := vp.use_taa
 		if temporal != _temporal:
 			_temporal = temporal
 			TreeModels.set_jitter(temporal)

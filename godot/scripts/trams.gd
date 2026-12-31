@@ -145,8 +145,10 @@ func add_rails(t: Terrain, rails: Array, container: Node3D, poles: Array = [], s
 		for p in rl["pts"]:
 			pts.append(Vector3(p[0], p[2] + 0.06, p[1]))
 		var L := 0.0
+		var cum := PackedFloat64Array([0.0])             # Strecke ab Gleisanfang je Punkt
 		for i in pts.size() - 1:
 			L += Vector2(pts[i + 1].x - pts[i].x, pts[i + 1].z - pts[i].z).length()
+			cum.append(L)
 		if L < 0.5:
 			continue
 		var idx := ways.size()
@@ -154,7 +156,7 @@ func add_rails(t: Terrain, rails: Array, container: Node3D, poles: Array = [], s
 		var kb := _key(pts[pts.size() - 1])
 		# Fahrtrichtung (Rechtsverkehr) und Haltepunkte berechnet die Pipeline (build_city.tram_rail_meta);
 		# ältere Kacheldaten ohne diese Felder: beide Richtungen, Halt ohne Haltestellendaten
-		ways.append({"pts": pts, "a": ka, "b": kb, "len": L, "bridge": rl["bridge"], "mid": pts[pts.size() / 2],
+		ways.append({"pts": pts, "cum": cum, "a": ka, "b": kb, "len": L, "bridge": rl["bridge"], "mid": pts[pts.size() / 2],
 			"pref": int(rl.get("pref", 0)), "stops": rl.get("stops", [])})
 		_link(ka, idx, 0)
 		_link(kb, idx, 1)
@@ -356,16 +358,12 @@ func _min_z(n: Node) -> float:
 
 
 func _way_point(w: Dictionary, s: float) -> Vector3:
+	# Jede Bahn fragt das viele Male je Schritt: Teilstück über die Längentabelle suchen, statt das Gleis abzulaufen
 	var pts: Array = w["pts"]
-	var acc := 0.0
-	for i in pts.size() - 1:
-		var a: Vector3 = pts[i]
-		var b: Vector3 = pts[i + 1]
-		var l := Vector2(b.x - a.x, b.z - a.z).length()
-		if acc + l >= s or i == pts.size() - 2:
-			return a.lerp(b, clampf((s - acc) / maxf(l, 0.001), 0.0, 1.0))
-		acc += l
-	return pts[pts.size() - 1]
+	var cum: PackedFloat64Array = w["cum"]
+	var i := clampi(cum.bsearch(s) - 1, 0, pts.size() - 2)
+	var a: Vector3 = pts[i]
+	return a.lerp(pts[i + 1], clampf((s - cum[i]) / maxf(cum[i + 1] - cum[i], 0.001), 0.0, 1.0))
 
 
 func way_point(idx: int, s: float) -> Vector3:
@@ -704,6 +702,11 @@ func _build_wires_and_poles(terr: Terrain, first: int, container: Node3D, poles:
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.visibility_range_end = RenderUtil.cell_range(450.0, RenderUtil.mesh_half(mesh))
 		container.add_child(mi)
+		# Während der Fahrt ein Netz je Bild: Alle auf einmal hielten es 27 ms an
+		if Ladetakt.an:
+			await get_tree().process_frame
+			if not is_instance_valid(container):
+				return
 	var ps := load(PROPS + "tram_pole.glb") as PackedScene
 	if ps and not pole_xf.is_empty():
 		var root := ps.instantiate()
@@ -732,6 +735,10 @@ func _build_wires_and_poles(terr: Terrain, first: int, container: Node3D, poles:
 				var mm := MultiMesh.new()
 				mm.transform_format = MultiMesh.TRANSFORM_3D
 				mm.mesh = part["mesh"]
+				if Ladetakt.an:
+					await get_tree().process_frame
+					if not is_instance_valid(container):
+						return
 				RenderUtil.fill_multimesh(mm, by_cell[ck], part["xf"])
 				var inst := MultiMeshInstance3D.new()
 				inst.multimesh = mm

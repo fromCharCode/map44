@@ -63,7 +63,11 @@ dem Release, in dem das Paket liegt. Sie kommen in denselben Ordner (es entsteht
 - 16 GB RAM, rund 15 GB freier Platz während der Installation (danach rund 9 GB)
 - Seit Version 0.5.0 ist die Grafik deutlich anspruchsvoller. Gemessen auf einem Apple M5 Pro in 1080p: rund 40 bis 55
   Bilder pro Sekunde. Auf schwächeren Geräten die Grafikstufe mit F2 senken. Über 1200 Bildzeilen rechnet das Spiel intern
-  kleiner und skaliert mit FSR 2 bzw. MetalFX hoch
+  kleiner und skaliert mit FSR 2 bzw. MetalFX hoch. Unter Windows und Linux senkt es bei automatischer Auflösung die innere
+  Auflösung von selbst ein Stück, wenn die Grafikkarte keine 60 Bilder pro Sekunde schafft
+- Der allererste Start dauert einige Minuten, weil die Grafikkarte die Shader vorbereitet. Danach geht es schnell
+- Ruckelt es, hilft das Leistungsprotokoll `leistung.txt` weiter. Windows: `%APPDATA%\Godot\app_userdata\Dresden`,
+  Linux: `~/.local/share/godot/app_userdata/Dresden`, macOS: `~/Library/Application Support/Godot/app_userdata/Dresden`
 
 ## Steuerung
 
@@ -73,11 +77,17 @@ dem Release, in dem das Paket liegt. Sie kommen in denselben Ordner (es entsteht
 | Handbremse | Leertaste | RB |
 | Kamera wechseln / zurückschauen | C / B (halten) | Y / LB (halten) |
 | Umschauen | Maus | rechter Stick |
-| Licht / Hupe | L / H | Steuerkreuz hoch / L3 |
+| Licht / Hupe | L / X | Steuerkreuz hoch / L3 |
+| Tempomat an/aus, ±5 km/h | V, Punkt / Komma | Steuerkreuz runter, links / rechts |
+| Befehlsübersicht | H | |
 | Gang hoch / runter | E / Q | A / X |
 | Automatik ↔ Manuell | F | R3 |
 | Karte | M | Steuerkreuz runter oder Back |
 | Auto zurücksetzen | R | B |
+| Aus- und einsteigen | Eingabe | Y halten, zu Fuß Y |
+| Taxi herbeirufen (zu Fuß) | P | B |
+| Gehen / rennen / springen | W, A, S, D / Umschalt / Leertaste | linker Stick / A oder RB / X |
+| Figur wechseln (zu Fuß) | F | Steuerkreuz hoch |
 | Tageszeit vor / zurück | T / G | Steuerkreuz rechts / links |
 | Reparieren, Wetter | F5, F6 | |
 | Straße wählen (Teleport) | F3 | |
@@ -116,14 +126,17 @@ dem Release, in dem das Paket liegt. Sie kommen in denselben Ordner (es entsteht
   Haltestellen an allen 1 761 echten Steigen: Masten mit Linien und Zielen, Bahnsteige mit Bordhöhe,
   Blindenleitstreifen und Schutzgittern an Inseln, Wartehallen, Abfahrtstafeln im DVB-Format („3 Wilder Mann 2“, Takt
   nach Tageszeit, echte Bahnen live)
+- Zu Fuß durch die Stadt: aussteigen, laufen, rennen, Treppen steigen und das Taxi von überall herbeirufen. Der Verkehr hält
+  vor der Figur an, Schritte klingen nach Untergrund, sechs Figuren zur Wahl
 - Fahrphysik mit Reifenmodell, Federung, ABS/ESP, Reifenspuren. Unfälle verformen das Blech an der getroffenen Stelle,
   Scheiben und Leuchten brechen, Teile lösen sich
+- Autobahnen A 4, A 13 und A 17 in echter Streifenzahl mit Standstreifen, Markierung und Leitpfosten nach Regelwerk,
+  Schutzplanken und Lärmschutzwänden, Autobahndreiecken und Anschlussstellen, wegweisender Beschilderung mit echten
+  Zielen und Verkehrsbeeinflussung, die nach Uhrzeit und Nässe schaltet. Wo kein Limit gilt, fährt der Verkehr auch schnell
+- Befahrbare Straßentunnel (Coschütz und Dölzschen auf der A 17, Bramschstraße, Wiener Platz, Waldschlößchen,
+  Altfranken und weitere) mit Portalbauwerken, Notausgängen, Beleuchtung und Markierungen
 
-- Befahrbare Straßentunnel (Coschütz und Dölzschen auf der A17, Bramschstraße, Wiener Platz, Waldschlößchen,
-  Altfranken …) mit Portalbauwerken, Beleuchtung und Markierungen
-
-Noch nicht drin: Verkehr durch die Tunnel (nur der Spieler fährt hindurch), Fahrplan nach echtem DVB-Fahrplan
-(bisher Takt nach Tageszeit).
+Noch nicht drin: Fahrplan nach echtem DVB-Fahrplan (bisher Takt nach Tageszeit).
 
 ## Aus dem Quellcode starten (Entwickler)
 

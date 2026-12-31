@@ -391,6 +391,6 @@ void fragment() {
 	// Helle Wände werfen sich das Licht gegenseitig zu: unter Vordächern sind sie heller, als die reine Verdeckung angibt
 	float hell = clamp(dot(col, vec3(0.3, 0.6, 0.1)), 0.0, 0.8);
 	AO = max(ao, ((ao * (2.0404 * hell - 0.3324) - 4.7951 * hell + 0.6417) * ao + 2.7552 * hell + 0.6903) * ao);
-	AO = pow(AO, mix(1.0, 0.55, smoothstep(0.30, 0.55, hell) * (1.0 - innen)));
+	AO = pow(max(AO, 0.0), mix(1.0, 0.55, smoothstep(0.30, 0.55, hell) * (1.0 - innen)));
 	AO_LIGHT_AFFECT = 0.25;
 }

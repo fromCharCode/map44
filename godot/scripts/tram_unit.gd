@@ -374,7 +374,13 @@ func _physics_process(delta: float) -> void:
 		while trail.size() > 140:
 			trail.pop_front()
 	doors.step(delta, dwell if _at_stop else 0.0)
-	_update_bodies()
+	# Im Stand bleibt die Lage gleich. Zwei Schritte lang noch setzen, damit die Zwischenbilder am Haltepunkt ankommen
+	_ruht = 0 if step > 0.0 else _ruht + 1
+	if _ruht < 3:
+		_update_bodies()
+
+
+var _ruht := 0
 
 
 var _served := ""
@@ -441,12 +447,18 @@ func _look_solids(pts: Array) -> void:
 
 func _sample(d_at: float) -> Vector3:
 	## Position auf der Spur bei zurückgelegter Strecke d_at.
-	for i in range(trail.size() - 1, 0, -1):
-		if trail[i - 1][0] <= d_at:
-			var a: Array = trail[i - 1]
-			var b: Array = trail[i]
-			var t := clampf((d_at - a[0]) / maxf(b[0] - a[0], 0.001), 0.0, 1.0)
-			return (a[1] as Vector3).lerp(b[1], t)
+	# Die Punkte liegen mindestens 0,8 m auseinander: hinter dem Ziel anfangen und vorgehen, statt vom Kopf aus alle abzulaufen
+	var n := trail.size() - 1
+	var i := clampi(n - int((float(trail[n][0]) - d_at) / 0.8) - 1, 1, n)
+	while i < n and trail[i][0] <= d_at:
+		i += 1
+	while i > 0 and trail[i - 1][0] > d_at:
+		i -= 1
+	if i > 0:
+		var a: Array = trail[i - 1]
+		var b: Array = trail[i]
+		var t := clampf((d_at - a[0]) / maxf(b[0] - a[0], 0.001), 0.0, 1.0)
+		return (a[1] as Vector3).lerp(b[1], t)
 	return trail[0][1]
 
 

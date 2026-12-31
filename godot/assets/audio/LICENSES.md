@@ -64,3 +64,8 @@ erforderlich; die Urheber sind unten trotzdem vollstaendig aufgefuehrt.
 
 `scrape_loop.wav`, `hiss_loop.wav`, `fire_loop.wav`, `flat_loop.wav`, `rattle_loop.wav`, `exhaust_loop.wav` und `gear_loop.wav` sind mit
 tools/damage/sounds.py aus Rauschen und gedämpften Schwingern gerechnet, ohne fremde Aufnahmen.
+| Footsteps on concrete with shoes | mrmonkeychunkey | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/mrmonkeychunkey/sounds/727367/ | foot/stein_1.wav<br>foot/stein_2.wav<br>foot/stein_3.wav<br>foot/stein_4.wav<br>foot/stein_5.wav |
+| Footsteps grass.wav | jedg | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/jedg/sounds/505833/ | foot/gras_1.wav<br>foot/gras_2.wav<br>foot/gras_3.wav<br>foot/gras_4.wav<br>foot/gras_5.wav |
+| Footsteps Dirt Gravel | PotatokingXII | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/PotatokingXII/sounds/352870/ | foot/kies_1.wav<br>foot/kies_2.wav<br>foot/kies_3.wav<br>foot/kies_4.wav<br>foot/kies_5.wav |
+| Car Door (Open and Close).mp3 | Yin_Yang_Jake007 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/Yin_Yang_Jake007/sounds/416963/ | car/door_open.wav |
+| Car Door Close 2 | AardsReal | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/AardsReal/sounds/842580/ | car/door_close.wav |

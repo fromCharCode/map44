@@ -148,7 +148,7 @@
 			vec4 d_sky = own_sky > 0.0 ? car_sky(d_dir) : car_town(d_dir);
 			d_sky.a *= smoothstep(0.35, 0.8, AO) * (1.0 - smoothstep(0.07, 0.35, ROUGHNESS));
 			vec3 d_f0 = mix(vec3(0.04), ALBEDO, METALLIC);
-			EMISSION = d_sky.rgb * d_sky.a * (d_f0 + (1.0 - d_f0) * pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 5.0));
+			EMISSION = d_sky.rgb * d_sky.a * (d_f0 + (1.0 - d_f0) * pow(max(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 0.0), 5.0));
 			SPECULAR = mix(0.5, 0.12, d_dull) * (1.0 - d_sky.a);
 		}
 #endif

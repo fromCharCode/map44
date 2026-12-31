@@ -492,7 +492,7 @@ func _build(e: Dictionary, meta: Dictionary) -> void:
 		var nm := String(mi.name)
 		if nm.begins_with("KOL_"):
 			_collide(mi, fr, "lod2:" + String(e["lod2"][0]))
-			_remember_deck(nm + String(e["file"]), (fr * mi.transform) * mi.mesh.get_faces())
+			_remember_deck(nm + String(e["file"]), (fr * mi.transform) * Ladetakt.flaechen(mi.mesh))
 			continue
 		var mat := _mat_name(mi)
 		var group := nm.get_slice("_", 0)
@@ -712,7 +712,7 @@ func _railing(field: Dictionary, places: Array, ln: float, fr: Transform3D, e: D
 
 
 func _collide(mi: MeshInstance3D, fr: Transform3D, kind: String) -> void:
-	var f := mi.mesh.get_faces()
+	var f := Ladetakt.flaechen(mi.mesh)
 	var xf := fr * mi.transform
 	for i in f.size():
 		f[i] = xf * f[i]

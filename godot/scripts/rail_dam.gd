@@ -514,6 +514,7 @@ static func _cover(parent: Node3D, d: Array, faces: PackedVector3Array) -> void:
 		arr[Mesh.ARRAY_NORMAL] = nn[k]
 		var mesh := ArrayMesh.new()
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		Ladetakt.netz(arr)
 		var mi := MeshInstance3D.new()
 		mi.mesh = mesh
 		mi.material_override = _ground("gravel", Color(0.74, 0.70, 0.62)) if k == 0 else _ground("grass_wild", Color(0.80, 0.70, 0.80))

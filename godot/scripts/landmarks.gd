@@ -589,6 +589,7 @@ func _photo_walls(t: Terrain) -> void:
 			m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 			var mi := MeshInstance3D.new()
 			mi.mesh = st.commit()
+			Ladetakt.menge(Ladetakt.NETZ * 2)
 			mi.material_override = m
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mi.visibility_range_end = 700.0
@@ -744,7 +745,7 @@ func _modell2(lm: Dictionary, path: String) -> void:
 			var cs := CollisionShape3D.new()
 			var sh := ConcavePolygonShape3D.new()
 			sh.backface_collision = true
-			sh.set_faces(mi.mesh.get_faces())
+			sh.set_faces(Ladetakt.flaechen(mi.mesh))
 			cs.shape = sh
 			body.add_child(cs)
 			add_child(body)
@@ -1321,7 +1322,7 @@ func _trimesh_body(root: Node3D, kind: String) -> void:
 			if c is Node3D:
 				stack.append([c, xf * (c as Node3D).transform])
 		if n is MeshInstance3D and (n as MeshInstance3D).mesh != null:
-			var f := (n as MeshInstance3D).mesh.get_faces()
+			var f := Ladetakt.flaechen((n as MeshInstance3D).mesh)
 			for i in f.size():
 				f[i] = xf * f[i]
 			faces.append_array(f)
@@ -1373,6 +1374,7 @@ func _clip_to_box(root: Node3D, kb: Array) -> void:
 				continue
 			arr[Mesh.ARRAY_INDEX] = keep
 			dst.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+			Ladetakt.netz(arr)
 			dst.surface_set_material(dst.get_surface_count() - 1, src.surface_get_material(si))
 		mi.mesh = dst
 

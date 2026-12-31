@@ -28,7 +28,7 @@ void vertex() {
 void fragment() {
 	int kind = kinds > 0.5 ? int(floor(UV.x + 0.01)) : 0;
 	float ndv = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
-	float fr = pow(1.0 - ndv, 5.0);
+	float fr = pow(max(1.0 - ndv, 0.0), 5.0);
 	float px = length(VERTEX) * 0.0011;
 	// Frontscheibe: gesetzlich fast klar und vom Wischer sauber gehalten
 	float front = kind == 0 ? smoothstep(0.15, 0.35, -mnrm.z) : 0.0;
@@ -36,7 +36,7 @@ void fragment() {
 	vec3 col = vec3(0.0);
 	if (kinds < 0.5) {
 		// Bus: Tageslicht geht zweimal durch das Glas, hinein und wieder heraus. Das Licht der Innenleuchten nachts nur einmal
-		a = 1.0 - pow(1.0 - a, mix(1.0, 0.5, night));
+		a = 1.0 - pow(max(1.0 - a, 0.0), mix(1.0, 0.5, night));
 		col = vec3(0.007, 0.012, 0.011);                         // graugrüner Eigenton
 	}
 	float rough = pane;
@@ -81,7 +81,7 @@ void fragment() {
 	// Himmel mit Wolken und die Häuserzeile darunter selbst gerechnet, den Rest (Straße) liefern die Sonden
 	vec4 sky = car_sky((INV_VIEW_MATRIX * vec4(reflect(-VIEW, n), 0.0)).xyz);
 	float f0 = 0.16 * gloss * gloss;
-	EMISSION = sky.rgb * sky.a * (f0 + (1.0 - f0) * pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 5.0));
+	EMISSION = sky.rgb * sky.a * (f0 + (1.0 - f0) * pow(max(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 0.0), 5.0));
 	SPECULAR = gloss * (1.0 - sky.a);
 	METALLIC = 0.0;
 	ALPHA = clamp(mix(a, 1.0, fr), 0.0, 1.0);
@@ -95,7 +95,7 @@ void light() {
 	vec3 h = normalize(LIGHT + VIEW);
 	float nh = clamp(dot(NORMAL, h), 0.0, 1.0);
 	float f0 = 0.16 * gloss * gloss;
-	float f = f0 + (1.0 - f0) * pow(1.0 - clamp(dot(LIGHT, h), 0.0, 1.0), 5.0);
+	float f = f0 + (1.0 - f0) * pow(max(1.0 - clamp(dot(LIGHT, h), 0.0, 1.0), 0.0), 5.0);
 	float a2 = 0.0035 * 0.0035;
 	float d = nh * nh * (a2 - 1.0) + 1.0;
 	vec3 rad = LIGHT_COLOR * ATTENUATION * nl;

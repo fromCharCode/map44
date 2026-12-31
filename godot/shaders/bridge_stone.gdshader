@@ -525,7 +525,7 @@ void light() {
 	float lh = clamp(dot(LIGHT, H), 0.0, 1.0);
 	float nh = clamp(dot(NORMAL, H), 0.0, 1.0);
 	float f90 = 2.0 * lh * lh * ROUGHNESS - 0.5;
-	float fd = (1.0 + f90 * pow(1.0 - nv, 5.0)) * (1.0 + f90 * pow(1.0 - nl, 5.0));
+	float fd = (1.0 + f90 * pow(max(1.0 - nv, 0.0), 5.0)) * (1.0 + f90 * pow(max(1.0 - nl, 0.0), 5.0));
 	DIFFUSE_LIGHT += LIGHT_COLOR * (att * nl * fd / PI);
 	float a = ROUGHNESS * ROUGHNESS;
 	float k = nh * a;
@@ -533,6 +533,6 @@ void light() {
 	float D = k * k / PI;
 	float G = 0.5 / max(mix(2.0 * nl * nv, nl + nv, a), 1e-4);
 	float f0 = 0.16 * 0.16;
-	float F = f0 + (1.0 - f0) * pow(1.0 - lh, 5.0);
+	float F = f0 + (1.0 - f0) * pow(max(1.0 - lh, 0.0), 5.0);
 	SPECULAR_LIGHT += LIGHT_COLOR * (min(D * G * F, 64.0) * nl * att * SPECULAR_AMOUNT);
 }

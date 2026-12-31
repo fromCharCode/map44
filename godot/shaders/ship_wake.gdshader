@@ -41,7 +41,7 @@ void fragment() {
 	float schaum = 0.0;
 	// Bugwelle: schmaler Kamm am Vorsteven, der an der Bordwand entlang ausläuft
 	float lauf = clamp(a / 14.0, 0.0, 1.0);
-	float bord = hw * (1.0 - pow(1.0 - lauf, 2.2)) + 0.05;
+	float bord = hw * (1.0 - pow(max(1.0 - lauf, 0.0), 2.2)) + 0.05;
 	schaum += bahn(y - bord - 0.12 - a * 0.012, 0.16 + a * 0.012) * exp(-max(a, 0.0) / 17.0) * smoothstep(-0.4, 0.3, a) * 0.8;
 	// feine Linie an der Bordwand
 	schaum += bahn(y - hw - 0.10, 0.14) * smoothstep(5.0, 9.0, a) * (1.0 - smoothstep(L * 0.55, L * 0.92, a)) * 0.30;
@@ -76,7 +76,7 @@ void fragment() {
 	float dichte = clamp(schaum, 0.0, 1.0);
 	float muster = (n1 * 0.38 + n2 * 0.37 + n3 * 0.25) * (0.35 + 0.65 * dichte) + (ader - 0.35) * 0.62 * (1.0 - 0.65 * dichte);
 	float weich = 0.13 + min(px * 0.6, 0.35);
-	float schwelle = 0.94 - 0.64 * pow(dichte, 0.8);
+	float schwelle = 0.94 - 0.64 * pow(max(dichte, 0.0), 0.8);
 	float f = smoothstep(schwelle - weich, schwelle + weich, muster) * smoothstep(0.0, 0.10, dichte);
 	float blasen = 0.12 + n3 * 0.85 + n2 * 0.60;
 	float rand = (1.0 - smoothstep(18.0, 23.5, y)) * (1.0 - smoothstep(150.0, 220.0, a));

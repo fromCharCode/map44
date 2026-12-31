@@ -255,6 +255,7 @@ static func _wuerfel() -> ArrayMesh:
 		var st := SurfaceTool.new()
 		st.append_from(b, 0, Transform3D(Basis(), Vector3(0.0, 0.5, 0.0)))
 		_quader = st.commit()
+		Ladetakt.menge(Ladetakt.NETZ * 2)
 	return _quader
 
 
@@ -528,6 +529,7 @@ static func polster_netz() -> ArrayMesh:
 				st.set_uv2(Vector2(1.0, 0.0))
 				st.add_vertex(Vector3(k.x * 0.5, 0.80 - 0.34 * k.length_squared(), k.y * 0.5))
 		_polster = st.commit()
+		Ladetakt.menge(Ladetakt.NETZ * 2)
 	return _polster
 
 
@@ -571,6 +573,7 @@ static func _pflanzen(lod: GartenLod, blumen: Array, sicht: float) -> void:
 
 static func _erde(lod: GartenLod, t: Terrain, erde: SurfaceTool) -> void:
 	var netz := erde.commit()
+	Ladetakt.menge(Ladetakt.NETZ * 2)
 	if netz == null or netz.get_surface_count() == 0:
 		return
 	if _erdstoff == null:

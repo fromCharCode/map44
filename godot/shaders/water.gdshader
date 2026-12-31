@@ -107,7 +107,7 @@ vec4 trace(vec3 o, vec3 r, mat4 pm, mat4 ip, float dither, float lod) {
 	float t = 0.5 + 0.5 * dither;
 	float prev = 0.0;
 	// Reichweite rund 1500 m bei 22 Schritten, 450 m bei 14: Die Altstadt am anderen Ufer liegt 300 bis 900 m weit weg
-	float grow = pow(ssr_steps > 18 ? 3000.0 : 900.0, 1.0 / float(ssr_steps));
+	float grow = pow(max(ssr_steps > 18 ? 3000.0 : 900.0, 0.0), 1.0 / float(ssr_steps));
 	for (int i = 0; i < ssr_steps; i++) {
 		vec3 p = o + r * t;
 		vec4 c = pm * vec4(p, 1.0);
@@ -157,7 +157,7 @@ vec3 lamp_glitter(vec3 pos, vec3 V, vec2 g, float m2, vec2 shore, float d, float
 		vec2 s = H.xz / max(H.y, 0.02) + g;
 		float e = dot(s, s) / m2;
 		if (e < 9.0 && l.y > 0.0) {
-			float f = 0.02 + 0.98 * pow(1.0 - clamp(dot(V, H), 0.0, 1.0), 5.0);
+			float f = 0.02 + 0.98 * pow(max(1.0 - clamp(dot(V, H), 0.0, 1.0), 0.0), 5.0);
 			// Hinter dem Ufer verdeckt die Böschung tief stehende Lampen, gerechnet wie der Uferhorizont des Himmels
 			float lh = max(length(l.xz), 1e-4);
 			float side = dot(l.xz / lh, shore);
@@ -227,10 +227,10 @@ void fragment() {
 	}
 
 	// Was die Mipstufen wegmitteln, geht in die Rauheit: fernes Wasser wird matt statt zu flimmern
-	float lost_r = 1.0 - 1.0 / (1.0 + pow(px / 0.16, 2.0));
-	float lost_c = 1.0 - 1.0 / (1.0 + pow(px / 1.1, 2.0));
-	float var_r = pow(ripple_rms * ramp, 2.0) * 2.0;
-	float var_c = pow(chop_rms * amp, 2.0) * 2.0;
+	float lost_r = 1.0 - 1.0 / (1.0 + pow(abs(px / 0.16), 2.0));
+	float lost_c = 1.0 - 1.0 / (1.0 + pow(abs(px / 1.1), 2.0));
+	float var_r = pow(abs(ripple_rms * ramp), 2.0) * 2.0;
+	float var_c = pow(abs(chop_rms * amp), 2.0) * 2.0;
 	float lost = var_r * lost_r + var_c * lost_c + 0.010 * smoothstep(0.86, 1.0, wetness) * smoothstep(0.010, 0.040, px);
 	// Flach gesehen sind vor allem die zum Betrachter geneigten Wellenseiten sichtbar
 	float graze = 1.0 - clamp(V.y, 0.0, 1.0);
@@ -258,7 +258,7 @@ void fragment() {
 	float sig = sqrt(lost);
 	float cv = clamp(dot(n, V), 0.0, 1.0);
 	// Fresnel für raue Wasserflächen (Näherung nach Bruneton): Wellen dämpfen den streifenden Anteil
-	float fr = 0.02 + 0.98 * pow(1.0 - cv, 5.0 * exp(-2.69 * sig)) / (1.0 + 22.7 * pow(sig, 1.5));
+	float fr = 0.02 + 0.98 * pow(max(1.0 - cv, 0.0), 5.0 * exp(-2.69 * sig)) / (1.0 + 22.7 * pow(max(sig, 0.0), 1.5));
 	// Zufällige Neigung in Blickrichtung zieht Spiegelbilder in die Länge, TAA mittelt sie
 	float ign = fract(52.9829189 * fract(dot(FRAGCOORD.xy + fract(TIME * 7.31) * vec2(47.0, 17.0), vec2(0.06711056, 0.00583715))));
 	vec2 away = V.xz / max(length(V.xz), 0.01);
@@ -266,7 +266,7 @@ void fragment() {
 	vec3 R = reflect(-V, nr);
 	R.y = abs(R.y) + 0.002;
 	R = normalize(R);
-	float rough = clamp(pow(0.0009 + 2.0 * lost, 0.25), 0.10, 0.60);
+	float rough = clamp(pow(max(0.0009 + 2.0 * lost, 0.0), 0.25), 0.10, 0.60);
 	vec3 env = sky_at(R, 0.5 + rough * 5.0);
 	// Der Himmel spiegelt nur oberhalb der Uferlinie: Höhe des Ufers über Entfernung in Spiegelrichtung
 	vec2 to_shore = COLOR.rg * 2.0 - 1.0;

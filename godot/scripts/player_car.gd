@@ -444,7 +444,7 @@ func _engine_think(delta: float) -> void:
 	for k in wheels:
 		var w: Dictionary = wheels[k]
 		w["dmg_grip"] = m.grip(k)
-		if w["contact"] or w["broken"]:
+		if w["contact"] or w.get("broken", false):
 			m.wheel_sparks(delta, k, w["pos"] if w.has("pos") else global_transform * (w["local"] as Vector3), linear_velocity)
 
 
@@ -502,8 +502,22 @@ func repair() -> void:
 		_engine_msg = 0
 
 
+## Abgestellt: Der Fahrer ist ausgestiegen (main.gd). Motor aus, Handbremse zu, die Tasten steuern jetzt die Spielfigur.
+var parked := false
+var honk_t := 0.0                # kurzes Hupen beim Taxiruf (s)
+
+
 func _read_input(delta: float) -> void:
 	if override_input:
+		return
+	if parked:
+		in_throttle = 0.0
+		in_brake = 0.0
+		in_steer = move_toward(in_steer, 0.0, 2.0 * delta)
+		in_handbrake = true
+		cruise_on = false
+		honk_t = maxf(honk_t - delta, 0.0)
+		horn_pressed = honk_t > 0.0
 		return
 	var st := Input.get_axis("steer_left", "steer_right")
 	in_steer = move_toward(in_steer, steer_curve(st), steer_rate(st, in_steer, absf(speed)) * delta)

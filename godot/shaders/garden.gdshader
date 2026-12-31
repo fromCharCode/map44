@@ -20,7 +20,7 @@ void fragment() {
 	float fw = max(fwidth(p.x), fwidth(p.y));
 	float n1 = texture(noise_tex, p * vec2(0.21, 0.17) + UV2.y).r;
 	float n2 = texture(noise_tex, p * vec2(0.9, 1.3) + 0.4).r;
-	vec3 c = pow(COLOR.rgb, vec3(2.2));      // Anstriche sind wie Farbmuster (sRGB) angegeben
+	vec3 c = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2));      // Anstriche sind wie Farbmuster (sRGB) angegeben
 	float ao = 1.0;
 	float rough = 0.85;
 	vec2 bump = vec2(0.0);           // Steigung der Fläche in u und v

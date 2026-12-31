@@ -162,6 +162,7 @@ class Ped:
 	var cur := ""
 	var cur_sp := -1.0
 	var acc := 0.0
+	var anim_acc := 0.0             # noch nicht abgespielte Zeit der Animation
 	var d2 := 0.0
 	var fo := 0
 	var shadow := true
@@ -1432,6 +1433,7 @@ func _process(delta: float) -> void:
 		_trim_t = 0.4 if peds.size() < _target + 15 else 0.12
 		_trim()
 	var f2 := Vector2(focus.x, focus.z)
+	_look()
 	for i in range(peds.size() - 1, -1, -1):
 		var p: Ped = peds[i]
 		p.d2 = p.pos.distance_squared_to(f2)
@@ -1610,6 +1612,10 @@ func _snapshot(dt: float) -> void:
 	_pgrid.clear()
 	on_road_pts.clear()
 	zebra_waits.clear()
+	if _main != null:
+		var me = _main.get("walker")                      # die Spielfigur auf der Fahrbahn hält den Verkehr auf wie jeder andere
+		if me != null and me.active and me.on_road:
+			on_road_pts.append(me.global_position)
 	for q3 in peds:
 		var p: Ped = q3
 		var k2 := Vector2i(floori(p.pos.x / PCELL), floori(p.pos.y / PCELL))
@@ -2734,7 +2740,35 @@ func _apply(p: Ped, dt: float) -> void:
 	if absf(sp - p.cur_sp) > 0.02:
 		p.cur_sp = sp
 		p.anim.speed_scale = sp
-	p.anim.advance(dt)
+	# Außerhalb des Blickfelds reichen sechs Haltungen je Sekunde (für den Schatten): Das Skelett ist das Teuerste an einer Figur
+	p.anim_acc += dt
+	if p.anim_acc < 0.16 and _unseen(p):
+		return
+	p.anim.advance(p.anim_acc)
+	p.anim_acc = 0.0
+
+
+var _cam_p := Vector3.ZERO
+var _cam_f := Vector3.FORWARD
+var _cam_c := -1.0             # Kosinus des halben Blickwinkels über Eck, -1 = alles gilt als sichtbar
+
+
+func _look() -> void:
+	var c := get_viewport().get_camera_3d()
+	if c == null:
+		_cam_c = -1.0
+		return
+	var s := get_viewport().get_visible_rect().size
+	var a := s.x / maxf(s.y, 1.0)
+	_cam_p = c.global_position
+	_cam_f = -c.global_transform.basis.z
+	_cam_c = cos(minf(atan(tan(deg_to_rad(c.fov) * 0.5) * sqrt(1.0 + a * a)) + 0.12, PI * 0.9))
+
+
+func _unseen(p: Ped) -> bool:
+	## Spitze des Blickkegels 3 m hinter der Kamera: Wer dicht daneben steht, zählt noch als sichtbar
+	var v := p.node.position + Vector3(0.0, 0.9, 0.0) - _cam_p + _cam_f * 3.0
+	return v.dot(_cam_f) < v.length() * _cam_c
 
 
 # --- Entstehen und Vergehen ----------------------------------------------------------------------

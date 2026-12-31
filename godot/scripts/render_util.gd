@@ -61,7 +61,10 @@ static func fill_multimesh(mm: MultiMesh, xfs: Array, part_xf: Transform3D = Tra
 		return
 	# Im Bau-Thread: Die Renderer-Befehle (anlegen, Puffer füllen) führt der Hauptthread beim nächsten Bild aus.
 	# Ohne Pause kommen dort Hunderte auf einmal an und das Bild stockt (gemessen 80–100 ms je Kachel).
-	_pause()
+	if Ladetakt.an:
+		Ladetakt.viele(mm)
+	else:
+		_pause()
 	mm.buffer = puffer(xfs, part_xf, mm.use_colors, colors, mm.use_custom_data, custom)
 
 

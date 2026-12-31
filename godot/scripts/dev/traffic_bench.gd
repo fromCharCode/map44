@@ -97,12 +97,32 @@ var own_us := 0
 var walkers = null               # Fußgänger auf der Fahrbahn (ped_count.gd)
 var jam = null                   # wer hält die Schlangen auf (jam_log.gd)
 var metrics = preload("res://scripts/dev/traffic_metrics.gd").new()
+var mw = preload("res://scripts/dev/mw_metrics.gd").new()    # Autobahn: Tempo je Streifen, Bremsungen, Halte
+var tubes = null                 # Verkehr in den Tunneln (tunnel_verkehr.gd)
+var stand = null                 # Hindernis auf der Autobahn (mw_stand.gd)
 var gaps = preload("res://scripts/dev/pass_gap.gd").new()   # Abstand beim Begegnen, --buslines=61,333 setzt Linienbusse dazu
+
+
+func _process(_delta: float) -> void:
+	if stand != null and stand.person:
+		process_priority = -10                    # nach Peds, vor Traffic
+		stand._person()
 
 
 func _physics_process(delta: float) -> void:
 	var _t0 := Time.get_ticks_usec()
 	_bench(delta)
+	if main.args.has("mitfahren") and t > 6.0:
+		mw.ride(traffic, float(main.args["mitfahren"]) / 3.6, delta)
+	if stand == null and (main.args.has("stehen") or main.args.has("notbremsung")) and t > 6.0:
+		stand = preload("res://scripts/dev/mw_stand.gd").new()
+		stand.setup(traffic, main.args)
+	if stand != null and stand.step(delta):
+		stand.result()
+		stand = null
+		duration = 0.0
+		main.args.erase("stehen")
+		main.args.erase("notbremsung")
 	own_us += Time.get_ticks_usec() - _t0
 
 
@@ -283,6 +303,12 @@ func _bench(delta: float) -> void:
 			_in_the_way()
 		gaps.sample(t)
 		metrics.sample(traffic, delta * 6.0)
+		if t > 8.0:
+			mw.sample(traffic.flow, delta * 6.0)
+			if main.args.has("tunnelzahl"):
+				if tubes == null:
+					tubes = preload("res://scripts/dev/tunnel_verkehr.gd").new()
+				tubes.sample(traffic, main.world, delta * 6.0)
 		if jam != null and frame % 30 == 0:
 			jam.sample(delta * 30.0)
 		if walkers != null:
@@ -498,6 +524,10 @@ func _report(final: bool) -> void:
 		print("  Straßenbahn: Gleise mit Richtung +%d/−%d, ohne %d · Haltepunkte %d · Bahnen richtig %d, falsch %d, frei %d, halten %d" % [pf[2], pf[0], pf[1], nst, ok, bad, free, dw])
 		print("  Bahnlinien: %d von %d auf ihrer Linie · %s" % [on_line, tr.trams.size(), ", ".join(lines)])
 	metrics.report()
+	if final:
+		mw.report()
+		if tubes != null:
+			tubes.result()
 	if walkers != null:
 		walkers.report()
 	if final:

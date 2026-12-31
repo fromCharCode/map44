@@ -21,8 +21,8 @@ void vertex() {
 	float t = fract(TIME / dauer + INSTANCE_CUSTOM.x);
 	v_t = t;
 	v_c = INSTANCE_CUSTOM;
-	float g = mix(weite.x, weite.y, pow(t, 0.7)) * INSTANCE_CUSTOM.z;
-	vec3 m = MODEL_MATRIX[3].xyz + vec3(wind.x * t * t, hoehe * pow(t, 0.8), wind.y * t * t);
+	float g = mix(weite.x, weite.y, pow(max(t, 0.0), 0.7)) * INSTANCE_CUSTOM.z;
+	vec3 m = MODEL_MATRIX[3].xyz + vec3(wind.x * t * t, hoehe * pow(max(t, 0.0), 0.8), wind.y * t * t);
 	vec3 zu = CAMERA_POSITION_WORLD - m;
 	zu /= max(length(zu), 0.01);
 	vec3 re = normalize(cross(vec3(0.0, 1.0, 0.0), zu) + vec3(1e-4, 0.0, 0.0));
@@ -40,7 +40,7 @@ void fragment() {
 	vec2 u = UV * 0.42 + v_c.yx * 1.7;
 	float n = texture(noise_tex, u + vec2(0.0, v_t * 0.10)).r * 0.65 + texture(noise_tex, u * 2.7 - vec2(v_t * 0.13, 0.0)).r * 0.35;
 	float form = smoothstep(1.0, 0.15, r + (0.5 - n) * 1.1);
-	float zeit = smoothstep(0.0, 0.05, v_t) * pow(1.0 - v_t, 1.5);
+	float zeit = smoothstep(0.0, 0.05, v_t) * pow(max(1.0 - v_t, 0.0), 1.5);
 	// Ballen wölben sich zum Betrachter, das Rauschen gibt ihnen Zeichnung. Licht und Dämmerung kommen damit aus der Szene
 	vec2 k = (q - (n - 0.5) * vec2(1.6, 1.1)) * 0.9;
 	NORMAL = normalize(vec3(v_r.x * k.x - v_r.y * k.y, v_r.y * k.x + v_r.x * k.y, 0.75));

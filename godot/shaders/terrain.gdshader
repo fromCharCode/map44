@@ -82,6 +82,12 @@ void vertex() {
 		float hd = textureLod(heightmap, huv + vec2(0.0, px), 0.0).r;
 		float wmask = textureLod(splat1, huv, 0.0).a;
 		VERTEX.y = h - wmask * 2.4 - COLOR.r * 4.0;
+		// Unter der Autobahndecke (scripts/autobahn.gd, Kennzahl 196 im Belagsbild) liegt das Gelände tiefer, sonst flimmern beide.
+		// In der Ferne ist das Raster gröber, dort braucht es mehr Abstand
+		float decke = texelFetch(surf_tex, clamp(ivec2(huv * vec2(textureSize(surf_tex, 0))), ivec2(0), textureSize(surf_tex, 0) - 1), 0).g * 255.0;
+		if (abs(decke - 196.0) < 1.5) {
+			VERTEX.y -= clamp(0.12 + 0.0025 * distance(CAMERA_POSITION_WORLD.xz, wp.xz), 0.12, 1.2);
+		}
 		w_n = normalize(vec3(hl - hr, 2.0, hu - hd));
 		w_t = vec3(1.0, 0.0, 0.0);
 		wpos = vec3(wp.x, h, wp.z);
@@ -374,6 +380,8 @@ void fragment() {
 			vec4 w4 = vec4((1.0 - f.x) * f.y, f.x * f.y, f.x * (1.0 - f.y), (1.0 - f.x) * (1.0 - f.y));
 			float wd = max(dot(w4, da), 0.001);
 			vec3 w = vec3(dot(w4, 1.0 - min(abs(g4 - 1.0), vec4(1.0))), dot(w4, 1.0 - min(abs(g4 - 2.0), vec4(1.0))), dot(w4, 1.0 - min(abs(g4 - 4.0), vec4(1.0)))) / wd;
+			float saum = dot(w4, 1.0 - min(abs(g4 - 6.0), vec4(1.0))) / wd;      // gemähter Seitenraum der Autobahn (autobahn.gd): Rasen auch unter Bäumen
+			w.x += saum;
 			vec2 breit = vec2(0.22, 0.05) + px_m;               // Rasen franst aus, Pflaster hat eine Kante
 			float rasen = clamp((w.x - 0.5 + fr) / breit.x + 0.5, 0.0, 1.0);
 			platz = clamp((w.y - 0.5) / breit.y + 0.5, 0.0, 1.0);
@@ -382,6 +390,7 @@ void fragment() {
 			platz *= kl;
 			m1.r = mix(m1.r, rasen, kl);
 			float wald = dot(w4, 1.0 - min(abs(g4 - 5.0), vec4(1.0))) / wd;
+			m1.g *= 1.0 - kl * clamp((saum - 0.5 + fr) / 0.4 + 0.5, 0.0, 1.0);
 			m1.g = max(m1.g, clamp((wald - 0.5 + fr) / breit.x + 0.5, 0.0, 1.0) * kl);
 		}
 	}

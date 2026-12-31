@@ -22,6 +22,8 @@ func build(t: Terrain, city: Dictionary) -> void:
 	mat_brick = _tri_mat("brick", 1.0)
 	mat_fence = _fence_material()
 	var mats := {"stone": mat_stone, "wall": mat_wall, "brick": mat_brick, "beton": BridgeParts.concrete(true, true, (city.get("tunnels", []) as Array).any(func(t: Dictionary) -> bool: return t["name"] == "Wiener Platz"))}
+	if (city.get("tunnels", []) as Array).any(func(t: Dictionary) -> bool: return String(t.get("name", "")).begins_with("Waldschl")):
+		mats["beton"] = Tunnels.rampenmauer()          # helle Fertigteilplatten wie die Rampenwände aus tunnels.gd
 	_ramps.clear()
 	for tr: Dictionary in (city.get("tunnels", []) as Array) + (city.get("troughs", []) as Array):
 		var l := PackedVector2Array()
@@ -189,6 +191,33 @@ func _fence_material() -> StandardMaterial3D:
 	return m
 
 
+static var _draht: StandardMaterial3D
+
+
+static func _wildzaun() -> StandardMaterial3D:
+	## Wildschutzzaun neben der Autobahn: verzinktes Knotengeflecht an Pfosten alle 6 m. Ein Draht ist 2,5 mm stark, im Bild also nur ein
+	## Grauschleier, deshalb halb durchsichtig statt ausgestanzt
+	if _draht != null:
+		return _draht
+	var img := Image.create(256, 64, true, Image.FORMAT_RGBA8)
+	img.fill(Color(0.42, 0.44, 0.45, 0.0))
+	for x in 256:
+		for y in 64:
+			if x < 4:
+				img.set_pixel(x, y, Color(0.40, 0.41, 0.41, 1.0))
+			elif x % 6 == 0 or y % (6 if y < 32 else 4) == 0:
+				img.set_pixel(x, y, Color(0.42, 0.44, 0.45, 0.22))
+	img.generate_mipmaps()
+	_draht = StandardMaterial3D.new()
+	_draht.albedo_texture = ImageTexture.create_from_image(img)
+	_draht.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_draht.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_draht.roughness = 0.6
+	_draht.metallic = 0.3
+	_draht.uv1_scale = Vector3(1.0 / 6.0, 1.0, 1.0)
+	return _draht
+
+
 func _cell(x: float, z: float) -> Vector2i:
 	return Vector2i(floori((x + 1000.0) / CELL), floori((z + 1000.0) / CELL))
 
@@ -262,6 +291,9 @@ func _barrier(bar: Dictionary) -> void:
 				key = "brick"
 			elif m == "stone" or m == "sandstone" or (m == "" and r < 0.6):
 				key = "stone"
+			if bar.get("beton", false):          # Stützwand an der Autobahn (autobahn.gd)
+				key = "beton"
+				thick = 0.5
 	var h: float = bar["h"] if bar["h"] != null else default_h
 	h = clampf(h, 0.3, 12.0)
 	# Hohe Stützmauern (Terrassen, Bastionen): Ober- und Unterkante aus einem breiten Geländeschnitt, entlang der
@@ -340,7 +372,7 @@ func _barrier(bar: Dictionary) -> void:
 			var mid := (a + b) * 0.5
 			if RiverBank.is_wet(_wet, mid, terrain.height_at(mid.x, mid.y)) and (RiverBank.is_wet(_wet, a, ga) or RiverBank.is_wet(_wet, b, gb)):
 				continue                                         # ungenaue Kartenlinie: Zaun stünde im Teich
-			var f := _bucket(cell, "fence")
+			var f := _bucket(cell, "draht" if bar.get("wild", false) else "fence")
 			var o := Vector3(0, 0, 0)
 			var base_a := Vector3(a.x, ga, a.y)
 			var base_b := Vector3(b.x, gb, b.y)
@@ -703,7 +735,8 @@ func _flush(mats: Dictionary) -> void:
 				arr[Mesh.ARRAY_TEX_UV2] = b["uv2"]
 			arr[Mesh.ARRAY_INDEX] = b["i"]
 			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-			mesh.surface_set_material(mesh.get_surface_count() - 1, mat_fence if key == "fence" else mats[key])
+			Ladetakt.netz(arr)
+			mesh.surface_set_material(mesh.get_surface_count() - 1, mat_fence if key == "fence" else _wildzaun() if key == "draht" else mats[key])
 		if mesh.get_surface_count() == 0:
 			continue
 		var mi := MeshInstance3D.new()

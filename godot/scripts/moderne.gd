@@ -537,9 +537,14 @@ func _enter_tree() -> void:
 		_fernsicht = (load("res://scripts/moderne_fern.gd") as GDScript).new() as Node3D
 		_fernsicht.name = "Fernsicht"
 		welt.add_child.call_deferred(_fernsicht)
-	# Kollisionsraster beim Einhängen, wie altstadt.gd: Die Felder hängen erst dann unter dem Gelände
-	if _terrain == null or _boden.is_empty():
+	boden_formen()
+
+
+func boden_formen() -> void:
+	## Kollisionsraster wie altstadt.gd, am Ende des Baus im Kachelfaden (tile.gd): Beim Einhängen kostete das bis 127 ms
+	if _terrain == null or _boden.is_empty() or _geformt:
 		return
+	_geformt = true
 	for n in _terrain.get_children():
 		var bd := n as StaticBody3D
 		if bd == null or not String(bd.name).begins_with("TerrainBody_"):

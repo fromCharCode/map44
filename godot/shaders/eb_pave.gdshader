@@ -69,7 +69,7 @@ void fragment() {
 		float h = wpos.y - water_y + (n3 - 0.5) * 0.10 + (n2 - 0.5) * 0.22;
 		float silt = 1.0 - smoothstep(0.9, 2.1, h);
 		col = mix(col, vec3(0.150, 0.135, 0.105) * mix(0.75, 1.25, lum * 2.0), silt * 0.62);
-		float line = exp(-pow((h - 1.15) / 0.07, 2.0)) * smoothstep(0.30, 0.55, n2);
+		float line = exp(-pow(abs((h - 1.15) / 0.07), 2.0)) * smoothstep(0.30, 0.55, n2);
 		col = mix(col, vec3(0.36, 0.33, 0.27), line * 0.45);
 		float alg = (1.0 - smoothstep(0.25, 0.75, h)) * mix(0.55, 1.0, n3);
 		col = mix(col, vec3(0.045, 0.056, 0.022) * mix(0.7, 1.5, lum * 2.0), alg * 0.80);

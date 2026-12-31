@@ -97,6 +97,13 @@ var l_lvl := PackedInt32Array()              # Rang der Zufahrt
 var l_sign := PackedInt32Array()             # 2 = Stoppschild
 var l_w := PackedFloat32Array()              # Breite des Streifens
 var l_tight := PackedByteArray()             # Engstelle für breite Fahrzeuge, Stufe aus TIGHT
+var l_mw := PackedByteArray()                # 1 = Hauptfahrbahn einer Autobahn, 2 = Rampe, 0 = alles andere
+var l_lim := PackedInt32Array()              # dort: Tempolimit km/h, 0 unbegrenzt, -1 Wechselzeichen, -2 Rampe ohne Schild
+var l_grade := PackedFloat32Array()          # mittlere Steigung in Fahrtrichtung (0,04 = 4 %), nur Autobahn
+var l_end := PackedByteArray()               # 1 = endet hier und mündet nach links, 2 = nach rechts
+var l_fwd := PackedInt32Array()              # Autobahn: Verbindung, auf der dieser Streifen weitergeht (-2 noch unbekannt)
+var vba_l := PackedInt32Array()              # Bahnen unter Wechselverkehrszeichen
+var vba := 120                               # was sie gerade anzeigen (0 = nichts)
 var l_al := PackedByteArray()                # 1 = Gasse, die Gegenrichtung fährt auf derselben Linie (Alleys)
 var l_all := PackedFloat32Array()            # Länge der ganzen Kante, davon fehlt der Bahn am Anfang l_from
 var l_from := PackedFloat32Array()
@@ -414,6 +421,10 @@ func flow_day(de: int) -> float:
 	var cls := String(e["cls"])
 	var nm := String(e.get("name", ""))
 	var q := day_flow(cls, nm, _street[_street_key(e)])
+	if cls == "motorway":
+		var dtv := AutobahnTempo.per_day(int(e.get("wid", 0)))
+		# Menge nach Abschnitt statt nach Streifen: Zusatzstreifen bringen keinen Verkehr mit. Ohne Wegnummer sind nur die Tunnel der A 17
+		q = (dtv if dtv > 0.0 else 45000.0) * 0.5
 	if not COUNTED.has(nm) and int(e["oneway"]) != 0 and cls in ["residential", "unclassified", "tertiary", "living_street", "service"]:
 		q *= 1.3                                # Einbahnstraße: ein Streifen trägt mehr als eine Richtung der Zweirichtungsstraße
 	de_q[de] = q
@@ -445,7 +456,50 @@ func _seq(de: int) -> PackedVector3Array:
 	for i in n:
 		var p: Array = src[i] if de & 1 == 0 else src[n - 1 - i]
 		r[i] = Vector3(p[0], p[2], p[1])
+	if n > 3 and edges[de >> 1].has("ab"):
+		# Die gemessenen Achsen springen am Knoten manchmal um einen halben Meter zur Seite. Als Stützpunkt ergäbe das einen Haken
+		if _hook(r[0], r[1], r[2]):
+			r.remove_at(1)
+		var m := r.size()
+		if m > 3 and _hook(r[m - 1], r[m - 2], r[m - 3]):
+			r.remove_at(m - 2)
 	return r
+
+
+static func _hook(a: Vector3, b: Vector3, c: Vector3) -> bool:
+	var u := Vector2(b.x - a.x, b.z - a.z)
+	return u.length() < 2.0 and absf(u.angle_to(Vector2(c.x - b.x, c.z - b.z))) > 0.4
+
+
+## Seitliche Lage des Kantenanfangs gd am Knoten n, quer zur Fahrtrichtung tv (rechts positiv). In den Kartendaten 0, dort beginnen alle
+## Kanten im Knoten. Gemessene Autobahnachsen (autobahn.gd) liegen dort, wo die Fahrbahn wirklich ist.
+func _side_at(n: int, gd: int, tv: Vector2) -> float:
+	if not edges[gd >> 1].has("ab"):
+		return 0.0
+	var src: Array = edges[gd >> 1]["pts"]
+	var p: Array = src[0] if gd & 1 == 0 else src[src.size() - 1]
+	var o: Array = nodes[n]["pos"]
+	return (float(p[0]) - float(o[0])) * -tv.y + (float(p[1]) - float(o[o.size() - 1])) * tv.x
+
+
+## Lage der Fahrstreifen von de am Knoten n, von rechts gezählt
+func _places(n: int, de: int, into: bool, tv: Vector2) -> PackedFloat32Array:
+	var r := lane_offsets(edges[de >> 1], 1 if de & 1 == 0 else -1).duplicate()
+	var s := _side_at(n, de ^ 1 if into else de, tv)
+	for k in r.size():
+		r[k] += s
+	return r
+
+
+## Kommt (geht) der zusätzliche Streifen links dazu (weg)? di führt auf den Knoten n zu, do_ davon weg
+func _grows_left(n: int, di: int, do_: int) -> bool:
+	if edges[di >> 1].has("ab") and edges[do_ >> 1].has("ab"):
+		var tv := _away(do_)
+		var a := _places(n, di, true, tv)
+		var b := _places(n, do_, false, tv)
+		return absf(a[0] - b[0]) + 0.3 < absf(a[a.size() - 1] - b[b.size() - 1])
+	var more := di if lane_offsets(edges[di >> 1], 1).size() > lane_offsets(edges[do_ >> 1], 1).size() else do_
+	return AutobahnTempo.extra_left(int(edges[more >> 1].get("wid", 0)))
 
 
 static func _offset(seq: PackedVector3Array, off: float) -> PackedVector3Array:
@@ -557,16 +611,18 @@ func _trim(n: int, gd: int) -> float:
 	var d := _away(gd)
 	var w: float = e["width"]
 	if de_ok[gd] != de_ok[gd ^ 1] and li.size() > 2:
+		if _measured(n):
+			return minf(12.0, L * 0.45)
 		var sh := _add_shift(n, gd if de_ok[gd] == 1 else gd ^ 1, de_ok[gd] == 0)
 		if not sh.is_empty():
-			return minf(7.0, L * 0.45)
+			return minf(12.0 if mw_kind(e) > 0 else 7.0, L * 0.45)
 	if li.size() == 2:
 		var o := li[0] if li[1] == gd else li[1]
 		var th := absf(wrapf((-_away(o)).angle_to(d), -PI, PI))
 		var eo: Dictionary = edges[o >> 1]
 		var t := clampf(12.0 * tan(minf(th, 2.4) * 0.5), 0.6, 9.0)
 		if int(eo["lanes"]) != int(e["lanes"]) or absf(float(eo["width"]) - w) > 0.6 or int(eo["oneway"]) != int(e["oneway"]):
-			t = maxf(t, 7.0)                    # Streifen kommen dazu oder fallen weg: sanft verziehen
+			t = maxf(t, 12.0 if mw_kind(e) == 1 else 7.0)      # Streifen kommen dazu oder fallen weg: sanft verziehen
 		return minf(t, L * 0.45)
 	var res := 2.0
 	for o in li:
@@ -612,7 +668,8 @@ func _add_shift(n: int, de: int, into: bool) -> PackedFloat32Array:
 	var mine := de ^ 1 if into else de
 	if not many.has(mine):
 		return none
-	var od := lane_offsets(edges[one >> 1], 1 if (one if into else one ^ 1) & 1 == 0 else -1)
+	var tv := _away(one) if into else -_away(one)
+	var od := _places(n, one if into else one ^ 1, not into, tv)
 	var sum := 0
 	var right := 0
 	var ax := _away(one)
@@ -623,9 +680,12 @@ func _add_shift(n: int, de: int, into: bool) -> PackedFloat32Array:
 		sum += c
 		if gd != mine and _right_of(gd, mine, into):
 			right += c
+	var om := _places(n, de, into, tv)
 	if sum != od.size():
-		return none
-	var om := lane_offsets(edges[de >> 1], 1 if de & 1 == 0 else -1)
+		# Autobahn: Ein Streifen gehört zu beiden Fahrbahnen oder keiner führt weiter. Die Außenkanten bleiben trotzdem in der Flucht
+		if mw_kind(edges[de >> 1]) == 0 or om.size() > od.size():
+			return none
+		right = 0 if right == 0 else od.size() - om.size()
 	var r := PackedFloat32Array()
 	for k in om.size():
 		r.append(od[right + k] - om[k])
@@ -634,26 +694,277 @@ func _add_shift(n: int, de: int, into: bool) -> PackedFloat32Array:
 
 ## Versatz am Ende (into) oder Anfang der Kante, auch wenn der Knoten erst hinter kurzen Zwischenstücken liegt.
 ## Ergebnis [Versatz je Streifen, Weg vom Kantenende bis zum Knoten]
-func _shift_of(de: int, into: bool, depth := 0) -> Array:
+func _shift_of(de: int, into: bool, depth := 0, reach := SHIFT_D) -> Array:
 	var n := dir_node(de) if into else start_node(de)
-	var r := _add_shift(n, de, into)
-	if not r.is_empty() or depth > 3 or inc[n].size() != 2:
+	var r := _join_shift(n, de, into) if _measured(n) else _add_shift(n, de, into)
+	if r.is_empty() and (reach > SHIFT_D or edges[de >> 1].has("ab")):
+		r = _step_shift(n, de, into)
+	if not r.is_empty() or depth > (7 if reach > SHIFT_D else 3) or inc[n].size() != 2:
 		return [r, 0.0]
 	var o := inc[n][0] if (inc[n][0] >> 1) != (de >> 1) else inc[n][1]
 	var nx := o if into else o ^ 1
-	if de_ok[nx] == 0 or de_ok[nx ^ 1] == 1 or float(edges[nx >> 1]["len"]) > SHIFT_D:
+	if de_ok[nx] == 0 or de_ok[nx ^ 1] == 1 or float(edges[nx >> 1]["len"]) > reach:
 		return [r, 0.0]
 	if lane_offsets(edges[nx >> 1], 1 if nx & 1 == 0 else -1).size() != lane_offsets(edges[de >> 1], 1 if de & 1 == 0 else -1).size():
 		return [r, 0.0]
-	var q := _shift_of(nx, into, depth + 1)
+	var q := _shift_of(nx, into, depth + 1, reach)
 	return [q[0], float(q[1]) + float(edges[nx >> 1]["len"])]
 
 
+## Knoten der gemessenen Strecke, an dem eine Rampe abgeht oder mündet: Dort liegen alle Fahrstreifen schon richtig zueinander
+func _measured(n: int) -> bool:
+	var li := inc[n]
+	if li.size() < 3:
+		return false
+	var haupt := false
+	for gd in li:
+		if not edges[gd >> 1].has("ab") or de_ok[gd] == de_ok[gd ^ 1]:
+			return false
+		haupt = haupt or mw_kind(edges[gd >> 1]) == 1
+	return haupt
+
+
+const SAME := 1.9                            # so weit (m) dürfen zwei Streifen am Knoten auseinanderliegen und sind doch derselbe
+
+
+func _main_dir(n: int) -> Vector2:
+	for gd in inc[n]:
+		if mw_kind(edges[gd >> 1]) == 1:
+			return _away(gd) if de_ok[gd] == 1 else -_away(gd)
+	return Vector2.RIGHT
+
+
+## Lage aller Fahrstreifen auf einer Seite des Knotens: [gerichtete Kante, Streifen, Lage]
+func _side_lanes(n: int, into: bool, tv: Vector2) -> Array:
+	var res: Array = []
+	for gd in inc[n]:
+		var de := gd ^ 1 if into else gd
+		if de_ok[de] == 1:
+			var p := _places(n, de, into, tv)
+			for k in p.size():
+				res.append([de, k, p[k]])
+	return res
+
+
+## Versatz der Streifen von de an einem solchen Knoten: Jeder läuft in den weiter, der dort liegt. Wer keine Fortsetzung hat, beginnt oder
+## endet auf seinem Nachbarn
+func _join_shift(n: int, de: int, into: bool) -> PackedFloat32Array:
+	var tv := _main_dir(n)
+	var own := _places(n, de, into, tv)
+	var r := PackedFloat32Array()
+	r.resize(own.size())
+	r.fill(INF)
+	for q: Array in _side_lanes(n, not into, tv):
+		for k in own.size():
+			var d: float = q[2] - own[k]
+			if absf(d) < SAME and absf(d) < absf(r[k]):
+				r[k] = d
+	for k in own.size():
+		if r[k] == INF:
+			var best := -1
+			for j in own.size():
+				if r[j] < SAME and r[j] > -SAME and (best < 0 or absi(j - k) < absi(best - k)):
+					best = j
+			if best < 0:
+				return PackedFloat32Array()
+			r[k] = own[best] + r[best] - own[k]
+	return r
+
+
+## Zuordnung der Fahrstreifen an einem solchen Knoten: [Streifen, Zielkante, Winkel, Zielstreifen], leer = nicht zu entscheiden
+func _join_map(n: int, di: int, opts: Array) -> Array:
+	var tv := _main_dir(n)
+	var a := _places(n, di, true, tv)
+	var all := _side_lanes(n, true, tv)
+	var res: Array = []
+	var used := PackedByteArray()
+	used.resize(a.size())
+	var ends: Array = []
+	for o in opts:
+		var b := _places(n, int(o[1]), false, tv)
+		var feed := PackedInt32Array()
+		feed.resize(b.size())
+		feed.fill(-1)
+		for k in b.size():
+			var bd := SAME
+			for q: Array in all:
+				if absf(float(q[2]) - b[k]) < bd:
+					bd = absf(float(q[2]) - b[k])
+					feed[k] = int(q[1]) if int(q[0]) == di else -2
+		for k in b.size():
+			var j := feed[k]
+			if j == -1:
+				# beginnt hier: vom nächsten Nachbarn aus zu erreichen
+				for w in range(1, b.size()):
+					for t in [k - w, k + w]:
+						if t >= 0 and t < b.size() and feed[t] != -1 and j == -1:
+							j = feed[t]
+			if j >= 0:
+				res.append([j, o[1], o[0], k])
+				used[j] = 1
+			ends.append([o, k, b[k]])
+	for j in a.size():
+		if used[j] == 1:
+			continue
+		var best: Array = []
+		for e: Array in ends:
+			if best.is_empty() or absf(float(e[2]) - a[j]) < absf(float(best[2]) - a[j]):
+				best = e
+		if best.is_empty() or absf(float(best[2]) - a[j]) > 5.5:
+			return []
+		res.append([j, best[0][1], best[0][0], best[1]])
+		l_end[de_lane[di] + j] = 1 if float(best[2]) < a[j] else 2
+	return res
+
+
 const SHIFT_D := 55.0
+const SHIFT_MW := 110.0                      # auf der Autobahn länger, sonst rucken die Wagen bei 150 km/h zur Seite
+const SHIFT_AB := 30.0                       # gemessene Strecke: So weit vor und hinter dem Knoten ist die Markierung verzogen (autobahn_bau.py)
+const SHIFT_TAPER := 70.0                    # Verziehung am Anfang der Ausfädelungs- und am Ende der Einfädelungsstreifen
+
+
+## Autobahn, Streifen kommt dazu oder fällt weg: Die Fahrbahn liegt mittig auf der Kartenachse, dadurch springen alle durchgehenden
+## Streifen um einen halben. Beide Seiten kommen einander entgegen und treffen sich am Knoten in der Mitte.
+func _step_shift(n: int, de: int, into: bool) -> PackedFloat32Array:
+	var r := PackedFloat32Array()
+	if inc[n].size() != 2:
+		return r
+	var o := inc[n][0] if (inc[n][0] >> 1) != (de >> 1) else inc[n][1]
+	var nx := o if into else o ^ 1
+	var ab: bool = edges[de >> 1].has("ab") and edges[nx >> 1].has("ab")
+	if de_ok[nx] == 0 or de_ok[nx ^ 1] == 1 or mw_kind(edges[nx >> 1]) != 1 and not ab:
+		return r
+	var tv := _away(nx) if into else -_away(nx ^ 1)
+	var a := _places(n, de, into, tv)
+	var b := _places(n, nx, not into, tv)
+	var d := b.size() - a.size()
+	if d != 0 and _grows_left(n, de if into else nx, nx if into else de):
+		d = 0
+	# Streifen von de, die es auf der anderen Seite nicht gibt, beginnen (enden) auf ihrem Nachbarn und lösen sich dann von ihm
+	var lo := maxi(-d, 0)
+	var hi := mini(a.size(), b.size() - d) - 1
+	var most := 0.0
+	for k in a.size():
+		var m := clampi(k, lo, hi)
+		var q := (b[m + d] - a[m]) * 0.5
+		r.append(q + a[m] - a[k])
+		most = maxf(most, absf(r[k]))
+	return r if most > 0.05 else PackedFloat32Array()
+
+
+## Endet Autobahnstreifen l am Kartenrand?
+func map_end(l: int) -> bool:
+	return l_mw[l] == 1 and l_de[l] >= 0 and inc[l_node[l]].size() == 1
+
+
+## 1 = Hauptfahrbahn der Autobahn, 2 = Rampe, 0 = keine Autobahn
+static func mw_kind(e: Dictionary) -> int:
+	var c := String(e["cls"])
+	return 1 if c == "motorway" else (2 if c == "motorway_link" else 0)
+
+
+const V_OPEN := 69.5                         # unbegrenzt: Es gilt nur, was Fahrer und Wagen wollen (250 km/h)
+
+
+func mw_speed(lim: int) -> float:
+	if lim == AutobahnTempo.VBA:
+		lim = vba
+	if lim == -2:
+		return 22.3                              # Rampe ohne Schild: Die Kurve bestimmt das Tempo (l_slow)
+	return V_OPEN if lim <= 0 else maxf(float(lim) / 3.6, 2.8)
+
+
+## Neue Anzeige der Wechselverkehrszeichen
+func set_vba(kmh: int) -> void:
+	if kmh == vba:
+		return
+	vba = kmh
+	for l in vba_l:
+		l_v[l] = mw_speed(AutobahnTempo.VBA)
+		for c in l_next[l]:
+			l_v[c] = minf(l_v[l], l_v[c_to[c]])
+
+
+## Verbindung, auf der ein Autobahnstreifen weitergeht: möglichst auf der Hauptfahrbahn. -1 = keine
+func fwd(l: int) -> int:
+	if l_fwd[l] > -2:
+		return l_fwd[l]
+	ensure_node(l_node[l])
+	var best := -1
+	var bk := 9
+	for c in l_next[l]:
+		var t := c_to[c]
+		var k := 0 if l_mw[t] == 1 else (1 if l_mw[t] == 2 else 2)
+		if k < bk or (k == bk and l_k[t] > l_k[c_to[best]]):
+			bk = k
+			best = c
+	l_fwd[l] = best
+	return best
+
+
+## Weg von Stelle x auf Bahn l bis zum Ende dieses Streifens (Beschleunigungsstreifen), INF = er geht weiter. Die Seite, nach der er
+## mündet, steht danach in end_side (-1 links, 1 rechts)
+func to_end(l: int, x: float) -> float:
+	var d := len_[l] - x
+	for q in 6:
+		if l_end[l] == 0:
+			var c := fwd(l)                       # baut den Knoten am Ende und kennt danach l_end
+			if l_end[l] == 0:
+				if c < 0 or d > 700.0:
+					return INF
+				l = c_to[c]
+				if l_mw[l] != 1:
+					return INF
+				d += len_[c] + len_[l]
+				continue
+		end_side = -1 if l_end[l] == 1 else 1
+		return d
+	return INF
+
+
+## Mündet auf den nächsten reach Metern von rechts ein Beschleunigungsstreifen in diesen Fahrstreifen?
+func merge_ahead(l: int, x: float, reach: float) -> bool:
+	var at := -x                                      # Anfang von l, von mir aus gemessen
+	for q in 6:
+		var r := l_right[l]
+		if r >= 0 and l_mw[r] == 1 and to_end(r, maxf(-at, 0.0)) < 420.0 and end_side < 0:
+			return true
+		var c := fwd(l)
+		if c < 0:
+			return false
+		at += len_[l] + len_[c]
+		l = c_to[c]
+		if at > reach or l_mw[l] != 1:
+			return false
+	return false
+
+
+var end_side := -1
+var _thru := {}
+
+
+## Rampe, die ohne Umweg über Stadtstraßen wieder auf eine Autobahn führt (Autobahndreieck)
+func to_motorway(de: int, depth := 0) -> bool:
+	if _thru.has(de):
+		return _thru[de]
+	var k := mw_kind(edges[de >> 1])
+	if k != 2 or depth > 14:
+		return k == 1
+	_thru[de] = false
+	var res := false
+	for gd in inc[dir_node(de)]:
+		if gd != de ^ 1 and de_ok[gd] == 1 and to_motorway(gd, depth + 1):
+			res = true
+	_thru[de] = res
+	return res
 
 
 ## Bahn seitlich verziehen: am Anfang um s0, am Ende um s1 (rechts positiv), weich über SHIFT_D auslaufend
-static func _warp(p: PackedVector3Array, s0: float, d0: float, s1: float, d1: float) -> PackedVector3Array:
+static func _warp(p: PackedVector3Array, s0: float, d0: float, s1: float, d1: float, reach := SHIFT_D, taper := false, ab := false) -> PackedVector3Array:
+	# taper: Ein- und Ausfädelungsstreifen lösen sich schneller vom Nachbarn, als die durchgehenden sich verziehen
+	var r0 := SHIFT_TAPER if taper and absf(s0) > 2.6 else reach
+	var r1 := SHIFT_TAPER if taper and absf(s1) > 2.6 else reach
+	reach = maxf(maxf(r0, r1), reach)
 	var c := _cum_of(p)
 	var L := c[c.size() - 1]
 	if L < 1.0:
@@ -663,7 +974,7 @@ static func _warp(p: PackedVector3Array, s0: float, d0: float, s1: float, d1: fl
 		if i > 0:
 			var g := c[i] - c[i - 1]
 			var m := (c[i] + c[i - 1]) * 0.5
-			var near := (s0 != 0.0 and d0 + m < SHIFT_D + g) or (s1 != 0.0 and d1 + L - m < SHIFT_D + g)
+			var near := (s0 != 0.0 and d0 + m < reach + g) or (s1 != 0.0 and d1 + L - m < reach + g)
 			var k := int(g / 6.0) if near else 0
 			for j in k:
 				at.append(c[i - 1] + g * float(j + 1) / float(k + 1))
@@ -673,10 +984,18 @@ static func _warp(p: PackedVector3Array, s0: float, d0: float, s1: float, d1: fl
 		var a := _at(p, c, maxf(x - 1.5, 0.0))
 		var b := _at(p, c, minf(x + 1.5, L))
 		var t := Vector2(b.x - a.x, b.z - a.z).normalized()
-		var w := s0 * (1.0 - smoothstep(0.0, SHIFT_D, d0 + x)) + s1 * (1.0 - smoothstep(0.0, SHIFT_D, d1 + L - x))
+		var w := s0 * _fade(d0 + x, r0, ab) + s1 * _fade(d1 + L - x, r1, ab)
 		var q := _at(p, c, x)
 		r.append(Vector3(q.x - t.y * w, q.y, q.z + t.x * w))
 	return r
+
+
+## Wie viel vom Versatz am Knoten nach d Metern noch übrig ist. Auf der gemessenen Strecke liegt der Knoten in der Mitte der Verziehung:
+## Beide Seiten zusammen ergeben eine Kurve, und die Fahrlinie bleibt in der gezeichneten Markierung
+static func _fade(d: float, r: float, ab: bool) -> float:
+	if ab and r == SHIFT_AB:
+		return 2.0 * smoothstep(0.0, 2.0 * r, r - d)
+	return 1.0 - smoothstep(0.0, r, d)
 
 
 ## Bahn auf ihren Platz aus MOVED rücken
@@ -759,6 +1078,11 @@ func _new_lane(p: PackedVector3Array, v := 8.0) -> int:
 	l_sign.append(0)
 	l_w.append(3.0)
 	l_tight.append(0)
+	l_mw.append(0)
+	l_lim.append(0)
+	l_grade.append(0.0)
+	l_end.append(0)
+	l_fwd.append(-2)
 	l_al.append(0)
 	l_all.append(0.0)
 	l_from.append(0.0)
@@ -825,7 +1149,7 @@ func near(x: float, z: float, r: float) -> PackedInt32Array:
 	return res
 
 
-static func _slow_points(p: PackedVector3Array, c: PackedFloat32Array, v: float) -> PackedFloat32Array:
+static func _slow_points(p: PackedVector3Array, c: PackedFloat32Array, v: float, main := false) -> PackedFloat32Array:
 	## Enge Stellen als (Bogenlänge, Radius). Gemessen wird die Richtungsänderung über gut 5 m und über die Strecke einer
 	## knappen Sekunde, es zählt der größere Radius: Die Straßendaten sind Streckenzüge, und ein Knick von drei Grad auf der
 	## Autobahn ist keine enge Kurve.
@@ -845,7 +1169,10 @@ static func _slow_points(p: PackedVector3Array, c: PackedFloat32Array, v: float)
 			var rad := h / th
 			if w > h + 0.5:
 				var q := minf(w, minf(s, L - s))
-				rad = maxf(rad, maxf(q, h) / maxf(_bend(p, c, s, maxf(q, h)), 0.001))
+				var turn := maxf(_bend(p, c, s, maxf(q, h)), 0.001)
+				# Hauptfahrbahn einer Autobahn: Am Rand der Kante fehlt das Stück dahinter. Dort geht es gerade weiter, sonst bremste an
+				# jedem Tunnelportal alles auf 60 km/h, nur weil die Achse auf den letzten Metern um zwei Grad abknickt.
+				rad = maxf(rad, (v * 0.9 if main else maxf(q, h)) / turn)
 			elif v > 10.0:
 				rad = maxf(rad, v * 0.9 / th)
 			if rad < lim and rad < run_r:
@@ -906,14 +1233,30 @@ func ensure_edge(de: int) -> int:
 			_grp_id[ctl] = _grp_id.size()
 		grp = _grp_id[ctl]
 	var first := -1
+	if mw_kind(e) == 1:
+		ph = -1                                       # Lichtzeichen vor Tunneln sperren nur im Notfall
+		ctl = null
+		stop_d = t1
+		grp = -1
 	var spd := maxf(float(e["speed"]) / 3.6, 2.8)
 	if String(e["cls"]) == "service":
 		spd = minf(spd, 5.0)
+	var mw := mw_kind(e)
+	var lim := 0
+	if mw > 0:
+		lim = AutobahnTempo.limit(int(e.get("wid", 0)))
+		if lim == AutobahnTempo.UNKNOWN:
+			# Tunnel tragen in den Kacheln keine OSM-Nummer. 80 steht dort zu Recht, 100 heißt wieder „keine Angabe“
+			lim = -2 if mw == 2 else (int(e["speed"]) if float(e["speed"]) < 100.0 else AutobahnTempo.FREE)
+		spd = mw_speed(lim)
 	var sh0: Array = [PackedFloat32Array(), 0.0]
 	var sh1: Array = sh0
+	var ab := mw > 0 and e.has("ab")
+	var reach := SHIFT_AB if ab else (SHIFT_MW if mw == 1 else SHIFT_D)
 	if n < 6 and de_ok[de ^ 1] == 0:
-		sh0 = _shift_of(de, false)
-		sh1 = _shift_of(de, true)
+		var over := maxf(reach, SHIFT_TAPER) if ab else reach      # so weit wirkt ein Streifenwechsel über kurze Kanten hinweg
+		sh0 = _shift_of(de, false, 0, over)
+		sh1 = _shift_of(de, true, 0, over)
 	var alley := is_alley(e)
 	if not alley and int(e["oneway"]) == 0 and offs.size() == 1 and float(e["width"]) - float(e.get("pl", 0.0)) - float(e.get("pr", 0.0)) < LaneLayout.LANE_ONLY:
 		spd = minf(spd, 8.4)                          # so knapp aneinander vorbei fährt niemand schneller als 30
@@ -921,7 +1264,7 @@ func ensure_edge(de: int) -> int:
 	for k in n:
 		var p := _round(_offset(seq, offs[k]))
 		if not (sh0[0] as PackedFloat32Array).is_empty() or not (sh1[0] as PackedFloat32Array).is_empty():
-			p = _warp(p, sh0[0][k] if not (sh0[0] as PackedFloat32Array).is_empty() else 0.0, sh0[1], sh1[0][k] if not (sh1[0] as PackedFloat32Array).is_empty() else 0.0, sh1[1])
+			p = _warp(p, sh0[0][k] if not (sh0[0] as PackedFloat32Array).is_empty() else 0.0, sh0[1], sh1[0][k] if not (sh1[0] as PackedFloat32Array).is_empty() else 0.0, sh1[1], reach, mw == 1 or ab, ab)
 		if k < moved.size():
 			p = _moved(p, MOVED[moved[k]])
 		var c := _cum_of(p)
@@ -937,6 +1280,14 @@ func ensure_edge(de: int) -> int:
 		l_de[id] = de
 		l_k[id] = k
 		l_v[id] = spd
+		l_mw[id] = mw
+		l_lim[id] = lim
+		if ab and mw == 1:
+			l_slow[id] = _slow_points(pts[id], cum[id], spd, true)
+		if mw > 0 and len_[id] > 25.0:
+			l_grade[id] = clampf((p[p.size() - 1].y - p[0].y) / len_[id], -0.07, 0.07)
+		if lim == AutobahnTempo.VBA:
+			vba_l.append(id)
 		l_node[id] = nb
 		l_stop[id] = maxf(len_[id] - maxf(stop_d - (L - b), 0.0), 0.0)
 		l_ph[id] = ph
@@ -967,11 +1318,14 @@ func _unbuild_node(n: int) -> void:
 	## Am Knoten kamen Kanten dazu (Nachbarkachel): Verbindungen lösen, sie entstehen beim nächsten Bedarf neu. Die alten
 	## Bahnen bleiben bestehen, Fahrzeuge darauf fahren sie zu Ende.
 	node_ok[n] = 0
+	_thru.clear()
 	for gd in inc[n]:
 		var de := gd ^ 1
 		if de < de_lane.size() and de_lane[de] >= 0:
 			for k in de_n[de]:
 				l_next[de_lane[de] + k] = PackedInt32Array()
+				l_fwd[de_lane[de] + k] = -2
+				l_end[de_lane[de] + k] = 0
 
 
 func ensure_node(n: int) -> void:
@@ -1017,7 +1371,10 @@ func ensure_node(n: int) -> void:
 			else:
 				continue
 		opts.sort_custom(func(x, y): return x[0] > y[0] if absf(x[0] - y[0]) > 0.08 else _right_of(int(x[1]), int(y[1]), false))
-		for m in _lane_map(di, opts, ins, ang_in, ang_out):
+		var lm: Array = _join_map(n, di, opts) if _measured(n) else []
+		if lm.is_empty():
+			lm = _lane_map(di, opts, ins, ang_in, ang_out)
+		for m in lm:
 			var lo: int = de_lane[int(m[1])] + int(m[3])
 			conns.append(_connect(de_lane[di] + int(m[0]), lo, float(m[2]), n, jr))
 	_relations(n, conns, ang_in, ang_out)
@@ -1117,6 +1474,18 @@ func _match(res: Array, di: int, li: int, ci: int, do_: int, lo: int, co: int, a
 		for j in ci:
 			res.append([li + j, do_, ang, lo + j])
 		return
+	if mw_kind(edges[di >> 1]) == 1 and mw_kind(edges[do_ >> 1]) == 1:
+		# Autobahn: Der Streifen kommt rechts dazu und fällt rechts weg, wenn die Karte nichts anderes sagt. Nach der Lage ließe sich das
+		# nicht entscheiden, beide Nachbarn sind gleich weit entfernt.
+		var left := _grows_left(dir_node(di), di, do_)
+		var d := absi(ci - co)
+		for j in maxi(ci, co):
+			var a := j if ci > co else (clampi(j, 0, ci - 1) if left else maxi(j - d, 0))
+			var b := j if ci < co else (clampi(j, 0, co - 1) if left else maxi(j - d, 0))
+			res.append([li + a, do_, ang, lo + b])
+			if ci > co and (j >= co if left else j < d):
+				l_end[de_lane[di] + li + a] = 2 if left else 1
+		return
 	var seen := {}
 	for j in ci:
 		var p := pts[de_lane[di] + li + j]
@@ -1205,6 +1574,16 @@ func _connect(li: int, lo: int, ang: float, n: int, jr: float) -> int:
 	c_jr[id] = jr
 	l_v[id] = minf(maxf(l_v[li], 5.0), maxf(l_v[lo], 5.0)) if absf(ang) > 0.6 else maxf(l_v[li], l_v[lo])
 	l_k[id] = Move.STRAIGHT if absf(ang) <= 0.6 else (Move.UTURN if absf(ang) > 2.75 else (Move.RIGHT if ang > 0.0 else Move.LEFT))
+	if l_mw[li] > 0 and l_mw[lo] > 0:
+		l_mw[id] = maxi(l_mw[li], l_mw[lo])
+		l_lim[id] = l_lim[lo]
+		l_v[id] = minf(l_v[li], l_v[lo]) if absf(ang) < 0.6 else l_v[id]
+		l_k[id] = Move.STRAIGHT if absf(ang) < 1.0 else l_k[id]
+		if absf(ang) < 0.7:
+			# Der Knick zweier Kartenlinien ist keine enge Kurve: Gelenkt wird dort über eine Wagenlänge davor und danach
+			var th := absf(ta.angle_to(tb)) + absf((b.x - a.x) * ta.y - (b.z - a.z) * ta.x) / (d + 24.0)
+			var rad := (d + 24.0) / maxf(th, 0.001)
+			l_slow[id] = PackedFloat32Array([d * 0.5, rad]) if rad < 260.0 and ta != Vector2.ZERO and tb != Vector2.ZERO else PackedFloat32Array()
 	l_lvl[id] = l_lvl[li]
 	l_ph[id] = l_ph[li]
 	_set_tight(id, maxi(l_tight[li], l_tight[lo]))
@@ -1232,6 +1611,8 @@ func _relations(_n: int, conns: PackedInt32Array, ang_in: Dictionary, _ang_out: 
 			var same_out := c_to[c] == c_to[d]
 			var de_c := l_de[c_from[c]]
 			var de_d := l_de[c_from[d]]
+			if not same_out and l_mw[c] > 0 and l_mw[d] > 0:
+				continue                                 # auf der Autobahn kreuzt niemand, Einfädeln regelt der Fahrstreifenwechsel
 			if de_c == de_d and not same_out:
 				# Nachbarstreifen derselben Zufahrt laufen nebeneinander. Kommen sie sich zu nahe, gilt das Reißverschlussverfahren.
 				if l_box[c].intersects(l_box[d]) and _zone(c, d, 2.9).x >= 0.0:
@@ -1288,7 +1669,7 @@ func _far_relations(conns: PackedInt32Array) -> void:
 		var m := at(c, len_[c] * 0.5)
 		var seen := {}
 		for d in near(m.x, m.z, len_[c] * 0.5 + 1.0):
-			if d == f or d == t or seen.has(d) or conns.has(d) or not l_box[c].intersects(l_box[d]):
+			if d == f or d == t or seen.has(d) or conns.has(d) or not l_box[c].intersects(l_box[d]) or (l_mw[c] > 0 and l_mw[d] > 0):
 				continue
 			seen[d] = true
 			var dd := l_de[d]
@@ -1507,8 +1888,8 @@ func no_way_out(de: int) -> bool:
 func _trapped(de: int, depth: int) -> bool:
 	if _trap.has(de):
 		return _trap[de]
-	if depth > 30 or String(edges[de >> 1]["cls"]) in SignalCtl.MAIN:
-		return false
+	if depth > 30 or mw_kind(edges[de >> 1]) == 1 or String(edges[de >> 1]["cls"]) in SignalCtl.MAIN:
+		return false                                  # die Autobahn führt am Kartenrand weiter, dort fährt man hinaus
 	_trap[de] = false
 	var res := true
 	for gd in inc[dir_node(de)]:
@@ -1525,8 +1906,8 @@ func no_way_wide(de: int, depth := 0) -> bool:
 		return _trap_wide[de]
 	if is_alley(edges[de >> 1]):
 		return true
-	if depth > 30 or String(edges[de >> 1]["cls"]) in SignalCtl.MAIN:
-		return false
+	if depth > 30 or mw_kind(edges[de >> 1]) == 1 or String(edges[de >> 1]["cls"]) in SignalCtl.MAIN:
+		return false                                  # die Autobahn führt am Kartenrand weiter, dort fährt man hinaus
 	_trap_wide[de] = false
 	var res := true
 	for gd in inc[dir_node(de)]:

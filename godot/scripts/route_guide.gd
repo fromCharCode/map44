@@ -156,10 +156,10 @@ func _nearest_edge(p: Vector2, maxd: float) -> Array:
 	var ck := Vector2i(floori(p.x / 100.0), floori(p.y / 100.0))
 	var best := []
 	var best_d := maxd
-	var rc := int(ceil(maxd / 100.0)) + 1      # Kanten sind nach ihrem Mittelpunkt einsortiert
+	var rc := int(ceil(maxd / 100.0)) + 1
 	for dx in range(-rc, rc + 1):
 		for dz in range(-rc, rc + 1):
-			for ei in traffic.edge_cells.get(ck + Vector2i(dx, dz), []):
+			for ei in traffic.edge_near_cells.get(ck + Vector2i(dx, dz), []):
 				var e: Dictionary = traffic.edges[ei]
 				if String(e.get("cls", "")) in ["busway", "track"]:
 					continue

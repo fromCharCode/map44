@@ -90,6 +90,7 @@ func build(t: Terrain, data: Dictionary) -> void:
 		var k: String = ck[0]
 		var s: SurfaceTool = _tools[ck]
 		var mesh := s.commit()
+		Ladetakt.menge(Ladetakt.NETZ * 2)
 		if mesh.get_surface_count() == 0:
 			continue
 		mesh.surface_set_material(0, _mat(k))

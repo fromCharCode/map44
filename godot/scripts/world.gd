@@ -94,7 +94,7 @@ func _attach(t: Tile) -> void:
 		var m: Node = entry[0]
 		var ta := Time.get_ticks_usec()
 		t.add_child(m)
-		if trace and Time.get_ticks_usec() - ta > 15000:
+		if trace and Time.get_ticks_usec() - ta > 5000:
 			print("Anhängen %s/%s: %d ms" % [t.key, m.name, (Time.get_ticks_usec() - ta) / 1000])
 		for c in entry[1]:
 			var tc := Time.get_ticks_usec()
@@ -103,7 +103,7 @@ func _attach(t: Tile) -> void:
 				attach_log.append("%s/%s(%s)" % [m.name, c.name, c.get_class()])
 				_last_att[String(m.name)] = int(_last_att.get(String(m.name), 0)) + 1
 				att0.append("%s/%s" % [m.name, c.name])
-			if trace and Time.get_ticks_usec() - tc > 15000:
+			if trace and Time.get_ticks_usec() - tc > 5000:
 				print("Anhängen %s/%s/%s (%s, %d Kinder): %d ms" % [t.key, m.name, c.name, c.get_class(), c.get_child_count(), (Time.get_ticks_usec() - tc) / 1000])
 			# Geländestücke und geparkte Autos kosten den Renderer im Folgebild ein Vielfaches (gemessen: 120 Geländestücke
 			# = 200–400 ms, 120 Parkgruppen = 100 ms) – sie zählen deshalb mehrfach
@@ -206,8 +206,12 @@ func _process(delta: float) -> void:
 
 func _job(key: String) -> void:
 	var t := Tile.new()
+	var t0 := Time.get_ticks_msec()
+	Ladetakt.gewartet = 0
 	t.build(key, noise)
 	WERKSTOFF_VORRAT.shader_merken()
+	if OS.get_cmdline_user_args().has("--attachtrace"):
+		print("Kachel %s gebaut in %.1f s, davon gewartet %.1f s" % [key, (Time.get_ticks_msec() - t0) / 1000.0, Ladetakt.gewartet / 1000.0])
 	_result = t
 
 
@@ -325,10 +329,32 @@ func _notification(what: int) -> void:
 
 func _exit_tree() -> void:
 	_finish_thread()
+	if not quitting:
+		return
+	# Beenden mitten im Laden: die fertige, noch nicht eingehängte Kachel und angefangene Module gehören niemandem
+	var offen: Array = get_children().filter(func(c: Node) -> bool: return c is Tile)
+	if _result != null:
+		offen.append(_result)
+	for t: Tile in offen:
+		for entry in t._mods:
+			if entry is Node:                          # Aufbau abgebrochen, Module noch nicht zerlegt
+				if (entry as Node).get_parent() == null:
+					(entry as Node).free()
+				continue
+			for c in entry[1]:
+				if is_instance_valid(c) and (c as Node).get_parent() == null:
+					(c as Node).free()
+			if is_instance_valid(entry[0]) and (entry[0] as Node).get_parent() == null:
+				(entry[0] as Node).free()
+		t._mods.clear()
+	if _result != null:
+		_result.free()
+		_result = null
 
 
 func _finish_thread() -> void:
 	quitting = true
+	Ladetakt.an = false
 	if _thread:
 		while _thread.is_alive():          # Der Kachelfaden wartet bei Werkstoffabfragen auf den Hauptfaden: dessen Aufträge hier weiter abarbeiten
 			RenderingServer.force_sync()

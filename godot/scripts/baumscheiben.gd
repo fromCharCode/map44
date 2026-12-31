@@ -394,5 +394,6 @@ static func _form() -> ArrayMesh:
 	for i: int in [0, 1, 2, 0, 2, 3]:
 		punkt.call(ecken[i], ringe[3])
 	var netz := st.commit()
+	Ladetakt.menge(Ladetakt.NETZ * 2)
 	netz.custom_aabb = AABB(Vector3(-0.5, -0.1, -0.5), Vector3(1.0, 0.25, 1.0))
 	return netz

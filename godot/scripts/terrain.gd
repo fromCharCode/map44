@@ -2767,6 +2767,7 @@ func _grid(n: int) -> ArrayMesh:
 	arr[Mesh.ARRAY_INDEX] = idx
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	Ladetakt.netz(arr)
 	mesh.custom_aabb = AABB(Vector3(0, -60, 0), Vector3(CHUNK, 200, CHUNK))
 	return mesh
 

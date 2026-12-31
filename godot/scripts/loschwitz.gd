@@ -559,7 +559,7 @@ func _setzen(datei: String, ort: Vector3, dir := DIR, nah := NAH, mittel := MITT
 			var cs := CollisionShape3D.new()
 			var sh := ConcavePolygonShape3D.new()
 			sh.backface_collision = true
-			sh.set_faces((teile[t]["kollision"] as Mesh).get_faces())
+			sh.set_faces(Ladetakt.flaechen(teile[t]["kollision"] as Mesh))
 			cs.shape = sh
 			body.add_child(cs)
 			add_child(body)
@@ -1018,8 +1018,17 @@ static func _leuchte(h: float) -> ArrayMesh:
 
 
 func _enter_tree() -> void:
-	if _gelaende == null:
+	boden_formen()
+
+
+var _geformt := false
+
+
+func boden_formen() -> void:
+	## Ruft der Kachelfaden am Ende des Baus auf (tile.gd)
+	if _gelaende == null or _geformt:
 		return
+	_geformt = true
 	# Kollision des Geländes wie der sichtbare Boden: Sie kommt aus einem eigenen Raster der Karte und kennt die Umbauten hier nicht
 	if _kachel != null:
 		for f: Array in _felder(Rect2(GASOMETER.x - 45.0, GASOMETER.z - 45.0, 90.0, 90.0)):

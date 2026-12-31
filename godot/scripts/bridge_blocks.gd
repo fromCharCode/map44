@@ -65,6 +65,7 @@ static func _meshes(e: Dictionary) -> Dictionary:
 			out[kind] = ArrayMesh.new()
 		var am: ArrayMesh = out[kind]
 		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, m.surface_get_arrays(0))
+		Ladetakt.menge(Ladetakt.NETZ * 2)
 		var mat := m.surface_get_material(0)
 		am.surface_set_material(am.get_surface_count() - 1, ElbBridges.material(String(mat.resource_name) if mat != null else "", e))
 	root.free()

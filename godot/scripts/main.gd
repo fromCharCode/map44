@@ -24,6 +24,7 @@ var world: World
 var trams: Trams
 var boats: Boats
 var peds: Peds
+var walker: Walker                  # Spielfigur zu Fuß, active = ausgestiegen
 var tree_lod: TreeLOD
 var taxi: TaxiGame
 var ground_cover: GroundCover
@@ -45,6 +46,8 @@ var noise: ImageTexture
 var args := {}
 var frame := 0
 var ready_to_play := false
+var neu_hier := false            # erster Start mit dieser Fassung auf dieser Grafikkarte
+var _shader_vorrat: Resource     # nur beim ersten Start auf dem Mac: alle Shader des Spiels, siehe _build
 
 var fly_cam: Camera3D
 var fly_yaw := 0.0
@@ -97,8 +100,8 @@ func _make_loading() -> void:
 	loading_label.text = "Lade ..."
 	loading_label.add_theme_font_size_override("font_size", 22)
 	loading_label.set_anchors_preset(Control.PRESET_CENTER)
-	loading_label.position = Vector2(-200, 10)
-	loading_label.custom_minimum_size = Vector2(400, 30)
+	loading_label.position = Vector2(-450, 10)
+	loading_label.custom_minimum_size = Vector2(900, 30)
 	loading_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	loading_layer.add_child(loading_label)
 	loading_bar = ProgressBar.new()
@@ -137,10 +140,21 @@ func _build() -> void:
 	GameSettings.load_settings()
 	env_mgr.quality = clampi(int(args.get("quality", GameSettings.quality)), 0, EnvManager.QUALITY_NAMES.size() - 1)
 	env_mgr.render_scale = float(args.get("scale", GameSettings.render_scale))
+	if not EnvManager._is_metal() and not args.has("cam"):
+		env_mgr.sparen = GameSettings.sparen
 	env_mgr.setup(noise)
 	if args.has("weather"):
 		env_mgr.set_weather(int(args["weather"]))
 		env_mgr.snap_weather()
+	# Ab hier hinter dem Ladebild mitzeichnen: Erst ein gezeichnetes Bild zeigt Godot, welche Fassungen der Shader gebraucht werden
+	# (Bewegungsvektoren, Spiegelungen, Umgebungslicht). Danach übersetzt es jedes neue Modell nebenher, während die Kachel entsteht.
+	# Ohne das kam beim ersten Start nach der Installation alles auf einmal, und das Fenster stand minutenlang
+	var vorkamera := Camera3D.new()
+	vorkamera.name = "Vorkamera"
+	vorkamera.far = 4000.0
+	vorkamera.position = Vector3(0.0, 150.0, 0.0)
+	add_child(vorkamera)
+	vorkamera.make_current()
 
 	await _stage("Modelle vorbereiten ...", 8)
 	WERKSTOFF_VORRAT.anlegen()    # vor dem ersten Modell: hält die Shader fest (Absturz unter Metal, siehe dort)
@@ -200,7 +214,19 @@ func _build() -> void:
 		sx = float(d0[0])
 		sz = float(d0[1])
 	world.focus = Vector3(sx, 0.0, sz)
-	await _stage("Stadtteil laden ...", 30)
+	vorkamera.position = Vector3(sx, 150.0, sz)
+	vorkamera.rotation_degrees = Vector3(-35.0, 0.0, 0.0)
+	# Erster Start mit dieser Fassung auf dieser Grafikkarte: Der Treiber übersetzt über tausend Shaderfassungen, das dauert
+	var erster := ConfigFile.new()
+	erster.load("user://shader.cfg")
+	var kennung := "%s %s %s" % [ProjectSettings.get_setting("application/config/version", ""), RenderingServer.get_video_adapter_name(), RenderingServer.get_current_rendering_driver_name()]
+	neu_hier = erster.get_value("shader", "kennung", "") != kennung
+	# Für den Mac liegen im Paket keine fertig übersetzten Shader. Ohne Vorlauf stand das Bild beim ersten Besuch neuer Gegenden bis zu
+	# vier Sekunden. Der Vorrat (scripts/dev/shader_vorrat.gd) enthält alle, das Laden übersetzt sie nebenher in user://shader_cache
+	var vorlauf := neu_hier and EnvManager._is_metal() and DisplayServer.get_name() != "headless"
+	if vorlauf:
+		ResourceLoader.load_threaded_request("res://assets/shader_vorrat.scn", "", true)
+	await _stage("Stadtteil laden, Shader für die Grafikkarte vorbereiten (nur beim ersten Start) ..." if neu_hier else "Stadtteil laden ...", 30)
 	var k0 := Tile.key_at(sx, sz)
 	if not world.available.has(k0):
 		push_error("Keine Kachel %s unter dem Startpunkt" % k0)
@@ -281,11 +307,38 @@ func _build() -> void:
 		add_child(ba)
 		ba.start(self, args)
 		ba.call_deferred("run")
-	await _stage("Fertig", 100)
+	if traffic:
+		var wagen := PackedStringArray(["bus_solo.glb", "bus_articulated.glb"])
+		for m: Array in traffic.flow.models:
+			if not wagen.has(String(m[0])):
+				wagen.append(String(m[0]))
+		CarModel.vorladen(wagen)
+	await _stage("Shader für die Grafikkarte vorbereiten (nur beim ersten Start) ..." if neu_hier else "Fertig", 100)
 	await _nahbau_abwarten()
+	if vorlauf:
+		while ResourceLoader.load_threaded_get_status("res://assets/shader_vorrat.scn") == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			await get_tree().process_frame
+		_shader_vorrat = ResourceLoader.load_threaded_get("res://assets/shader_vorrat.scn")
+	await _ruhe_abwarten(90.0 if neu_hier else 4.0)
+	vorkamera.queue_free()
+	print("Pipelines: ", PackedInt64Array([0, 1, 2, 3, 4].map(func(i: int) -> int: return RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS + i))))
 	print("Aufbau gesamt: %d ms" % (Time.get_ticks_msec() - t0))
 	loading_layer.queue_free()
+	erster.set_value("shader", "kennung", kennung)
+	erster.save("user://shader.cfg")
 	ready_to_play = true
+	Ladetakt.an = true
+	if not EnvManager._is_metal() and DisplayServer.get_name() != "headless" and (args.has("bildrate") or not args.has("cam")):
+		var rate: Node = load("res://scripts/bildrate.gd").new()
+		rate.name = "Bildrate"
+		rate.set("env", env_mgr)
+		if args.has("bildrate"):
+			rate.set("zu_lang", float(args["bildrate"]))
+		add_child(rate)
+	var protokoll: Node = load("res://scripts/leistung.gd").new()
+	protokoll.name = "Leistung"
+	protokoll.main = self
+	add_child(protokoll)
 
 
 func _nahbau_abwarten() -> void:
@@ -295,6 +348,24 @@ func _nahbau_abwarten() -> void:
 		await get_tree().process_frame
 	while Nahbau.offen() > 0 and Time.get_ticks_msec() - t1 < 4000:
 		await get_tree().process_frame
+
+
+func _ruhe_abwarten(hoechstens: float) -> void:
+	## Das Ladebild bleibt, bis die Schadensfassung des Taxis einmal gezeichnet ist (car_damage.gd, Warmup) und zehn Bilder in Folge
+	## zügig kamen. Beim ersten Start unter Vulkan übersetzte die Grafikkarte sonst im Spiel weiter: 2 Bilder je Sekunde, zehn Sekunden lang
+	var warm: CarDamage.Warmup
+	if player:
+		for k in player.get_children():
+			if k is CarDamage.Warmup:
+				warm = k
+	var t1 := Time.get_ticks_msec()
+	var ruhig := 0
+	while Time.get_ticks_msec() - t1 < hoechstens * 1000.0:
+		var t2 := Time.get_ticks_msec()
+		await get_tree().process_frame
+		ruhig = ruhig + 1 if Time.get_ticks_msec() - t2 < 80 else 0
+		if ruhig >= 10 and (warm == null or warm.step >= 4):
+			break
 
 
 func _setup_fly() -> void:
@@ -344,6 +415,8 @@ func _find_street(q: String) -> Array:
 func _teleport_to(x: float, z: float, label: String) -> void:
 	if _teleporting or player == null:
 		return
+	if on_foot():
+		_board(true)                       # die Straßenwahl versetzt den Wagen, also erst hineinsetzen
 	_teleporting = true
 	var cover := ColorRect.new()
 	cover.color = Color(0.05, 0.06, 0.08, 0.92)
@@ -453,7 +526,7 @@ func _on_tile_added(tile: Tile) -> void:
 	if tr: print("tile_added %s: peds %.1f ms" % [tile.key, (Time.get_ticks_usec() - t0) / 1000.0])
 	# Während der Fahrt die drei Blöcke (Fußgänger, Gleise, Fahrgraph: zusammen bis 65 ms) auf drei Bilder verteilen.
 	# Beim Start bleibt alles in einem Bild, weil der Aufbau gleich danach auf den Graphen zugreift.
-	var spread := traffic != null and Dressing.clock > 20.0
+	var spread := traffic != null and ready_to_play
 	if spread:
 		await get_tree().process_frame
 		if not is_instance_valid(tile) or not world.tiles.has(tile.key):
@@ -527,6 +600,10 @@ func _setup_game() -> void:
 	add_child(skid)
 	skid.setup(player)
 	cam_rig.mode = int(args.get("camera", 0))
+	walker = Walker.new()
+	walker.name = "Walker"
+	add_child(walker)
+	walker.setup(self, world)
 
 	traffic = Traffic.new()
 	traffic.name = "Traffic"
@@ -569,6 +646,12 @@ func _setup_game() -> void:
 		add_child(tt)
 		tt.start(self, args)
 		AudioServer.set_bus_mute(0, true)
+	if args.has("walktest"):
+		var wt := WalkTest.new()
+		wt.name = "WalkTest"
+		add_child(wt)
+		wt.start(self, args)
+		AudioServer.set_bus_mute(0, true)
 	if args.has("vehshot"):
 		var vs := VehShot.new()
 		vs.name = "VehShot"
@@ -590,6 +673,7 @@ func _setup_game() -> void:
 	hud.index = world
 	hud.world = world
 	hud.cam_rig = cam_rig
+	hud.walker = walker
 	if not args.has("notaxi") and not args.has("routelist") and not args.has("routetest") and not args.has("trafficbench"):
 		taxi = TaxiGame.new()
 		taxi.name = "TaxiGame"
@@ -624,7 +708,7 @@ func _setup_game() -> void:
 	street_picker.chosen.connect(_teleport_to)
 	_make_pause_menu()
 	if not args.has("shot"):
-		hud.message("Los geht's!  R = zurücksetzen · C = Kamera · L = Licht · M = Karte", 5.0)
+		hud.message("Los geht's!  R = zurücksetzen · C = Kamera · L = Licht · M = Karte · Eingabe = aussteigen", 5.0)
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		if Controls.steam_controller_desktop_mode():
 			hud.message("Steam Controller im Desktop-Modus: Spiel über Steam mit Layout „Gamepad“ starten (F1 zeigt wie) · Notbehelf RT/LT = Gas/Bremse", 9.0)
@@ -684,7 +768,7 @@ func _make_pause_menu() -> void:
 				sl.value_changed.connect(_on_volume.bind(sdef[0]))
 				_on_volume(sl.value, sdef[0], false)
 	var hint := Label.new()
-	hint.text = "RT Gas · LT Bremse/Rückwärts · linker Stick lenken · rechter Stick umsehen · RB Handbremse · LB zurückschauen\nA/X hoch-/runterschalten · B Reset (2× = reparieren) · Y Kamera · L3 Hupe · R3 Automatik/Manuell\nSteuerkreuz ↑ Licht · ↓ Karte · ←/→ Tageszeit · Start Pause"
+	hint.text = "RT Gas · LT Bremse/Rückwärts · linker Stick lenken · rechter Stick umsehen · RB Handbremse · LB zurückschauen\nA/X hoch-/runterschalten · B Reset (2× = reparieren) · Y Kamera · L3 Hupe · R3 Automatik/Manuell\nSteuerkreuz ↑ Licht · ↓ Karte · ←/→ Tageszeit · Start Pause\nEingabe (Y halten) aussteigen und zu Fuß gehen · P (B) Taxi herbeirufen"
 	hint.add_theme_font_size_override("font_size", 13)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -781,8 +865,11 @@ func _process(delta: float) -> void:
 		return
 	world.set_night(env_mgr.night_value)
 	Landmarks.set_night(env_mgr.night_value)
+	AutobahnSchilder.zeigen(AutobahnTempo.shown(env_mgr.hours, env_mgr._wet))        # dieselbe Regel stellt in traffic.gd den Verkehr
 	var focus := Vector3.ZERO
-	if player:
+	if on_foot():
+		focus = walker.global_position
+	elif player:
 		focus = player.global_position
 	elif fly_cam:
 		focus = fly_cam.global_position
@@ -798,7 +885,8 @@ func _process(delta: float) -> void:
 	# Detailstufen in Fahrtrichtung vorausschauen (bei 120 km/h ~40 m), damit nahe Bäume/Bewuchs nicht nachhinken
 	var ahead := focus
 	if player:
-		var hv := Vector3(player.linear_velocity.x, 0.0, player.linear_velocity.z) * 1.2
+		var mv := walker.velocity if on_foot() else player.linear_velocity
+		var hv := Vector3(mv.x, 0.0, mv.z) * 1.2
 		ahead = focus + hv.limit_length(45.0)
 	tree_lod.focus = ahead
 	tree_lod.set_quality(env_mgr.quality)
@@ -856,7 +944,10 @@ func _process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("inputtest"):
 		hud.show_input = not hud.show_input
-	_check_player_bounds()
+	if on_foot():
+		_park_car()
+	else:
+		_check_player_bounds()
 	# Spiel-Eingaben
 	if traffic and traffic.radio != "" and hud:
 		hud.message(traffic.radio, 7.0)
@@ -873,15 +964,13 @@ func _process(delta: float) -> void:
 		hud.message("Wetter: " + EnvManager.WEATHER_NAMES[env_mgr.weather], 2.0)
 	if paused_menu:
 		return
-	if Input.is_action_just_pressed("camera") and not Input.is_action_pressed("look_back"):
-		cam_rig.cycle_mode()
-		hud.message(CamRig.MODE_NAMES[cam_rig.mode], 1.2)
-	if Input.is_action_just_pressed("lights"):
+	_foot_input(delta)
+	if Input.is_action_just_pressed("lights") and not on_foot():
 		player.lights_on = not player.lights_on
 		auto_lights = false
-	if Input.is_action_just_pressed("reset") and not Input.is_action_pressed("look_back"):
+	if Input.is_action_just_pressed("reset") and not Input.is_action_pressed("look_back") and not on_foot():
 		player.reset_upright()
-	if Input.is_action_just_pressed("repair"):
+	if Input.is_action_just_pressed("repair") and not on_foot():
 		player.repair()
 		hud.message("Auto repariert", 2.0)
 	if Input.is_action_just_pressed("damage_toggle"):
@@ -900,7 +989,9 @@ func _process(delta: float) -> void:
 	var night := env_mgr.night_value > 0.35
 	if night != _was_night:
 		_was_night = night
-		if auto_lights:
+		if on_foot():
+			auto_lights = true                   # am abgestellten Wagen bleibt das Licht aus
+		elif auto_lights:
 			player.lights_on = night
 		else:
 			auto_lights = true
@@ -1041,6 +1132,284 @@ func _collision_test() -> void:
 	get_tree().quit()
 
 
+# --- Zu Fuß ---------------------------------------------------------------------------------------
+var _y_hold := -1.0                 # Haltezeit der Kamerataste: kurz = Kamera, lang = aussteigen (Gamepad Y)
+const ENTER_R := 3.2                # so nah an der Karosserie lässt sich einsteigen, auch über ein Geländer hinweg (Blaues Wunder: 2,8 m)
+
+
+func on_foot() -> bool:
+	return walker != null and walker.active
+
+
+func _foot_input(delta: float) -> void:
+	var foot := on_foot()
+	hud.can_enter = foot and _car_gap() < ENTER_R
+	if Input.is_action_just_pressed("camera") and not Input.is_action_pressed("look_back"):
+		_y_hold = 0.0
+	if _y_hold >= 0.0:
+		_y_hold += delta
+		if Input.is_action_just_released("camera"):
+			_y_hold = -1.0
+			var pad := not Input.is_key_pressed(KEY_C) and not Input.get_connected_joypads().is_empty() and _pad_last
+			if foot and pad and hud.can_enter:
+				_board()
+			elif foot:
+				cam_rig.walk_mode = (cam_rig.walk_mode + 1) % 3
+				hud.message(cam_rig.mode_name(), 1.2)
+			else:
+				cam_rig.cycle_mode()
+				hud.message(cam_rig.mode_name(), 1.2)
+		elif _y_hold > 0.45 and not foot:
+			_y_hold = -1.0
+			_leave_car()
+			return
+	if Input.is_action_just_pressed("leave_car"):
+		if not foot:
+			_leave_car()
+		elif hud.can_enter:
+			_board()
+		else:
+			hud.message("Das Taxi steht %d m entfernt (P = herbeirufen)" % int(_car_gap()), 2.5)
+	if not on_foot():
+		return
+	if Input.is_action_just_pressed("call_taxi") and not Input.is_action_pressed("look_back"):
+		_call_taxi()
+	if Input.is_action_just_pressed("walk_figure"):
+		walker.set_figure(walker.figure() + 1)
+		GameSettings.figure = walker.figure()
+		GameSettings.save_settings()
+
+
+var _pad_last := false              # kam die letzte Taste vom Gamepad?
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton:
+		_pad_last = true
+	elif event is InputEventKey:
+		_pad_last = false
+
+
+func _car_gap() -> float:
+	## Abstand der Figur zur Karosserie (Rechteck 4,8 x 1,9 m)
+	var l := player.global_transform.affine_inverse() * walker.global_position
+	return Vector2(maxf(absf(l.x) - 0.95, 0.0), maxf(absf(l.z) - 2.4, 0.0)).length() + maxf(absf(l.y) - 2.0, 0.0)
+
+
+func _leave_car() -> void:
+	if walker == null or _teleporting or player.override_input:
+		return
+	if player.linear_velocity.length() > 1.4:
+		hud.message("Zum Aussteigen erst anhalten", 2.0)
+		return
+	var spot = _door_spot()
+	if spot == null:
+		hud.message("Hier ist kein Platz zum Aussteigen", 2.5)
+		return
+	player.parked = true
+	player.lights_on = false
+	walker.set_figure(GameSettings.figure)
+	walker.start(spot, player.global_transform.basis.get_euler().y)
+	traffic.walker = walker
+	if taxi:
+		taxi.on_foot = true
+	cam_rig.board(walker)
+	if audio and not audio._muted:
+		audio.door(true)
+		get_tree().create_timer(0.8).timeout.connect(func(): if on_foot(): audio.door(false))
+	hud.message("W A S D gehen · Umschalt rennen · Leertaste springen · Eingabe einsteigen · P Taxi rufen", 6.0)
+
+
+func _board(quiet := false) -> void:
+	## Einsteigen
+	walker.stop()
+	traffic.walker = null
+	if taxi:
+		taxi.on_foot = false
+	player.freeze = false
+	player.visible = true
+	player.parked = false
+	last_safe = player.global_position
+	var b := player.global_transform.basis
+	if b.y.y < 0.4:
+		player.reset_upright()                   # liegt auf der Seite: aufrichten
+	player.lights_on = env_mgr.night_value > 0.35 if auto_lights else player.lights_on
+	cam_rig.board(null)
+	if quiet:
+		cam_rig._glide = 0.0
+	if audio and not audio._muted:
+		if not quiet:
+			audio.door(false)
+		audio.start_engine()
+
+
+func _door_spot():
+	## Freier Stehplatz neben dem Wagen: Fahrertür, sonst Beifahrerseite, dahinter, davor. null = keiner
+	var yaw := player.global_transform.basis.get_euler().y
+	var b := Basis(Vector3.UP, yaw)
+	var c := player.global_position
+	for o: Vector3 in [Vector3(-1.45, 0, 0.1), Vector3(-1.45, 0, -0.9), Vector3(-1.45, 0, 1.1), Vector3(1.45, 0, 0.1), Vector3(1.45, 0, 1.1),
+			Vector3(0, 0, 2.95), Vector3(0, 0, -2.95), Vector3(-2.2, 0, 0.1), Vector3(2.2, 0, 0.1)]:
+		var p = _stand(c + b * o, c.y)
+		if p != null:
+			return p
+	return null
+
+
+func _stand(p: Vector3, y: float):
+	## Boden unter p in Höhe y und Platz für einen stehenden Menschen? Gibt den Standpunkt oder null
+	var space := get_world_3d().direct_space_state
+	var q := PhysicsRayQueryParameters3D.create(Vector3(p.x, y + 1.3, p.z), Vector3(p.x, y - 2.2, p.z), 1)
+	var hit := space.intersect_ray(q)
+	if hit.is_empty() or (hit["normal"] as Vector3).y < 0.7:
+		return null
+	var foot: Vector3 = hit["position"]
+	var cap := CapsuleShape3D.new()
+	cap.radius = Walker.RADIUS + 0.04
+	cap.height = Walker.HEIGHT - 0.1
+	var s := PhysicsShapeQueryParameters3D.new()
+	s.shape = cap
+	s.collision_mask = 1 | 2 | 4
+	s.transform = Transform3D(Basis(), foot + Vector3(0, Walker.HEIGHT * 0.5 + 0.12, 0))
+	if not space.intersect_shape(s, 1).is_empty() or walker.water_depth(foot) > 0.5:
+		return null
+	return foot + Vector3(0, 0.03, 0)
+
+
+func _park_car() -> void:
+	## Abgestellter Wagen: Ohne Boden (Kachel entladen) fiele er durch die Welt. Er friert ein, sobald er steht oder weit weg ist
+	var p := player.global_position
+	var ground := world.has_ground(p.x, p.z)
+	player.visible = ground
+	var far := p.distance_to(walker.global_position) > 250.0
+	if not ground or far:
+		if not player.freeze:
+			player.freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
+			player.freeze = true
+	elif player.freeze and world.all_loaded():
+		player.freeze = false
+
+
+func _call_taxi() -> void:
+	## Das Taxi steht auf der nächsten Straße bereit: rechter Fahrstreifen, in Fahrtrichtung, 4 bis 60 m entfernt und frei von anderen
+	var at := _taxi_spot(walker.global_position)
+	if at.is_empty() or Vector2(at[0].x - walker.global_position.x, at[0].z - walker.global_position.z).length() > 28.0:
+		# Fußgängerzone, Park, Feldweg: Die nächste Straße ist weit, also hält es auf freier Fläche gleich nebenan
+		var near := _taxi_beside()
+		if not near.is_empty():
+			at = near
+	if at.is_empty():
+		hud.message("Hier kommt kein Taxi hin", 2.5)
+		return
+	player.freeze = false
+	player.visible = true
+	player.linear_velocity = Vector3.ZERO
+	player.angular_velocity = Vector3.ZERO
+	player.global_transform = Transform3D(Basis(Vector3.UP, at[1]), at[0])
+	player.reset_physics_interpolation()
+	player.honk_t = 0.35
+	last_safe = player.global_position
+	hud.message("Dein Taxi steht bereit, %d m entfernt" % int(_car_gap() + 1.0), 3.0)
+
+
+func _taxi_beside() -> Array:
+	## Freie, ebene Stelle im Umkreis der Figur, möglichst im Blick
+	var me := walker.global_position
+	var space := get_world_3d().direct_space_state
+	var box := BoxShape3D.new()
+	box.size = Vector3(2.4, 1.2, 5.6)
+	for r: float in [5.0, 7.0, 9.0, 12.0, 16.0]:
+		for k in 16:
+			# abwechselnd links und rechts, vorn beginnend
+			var a := cam_rig.walk_yaw + (0.5 + float(k / 2)) * TAU / 16.0 * (1.0 if k % 2 == 0 else -1.0)
+			var d := Vector3(-sin(a), 0, -cos(a))
+			var p := me + d * r
+			var yaw := a + PI * 0.5
+			var f := Vector3(-sin(yaw), 0, -cos(yaw)) * 2.1
+			var s := Vector3(f.z, 0, -f.x).normalized() * 0.85
+			var ys: Array[float] = []
+			for o: Vector3 in [f + s, f - s, -f + s, -f - s, Vector3.ZERO]:
+				var ray := PhysicsRayQueryParameters3D.create(p + o + Vector3(0, 1.6, 0), p + o - Vector3(0, 2.0, 0), 1)
+				var hit := space.intersect_ray(ray)
+				if hit.is_empty() or (hit["normal"] as Vector3).y < 0.9:
+					break
+				ys.append((hit["position"] as Vector3).y)
+			if ys.size() < 5 or ys.max() - ys.min() > 0.5 or walker.water_depth(Vector3(p.x, ys[4], p.z)) > 0.05:
+				continue
+			var q := PhysicsShapeQueryParameters3D.new()
+			q.shape = box
+			q.collision_mask = 1 | 4 | Walker.LAYER
+			q.transform = Transform3D(Basis(Vector3.UP, yaw), Vector3(p.x, ys.max() + 0.95, p.z))
+			if not space.intersect_shape(q, 1).is_empty():
+				continue
+			return [Vector3(p.x, ys.max() + 0.45, p.z), yaw]
+	return []
+
+
+const TAXI_ROADS := ["primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "primary_link", "secondary_link", "tertiary_link",
+	"trunk", "trunk_link", "motorway", "motorway_link", "service"]
+
+
+func _taxi_spot(me: Vector3) -> Array:
+	var best: Array = []
+	var cand: Array = []
+	var seen := {}
+	for ring in [1, 4]:                                  # erst die Umgebung, dann bis 400 m
+		for cx in range(floori(me.x / 100.0) - ring, floori(me.x / 100.0) + ring + 1):
+			for cz in range(floori(me.z / 100.0) - ring, floori(me.z / 100.0) + ring + 1):
+				for ei: int in traffic.edge_near_cells.get(Vector2i(cx, cz), []):
+					if seen.has(ei):
+						continue
+					seen[ei] = true
+					var e: Dictionary = traffic.edges[ei]
+					if not (String(e["cls"]) in TAXI_ROADS):
+						continue
+					var pen := 25.0 if String(e["cls"]) == "service" else 0.0
+					# Autobahn: auf dem Standstreifen halten, nicht auf der rechten Spur
+					var mwl := Traffic.mw_layout(e)
+					var side := (mwl.y + mwl.z) * 0.5 if mwl.z >= 2.2 else 0.0
+					for dir: int in ([1, -1] if int(e["oneway"]) == 0 else [int(e["oneway"])]):
+						var pts := traffic.edge_points(ei, dir)
+						var l := float(e["len"])
+						var s := minf(4.0, l * 0.5)
+						while s <= l - minf(4.0, l * 0.5) + 0.01:
+							var p := traffic._point_at(pts, s)
+							var p2 := traffic._point_at(pts, minf(s + 1.5, l))
+							if side > 0.0:
+								var r := Vector3(-(p2.z - p.z), 0.0, p2.x - p.x).normalized() * side
+								p += r
+								p2 += r
+							var d := Vector2(p.x - me.x, p.z - me.z).length()
+							if d > 4.5 and d < 420.0:
+								cand.append([absf(d - 8.0) + pen + absf(p.y - me.y) * 4.0, p, p2, d])
+							s += 4.0
+		if not cand.is_empty():
+			break
+	cand.sort_custom(func(a, b): return a[0] < b[0])
+	var space := get_world_3d().direct_space_state
+	var box := BoxShape3D.new()
+	box.size = Vector3(2.1, 1.2, 5.4)
+	for i in mini(cand.size(), 90):
+		var p: Vector3 = cand[i][1]
+		var t: Vector3 = cand[i][2] - p
+		if Vector2(t.x, t.z).length() < 0.2:
+			continue
+		var yaw := atan2(-t.x, -t.z)
+		var ray := PhysicsRayQueryParameters3D.create(p + Vector3(0, 2.2, 0), p - Vector3(0, 2.5, 0), 1)
+		var hit := space.intersect_ray(ray)
+		if hit.is_empty() or (hit["normal"] as Vector3).y < 0.85:
+			continue
+		var y: float = (hit["position"] as Vector3).y
+		var q := PhysicsShapeQueryParameters3D.new()
+		q.shape = box
+		q.collision_mask = 1 | 4 | Walker.LAYER
+		q.transform = Transform3D(Basis(Vector3.UP, yaw), Vector3(p.x, y + 1.15, p.z))
+		if not space.intersect_shape(q, 1).is_empty():
+			continue
+		return [Vector3(p.x, y + 0.45, p.z), yaw]
+	return best
+
+
 func _check_player_bounds() -> void:
 	if player == null:
 		return
@@ -1080,6 +1449,10 @@ static func _release_statics() -> void:
 	TexLib._tex.clear()
 	TexLib._mats.clear()
 	DamageFx.release()                 # SCHADEN: Netze, Shader und Klänge des Schadensmodells
+	TreeModels.release()
+	Allotments._mats.clear()
+	preload("res://scripts/park_beds.gd").release()
+	preload("res://scripts/park_gardens.gd").release()
 	Terrain._arrays_cache.clear()
 	Terrain._grid_cache.clear()
 	Trams.emit_mats.clear()
@@ -1110,3 +1483,19 @@ static func _release_statics() -> void:
 	Stops._rail_parts.clear()
 	Tunnels._mats.clear()
 	Terrain._tun_shader = null
+	# Alle übrigen statischen Vorräte (Liste aus tools/statik_liste.py)
+	var liste: Dictionary = preload("res://scripts/statik_liste.gd").LISTE
+	for name: String in liste:
+		var pfad := "res://scripts/" + name
+		if not ResourceLoader.has_cached(pfad):
+			continue
+		var skript := load(pfad) as GDScript
+		for feld: String in liste[name]:
+			var wert: Variant = skript.get(feld)
+			if wert is Dictionary or wert is Array:
+				if not wert.is_read_only():
+					wert.clear()
+			elif wert is RefCounted:
+				skript.set(feld, null)
+	if "--statik" in OS.get_cmdline_args() + OS.get_cmdline_user_args():
+		load("res://scripts/dev/statik_pruef.gd").run()

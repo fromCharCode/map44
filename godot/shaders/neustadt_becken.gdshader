@@ -38,6 +38,6 @@ void fragment() {
 	ROUGHNESS = mix(0.05 + 0.20 * fern, 0.55, schaum);
 	SPECULAR = 0.5;
 	NORMAL = normalize((VIEW_MATRIX * vec4(normalize(vec3(-g.x, 1.0, -g.y)), 0.0)).xyz);
-	float schein = exp(-pow((r - 5.3) / 1.5, 2.0)) + 0.6 * schaum;
+	float schein = exp(-pow(abs((r - 5.3) / 1.5), 2.0)) + 0.6 * schaum;
 	EMISSION = vec3(1.0, 0.84, 0.58) * flut * 0.010 * schein;
 }

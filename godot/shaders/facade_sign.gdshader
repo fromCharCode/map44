@@ -10,7 +10,7 @@ varying vec3 tone;
 varying vec3 wp;
 
 void vertex() {
-	tone = pow(COLOR.rgb, vec3(2.2));
+	tone = pow(max(COLOR.rgb, vec3(0.0)), vec3(2.2));
 	wp = VERTEX;
 }
 

@@ -29,7 +29,7 @@ void fragment() {
 	if (lash) {
 		ALPHA *= 0.9 * (1.0 - smoothstep(2.2, 3.0, dist));           // Wimpern sind ab 3 m nur noch dunkle Striche
 	}
-	vec3 c = lash ? c_hair * 0.35 + vec3(0.010) : c_hair * pow(t.r * 2.0, 1.6);
+	vec3 c = lash ? c_hair * 0.35 + vec3(0.010) : c_hair * pow(max(t.r * 2.0, 0.0), 1.6);
 	float wt = lash ? 0.0 : wetness * 0.6;
 	ALBEDO = min(c * (1.0 - 0.45 * wt) * 0.92, vec3(0.60));
 	ROUGHNESS = mix(0.48, 0.32, wt);

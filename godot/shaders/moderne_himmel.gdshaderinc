@@ -35,7 +35,7 @@ float mhi_glanz(vec3 n, vec3 v, vec3 l, float f0) {
 	float nv = max(dot(n, v), 0.02);
 	vec3 h = normalize(l + v);
 	float nh = clamp(dot(n, h), 0.0, 1.0);
-	float f = f0 + (1.0 - f0) * pow(1.0 - clamp(dot(l, h), 0.0, 1.0), 5.0);
+	float f = f0 + (1.0 - f0) * pow(max(1.0 - clamp(dot(l, h), 0.0, 1.0), 0.0), 5.0);
 	const float a2 = 0.00002;
 	float d = nh * nh * (a2 - 1.0) + 1.0;
 	return min(a2 / (PI * d * d) * 0.25 / max(nl * nv, 0.02) * f, 40.0) * nl;

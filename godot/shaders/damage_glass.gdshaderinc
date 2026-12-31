@@ -42,7 +42,7 @@
 				float d_hole = (d_s.w - 0.5) * 1.5;
 				vec4 d_c = dmg_cells(d_q * 95.0);
 				// in der Dichtung bleibt ein schmaler Kranz aus Krümeln stehen, stellenweise ein größeres Stück
-				float d_rim = d_edge - 0.003 - 0.026 * pow(texture(dmg_tex, d_q * 2.6 + dmg_seed).b, 4.0) - 0.006 * d_c.y;
+				float d_rim = d_edge - 0.003 - 0.026 * pow(max(texture(dmg_tex, d_q * 2.6 + dmg_seed).b, 0.0), 4.0) - 0.006 * d_c.y;
 				if (d_s.w >= 1.0 ? d_rim > 0.0 : length(d_d) < d_hole + 0.05 * (d_c.y - 0.5)) {
 					discard;
 				}
@@ -59,7 +59,7 @@
 			// jede Scherbe spiegelt ein anderes Stück Himmel
 			vec4 d_sky = car_sky((INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz);
 			float d_f0 = 0.16 * gloss * gloss;
-			EMISSION = d_sky.rgb * d_sky.a * (d_f0 + (1.0 - d_f0) * pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 5.0)) * (1.0 - 0.8 * d_wh);
+			EMISSION = d_sky.rgb * d_sky.a * (d_f0 + (1.0 - d_f0) * pow(max(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 0.0), 5.0)) * (1.0 - 0.8 * d_wh);
 #endif
 		}
 	}

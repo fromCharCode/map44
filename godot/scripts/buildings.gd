@@ -753,6 +753,7 @@ func _build_cell(key: Vector2i, items: Array) -> void:
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {},
 		(Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) | (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT)
 		| (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM2_SHIFT) | (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM3_SHIFT))
+	Ladetakt.netz(arr)
 	mesh.surface_set_material(0, facade_mat)
 	if not rv.is_empty():
 		var arr2 := []
@@ -762,6 +763,7 @@ func _build_cell(key: Vector2i, items: Array) -> void:
 		arr2[Mesh.ARRAY_COLOR] = rc
 		arr2[Mesh.ARRAY_INDEX] = ri
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr2)
+		Ladetakt.netz(arr2)
 		mesh.surface_set_material(mesh.get_surface_count() - 1, roof_mat)
 	if not tun.v.is_empty():
 		var arr4 := []
@@ -771,6 +773,7 @@ func _build_cell(key: Vector2i, items: Array) -> void:
 		arr4[Mesh.ARRAY_COLOR] = tun.c
 		arr4[Mesh.ARRAY_INDEX] = tun.i
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr4)
+		Ladetakt.netz(arr4)
 		mesh.surface_set_material(mesh.get_surface_count() - 1, trim_mat)
 	if not trim.v.is_empty():
 		var arr3 := []
@@ -780,6 +783,7 @@ func _build_cell(key: Vector2i, items: Array) -> void:
 		arr3[Mesh.ARRAY_COLOR] = trim.c
 		arr3[Mesh.ARRAY_INDEX] = trim.i
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr3, [], {0.12: trim.lo} if not trim.lo.is_empty() else {})
+		Ladetakt.netz(arr3)
 		mesh.surface_set_material(mesh.get_surface_count() - 1, trim_mat)
 
 	var mi := MeshInstance3D.new()
@@ -2102,6 +2106,7 @@ static func _door_parts(model: String) -> Array:
 				continue
 			var am := ArrayMesh.new()
 			am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, src.surface_get_arrays(i))
+			Ladetakt.menge(Ladetakt.NETZ * 2)
 			var role := 0
 			if nm.begins_with("Sandstone"):
 				role = 1

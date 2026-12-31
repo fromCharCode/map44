@@ -365,6 +365,8 @@ func sync(f: TrafficFlow, dt: float) -> void:
 		f._advance(i)
 	if f.wait[i] > 3.0:
 		f._stuck(i, dt)
+	if f.at_map_end(i):
+		f.remove(i)                                      # die Autobahn geht weiter, die Karte nicht
 	if f.mode[i] != TrafficFlow.GUIDED:
 		slot = -1
 		dead = true
@@ -384,6 +386,12 @@ func sync(f: TrafficFlow, dt: float) -> void:
 		f.al_r[i] += ((_park_y if _backing else f.al_lat[i]) - f.al_r[i]) * minf((went / 1.8 if _backing else speed * dt / (f.ln[i] * 0.62)), 1.0)      # Hinterachse, läuft nach, rückwärts voraus
 	if f.ext[i] > 0:
 		_extend_plan(f)
+	if f.mw.press[i] == 1:
+		_push_t -= dt
+		if _push_t <= 0.0:
+			_push_t = traffic.rng.randf_range(5.0, 14.0)
+			if f.mw.pushing(i):
+				_flash_t = 0.65                          # Lichthupe auf der Überholspur
 	_flow_a = f.cmd[i]
 	_flow_why = f.why[i]
 	_flow_lead = f.lead[i]
@@ -392,6 +400,7 @@ func sync(f: TrafficFlow, dt: float) -> void:
 
 
 var _lat_sent := 0.0
+var _push_t := 2.0
 var _park_y := 0.0             # einparken: Versatz nach rechts neben der Lücke (TrafficParking), ebenso ausweichen in engen Straßen
 var _alley := false
 var _backing := false
@@ -401,7 +410,7 @@ func _fetch(f: TrafficFlow) -> void:
 	## Bahnverlauf rund ums Fahrzeug holen. Zwischen den Abgleichen darf niemand ins Netz greifen, dort wird gerechnet.
 	var i := slot
 	way_s = f.s[i]
-	if f.rev[i] == _rev and f.pi[i] == way_i and (_geo0 + _geo.size() >= way.size() or _way_left() > 90.0):
+	if f.rev[i] == _rev and f.pi[i] == way_i and (_geo0 + _geo.size() >= way.size() or _way_left() > (90.0 if on_mw == 0 else 350.0)):
 		return                         # die bekannten Bahnen reichen noch
 	_rev = f.rev[i]
 	way = f.path[i]
@@ -415,12 +424,13 @@ func _fetch(f: TrafficFlow) -> void:
 		_geo.append([net.pts[l], net.cum[l], net.len_[l]])
 		if k >= way_i:
 			d += net.len_[l]
-			if d > 150.0:
+			if d > (150.0 if on_mw == 0 else 420.0):
 				break
 	var l0 := way[way_i]
 	var de := net.l_de[l0] if net.l_de[l0] >= 0 else net.l_de[net.c_to[l0]]
-	v_cruise = minf(net.l_v[l0] * drive_fac, v_max)
+	v_cruise = f.wish(i, l0)
 	lane_w = net.l_w[l0]
+	on_mw = net.l_mw[l0]
 	lane_no = net.l_k[l0] if net.l_de[l0] >= 0 else lane_no
 	lane_cnt = net.de_n[de]
 	if f.ext[i] == 0:
@@ -430,6 +440,7 @@ func _fetch(f: TrafficFlow) -> void:
 
 var lane_no := 0               # Fahrstreifen von rechts
 var lane_cnt := 1
+var on_mw := 0                 # 1 Hauptfahrbahn der Autobahn, 2 Rampe
 
 
 ## Punkt auf der eigenen Bahn: x zählt ab Anfang der Bahn unter der Front, darf davor oder dahinter liegen. right =
@@ -753,14 +764,8 @@ func _place(delta: float) -> void:
 	# Höhe: Fahrbahnprofil und Gelände stimmen abseits von Brücken überein. Auf Brücken liegt die Bahn über dem Gelände,
 	# im Tunnel tief darunter.
 	var ry := _way_pt(way_s - (front_ext + axle_r), off).y
-	var gf: float = traffic.terrain.height_at(fp.x, fp.z)
-	var fy := fp.y
-	if fy > gf + 0.08 or (fy < gf - 2.0 and Tunnels.inside(Vector3(fp.x, fy, fp.z))):
-		_rear.y = ry
-	else:
-		fy = maxf(gf, fy)
-		var gr: float = traffic.terrain.height_at(_rear.x, _rear.z)
-		_rear.y = ry if ry > gr + 0.08 else maxf(gr, ry)
+	var fy := _road_y(fp)
+	_rear.y = _road_y(Vector3(_rear.x, ry, _rear.z))
 	var pitch := atan2(fy - _rear.y, wb)
 	pos = Vector3(fp.x - dx * axle_f, lerpf(fy, _rear.y, axle_f / wb), fp.z - dz * axle_f)
 	global_transform = Transform3D(Basis(Vector3.UP, heading) * Basis(Vector3.RIGHT, pitch), pos)
@@ -776,6 +781,15 @@ func _place(delta: float) -> void:
 		var want := wrapf(atan2(-tang.x, -tang.y) - heading, -PI, PI) - clampf((_side_v + _lat_v * signf(lane_shift)) / maxf(speed, 2.0), -0.3, 0.3)
 		steer = lerpf(steer, clampf(want, -0.6, 0.6), minf(delta * 12.0, 1.0))
 	_body(delta)
+
+
+## Höhe der Fahrbahn unter einer Achse. Vorder- und Hinterachse werden einzeln gefragt: Am Portal ist die eine schon draußen, während
+## über der anderen noch der Hang liegt. Auch dort, wo die Decke erst beginnt, gilt die Röhre und nicht das Gelände darüber.
+func _road_y(p: Vector3) -> float:
+	var g: float = traffic.terrain.height_at(p.x, p.z)
+	if p.y >= g or (p.y < g - 0.25 and Tunnels.inside(p)):
+		return p.y
+	return g
 
 
 func _body(delta: float) -> void:
@@ -855,8 +869,8 @@ func _tail_cap(dt: float) -> float:
 	var net := traffic.flow.net
 	var l := traffic.flow.lane[slot]
 	var at := traffic.flow.s[slot]
-	if net.l_de[l] >= 0 and net.len_[l] - at > 14.0 and at > 6.0:
-		return INF
+	if net.l_de[l] >= 0 and net.len_[l] - at > 14.0 and at > 6.0 and not (on_mw == 1 and lane_shift != 0.0):
+		return INF                     # auf der Autobahn zählt auch, wer beim Hinüberziehen aus der Schlange noch vor mir steht
 	var fw := Vector2(-sin(heading), -cos(heading))
 	var me := Vector2(pos.x, pos.z)
 	var my_y := lane_shift - _side
@@ -893,7 +907,9 @@ func _tail_cap(dt: float) -> float:
 func _scan_ahead() -> void:
 	## Eigene Bahn voraus ab der Front, gleichmäßig abgetastet
 	_reach = clampf(speed * t_gap + speed * speed / 4.0 + 20.0, 28.0, 85.0)
-	_ahead_step = 3.0 if _reach < 45.0 else 5.0
+	if on_mw > 0:
+		_reach = maxf(_reach, minf(speed * 1.2 + speed * speed / 12.0 + 20.0, 340.0))      # Anhalteweg, bei 200 km/h rund 340 m
+	_ahead_step = 3.0 if _reach < 45.0 else maxf(5.0, _reach / 24.0)
 	_ahead.clear()
 	var n := int(_reach / _ahead_step) + 2
 	var left := _way_left()
@@ -987,7 +1003,15 @@ func _solids() -> void:
 			if vl < -2.0:
 				continue                             # kommt entgegen: _threat
 			# Vor einem Liegenbleiber hält man so viel Abstand, dass man noch um ihn herumkommt
-			if speed > 0.5 and gap > 4.5 and _parked(o[0]):
+			if on_mw == 1 and lane_cnt > 1:
+				if lane_shift != 0.0:
+					# Bin ich schon beim Hinüberziehen, zählt, wo ich dort sein werde
+					var aside := maxf(absf(lane_shift) - 1.2 * clampf(speed / 5.0, 0.0, 1.0) * maxf(gap, 0.0) / maxf(speed, 0.5), 0.0) * signf(lane_shift)
+					if absf(pr.y - aside + _side) > room:
+						continue
+				elif vl < 1.0:
+					gap = maxf(gap - TrafficFlow.STAND_OFF, 0.3)
+			elif speed > 0.5 and gap > 4.5 and _parked(o[0]):
 				gap -= 3.2
 			_note(gap, maxf(vl, 0.0), o[0])
 			continue
@@ -1116,6 +1140,8 @@ func _evade_think(delta: float) -> void:
 		if traffic.rng.randf() < 0.35:
 			_flash_t = 0.7
 		_honk_now()
+	if on_mw == 1 and lane_cnt > 1:
+		return                                        # hier wechselt man den Fahrstreifen (MotorwayFlow), statt sich vorbeizuschieben
 	if _alley:
 		return                                        # neben der Fahrgasse stehen geparkte Wagen, vorbei oder zurück regelt Alleys
 	# Umfahren kann nur der Erste in der Schlange, und den drängen die Wagen hinter ihm
@@ -1382,7 +1408,7 @@ func _ped_cap() -> float:
 	_zebra = stop_at
 	if cap < 0.5 and speed < 0.3:
 		_ped_t += THINK
-		if _ped_t > 15.0:
+		if _ped_t > 15.0 and on_mw != 1:              # auf der Autobahn wechselt man den Fahrstreifen, statt sich vorbeizutasten
 			cap = 1.5
 			if _ped_t > 19.0:
 				_ped_t = 0.0

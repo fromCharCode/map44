@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://du4wp5cmbpnko"
+path="res://.godot/imported/bildpunkt_schutz.glsl-485a0591a0149496fad1e4cd03961bba.res"
+
+[deps]
+
+source_file="res://shaders/bildpunkt_schutz.glsl"
+dest_files=["res://.godot/imported/bildpunkt_schutz.glsl-485a0591a0149496fad1e4cd03961bba.res"]
+
+[params]
+

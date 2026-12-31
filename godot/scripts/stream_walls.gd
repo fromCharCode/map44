@@ -161,6 +161,7 @@ static func build(parent: Node3D, t: Terrain) -> void:
 		var mat: Material = parent.get("mat_fence")
 		var mi := MeshInstance3D.new()
 		mi.mesh = fence.commit()
+		Ladetakt.menge(Ladetakt.NETZ * 2)
 		mi.material_override = mat
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.visibility_range_end = 260.0

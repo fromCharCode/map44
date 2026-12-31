@@ -17,7 +17,7 @@ void light() {
 	// blanke Teile (Felgen, Zierleisten) spiegeln in ihrer eigenen Farbe, der Lack unter dem Klarlack nicht
 	float bare = METALLIC * (1.0 - pk);
 	vec3 f = mix(vec3(0.04), ALBEDO, bare);
-	f += (1.0 - f) * pow(1.0 - lh, 5.0);
+	f += (1.0 - f) * pow(max(1.0 - lh, 0.0), 5.0);
 	vec3 rad = LIGHT_COLOR * ATTENUATION * nl;
 	float a = max(ROUGHNESS * ROUGHNESS, 0.0035);
 	float g = 0.25 / max(mix(nl * nv, 1.0, a * 0.5), 1e-3);
@@ -31,7 +31,7 @@ void light() {
 		float high = max(dot(LIGHT, up), 0.0);
 		vec3 road = LIGHT_COLOR / PI * high * vec3(0.150, 0.149, 0.145) * mix(0.15, 1.0, ATTENUATION);
 		float low = smoothstep(0.03 + ROUGHNESS, -0.12 - ROUGHNESS, dot(reflect(-VIEW, NORMAL), up));
-		float fr = 0.04 + 0.96 * pow(1.0 - nv, 5.0) * (1.0 - 0.7 * ROUGHNESS);
+		float fr = 0.04 + 0.96 * pow(max(1.0 - nv, 0.0), 5.0) * (1.0 - 0.7 * ROUGHNESS);
 		SPECULAR_LIGHT += road * low * fr * SPECULAR_AMOUNT * road_gain.x;
 		DIFFUSE_LIGHT += road * (0.5 - 0.5 * dot(NORMAL, up)) * (1.0 - fr) * pk * road_gain.y;
 	}

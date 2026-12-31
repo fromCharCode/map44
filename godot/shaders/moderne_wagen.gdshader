@@ -44,6 +44,6 @@ void fragment() {
 	AO_LIGHT_AFFECT = 0.4;
 	float e = min(-log(1.0 - 0.985 * COLOR.a * COLOR.a) / 1.6, 1.3);
 	// Klarlack: ein Rest der Deckenleuchten spiegelt sich auch auf dunklen Wagen
-	float glanz = teil <= 1 ? 0.035 * pow(clamp(1.0 - dot(NORMAL, VIEW), 0.0, 1.0), 2.0) + 0.010 : 0.0;
+	float glanz = teil <= 1 ? 0.035 * pow(abs(clamp(1.0 - dot(NORMAL, VIEW), 0.0, 1.0)), 2.0) + 0.010 : 0.0;
 	EMISSION = (c + glanz) * lampe * (e * raum_licht * mix(0.75, 1.0, ao));
 }

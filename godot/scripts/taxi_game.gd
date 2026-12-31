@@ -41,6 +41,7 @@ var _figure: Node3D
 var _fig_type := -1
 var rng := RandomNumberGenerator.new()
 var enabled := true
+var on_foot := false          # Fahrer ist ausgestiegen: keine neuen Aufträge, niemand steigt ein oder aus, das Taxameter läuft weiter
 var mode_taxi := true         # false = freier Modus (keine Aufträge, kein Taxameter)
 var offers: Array = []        # Funkaufträge zur Auswahl: {pickup, pname, dest, dname, trip_km, fare, ptype}
 var _offers_t := 0.0
@@ -178,7 +179,13 @@ func _process(delta: float) -> void:
 	var v := absf(player.speed)
 	if Input.is_action_just_pressed("taxi_mode"):
 		toggle_mode()
-	_fuel(delta, pp, v)
+	if on_foot and state != BESETZT and state != ANFAHRT:
+		at_stand = ""
+		_stand_t = 0.0
+		if state == FREI:
+			return
+	if not on_foot:
+		_fuel(delta, pp, v)
 	shift_t += delta
 	if OS.has_environment("DRESDEN_TAXI_FIG") and shift_t > 2.0 and not _beam.visible:
 		# Diagnose: Fahrgastfigur neben dem Wagen zeigen
@@ -260,7 +267,7 @@ func _process(delta: float) -> void:
 			elif _offer_t <= 0.0 or pp.distance_to(pickup) > 6000.0:
 				hud.message("Fahrgast hat ein anderes Taxi genommen", 3.0)
 				_reset(4.0)
-			elif _flat_dist(pp, pickup) < 9.0 and v < 0.6:
+			elif _flat_dist(pp, pickup) < 9.0 and v < 0.6 and not on_foot:
 				state = EINSTEIGEN
 				_timer = 2.5
 				_figure.visible = false
@@ -303,7 +310,7 @@ func _process(delta: float) -> void:
 				damage_cost += minf(Breakables.last_cost, 40.0) * float(Breakables.broken - _broken0)
 				comfort = maxf(comfort - 0.25, 0.0)
 				_broken0 = Breakables.broken
-			if _flat_dist(pp, dest) < 12.0 and v < 0.6:
+			if _flat_dist(pp, dest) < 12.0 and v < 0.6 and not on_foot:
 				state = AUSSTEIGEN
 				_timer = 2.5
 				# Bewertung in Sternen: ruhige Fahrt, Pünktlichkeit bei eiligen Fahrgästen, Schäden

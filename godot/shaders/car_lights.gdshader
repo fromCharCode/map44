@@ -91,7 +91,7 @@ void fragment() {
 		float w = max(fwidth(UV.y), length(vec2(dFdx(UV.y), dFdy(UV.y))));
 		vec4 h = lamp_well(c, vec3(dot(d, t), dot(d, b), -dot(d, n)), w);
 		vec3 nl = normalize(mat3(VIEW_MATRIX) * (MODEL_NORMAL_MATRIX * (t * h.x + b * h.y + n * h.z)));
-		float fr = pow(1.0 - face, 5.0);
+		float fr = pow(max(1.0 - face, 0.0), 5.0);
 		NORMAL = normalize(mix(nl, NORMAL, smoothstep(0.15, 0.5, fr)));        // flach gesehen spiegelt das Streuglas
 		float on = lights_on * (1.0 - dark);
 		float beam = pow(clamp(to_eye, 0.0, 1.0), 14.0);
@@ -120,7 +120,7 @@ void fragment() {
 	} else if (k == 0) {
 		// Linse: aus der Achse gesehen gleißend, von der Seite nur ein schwacher Kern
 		float beam = pow(clamp(to_eye, 0.0, 1.0), 14.0);
-		float core = pow(clamp(dot(NORMAL, fwd), 0.0, 1.0), 6.0);
+		float core = pow(max(clamp(dot(NORMAL, fwd), 0.0, 1.0), 0.0), 6.0);
 		// Außerhalb des Kegels zeigt die Linse nur das kleine Bild der Lichtquelle, das mit dem Blickwinkel wandert
 		vec3 off = (VIEW - fwd * to_eye) * 0.62 - (NORMAL - fwd * dot(NORMAL, fwd));
 		float spot = exp(-dot(off, off) * 26.0) * step(0.0, to_eye);

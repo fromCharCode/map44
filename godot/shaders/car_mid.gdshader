@@ -131,7 +131,7 @@ void fragment() {
 		vec4 house = car_town((INV_VIEW_MATRIX * vec4(reflect(-VIEW, NORMAL), 0.0)).xyz);
 		house.a *= smoothstep(0.35, 0.8, ao) * (1.0 - smoothstep(0.07, 0.35, paint * g));
 		vec3 f0 = mix(vec3(0.16 * spec * spec), col, metal);
-		glow += house.rgb * house.a * (f0 + (1.0 - f0) * pow(1.0 - ndv, 5.0));
+		glow += house.rgb * house.a * (f0 + (1.0 - f0) * pow(max(1.0 - ndv, 0.0), 5.0));
 		spec *= 1.0 - house.a;
 	}
 	pk = paint;

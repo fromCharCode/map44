@@ -112,6 +112,7 @@ static func _erde(knoten: Node3D, t: Terrain, ring: PackedVector2Array) -> void:
 	var mi := MeshInstance3D.new()
 	mi.name = "Erde"
 	mi.mesh = st.commit()
+	Ladetakt.menge(Ladetakt.NETZ * 2)
 	mi.material_override = _erdstoff
 	mi.visibility_range_end = 400.0
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

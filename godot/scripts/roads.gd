@@ -36,6 +36,11 @@ func build(t: Terrain, c: Dictionary, idx: RoadIndex) -> void:
 	var fit: Array = []
 	var fit_job := Terrain.Parallel.start(1, func build_1(_k: int) -> void: fit.append(BridgeCache.rails(terrain.data_dir.trim_suffix("/").get_file(), _fit_inputs(), _fit_rails.bind(city.get("bridge_rails", [])))))
 	terrain.set_roads(c)             # Bordsteinlinien und angepasstes Gelände vor allem, was auf der Straße liegt
+	# Autobahn: berichtigte Achsen und Aufteilung, danach stimmt auch der Straßenindex wieder
+	var bahn := Autobahn.laden(self, terrain, [c] if is_same(c, city) else [c, city])
+	if bahn != null:
+		index.cells.clear()
+		index.build(c["roads"])
 	Terrain.trace("")
 	_materials()
 	_find_junctions()
@@ -45,8 +50,10 @@ func build(t: Terrain, c: Dictionary, idx: RoadIndex) -> void:
 	# Markierungen, Gleise und Straßenbett sammeln nur Punkte in eigene Listen: Das läuft neben dem Bau der Brücken her.
 	# Netze und Körper legt danach allein dieser Thread an.
 	var bed := {}
-	var teile := Terrain.Parallel.start(3, func build_2(k: int) -> void:
-		if k == 0:
+	var teile := Terrain.Parallel.start(3 if bahn == null else 4, func build_2(k: int) -> void:
+		if k == 3:
+			bahn.sammeln()
+		elif k == 0:
 			_find_halts()
 			for r in city["roads"]:
 				_markings(r)
@@ -56,7 +63,7 @@ func build(t: Terrain, c: Dictionary, idx: RoadIndex) -> void:
 			for rl in city["rails"]:
 				_rail(rl)
 		else:
-			_street_bed(terrain.curbs, bed))
+			_street_bed(terrain.curbs if bahn == null else _bahn_borde, bed))
 	_bridges(fit, fit_job)
 	Terrain.trace("brücken")
 	Terrain.Parallel.wait(teile)
@@ -75,6 +82,8 @@ func build(t: Terrain, c: Dictionary, idx: RoadIndex) -> void:
 		pm.albedo_color = Color(0.93, 0.93, 0.91)
 		pm.roughness = 0.6
 		_flush3d(_gp, pm, 260.0, false)
+	if bahn != null:
+		bahn.fertig()
 	_flush(_rl, rail_mat, 260.0)
 	_flush_sleepers()
 	_flush_bed(bed)
@@ -89,9 +98,17 @@ func build(t: Terrain, c: Dictionary, idx: RoadIndex) -> void:
 	_plates = null
 
 
+var _bahn_borde: Array = []      # Bordlinien ohne die Stücke auf der Autobahndecke (autobahn.gd)
+var _bahn_gel_weg: Array = []    # Geländer der Karte, die an der Autobahn entfallen: [x, z, x, z, Höhe]
+var _bahn_platten := {}           # Brücken aus city["bridges"], deren Platte autobahn.gd baut
+var _bahn_gelaender: Array = []   # Geländer dazu, Format wie _slab_rails
+
+
 func _bridges(fit: Array, fit_job: int) -> void:
 	for b in city["bridges"]:
-		_bridge(b)
+		if not _bahn_platten.has(int(b["id"])):         # Autobahnbrücken baut autobahn.gd unter ihrer Decke
+			_bridge(b)
+	_slab_rails.append_array(_bahn_gelaender)
 	Terrain.trace("brücken_platten")
 	var arches: Dictionary = city.get("bridge_arches", {})
 	var stone_parts := {}
@@ -115,6 +132,12 @@ func _bridges(fit: Array, fit_job: int) -> void:
 	Terrain.trace("standardpfeiler")
 	Terrain.Parallel.wait(fit_job)
 	var fitted: Array = fit[0]
+	if not _bahn_gel_weg.is_empty():
+		# Das Einpassen läuft neben dem Laden der Autobahn und kennt deren Wegfall nicht
+		fitted = fitted.filter(func(g: Array) -> bool:
+			var m := Vector2(float(g[0]) + float(g[2]), float(g[1]) + float(g[3])) * 0.5
+			return not _bahn_gel_weg.any(func(p: Array) -> bool:
+				return absf(float(g[4]) - float(p[4])) < 2.0 and m.distance_to(Geometry2D.get_closest_point_to_segment(m, Vector2(p[0], p[1]), Vector2(p[2], p[3]))) < 1.0))
 	Terrain.trace("geländer_einpassen")
 	_bridge_rails(fitted + _slab_rails)
 	Terrain.trace("geländer")
@@ -436,6 +459,8 @@ func _markings(r: Dictionary) -> void:
 	var w: float = r["width"]
 	var pts: Array = r["pts"]
 	var deck: bool = bool(r["bridge"])
+	if r.has("ab"):
+		return                                          # Autobahn und Rampen: autobahn.gd
 	_wear(r, deck)
 	if BridgeMasonry.unmarked(r):                       # Augustusbrücke: Pflaster ohne Markierung
 		return
@@ -979,6 +1004,7 @@ func _flush(buckets: Dictionary, mat: Material, range_end: float) -> void:
 			arr[Mesh.ARRAY_TEX_UV2] = b["uv2"]
 		var mesh := ArrayMesh.new()
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		Ladetakt.netz(arr)
 		var mi := MeshInstance3D.new()
 		mi.mesh = mesh
 		mi.material_override = mat
@@ -1001,8 +1027,11 @@ func _flush3d(buckets: Dictionary, mat: Material, range_end: float, solid: bool)
 		var vv: PackedVector3Array = b["v"]
 		for idx in b["i"]:
 			st.add_vertex(vv[idx])
+			if solid:
+				faces.append(vv[idx])
 		st.generate_normals()
 		var mesh := st.commit()
+		Ladetakt.menge(Ladetakt.NETZ * 2)
 		var mi := MeshInstance3D.new()
 		mi.mesh = mesh
 		mi.material_override = mat
@@ -1010,8 +1039,6 @@ func _flush3d(buckets: Dictionary, mat: Material, range_end: float, solid: bool)
 		mi.visibility_range_end_margin = 30.0
 		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		add_child(mi)
-		if solid:
-			faces.append_array(mesh.get_faces())
 	if solid:
 		_static_faces(faces, "guard")
 
@@ -1129,6 +1156,7 @@ func _lod2_bridge(bm: Dictionary, stone := false) -> void:
 		arr[Mesh.ARRAY_NORMAL] = sf["n"]
 		arr[Mesh.ARRAY_TEX_UV] = sf["uv"]
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		Ladetakt.netz(arr)
 		mesh.surface_set_material(mesh.get_surface_count() - 1, mat)
 	if all_faces.is_empty():
 		return
@@ -1411,6 +1439,7 @@ func _bridge(b: Dictionary) -> void:
 		arr[Mesh.ARRAY_TEX_UV] = arrs[2]
 		arr[Mesh.ARRAY_INDEX] = arrs[3]
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		Ladetakt.netz(arr)
 		mesh.surface_set_material(mesh.get_surface_count() - 1,
 			deck_mat if key == "road" else (_ballast_mat() if key == "ballast" else _walk_mat()))
 	if not sv.is_empty():
@@ -1556,6 +1585,7 @@ func _flush_bed(cells: Dictionary) -> void:
 		arr[Mesh.ARRAY_INDEX] = b["i"]
 		var mesh := ArrayMesh.new()
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		Ladetakt.netz(arr)
 		mesh.surface_set_material(0, terrain.material)
 		var mi := MeshInstance3D.new()
 		mi.mesh = mesh

@@ -718,6 +718,7 @@ func _abgeben(mm: MultiMesh, xfs: Array, farben: Array = []) -> void:
 		OS.delay_usec(350)
 	mm.instance_count = xfs.size()
 	mm.buffer = RenderUtil.puffer(xfs, Transform3D.IDENTITY, mm.use_colors, farben, false, [])
+	Ladetakt.viele(mm)
 
 
 static func _instanz(netz: Mesh, farbig: bool) -> MultiMeshInstance3D:
@@ -772,6 +773,7 @@ func _fuelle(v: Array, hoehe: float) -> void:
 		mm.instance_count = n + 24
 	buf.resize(mm.instance_count * schritt)
 	mm.buffer = buf
+	Ladetakt.viele(mm)
 	mm.visible_instance_count = n
 	mi.custom_aabb = AABB(Vector3(_ort.x - 70.0, hoehe - 70.0, _ort.y - 70.0), Vector3(140.0, 140.0, 140.0))
 
@@ -1568,5 +1570,6 @@ class Netz:
 		a[Mesh.ARRAY_INDEX] = i
 		var netz := dazu if dazu != null else ArrayMesh.new()
 		netz.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		Ladetakt.netz(a)
 		netz.surface_set_material(netz.get_surface_count() - 1, m)
 		return netz
