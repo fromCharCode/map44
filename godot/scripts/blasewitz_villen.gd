@@ -46,10 +46,10 @@ static func vor(tile: Tile, noise: Texture2D, dir: String) -> void:
 	# weil der Ersatz-Renderer dort beim gleichzeitigen Anlegen der Netze vereinzelt abstürzt. Prüfläufe sagen also nichts über das gleichzeitige Laden aus.
 	var einzeln := DisplayServer.get_name() == "headless"
 	for e: Dictionary in liste:
-		var pfad: String = dir + e["datei"] + ".glb"
+		var pfad := _quelle(dir + e["datei"] + ".glb")
 		if ResourceLoader.exists(pfad) and (einzeln or ResourceLoader.load_threaded_request(pfad, "PackedScene") == OK):
 			bereit[pfad] = true
-		pfad = pfad.trim_suffix(".glb") + SAMMEL.ENDUNG
+		pfad = dir + e["datei"] + SAMMEL.ENDUNG
 		if SAMMEL.enabled and ResourceLoader.exists(pfad) and (einzeln or ResourceLoader.load_threaded_request(pfad) == OK):
 			bereit[pfad] = true
 	var weg := {}
@@ -59,8 +59,9 @@ static func vor(tile: Tile, noise: Texture2D, dir: String) -> void:
 		if einzeln and World.quitting:
 			break
 		var szene: PackedScene = null
-		if bereit.has(pfad):
-			szene = (load(pfad) if einzeln else ResourceLoader.load_threaded_get(pfad)) as PackedScene
+		var quelle := _quelle(pfad)
+		if bereit.has(quelle):
+			szene = (load(quelle) if einzeln else ResourceLoader.load_threaded_get(quelle)) as PackedScene
 		var neben := pfad.trim_suffix(".glb") + SAMMEL.ENDUNG
 		var sammel: Resource = null
 		if bereit.has(neben):
@@ -89,6 +90,10 @@ static func vor(tile: Tile, noise: Texture2D, dir: String) -> void:
 	aussehen(tile.city, dir)
 
 
+static func _quelle(glb: String) -> String:
+	return Geruest.haus(glb) if SAMMEL.enabled else glb
+
+
 static func modelle(dir: String, key: String) -> Array:
 	var d = JSON.parse_string(FileAccess.get_file_as_string(dir + "modelle.json")) if FileAccess.file_exists(dir + "modelle.json") else null
 	return (d as Dictionary).get(key, []) if d is Dictionary else []
@@ -114,7 +119,7 @@ static func _entlasten(modul: StadtteilBauten) -> void:
 	## kostet noch einmal so viel, und näher als 110 m stehen nur wenige Häuser zugleich
 	StadtteilBauten._schloss.lock()
 	for mi in modul.get_children():
-		if not mi is MeshInstance3D:
+		if not mi is MeshInstance3D or mi.mesh is Netzplatz:
 			continue
 		var netz := mi.mesh as ArrayMesh
 		for i in netz.get_surface_count():

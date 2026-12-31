@@ -148,26 +148,26 @@ const vec3 DURCH_RAND = vec3(1.02, 1.05, 0.72);
 // Weiches Rauschen braucht vier davon je Stufe und kostete in einer Allee 0,3 ms mehr
 float veg_korn(vec2 zelle, float punkt) {
 	bool grob = punkt > 0.65;
-	float stark = grob ? 1.7 * (1.0 - smoothstep(0.8, 2.1, punkt)) : 3.0 * smoothstep(0.02, 0.10, punkt) * (1.0 - 0.7 * smoothstep(0.35, 0.65, punkt));
+	float stark = grob ? 0.6 * (1.0 - smoothstep(0.8, 2.1, punkt)) : 1.3 * smoothstep(0.02, 0.10, punkt) * (1.0 - 0.7 * smoothstep(0.35, 0.65, punkt));
 	zelle *= grob ? 0.4 : 1.0;
 	zelle.x += 0.5 * mod(floor(zelle.y), 2.0);
 	vec2 blatt = floor(zelle);
 	vec2 rand = zelle - blatt;
 	rand *= 1.0 - rand;
-	return max(1.0 + (veg_hash(blatt) - 0.5) * 4.0 * min(rand.x, rand.y) * stark, 0.15);
+	return max(1.0 + (veg_hash(blatt) - 0.5) * 4.0 * min(rand.x, rand.y) * stark, 0.5);
 }
 
 // Farbe des Lichts, das durch ein Blatt kommt. fleck = veg_luecke: Das Licht in den Flecken ist schon durch andere Blätter
 // gegangen, es ist schwächer und grüner als am freien Kronenrand. blatt = Grün der Blattzeichnung (linear): Adern und
 // überlappende Blätter lassen weniger durch, ohne das wäre ein Fleck eine einfarbige Fläche
 vec3 veg_durch(float fleck, float blatt) {
-	return mix(DURCH_RAND, vec3(0.70, 0.80, 0.54), fleck) * mix(0.55, 1.25, smoothstep(0.045, 0.115, blatt));
+	return mix(DURCH_RAND, vec3(0.70, 0.80, 0.54), fleck) * mix(0.74, 1.69, smoothstep(0.045, 0.115, blatt));
 }
 
 // Blattlicht: weicher Übergang zur Schattenseite, Durchlicht gelbgrün und stark gegen die Sonne, matter Glanz
 // sky = Himmelssicht: ein kleiner Teil des Sonnenlichts streut durch die Krone und erreicht auch beschattete Blätter.
 // streu = Anteil im Inneren und außen
-uniform vec2 streu = vec2(0.03, 0.10);
+uniform vec2 streu = vec2(0.012, 0.05);
 
 void veg_scatter(vec3 lc, float sky, float thin, inout vec3 dif) {
 	dif += lc * 0.31831 * vec3(0.94, 1.0, 0.84) * thin * mix(streu.x, streu.y, sky);

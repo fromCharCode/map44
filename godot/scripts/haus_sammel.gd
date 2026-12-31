@@ -11,6 +11,7 @@ extends RefCounted
 ## Passt eine Datei nicht zum Modell, bleibt das Haus, wie es ist.
 ## Dazu stehen die Dreiecke der Kollision in der Datei: Auch sie aus dem Netz zu lesen kostet den Kachelfaden je Haus ein Bild des Hauptfadens.
 
+const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
 const ENDUNG := ".sammel.res"
 const FASSUNG := 4                                      # erhöhen, wenn sich der Aufbau der Datei ändert
 const STUFEN := ["mittel", "fern"]
@@ -60,6 +61,7 @@ static func ersetzen(paare: Array) -> int:
 		var erste := zeilen.size() / (FELDER.size() * 4)
 		var neu := PackedFloat32Array()
 		var ganz := true
+		var geruest := _stufe(modul, STUFEN[0]).mesh is Netzplatz      # dann gibt es keine eigenen Flächen, auf die das Haus zurückfallen könnte
 		for nm: String in datei.get_meta("stoffe"):
 			var z := _zeile(mats.get(nm))
 			ganz = ganz and not z.is_empty()
@@ -69,8 +71,13 @@ static func ersetzen(paare: Array) -> int:
 			for i in netz.get_surface_count():
 				ganz = ganz and (netz.surface_get_name(i) in FLAECHEN or mats.has(netz.surface_get_name(i)))
 		if not ganz:
-			push_warning("Sammelnetz: Werkstoff fehlt oder ohne Tabellenform an %s, das Haus behält seine Flächen" % modul.name)
-			continue
+			push_warning("Sammelnetz: Werkstoff fehlt oder ohne Tabellenform an %s, das Haus %s" % [modul.name, "zeigt dort Putz" if geruest else "behält seine Flächen"])
+			if not geruest:
+				continue
+			neu.clear()
+			for nm: String in datei.get_meta("stoffe"):
+				var z := _zeile(mats.get(nm))
+				neu.append_array(z if not z.is_empty() else _zeile(mats["Putz"]))
 		zeilen.append_array(neu)
 		zahl += 1
 		for st: String in STUFEN:
@@ -93,7 +100,7 @@ static func ersetzen(paare: Array) -> int:
 		mi.mesh = netz
 		for i in netz.get_surface_count():
 			var nm := netz.surface_get_name(i)
-			mi.set_surface_override_material(i, sammel[nm] if sammel.has(nm) else mats[nm])
+			mi.set_surface_override_material(i, sammel[nm] if sammel.has(nm) else mats.get(nm, mats["Putz"]))
 		mi.set_instance_shader_parameter("block", f[2])
 	return zahl
 
@@ -108,6 +115,8 @@ static func passt(datei: Resource, root: Node, glb: String) -> bool:
 		var mi := _stufe(root, st)
 		if mi == null or not datei.has_meta(st):
 			return false
+		if mi.mesh is Netzplatz:                        # Gerüst: Den Abdruck des Modells hat geruest_bauen.gd vermerkt
+			return datei.has_meta("kollision") and datei.get_meta("abdruck") == root.get_meta(&"abdruck", "")
 		netze[st] = mi.mesh
 	var ko := _stufe(root, "kollision")
 	if ko == null or not datei.has_meta("kollision"):
@@ -224,8 +233,6 @@ static func _bauen() -> Dictionary:
 			code = code.replace(ecken, kopfteil + ecken + "\n\tzeile = floor(CUSTOM0.r * 255.0 + 0.5) + float(block);")
 			code = code.replace(kopf, kopf + holen).strip_edges() + "\n}\n"
 			for g: String in ["Sammel", "Stein"]:
-				var sh := Shader.new()
-				sh.code = code.replace("cull_disabled", "cull_back") if g == "Sammel" else code
-				_shader[g] = sh
+				_shader[g] = WERKSTOFF_VORRAT.eigener(code.replace("cull_disabled", "cull_back") if g == "Sammel" else code)
 	_schloss.unlock()
 	return _shader

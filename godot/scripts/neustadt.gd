@@ -162,7 +162,7 @@ static var _stand := -1.0
 static func einbauen(tile: Tile, noise: Texture2D) -> void:
 	var weg := {}
 	for e in BAUTEN:
-		if ResourceLoader.exists(DIR + MODELLE + String(e["file"])):
+		if Geruest.da(DIR + MODELLE + String(e["file"])):
 			for g in e["gids"]:
 				weg[g] = true
 	if weg.is_empty():
@@ -172,14 +172,14 @@ static func einbauen(tile: Tile, noise: Texture2D) -> void:
 	if leben.has("monuments"):
 		leben["monuments"] = (leben["monuments"] as Array).filter(func(m) -> bool:
 			if str(m[0]) == "mon_fountain" and RUNDBRUNNEN.distance_to(Vector2(m[1], m[2])) < 2.0:
-				return not ResourceLoader.exists(DIR + MODELLE + "brunnen_palaisplatz.glb")
-			return not (BRUNNEN.has(str(m[0])) and ResourceLoader.exists(DIR + MODELLE + String(BRUNNEN[str(m[0])]))))
+				return not Geruest.da(DIR + MODELLE + "brunnen_palaisplatz.glb")
+			return not (BRUNNEN.has(str(m[0])) and Geruest.da(DIR + MODELLE + String(BRUNNEN[str(m[0])]))))
 		for m in leben["monuments"]:
 			if VERSETZT.has(str(m[0])):
 				m[1] = VERSETZT[str(m[0])].x
 				m[2] = VERSETZT[str(m[0])].y
 	# Der Wasserspiegel der Karte liegt am Palaisplatz tiefer als der des Modells und ragt auf einer Seite über den Beckenrand
-	if ResourceLoader.exists(DIR + MODELLE + "brunnen_palaisplatz.glb"):
+	if Geruest.da(DIR + MODELLE + "brunnen_palaisplatz.glb"):
 		tile.city["water"] = (tile.city.get("water", []) as Array).filter(func(w) -> bool:
 			var p: Array = w["rings"][0][0]
 			return (w["rings"][0] as Array).size() > 60 or Vector2(p[0], p[1]).distance_to(RUNDBECKEN) > 12.0)
@@ -187,12 +187,12 @@ static func einbauen(tile: Tile, noise: Texture2D) -> void:
 		var p: Array = b["pts"][0]
 		for m: Vector2 in STUFENMAUERN:
 			if m.distance_to(Vector2(p[0], p[1])) < 0.5:
-				return not ResourceLoader.exists(DIR + MODELLE + String(STUFENMAUERN[m]))
+				return not Geruest.da(DIR + MODELLE + String(STUFENMAUERN[m]))
 		return true)
 	var sport: Dictionary = tile.city.get("sports", {})
 	if sport.has("bleachers"):
 		sport["bleachers"] = (sport["bleachers"] as Array).filter(func(b) -> bool: return TRIBUENE.distance_to(Vector2(b[0], b[1])) > 3.0)
-	if ResourceLoader.exists(DIR + MODELLE + "koenigsufer_stufen.glb"):
+	if Geruest.da(DIR + MODELLE + "koenigsufer_stufen.glb"):
 		tile.city["steps"] = (tile.city.get("steps", []) as Array).filter(func(s) -> bool:
 			var p: Array = s["pts"][0]
 			return not UFERTREPPEN.any(func(q: Vector2) -> bool: return q.distance_to(Vector2(p[0], p[1])) < 0.5))
@@ -209,7 +209,7 @@ static func einbauen(tile: Tile, noise: Texture2D) -> void:
 	var mitte := Tile.center_of(tile.e_km, tile.n_km)
 	for e in BAUTEN:
 		var innen: bool = absf(float(e["x"]) - mitte.x) <= Tile.SIZE * 0.5 and absf(float(e["z"]) - mitte.y) <= Tile.SIZE * 0.5
-		if not innen or World.quitting or not ResourceLoader.exists(DIR + MODELLE + String(e["file"])):
+		if not innen or World.quitting or not Geruest.da(DIR + MODELLE + String(e["file"])):
 			continue
 		_materialien(noise)
 		_eigene(noise)

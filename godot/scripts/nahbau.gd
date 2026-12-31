@@ -2,8 +2,8 @@ class_name Nahbau
 extends Node
 ## Die Einzelteile der großen Bauwerke (Gesimse, Sprossen, Figuren) sind nur aus der Nähe zu sehen, weiter weg steht die Fernstufe.
 ## Ihre Netze liegen deshalb erst im Speicher, wenn die Kamera herankommt: Unter Metal belegt jeder Puffer mindestens 16 KB, und allein
-## die Bauwerke der Altstadt haben davon 185 000, knapp 3 GB. Beim Bau der Kachel gibt aufnehmen() die Netze frei, die Knoten bleiben
-## mit Sichtweite und Werkstoffen stehen. Bis alle Netze wieder eingesetzt sind, bleibt die Fernstufe sichtbar, es entsteht nie eine Lücke.
+## die Bauwerke der Altstadt haben davon 185 000, knapp 3 GB. Beim Bau der Kachel stehen dort nur Platzhalter (geruest.gd), aufnehmen()
+## nimmt sie heraus, die Knoten bleiben mit Sichtweite und Werkstoffen stehen. Bis alle Netze wieder eingesetzt sind, bleibt die Fernstufe sichtbar, es entsteht nie eine Lücke.
 
 const VORLAUF := 70.0                # so weit vor dem Stufenwechsel wird geladen
 const NACHLAUF := 190.0              # so weit dahinter wird wieder freigegeben
@@ -14,7 +14,7 @@ enum { FERN, GEWUENSCHT, LAEDT, SETZT_EIN, NAH, GIBT_FREI }
 
 
 class Bau:
-	var datei := ""
+	var datei := ""                  # Modell oder seine Teiledatei
 	var root: Node3D
 	var grob: MeshInstance3D
 	var weg := NodePath()            # die Einzelteile hängen an der Fernstufe
@@ -46,6 +46,11 @@ static func aufnehmen(tile: Tile) -> void:
 		for c in m.get_children():
 			if c is Node3D and c.scene_file_path != "":
 				me._bauwerk(c as Node3D)
+				if c.has_meta(&"geruest"):
+					c.remove_meta(&"geruest")
+					var rest := Geruest.nachholen(c as Node3D)
+					if rest > 0:
+						print("Gerüst %s: %d Teile ohne Fernstufe sofort geladen" % [c.scene_file_path.get_file(), rest])
 	if me.bauten.is_empty():
 		me.free()
 	else:
@@ -58,7 +63,7 @@ static func offen() -> int:
 
 func _bauwerk(root: Node3D) -> void:
 	var b := Bau.new()
-	b.datei = root.scene_file_path
+	b.datei = Geruest.teile_datei(root.scene_file_path) if root.has_meta(&"geruest") else root.scene_file_path
 	b.root = root
 	for n in root.find_children("grob*", "MeshInstance3D", true, false):
 		b.grob = n as MeshInstance3D
@@ -75,13 +80,13 @@ func _bauwerk(root: Node3D) -> void:
 			netz = (g as MeshInstance3D).mesh
 		elif g is MultiMeshInstance3D and g.has_meta(&"lagen"):
 			netz = (g as MultiMeshInstance3D).multimesh.mesh
-		if netz == null or not netz.resource_path.begins_with(b.datei + "::"):
+		if netz == null or not (netz is Netzplatz or netz.resource_path.begins_with(b.datei + "::")):
 			continue                                 # Figuren aus der gemeinsamen Bibliothek bleiben
 		var stoffe: Array = []
 		if g is MeshInstance3D:
 			for i in (g as MeshInstance3D).get_surface_override_material_count():
 				stoffe.append((g as MeshInstance3D).get_surface_override_material(i))
-		b.teile.append([g, netz.resource_path, stoffe])
+		b.teile.append([g, (netz as Netzplatz).kennung if netz is Netzplatz else netz.resource_path, stoffe])
 		g.visibility_parent = NodePath()             # ohne Netz kennt der Renderer den Knoten nicht und meldet die Abhängigkeit als Fehler
 		_netz_setzen(g, null)
 	if b.teile.is_empty():
@@ -93,6 +98,11 @@ func _bauwerk(root: Node3D) -> void:
 
 
 static func _netz_setzen(g: GeometryInstance3D, netz: Mesh) -> void:
+	if netz == null:
+		if g is MeshInstance3D:
+			Ladetakt.freigeben((g as MeshInstance3D).mesh)
+		elif (g as MultiMeshInstance3D).multimesh != null:
+			Ladetakt.freigeben((g as MultiMeshInstance3D).multimesh.mesh)
 	if g is MeshInstance3D:
 		(g as MeshInstance3D).mesh = netz
 		return
@@ -202,12 +212,16 @@ static func _laden() -> void:
 			ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 				return
 			ResourceLoader.THREAD_LOAD_LOADED:
-				var st := (ResourceLoader.load_threaded_get(_laeuft.datei) as PackedScene).get_state()
-				for i in st.get_node_count():
-					for j in st.get_node_property_count(i):
-						var v: Variant = st.get_node_property_value(i, j)
-						if v is Mesh:
-							_laeuft.netze[(v as Mesh).resource_path] = v
+				var res := ResourceLoader.load_threaded_get(_laeuft.datei)
+				if res is PackedScene:
+					var st := (res as PackedScene).get_state()
+					for i in st.get_node_count():
+						for j in st.get_node_property_count(i):
+							var v: Variant = st.get_node_property_value(i, j)
+							if v is Mesh:
+								_laeuft.netze[(v as Mesh).resource_path] = v
+				else:
+					_laeuft.netze = (res.get_meta("netze") as Dictionary).duplicate()
 			_:
 				push_warning("Nahbau: %s lädt nicht, die Fernstufe bleibt stehen" % _laeuft.datei)
 		_laeuft = null
@@ -223,7 +237,7 @@ static func _laden() -> void:
 	_wunsch.erase(naechstes)
 	naechstes.stand = LAEDT
 	naechstes.beginn = Time.get_ticks_msec()
-	if ResourceLoader.load_threaded_request(naechstes.datei, "PackedScene") == OK:
+	if ResourceLoader.load_threaded_request(naechstes.datei) == OK:
 		_laeuft = naechstes
 
 

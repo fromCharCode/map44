@@ -38,8 +38,8 @@ func _read_tune() -> void:
 			tune[a[0]] = float(a[1])
 const QUALITY_NAMES := ["Niedrig", "Mittel", "Hoch", "Ultra"]
 var quality := 2               # Index in QUALITY_NAMES
-const SPAREN := [1.0, 1.0, 0.91, 0.83, 0.75, 0.67]      # Sparstufe -> Faktor auf die automatische 3D-Auflösung (bildrate.gd)
-var sparen := 0                # 0 = volle Güte, ab 1 Spiegelungen und Streulicht in halber Auflösung
+const SPAREN := [1.0, 0.91, 0.84, 0.77, 0.70, 0.64]      # Sparstufe -> Faktor auf die automatische 3D-Auflösung (bildrate.gd)
+var sparen := 0                # 0 = volle Güte, ab 1 dazu gröberes Streulicht
 var render_scale := -1.0       # 3D-Auflösung; < 1 = FSR2-Hochskalierung (ersetzt TAA); -1 = automatisch
 const WEATHER_NAMES := ["Klar", "Bewölkt", "Regen", "Nach dem Regen", "Nebel"]
 # je Wetter: [Nässe, Wolkendecke, Wolkendunkel, Sonne, Umgebungslicht, Dunst, Trübung der Luft]
@@ -179,11 +179,14 @@ func setup(noise: ImageTexture) -> void:
 	# Messung (perf_run): Sonnenschatten sind der größte Einzelposten (2,3–4,5 ms bei 1080p), weil jede Kaskade
 	# alle Werfer erneut zeichnet. Über 450 m fallen Schatten kaum auf -> kürzere Reichweite, feinere Nahstufen.
 	sun.directional_shadow_max_distance = 450.0
-	sun.directional_shadow_blend_splits = true
+	sun.directional_shadow_blend_splits = false       # ein zweites Abtasten im Übergang kostete 2,5 ms, die Naht ist nicht zu sehen
 	sun.shadow_bias = 0.04
-	sun.shadow_normal_bias = 3.2        # mit 1,6 lagen bei streifender Sonne schräge Streifen auf Autotüren (Suchradius größer als der Versatz)
+	sun.shadow_normal_bias = 1.6
 	sun.shadow_blur = 1.2
-	sun.light_angular_distance = 0.45
+	# Kein Sonnendurchmesser: Der Suchradius der weichen Schatten wächst mit dem Abstand zur vorderen Schattengrenze, und die liegt für hohe
+	# Bauwerke 300 m weit weg (pancake_size). Mit 0,45 Grad waren das über 2 m, Autos, Menschen und Laub warfen in der Nähe gar keinen
+	# Schatten mehr. Ohne spart die Grafikkarte dazu 1 bis 3 ms
+	sun.light_angular_distance = 0.0
 	sun.light_specular = 1.0
 	add_child(sun)
 
@@ -212,7 +215,7 @@ func setup(noise: ImageTexture) -> void:
 	moon.directional_shadow_pancake_size = 300.0
 	moon.shadow_bias = 0.05
 	moon.shadow_normal_bias = 1.8
-	moon.light_angular_distance = 0.5
+	moon.light_angular_distance = 0.0
 	add_child(moon)
 	_add_post_fx()
 	apply_quality(quality)
@@ -255,14 +258,17 @@ func apply_quality(q: int) -> void:
 	env.volumetric_fog_enabled = q >= 2
 	_apply_viewport()
 	var rs := RenderingServer
-	rs.environment_set_ssao_quality([rs.ENV_SSAO_QUALITY_LOW, rs.ENV_SSAO_QUALITY_LOW, rs.ENV_SSAO_QUALITY_MEDIUM, rs.ENV_SSAO_QUALITY_HIGH][q],
-		q < 3, 0.5, 2, 60.0, 300.0)
+	rs.environment_set_ssao_quality(rs.ENV_SSAO_QUALITY_MEDIUM if q >= 2 else rs.ENV_SSAO_QUALITY_LOW, true, 0.5, 2, 60.0, 300.0)
 	rs.environment_set_sdfgi_ray_count(rs.ENV_SDFGI_RAY_COUNT_32 if q >= 3 else rs.ENV_SDFGI_RAY_COUNT_16)
 	# schnell einschwingen: beim Fahren rücken die Kaskaden ständig nach
 	rs.environment_set_sdfgi_frames_to_converge(rs.ENV_SDFGI_CONVERGE_IN_15_FRAMES)
-	rs.directional_shadow_atlas_set_size([2048, 2048, 4096, 8192][q], true)
-	rs.directional_soft_shadow_filter_set_quality([rs.SHADOW_QUALITY_HARD, rs.SHADOW_QUALITY_SOFT_VERY_LOW,
-		rs.SHADOW_QUALITY_SOFT_MEDIUM, rs.SHADOW_QUALITY_SOFT_HIGH][q])
+	# 4096 auch auf Ultra: Eine Karte mit 8192 passt bei keiner Grafikkarte in den Zwischenspeicher, jede Abtastung wird teurer. Zusammen
+	# mit dem Zeichnen 3,8 ms auf der Käthe-Kollwitz-Straße, ohne sichtbaren Unterschied
+	rs.directional_shadow_atlas_set_size([2048, 2048, 4096, 4096][q], true)
+	# Die Filterstufe der Sonnenschatten steht für alle Grafikstufen in project.godot (2 = weich, niedrig). Hier nie setzen: Schon der Aufruf
+	# von directional_soft_shadow_filter_set_quality wirft alle übersetzten Shaderfassungen weg, auch bei gleichem Wert. Das Bild stand
+	# dadurch bei jedem Stufenwechsel (RX 6700 XT 20 s, M5 Pro 3 s). „Hoch“ kostete unter Bäumen außerdem 13 von 48 ms, im Bild war gegen
+	# „niedrig“ nichts zu sehen, weil TAA und FSR2 das Muster mitteln
 	var reach: float = [220.0, 330.0, 450.0, 600.0][q]
 	sun.directional_shadow_max_distance = reach
 	# Grenzen der Schattenstufen in Metern. Die erste reicht nur über das eigene Auto hinaus: Bei 31 m war ein Schattenpunkt
@@ -283,10 +289,10 @@ func _sparen_anwenden() -> void:
 	## Was die Grafikstufe vorgibt, abzüglich dessen, was bildrate.gd auf dieser Karte zurücknimmt
 	var rs := RenderingServer
 	var s := sparen if render_scale <= 0.0 else 0
-	env.ssr_max_steps = mini([32, 48, 96, 160][quality], 96 if s > 0 else 160)
-	rs.environment_set_ssr_half_size(quality < 3 or s > 0)
-	rs.environment_set_ssil_quality(rs.ENV_SSIL_QUALITY_HIGH if quality >= 3 and s == 0 else rs.ENV_SSIL_QUALITY_MEDIUM, true, 0.5, 4, 60.0, 300.0)
-	# Der Schattenfilter gehört nicht hierher: Ihn zu ändern, lässt Godot rund 600 Shaderfassungen neu übersetzen, mitten in der Fahrt
+	# Volle Auflösung der Spiegelungen kostete 3,3 ms und SSIL in „hoch“ 2 ms, beides ohne sichtbaren Gewinn
+	env.ssr_max_steps = [32, 48, 64, 96][quality]
+	rs.environment_set_ssr_half_size(true)
+	rs.environment_set_ssil_quality(rs.ENV_SSIL_QUALITY_MEDIUM if quality >= 3 and s == 0 else rs.ENV_SSIL_QUALITY_LOW, true, 0.5, 4, 60.0, 300.0)
 
 
 func set_sparen(s: int) -> void:

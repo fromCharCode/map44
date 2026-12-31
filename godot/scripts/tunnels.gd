@@ -9,6 +9,7 @@ extends Node3D
 ## Tunnelband abgesenkt (Pipeline), über der Röhre liegt ein Kollisionsdeckel in Geländehöhe.
 ## Tunnels.inside(p) sagt dem Hauptprogramm, dass der Spieler im Tunnel ist (sonst "unter dem Gelände" -> Rücksetzen).
 
+const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
 const Netz := preload("res://scripts/tunnel_netz.gd")
 const Vorplatz := preload("res://scripts/tunnel_vorplatz.gd")   # Fahrbahn vor den Portalen am Waldschlößchen
 const CLEAR := 4.5               # Halle am Brückenkopf Waldschlößchen, wie die Röhren dahinter
@@ -2169,9 +2170,7 @@ func mask_image() -> Image:
 	if _cor.is_empty() and _troege.is_empty() and _zonen.is_empty():
 		return null
 	if Terrain._tun_shader == null:
-		var sh := Shader.new()
-		sh.code = terrain.material.shader.code.replace("\t//@TUNNEL_CUT\n", SCHNITT)
-		Terrain._tun_shader = sh
+		Terrain._tun_shader = WERKSTOFF_VORRAT.eigener(terrain.material.shader.code.replace("\t//@TUNNEL_CUT\n", SCHNITT))
 	_bild = PackedFloat32Array()
 	_bild.resize(4000000)
 	_bild.fill(-1.0)

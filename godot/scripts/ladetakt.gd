@@ -49,6 +49,35 @@ static func menge(us: int) -> void:
 	gewartet += Time.get_ticks_msec() - t0
 
 
+# --- Freigeben in kleinen Mengen --------------------------------------------------------------------------------------------
+# Ein Netz verschwindet erst zwei Bilder nach seiner letzten Verwendung von der Grafikkarte, und zwar im Hauptfaden. Die Einzelteile eines
+# großen Bauwerks haben Tausende Puffer: Gingen sie auf einmal, stand das Bild unter Vulkan 0,1 bis 0,6 s. Deshalb hält sie diese Liste
+# fest und lässt je Bild nur wenige los.
+const PUFFER_JE_BILD := 240
+
+static var _abfall: Array[Mesh] = []
+static var _abfall_sperre := Mutex.new()
+
+
+static func freigeben(m: Mesh) -> void:
+	if m == null or m is Netzplatz or not an or World.quitting:         # hinter dem Ladebild darf alles auf einmal gehen
+		return
+	_abfall_sperre.lock()
+	_abfall.append(m)
+	_abfall_sperre.unlock()
+
+
+## Einmal je Bild im Hauptfaden (World._process)
+static func aufraeumen() -> void:
+	if _abfall.is_empty():
+		return
+	_abfall_sperre.lock()
+	var n := 0
+	while n < PUFFER_JE_BILD and not _abfall.is_empty():
+		n += 20 * maxi(_abfall.pop_back().get_surface_count(), 1)     # Eckpunkte, Merkmale, Indizes je vereinfachter Stufe, dazu das Schattennetz
+	_abfall_sperre.unlock()
+
+
 # --- Kollisionsnetze der Bauwerke -----------------------------------------------------------------------------------------
 # Mesh.get_faces() liest das Netz von der Grafikkarte zurück. Dafür wartet der Hauptfaden, bis sie mit allem fertig ist, und das
 # mehrfach je Bauwerk (Carolabrücke: 130-mal). scripts/dev/kollision_vorrat.gd legt die Dreiecke deshalb vorab ab.
@@ -60,10 +89,16 @@ static var _sperre := Mutex.new()
 
 
 static func schluessel(m: Mesh) -> String:
-	return m.resource_path.get_slice("::", 0) + "/" + m.resource_name
+	return _datei(m) + "/" + m.resource_name
+
+
+static func _datei(m: Mesh) -> String:
+	return (m as Netzplatz).datei if m is Netzplatz else m.resource_path.get_slice("::", 0)
 
 
 static func flaechen(m: Mesh) -> PackedVector3Array:
+	if not m is Netzplatz and m.get_surface_count() == 0:       # Blasewitz: Die Dreiecke kommen dort aus der Sammeldatei (haus_sammel.gd)
+		return PackedVector3Array()
 	_sperre.lock()
 	if not _geladen:
 		_geladen = true
@@ -72,7 +107,7 @@ static func flaechen(m: Mesh) -> PackedVector3Array:
 			_netze = v.get_meta("netze")
 			_stand = v.get_meta("stand")
 	var k := schluessel(m)
-	var datei := m.resource_path.get_slice("::", 0)
+	var datei := _datei(m)
 	if OS.has_feature("editor") and _stand.has(datei) and _stand[datei] != "":
 		# Entwicklerstand: Ein neueres Modell macht den Vorrat ungültig
 		if FileAccess.get_md5(datei) != _stand[datei]:
@@ -88,5 +123,7 @@ static func flaechen(m: Mesh) -> PackedVector3Array:
 	if f.is_empty():
 		if OS.has_feature("editor"):
 			print("Kollisionsvorrat: fehlt ", k)
+		if m is Netzplatz:
+			return (((load(Geruest.teile_datei(datei)) as Resource).get_meta("netze") as Dictionary)[(m as Netzplatz).kennung] as Mesh).get_faces()
 		return m.get_faces()
 	return f

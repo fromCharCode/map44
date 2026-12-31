@@ -6,6 +6,7 @@ extends Node3D
 ## Schlieren. Gezeichnet werden nur die Plätze bis zum letzten belegten, deshalb bleiben die Puffer vorn dicht gefüllt.
 ## Leuchten: Zustand steht in INSTANCE_CUSTOM.y (Bitmuster), weil Instanz-Uniforms im MultiMesh für alle zugleich gelten.
 
+const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
 const RINGS := [115.0, 260.0]                # Grenzen nah/mittel/fern
 const HYST := 12.0
 const STRIDE := 20
@@ -63,8 +64,7 @@ static func lamp_material() -> ShaderMaterial:
 			"run_on": v = "1.0"
 		set_ += "\t%s = %s;\n" % [n[0], v]
 	code = code.replace("void vertex() {", "void vertex() {" + set_)
-	var sh := Shader.new()
-	sh.code = code
+	var sh: Shader = WERKSTOFF_VORRAT.eigener(code)
 	_lamp = ShaderMaterial.new()
 	_lamp.shader = sh
 	for p in src.shader.get_shader_uniform_list():

@@ -32,7 +32,7 @@ UP = np.array([0., 1., 0.])
 
 # Name -> (Quelle, Blattgrund, Blattspitze in Anteilen des Bilds, Zielfarbe linear)
 NESSEL, TRIEB, AMPFER = (.038, .068, .018), (.055, .090, .025), (.048, .085, .023)
-EFEU, JUNG = (.027, .049, .017), (.045, .082, .020)
+EFEU, JUNG = (.042, .078, .025), (.050, .092, .022)
 BLATT = {
     "nessel1": ("nettle_plant", (.487, .832), (.489, .627), NESSEL),
     "nessel2": ("nettle_plant", (.528, .218), (.347, .285), NESSEL),

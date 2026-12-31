@@ -154,7 +154,7 @@ const SCHLOSSHOF_EBENE := Vector2(-0.165, 0.00912)
 
 static func _da(datei: String) -> bool:
 	## Ist das Modell gebaut? Gelände, Mauern und Gebäude der Karte weichen ihm erst dann, sonst bliebe an seiner Stelle ein Loch
-	return ResourceLoader.exists(DIR + datei)
+	return Geruest.da(DIR + datei)
 
 
 static func _hallen() -> Array:
@@ -603,7 +603,7 @@ func build(t: Terrain, noise: ImageTexture) -> void:
 	_photo_walls(t)
 	for lm in LIST:
 		var path: String = DIR + lm["file"]
-		if not ResourceLoader.exists(path):
+		if not Geruest.da(path):
 			continue
 		var x: float = lm["x"]
 		var z: float = lm["z"]
@@ -709,7 +709,7 @@ const FIG_WEITE := 900.0
 
 func _modell2(lm: Dictionary, path: String) -> void:
 	## Neue Wahrzeichen: Knotennamen steuern Sichtweite und Rolle (siehe tools/blender/landmarks/build.py)
-	var root := (load(path) as PackedScene).instantiate() as Node3D
+	var root := Geruest.szene(path)
 	root.position = Vector3(float(lm["x"]), float(lm["y"]), float(lm["z"]))
 	root.rotation.y = deg_to_rad(float(lm["yaw"]))
 	root.name = lm["name"]

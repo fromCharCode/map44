@@ -33,3 +33,6 @@ __pycache__/
 
 # Vorlagenfotos der Denkmäler (Commons, nur Vorlage – nicht ins Repo)
 data/research/denkmal_fotos/*/
+
+# aus den Modellen erzeugt (scripts/dev/geruest_bauen.gd), entsteht vor jedem Export neu
+/godot/assets/geruest/

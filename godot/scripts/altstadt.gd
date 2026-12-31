@@ -722,7 +722,7 @@ static func einbauen_liste(tile: Tile, noise: Texture2D, liste: Array, ordner: S
 	## Netznamen im Modell: haupt_, nah_, fern_, fig_, grob_0 (Fernstufe), weit_0 (ab WEITSTUFE_AB), kollision_
 	var fehlt := {}
 	for e in liste:
-		if not ResourceLoader.exists(ordner + String(e["file"])):
+		if not Geruest.da(ordner + String(e["file"])):
 			fehlt[e.get("gruppe", e["file"])] = true
 	var weg := {}
 	for e in liste:
@@ -1217,7 +1217,7 @@ static func _gangmaske(t: Terrain) -> Image:
 
 func _setzen(e: Dictionary, ordner := DIR) -> void:
 	## Knotennamen steuern Sichtweite und Rolle (siehe tools/blender/landmarks/build.py)
-	var root := (load(ordner + String(e["file"])) as PackedScene).instantiate() as Node3D
+	var root := Geruest.szene(ordner + String(e["file"]))
 	root.position = Vector3(float(e["x"]), float(e["y"]), float(e["z"]))
 	root.rotation.y = deg_to_rad(float(e["yaw"]))
 	root.name = String(e["name"])

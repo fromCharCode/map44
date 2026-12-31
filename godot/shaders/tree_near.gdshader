@@ -130,7 +130,7 @@ void fragment() {
 			c.rgb *= koerper_ton * hell;
 			r = blatt;
 		} else {
-			c = texture(leaf_col, vec3(UV, v_layer));
+			c = texture(leaf_col, vec3(UV, v_layer), -0.5);
 			if (v_kern > 0.5) {
 				// Kern der Schnitthecke: geschlossene Lage aus tiefer sitzenden Blättern, zwischen ihnen kaum dunkler, sonst zeichnen sich die Felder als Gitter ab
 				c.rgb *= mix(0.88, 1.0, smoothstep(0.15, 0.6, c.a));
@@ -153,16 +153,11 @@ void fragment() {
 		vec3 dy = dFdy(VERTEX);
 		if (!IN_SHADOW_PASS) {
 			// Karten, die fast von der Kante gesehen werden, ausblenden: sonst stehen lang gezogene Streifen in der Krone
-			// Aus der Nähe ist die Karte groß und das Punktmuster stünde als durchscheinendes Tuch im Bild. Dort verschwindet
-			// sie Blatt für Blatt: Jede Stelle von Blattgröße hat ihren eigenen Winkel zwischen 9 und 28 Grad. Zur sichtbaren Fläche der
-			// Krone tragen so schräge Karten nur ein Zehntel bei
+			// Ein gleichmäßiges Punktmuster stünde als durchscheinendes Tuch im Bild. Deshalb verschwindet die Karte Blatt für
+			// Blatt: Jede Stelle von Blattgröße hat ihren eigenen Winkel zwischen 13 und 35 Grad
 			float edge = abs(dot(normalize(cross(dx, dy)), VIEW));
-			float nah = 1.0 - smoothstep(8.0, 16.0, -VERTEX.z);
-			float grenze = 0.28;
-			if (nah > 0.0 && edge < 0.52) {
-				grenze = mix(0.28, 0.15 + 0.32 * veg_rauschen(UV * 26.0 + COLOR.g * 61.0), nah);
-			}
-			float breit = mix(0.14, 0.025, nah);
+			float grenze = edge < 0.62 ? 0.22 + 0.35 * veg_rauschen(UV * 26.0 + COLOR.g * 61.0) : 0.0;
+			const float breit = 0.03;
 			if (v_kern < 0.5 && veg_dither(FRAGCOORD.yx + 11.0, t) > smoothstep(grenze - breit, grenze + breit, edge)) {
 				discard;
 			}
@@ -173,7 +168,7 @@ void fragment() {
 		vec3 ty = dy * ux.x - dx * uy.x;
 		float s = 1.0 / max(sqrt(max(dot(tx, tx), dot(ty, ty))), 1e-9);
 		float det = sign(ux.x * uy.y - ux.y * uy.x);
-		n = normalize(n + (tx * m.x - ty * m.y) * s * det * 0.55);
+		n = normalize(n + (tx * m.x - ty * m.y) * s * det);
 		vec3 tint = v_tint * mix(vec3(0.90, 0.93, 0.97), vec3(1.11, 1.07, 0.95), r);
 		ALBEDO = c.rgb * tint * LAUBART[int(v_layer + 0.5)] * korn * mix(1.0, 0.8, wetness);
 		float ao = COLOR.r;

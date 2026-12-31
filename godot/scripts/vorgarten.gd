@@ -72,6 +72,7 @@ var _fein := {}                   # Bauteil oder Strauchmodell -> {Rasterfeld: P
 var _vorrat: Array = []           # [Instanz, {Rasterfeld: Puffer}, Zahlen je Stück, Feldgröße, Strauchstufe oder -1]
 var _reihe := 0                   # nächster Vorrat, der nach einer Bewegung neu gefüllt wird
 var _ort := Vector2(1e9, 0.0)
+var _nochmal := 90               # Bilder nach dem ersten Füllen: Was hinter dem Ladebild gefüllt wird, blieb unsichtbar, bis man 4 m weiter war
 var _grenzen := Rect2()
 var _fest := PackedVector3Array()
 var _gefuellt := 0                # MultiMeshes seit Baubeginn, für die Pausen
@@ -741,6 +742,10 @@ func _process(_delta: float) -> void:
 	if p.distance_squared_to(_ort) > 16.0 and (_grenzen.has_point(p) or _grenzen.has_point(_ort)):      # beim Verlassen einmal leeren
 		_ort = p
 		_reihe = 0
+	elif _nochmal > 0 and _reihe >= _vorrat.size() and _ort.x < 1e8:
+		_nochmal -= 1
+		if _nochmal == 0:
+			_reihe = 0
 	for i in 3:                    # auf mehrere Bilder verteilt
 		if _reihe >= _vorrat.size():
 			return

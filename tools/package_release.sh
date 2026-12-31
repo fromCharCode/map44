@@ -78,6 +78,8 @@ echo "==> Materialtexturen vorbacken (res://texcache)"
 "$GODOT" --headless --path godot -s res://scripts/dev/bake_textures.gd -- --texcache
 
 echo "==> Exportieren"
+# Große Bauwerke in Gerüst und Teiledatei zerlegen (godot/scripts/geruest.gd). Ohne diesen Schritt meldet der Export einen Fehler
+"$GODOT" --headless --path godot --script res://scripts/dev/geruest_bauen.gd
 "$GODOT" --headless --path godot --export-release "Linux" "$ROOT/build/linux/map44.x86_64"
 "$GODOT" --headless --path godot --export-release "Windows" "$ROOT/build/windows/map44.exe"
 # macOS: Exportvorlage macos.zip nötig (offizielles Godot-Vorlagenpaket); arm64 verlangt ETC2/ASTC-Import

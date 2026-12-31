@@ -3,10 +3,21 @@ extends Node3D
 ## Gelände: Höhenraster (float32, 1 m) wird im Vertex-Shader angewendet.
 ## Chunks von 64 m mit zwei Detailstufen; Kollision über HeightMapShape3D.
 
+const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
 const CHUNK := 125.0  # 16×16 Stücke je Kachel (früher 62,5 m = 2048 Instanzen je Kachel: Ruckler beim Einhängen,
                       # ~1000 Zeichenaufrufe allein fürs Gelände)
 const LOD0_N := 125  # 1 m Raster, deckungsgleich mit den Stützstellen von height_at (128 lag bis 2 cm daneben)
+const LODM_N := 50   # 2,5 m Raster
 const LOD1_N := 32   # 4 m Raster
+const LOD2_N := 12   # 10,4 m Raster
+## Wechsel von 1 auf 2,5 m und von dort auf 4 m, gemessen zur Mitte eines Stücks. Bis 300 m im 1-m-Raster waren es auf der
+## Käthe-Kollwitz-Straße 944.000 sichtbare Dreiecke, viele kleiner als ein Bildpunkt (2,6 von 16 ms)
+const WEIT_M := 150.0
+const WEIT_1 := 300.0
+## Von hier an ist auch das 4-m-Raster feiner als nötig: Im Großen Garten standen 1,7 Millionen Dreiecke im Bild, fast alle weit weg
+const WEIT_2 := 700.0
+const SENKUNG_2 := 0.15
+const SENKUNG := 0.05            # Meter: Das gröbere Raster ragt an Kanten sonst durch Markierungen, die knapp über dem Boden liegen
 
 var world_size := 2000.0
 var material: ShaderMaterial
@@ -70,6 +81,8 @@ func build(meta: Dictionary, noise: ImageTexture, dir: String = "res://data/", c
 	if not _grid_cache.has(0):
 		_grid_cache[0] = _grid(LOD0_N)
 		_grid_cache[1] = _grid(LOD1_N)
+		_grid_cache[2] = _grid(LODM_N, SENKUNG)
+		_grid_cache[3] = _grid(LOD2_N, SENKUNG_2)
 	var mesh0: ArrayMesh = _grid_cache[0]
 	var mesh1: ArrayMesh = _grid_cache[1]
 	var n := int(world_size / CHUNK)
@@ -109,16 +122,28 @@ func build(meta: Dictionary, noise: ImageTexture, dir: String = "res://data/", c
 			# (Überblenden zeichnete im Randbereich beide Stufen mit Dither-Transparenz)
 			# Beide Stufen wechseln bei genau derselben Entfernung und ohne `margin`: Ohne Überblenden wirkt der Rand
 			# als Schaltabstand, ein frisch geladenes Feld zwischen 270 und 330 m bliebe in beiden Stufen unsichtbar.
-			m0.visibility_range_end = 300.0
+			m0.visibility_range_end = WEIT_M
 			m0.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 			add_child(m0)
+			for s: Array in [[2, WEIT_M, WEIT_1], [3, WEIT_2, 0.0]]:
+				var mm := MeshInstance3D.new()
+				mm.mesh = _grid_cache[s[0]]
+				mm.position = pos
+				mm.custom_aabb = chunk_aabb
+				mm.material_override = material
+				mm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				mm.visibility_range_begin = s[1]
+				mm.visibility_range_end = s[2]
+				mm.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
+				add_child(mm)
 			var m1 := MeshInstance3D.new()
 			m1.mesh = mesh1
 			m1.position = pos
 			m1.custom_aabb = chunk_aabb
 			m1.material_override = material
 			m1.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			m1.visibility_range_begin = 300.0
+			m1.visibility_range_begin = WEIT_1
+			m1.visibility_range_end = WEIT_2
 			m1.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED
 			add_child(m1)
 
@@ -2538,8 +2563,7 @@ func set_tunnel_mask(img: Image) -> void:
 	## Tunnel bekommen die Variante mit discard (discard kostet ~0,7 ms GPU, wenn er im Shader aller Kacheln steht).
 	if _tun_shader == null:
 		var code: String = material.shader.code
-		_tun_shader = Shader.new()
-		_tun_shader.code = code.replace("\t//@TUNNEL_CUT\n", TUNNEL_CUT)
+		_tun_shader = WERKSTOFF_VORRAT.eigener(code.replace("\t//@TUNNEL_CUT\n", TUNNEL_CUT))
 	var vals := {}
 	for u in RenderUtil.uniformnamen(material.shader.code):         # nicht get_shader_uniform_list(): Die Abfrage wartet im Kachelfaden auf den Hauptfaden
 		vals[u] = material.get_shader_parameter(u)
@@ -2722,7 +2746,8 @@ func _process(delta: float) -> void:
 		material.set_shader_parameter("detail", _detail)
 
 
-func _grid(n: int) -> ArrayMesh:
+func _grid(n: int, senkung := 0.0) -> ArrayMesh:
+	## COLOR.b = Senkung in Metern (shaders/terrain.gdshader); im gewöhnlichen Gelände hat der Kanal sonst keine Bedeutung
 	var step := CHUNK / n
 	var verts := PackedVector3Array()
 	var norms := PackedVector3Array()
@@ -2732,7 +2757,7 @@ func _grid(n: int) -> ArrayMesh:
 		for i in n + 1:
 			verts.append(Vector3(i * step, 0.0, j * step))
 			norms.append(Vector3.UP)
-			cols.append(Color(0, 0, 0, 1))
+			cols.append(Color(0, 0, senkung, 1))
 	var w := n + 1
 	for j in n:
 		for i in n:
@@ -2754,10 +2779,10 @@ func _grid(n: int) -> ArrayMesh:
 		var k := verts.size()
 		verts.append(v0)
 		norms.append(Vector3.UP)
-		cols.append(Color(1, 0, 0, 1))
+		cols.append(Color(1, 0, senkung, 1))
 		verts.append(v1)
 		norms.append(Vector3.UP)
-		cols.append(Color(1, 0, 0, 1))
+		cols.append(Color(1, 0, senkung, 1))
 		idx.append_array([e[0], e[1], k, e[1], k + 1, k])
 	var arr := []
 	arr.resize(Mesh.ARRAY_MAX)

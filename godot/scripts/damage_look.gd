@@ -5,6 +5,7 @@ extends RefCounted
 ## Schadensmaske; detach() stellt das heile Auto wieder her. Die Varianten entstehen zur Laufzeit aus den vorhandenen
 ## Fahrzeug-Shadern: Änderungen an Lack oder Glas gelten dadurch ohne Nacharbeit auch für beschädigte Wagen.
 
+const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
 const DIR := "res://assets/models/cars/damage/"
 const CORE := "res://shaders/damage_core.gdshaderinc"
 const ADD := {"car_paint": "damage_paint", "car_detail": "damage_detail", "car_glass": "damage_glass", "car_lights": "damage_lights", "vehicle_part": "damage_detail", "tram_window": "damage_window", "bus_interior": "damage_inner"}
@@ -212,8 +213,7 @@ static func variant(sh: Shader) -> Shader:
 	if not ADD.has(nm):
 		_variant[key] = null
 		return null
-	var v := Shader.new()
-	v.code = extend_code(nm, sh.code)
+	var v: Shader = WERKSTOFF_VORRAT.eigener(extend_code(nm, sh.code))
 	_variant[key] = v
 	return v
 

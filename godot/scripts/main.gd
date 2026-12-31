@@ -47,7 +47,7 @@ var args := {}
 var frame := 0
 var ready_to_play := false
 var neu_hier := false            # erster Start mit dieser Fassung auf dieser Grafikkarte
-var _shader_vorrat: Resource     # nur beim ersten Start auf dem Mac: alle Shader des Spiels, siehe _build
+var _shader_vorrat: Resource     # nur beim ersten Start: alle Shader des Spiels, siehe _build
 
 var fly_cam: Camera3D
 var fly_yaw := 0.0
@@ -221,9 +221,9 @@ func _build() -> void:
 	erster.load("user://shader.cfg")
 	var kennung := "%s %s %s" % [ProjectSettings.get_setting("application/config/version", ""), RenderingServer.get_video_adapter_name(), RenderingServer.get_current_rendering_driver_name()]
 	neu_hier = erster.get_value("shader", "kennung", "") != kennung
-	# Für den Mac liegen im Paket keine fertig übersetzten Shader. Ohne Vorlauf stand das Bild beim ersten Besuch neuer Gegenden bis zu
-	# vier Sekunden. Der Vorrat (scripts/dev/shader_vorrat.gd) enthält alle, das Laden übersetzt sie nebenher in user://shader_cache
-	var vorlauf := neu_hier and EnvManager._is_metal() and DisplayServer.get_name() != "headless"
+	# Ohne Vorlauf stand das Bild beim ersten Besuch neuer Gegenden bis zu vier Sekunden. Der Vorrat (scripts/dev/shader_vorrat.gd) enthält alle
+	# Shader. Für den Mac liegen im Paket keine fertig übersetzten, dort übersetzt sie schon das Laden nebenher in user://shader_cache
+	var vorlauf := neu_hier and DisplayServer.get_name() != "headless"
 	if vorlauf:
 		ResourceLoader.load_threaded_request("res://assets/shader_vorrat.scn", "", true)
 	await _stage("Stadtteil laden, Shader für die Grafikkarte vorbereiten (nur beim ersten Start) ..." if neu_hier else "Stadtteil laden ...", 30)
@@ -319,6 +319,8 @@ func _build() -> void:
 		while ResourceLoader.load_threaded_get_status("res://assets/shader_vorrat.scn") == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			await get_tree().process_frame
 		_shader_vorrat = ResourceLoader.load_threaded_get("res://assets/shader_vorrat.scn")
+		await Vorwaermen.laufen(self, _shader_vorrat as PackedScene, func(a: float) -> void:
+			loading_label.text = "Shader für die Grafikkarte vorbereiten (nur beim ersten Start) ... %d %%" % int(a * 100.0))
 	await _ruhe_abwarten(90.0 if neu_hier else 4.0)
 	vorkamera.queue_free()
 	print("Pipelines: ", PackedInt64Array([0, 1, 2, 3, 4].map(func(i: int) -> int: return RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_PIPELINE_COMPILATIONS_CANVAS + i))))
@@ -794,7 +796,11 @@ func _refresh_pause_labels() -> void:
 	pause_buttons["quality"].text = "Grafik: " + EnvManager.QUALITY_NAMES[env_mgr.quality]
 	pause_buttons["weather"].text = "Wetter: " + EnvManager.WEATHER_NAMES[env_mgr.weather] + " (F6)"
 	var esc := env_mgr.effective_scale()
-	pause_buttons["scale"].text = "Auflösung: %s%d %%%s" % ["Auto " if env_mgr.render_scale <= 0.0 else "", int(round(esc * 100.0)), " (%s)" % EnvManager.upscaler_name() if esc < 0.99 else " (nativ)"]
+	# Eine feste Auflösung schaltet den Ausgleich der Bildrate ab, das muss dastehen
+	var hinweis := EnvManager.upscaler_name() if esc < 0.99 else "nativ"
+	if not EnvManager._is_metal():
+		hinweis = "hält 60 Bilder/s" if env_mgr.render_scale <= 0.0 else hinweis + ", Bildrate nicht geregelt"
+	pause_buttons["scale"].text = "Auflösung: %s%d %% (%s)" % ["Auto " if env_mgr.render_scale <= 0.0 else "fest ", int(round(esc * 100.0)), hinweis]
 	pause_buttons["traffic"].text = "Verkehr: " + ["Leer", "Wenig", "Normal", "Dicht"][traffic_i]
 	pause_buttons["damage"].text = "Schaden: " + ("An" if player.damage_enabled else "Aus") + " (F4)"
 	pause_buttons["route"].text = "Routenspur: " + ("An" if route_guide and route_guide.enabled else "Aus") + " (F7)"

@@ -6,6 +6,7 @@ extends Node3D
 ## Weg der Bahn auch, und das Gelände wird dort abgesenkt, wo es sonst durch Bahnsteige und Fahrgruben stäche.
 ## Modelle: tools/blender/loschwitz, Knoten <teil>_nah, <teil>_mittel, <teil>_fern, wahlweise <teil>_weit, und <teil>_kollision.
 
+const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
 const DIR := "res://assets/models/loschwitz/"
 const DIR_REICK := "res://assets/models/reick/"
 const GASOMETER := Vector3(3919.8, 0.0, 2823.0)
@@ -1077,8 +1078,7 @@ static func werkstoffe(noise: Texture2D) -> void:
 			for k: String in STEIN[nm][3]:
 				m.set_shader_parameter(k, STEIN[nm][3][k])
 			_mats[nm] = m
-		var mauer := Shader.new()
-		mauer.code = MAUER_CODE
+		var mauer: Shader = WERKSTOFF_VORRAT.eigener(MAUER_CODE)
 		for nm: String in MAUER:
 			var m := ShaderMaterial.new()
 			m.shader = mauer
@@ -1102,16 +1102,14 @@ static func werkstoffe(noise: Texture2D) -> void:
 			s.roughness = GLATT[nm][1]
 			s.metallic = GLATT[nm][2]
 			_mats[nm] = s
-		var duenn := Shader.new()
-		duenn.code = DUENN_CODE
+		var duenn: Shader = WERKSTOFF_VORRAT.eigener(DUENN_CODE)
 		for nm: String in ["StahlViadukt", "StahlDunkel", "StahlHalle", "Gruen"]:
 			var m := ShaderMaterial.new()
 			m.shader = duenn
 			var c: Color = (STAHL[nm] as Color).srgb_to_linear() if STAHL.has(nm) else GLATT[nm][0]
 			m.set_shader_parameter("farbe", Vector3(c.r, c.g, c.b))
 			_mats[nm + "_d"] = m
-		var innen := Shader.new()
-		innen.code = INNEN_CODE
+		var innen: Shader = WERKSTOFF_VORRAT.eigener(INNEN_CODE)
 		for nm: String in INNEN:
 			var m := ShaderMaterial.new()
 			m.shader = innen
@@ -1121,8 +1119,7 @@ static func werkstoffe(noise: Texture2D) -> void:
 			m.set_shader_parameter("immer", 1.0 if nm == "T_Leuchte" else 0.0)
 			m.set_shader_parameter("dauer", 1.0 if nm == "Strassenlampe" else 0.0)
 			_mats[nm] = m
-		var glas := Shader.new()
-		glas.code = GLAS_CODE
+		var glas: Shader = WERKSTOFF_VORRAT.eigener(GLAS_CODE)
 		for nm: String in ["GlasHaus", "GlasFern", "GlasGardine", "GlasGast", "GlasLicht"]:
 			var m := ShaderMaterial.new()
 			m.shader = glas
@@ -1137,8 +1134,7 @@ static func werkstoffe(noise: Texture2D) -> void:
 				m.set_shader_parameter("rau", 0.22)
 			_mats[nm] = m
 		var rost := ShaderMaterial.new()
-		rost.shader = Shader.new()
-		rost.shader.code = ROST_CODE
+		rost.shader = WERKSTOFF_VORRAT.eigener(ROST_CODE)
 		_mats["Rost"] = rost
 		for nm: String in ["Glas", "GlasKlar"]:
 			var s := StandardMaterial3D.new()

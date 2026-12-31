@@ -86,6 +86,21 @@ static func eigener(code: String) -> Shader:
 	return sh
 
 
+## Godot übersetzt je Shaderobjekt, nicht je Text. Der Vorlauf (vorwaermen.gd) trägt seine Shader hier ein, damit eigener() genau diese liefert
+static func eintragen(sh: Shader) -> Shader:
+	_schloss.lock()
+	if not _eigene.has(sh.code):
+		_eigene[sh.code] = sh
+	var r: Shader = _eigene[sh.code]
+	_schloss.unlock()
+	return r
+
+
+## Mit dem letzten Werkstoff verschwindet auch sein Shader samt allem, was dafür übersetzt wurde. Der Vorlauf behält seine deshalb bis zum Ende
+static func behalten(m: Array) -> void:
+	_werkstoffe.append_array(m)
+
+
 ## Teilchenwerkstoffe haben denselben Lebenslauf wie StandardMaterial3D. Je Aufrufstelle bleibt der erste erhalten
 static func teilchen(stelle: String, m: ParticleProcessMaterial) -> ParticleProcessMaterial:
 	_schloss.lock()

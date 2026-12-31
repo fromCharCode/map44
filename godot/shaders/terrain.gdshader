@@ -81,7 +81,7 @@ void vertex() {
 		float hu = textureLod(heightmap, huv - vec2(0.0, px), 0.0).r;
 		float hd = textureLod(heightmap, huv + vec2(0.0, px), 0.0).r;
 		float wmask = textureLod(splat1, huv, 0.0).a;
-		VERTEX.y = h - wmask * 2.4 - COLOR.r * 4.0;
+		VERTEX.y = h - wmask * 2.4 - COLOR.r * 4.0 - COLOR.b;      // B = Senkung des gröberen Rasters (terrain.gd SENKUNG)
 		// Unter der Autobahndecke (scripts/autobahn.gd, Kennzahl 196 im Belagsbild) liegt das Gelände tiefer, sonst flimmern beide.
 		// In der Ferne ist das Raster gröber, dort braucht es mehr Abstand
 		float decke = texelFetch(surf_tex, clamp(ivec2(huv * vec2(textureSize(surf_tex, 0))), ivec2(0), textureSize(surf_tex, 0) - 1), 0).g * 255.0;

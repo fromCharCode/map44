@@ -5,6 +5,7 @@ extends Node3D
 ## Aufruf in tile.gd vor den Gebäuden: Die ersetzten Häuser der Karte entfallen, das Modell bringt seine Kollision mit.
 ## Modelle: tools/blender/stadtteile, Knoten <teil>_nah, _mittel, _fern und _kollision. Werkstoffe werden am Namen erkannt.
 
+const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
 const DIR := "res://assets/models/stadtteile/"
 const NAH := 110.0
 const MITTEL := 380.0
@@ -187,8 +188,7 @@ static func werkstoffe(noise: Texture2D) -> void:
 		var g := ShaderMaterial.new()                # Scheiben mit Raum dahinter
 		g.shader = load("res://shaders/haus_glas.gdshader")
 		_mats["GlasHaus"] = g
-		var lg := Shader.new()
-		lg.code = LATERNE_CODE
+		var lg: Shader = WERKSTOFF_VORRAT.eigener(LATERNE_CODE)
 		var lm := ShaderMaterial.new()
 		lm.shader = lg
 		_mats["Laternenglas"] = lm

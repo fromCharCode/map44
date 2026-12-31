@@ -1,14 +1,15 @@
 extends Node
 ## Hält die Bildrate auf Systemen ohne Metal: misst die Rechenzeit der Grafikkarte und nimmt bei Bedarf Aufwand zurück.
 ##
-## Gilt nur bei automatischer 3D-Auflösung. Wer im Pausenmenü eine feste Auflösung wählt, behält sie. Zuerst werden Spiegelungen und
-## Streulicht in halber Auflösung gerechnet (kaum sichtbar), danach sinkt die innere Auflösung in kleinen Schritten, FSR2 rechnet
-## sie wieder hoch. Hat die Karte Luft, geht es zurück. Die gefundene Stufe steht in den Einstellungen und gilt ab dem nächsten Start.
+## Gilt nur bei automatischer 3D-Auflösung. Wer im Pausenmenü eine feste Auflösung wählt, behält sie. Die innere Auflösung sinkt in
+## kleinen Schritten, FSR2 rechnet sie wieder hoch. Hat die Karte Luft, geht es zurück. Die gefundene Stufe steht in den
+## Einstellungen und gilt ab dem nächsten Start.
 
 const ZU_LANG := 14.5            # ms je Bild: ab hier eine Stufe sparen (60 Bilder/s brauchen 16,7)
 const ZIEL := 12.5               # ms, die nach dem Wechsel erwartet werden
 const LUFT := 13.0               # ms, die eine Stufe höher voraussichtlich höchstens kosten darf
-const FENSTER := 2.0             # Sekunden je Messung
+const FENSTER := 1.0             # Sekunden je Messung
+const VIEL := 17.5               # ms: So viel zu lang sieht man sofort, dann genügt eine Messung statt zweier
 const RUHE := 4.0                # nach einem Wechsel nicht messen
 const WARTEN := 20.0             # so lange muss Luft sein, bevor es wieder hoch geht
 const PROBE := 4.5               # mal so lange, wenn die Rechnung keine Luft zeigt: Bei wenig Last takten Karten herunter und wirken langsamer
@@ -60,7 +61,7 @@ func _process(delta: float) -> void:
 	if m > zu_lang and bild > BILD * grenze:
 		_frei = 0.0
 		_knapp += 1
-		if _knapp >= 2 and env.sparen < EnvManager.SPAREN.size() - 1:
+		if (_knapp >= 2 or m > VIEL * grenze) and env.sparen < EnvManager.SPAREN.size() - 1:
 			var s := env.sparen + 1
 			while s < EnvManager.SPAREN.size() - 1 and m * _anteil(s) / _anteil(env.sparen) > ZIEL * grenze:
 				s += 1
@@ -80,9 +81,10 @@ func _process(delta: float) -> void:
 
 
 static func _anteil(s: int) -> float:
-	## Aufwand der Stufe gegenüber voller Güte: rund 70 % hängen an der Zahl der Bildpunkte
+	## Aufwand der Stufe gegenüber voller Güte: rund 60 % hängen an der Zahl der Bildpunkte (Loschwitzer Straße: 20,6 ms bei 87 %
+	## innerer Auflösung, 18,0 bei 77 %, 15,7 bei 67 %, 14,0 bei 59 %)
 	var f: float = EnvManager.SPAREN[s]
-	return (0.3 + 0.7 * f * f) * (1.0 if s == 0 else 0.93)
+	return (0.4 + 0.6 * f * f) * (1.0 if s == 0 else 0.97)
 
 
 func _setze(s: int, m: float) -> void:

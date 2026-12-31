@@ -409,13 +409,16 @@ static func szene(file: String) -> PackedScene:
 
 
 static func vorladen(dateien: PackedStringArray) -> void:
-	## Alle Modelle des Verkehrs vor Spielbeginn von der Platte holen. Der erste Bus hielt sonst während der Fahrt das Bild 57 ms an
+	## Alle Modelle des Verkehrs vor Spielbeginn von der Platte holen und je eines bauen: Werkstoffe und Netze entstehen beim ersten Mal. Der
+	## erste Bus hielt sonst während der Fahrt das Bild an (Laden 57 ms, Bauen 47 ms, jeder weitere 0,3 ms)
 	for f in dateien:
 		if not _szenen.has(f) and ResourceLoader.exists(DIR + f):
 			ResourceLoader.load_threaded_request(DIR + f)
 	for f in dateien:
 		if not _szenen.has(f) and ResourceLoader.exists(DIR + f):
 			_szenen[f] = ResourceLoader.load_threaded_get(DIR + f)
+			if _szenen[f] != null:
+				(make_ai(f, Color.WHITE, 0.5)["root"] as Node3D).free()
 
 
 static func make_ai(file: String, paint: Color, num := -1.0) -> Dictionary:

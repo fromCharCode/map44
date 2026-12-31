@@ -316,7 +316,8 @@ static func boden_legen(nah: Nahteile, model: String, xfs: Array, extent: float)
 	var lods := raw_lods(model)
 	for l in mini(lods.size(), 3):
 		var t := Nahteile.Teil.new()
-		t.netz = lods[l]
+		# Efeu am Stamm: Die ferne Stufe hat 32 übergroße Blätter, vor heller Rinde sah das aus wie schwarze Flecken
+		t.netz = lods[1] if l == 2 and model == "efeu_stamm" else lods[l]
 		t.stoff = _boden[l]
 		t.von = maxf([0.0, BODEN_BAND[0], BODEN_BAND[2]][l] * 0.6 - extent, 0.0)
 		t.bis = [BODEN_BAND[1], BODEN_BAND[3], BODEN_BAND[5]][l] + extent

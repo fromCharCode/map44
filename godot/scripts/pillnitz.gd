@@ -272,7 +272,7 @@ static func einbauen(tile: Tile, noise: Texture2D) -> void:
 	var mitte := Tile.center_of(tile.e_km, tile.n_km)
 	var hier := BAUTEN.filter(func(e) -> bool: return absf(float(e["x"]) - mitte.x) <= Tile.SIZE * 0.5 and absf(float(e["z"]) - mitte.y) <= Tile.SIZE * 0.5)
 	# Ein Haus aus mehreren Dateien erscheint nur vollständig, sonst bleibt das Gebäude des Stadtmodells stehen
-	if hier.is_empty() or hier.any(func(e) -> bool: return not ResourceLoader.exists(MODELLE + String(e["file"]))):
+	if hier.is_empty() or hier.any(func(e) -> bool: return not Geruest.da(MODELLE + String(e["file"]))):
 		return
 	_materialien(noise)
 	_eigene(noise)
@@ -455,14 +455,12 @@ static func _ufershader(stein: Shader) -> Shader:
 		push_warning("Pillnitz: Farbausgabe im Steinshader nicht gefunden")
 		return stein
 	var ende := stein.code.find("\n", i) + 1
-	var sh := Shader.new()
-	sh.code = stein.code.insert(ende, """	{
+	return WERKSTOFF_VORRAT.eigener(stein.code.insert(ende, """	{
 		float rand = texture(noise_tex, vec2(wpos.x + wpos.z, wpos.y * 0.3) * 0.11).r * 0.55 + texture(noise_tex, vec2(wpos.x - wpos.z, wpos.y) * 0.9).r * 0.25;
 		float alge = 1.0 - smoothstep(-4.98, -4.72, wpos.y - rand * 0.55 + 0.12);
 		ALBEDO = mix(ALBEDO, vec3(0.030, 0.037, 0.019), alge * 0.82);
 	}
-""")
-	return sh
+"""))
 
 
 static func _eigene(noise: Texture2D) -> void:

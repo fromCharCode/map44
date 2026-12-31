@@ -389,7 +389,7 @@ func _process(delta: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	_dt += delta
 	# Der Rechenschritt läuft, während das Bild entsteht. Ist er noch nicht fertig, wird nur bei größerem Rückstand gewartet.
-	if _task < 0 or _dt > 0.09 or WorkerThreadPool.is_task_completed(_task):
+	if _task < 0 or _dt > 0.2 or WorkerThreadPool.is_task_completed(_task):
 		_wait_flow()
 		_exchange(_dt)
 		var lights := night > 0.3 or rain > 0.5

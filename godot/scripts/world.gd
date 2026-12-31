@@ -162,6 +162,7 @@ func _process(delta: float) -> void:
 	att2 = att1
 	att1 = att0
 	att0 = []
+	Ladetakt.aufraeumen()
 	Dressing.clock += delta
 	SignalCtl.clock = Dressing.clock
 	RenderingServer.global_shader_parameter_set("signal_clock", Dressing.clock)

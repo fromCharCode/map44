@@ -393,7 +393,7 @@ static func _da(e: Dictionary) -> bool:
 	## Modell vorhanden? Teile einer Gruppe zählen nur zusammen, sonst fehlte nach dem Ausblenden des Originals die halbe Halle
 	for q in bauten:
 		if q["file"] == e["file"] or (e.has("gruppe") and q.get("gruppe", "") == e["gruppe"]):
-			if not ResourceLoader.exists(DIR + MODELLE + String(q["file"])):
+			if not Geruest.da(DIR + MODELLE + String(q["file"])):
 				return false
 	return true
 

@@ -4,6 +4,7 @@ extends RefCounted
 
 const PATH := "user://settings.cfg"
 const VEHICLE_BUS := "Fahrzeug"
+const STAND := 2                     # Fassung der Grafikeinstellungen, siehe load_settings
 
 static var master_volume := 0.8      # 0..1
 static var vehicle_volume := 0.45    # 0..1 (Motor, Reifen, Wind, Hupe)
@@ -27,6 +28,12 @@ static func load_settings() -> void:
 		render_scale = -1.0 if rs <= 0.0 else clampf(rs, 0.5, 1.0)
 		quality = clampi(int(cf.get_value("graphics", "quality", quality)), 0, 3)
 		sparen = clampi(int(cf.get_value("graphics", "sparen", sparen)), 0, 5)
+		if int(cf.get_value("graphics", "stand", 1)) < STAND:
+			# Bis 0.7.1 legte ein Klick auf „Auflösung“ sie dauerhaft auf 100 % fest und schaltete damit unbemerkt den Ausgleich der
+			# Bildrate ab (bildrate.gd). Einmal zurück auf Automatik, eine neue Wahl gilt wieder. Auf dem Mac gibt es ihn nicht
+			sparen = 0
+			if not EnvManager._is_metal():
+				render_scale = -1.0
 		route_lane = bool(cf.get_value("game", "route_lane", route_lane))
 		figure = maxi(int(cf.get_value("game", "figure", figure)), 0)
 	_ensure_buses()
@@ -38,6 +45,7 @@ static func save_settings() -> void:
 	cf.load(PATH)
 	cf.set_value("audio", "master", master_volume)
 	cf.set_value("audio", "vehicle", vehicle_volume)
+	cf.set_value("graphics", "stand", STAND)
 	cf.set_value("graphics", "render_scale", render_scale)
 	cf.set_value("graphics", "quality", quality)
 	cf.set_value("graphics", "sparen", sparen)
