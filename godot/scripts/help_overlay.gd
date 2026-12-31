@@ -38,6 +38,7 @@ const SECTIONS := [
 		["Uhrzeit vor / zurück", "T / G", "Steuerkreuz → / ← (ohne Tempomat)"],
 		["Wetter wechseln", "F6", "–"],
 		["Grafikqualität", "F2", "–"],
+		["Leistung an dieser Stelle messen", "F8", "–"],
 		["Schaden an/aus", "F4", "–"],
 		["Straße wählen (Teleport)", "F3", "–"],
 		["Eingabe-Anzeige", "F1", "–"],

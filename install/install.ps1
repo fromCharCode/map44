@@ -45,14 +45,57 @@
         }
         throw "Download fehlgeschlagen: $url"
     }
-    function Expand($zip, $to) {
-        $tar = Get-Command tar.exe -ErrorAction SilentlyContinue
-        if ($tar) {
-            & tar.exe -xf $zip -C $to
-            if ($LASTEXITCODE -ne 0) { throw "Entpacken fehlgeschlagen: $zip" }
-        } else {
-            Expand-Archive -Path $zip -DestinationPath $to -Force
+    # Ein laufendes Spiel sperrt map44.exe und map44.pck, dann scheitert jedes Entpacken. Also warten, bis es beendet ist
+    function WaitGame {
+        $told = $false
+        while (Get-Process -Name 'map44' -ErrorAction SilentlyContinue) {
+            if (-not $told) { Say 'Map44 läuft noch. Bitte das Spiel beenden, danach geht es hier von selbst weiter ...'; $told = $true }
+            Start-Sleep -Seconds 2
         }
+    }
+    # Entpackt mit dem tar von Windows (schnell). Es wird bewusst nicht über PATH gesucht: Das tar aus Git oder MSYS kennt
+    # keine Zip-Dateien. Schlägt es fehl oder fehlt es, entpackt .NET Datei für Datei und nennt den genauen Grund
+    function Expand($zip, $to) {
+        $tar = if ($env:SystemRoot) { Join-Path $env:SystemRoot 'System32/tar.exe' } else { '' }
+        if ($tar -and (Test-Path $tar)) {
+            $ErrorActionPreference = 'Continue'      # nur hier: Meldungen auf stderr sind noch kein Abbruch
+            $script:TarOut = (& $tar -xf $zip -C $to 2>&1 | Out-String).Trim()
+            if ($LASTEXITCODE -eq 0) { return }
+            $ErrorActionPreference = 'Stop'
+            Say "tar konnte $(Split-Path $zip -Leaf) nicht entpacken, nehme den zweiten Weg ..."
+        }
+        ExpandNet $zip $to
+    }
+    function ExpandNet($zip, $to) {
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        $root = [IO.Path]::GetFullPath($to)
+        $z = [IO.Compression.ZipFile]::OpenRead($zip)
+        try {
+            foreach ($e in $z.Entries) {
+                $path = [IO.Path]::GetFullPath((Join-Path $root $e.FullName))
+                if (-not $path.StartsWith($root)) { throw "Unerlaubter Pfad im Paket: $($e.FullName)" }
+                if ($e.FullName.EndsWith('/')) { [void][IO.Directory]::CreateDirectory($path); continue }
+                [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path))
+                try {
+                    $src = $e.Open()
+                    try {
+                        $dst = [IO.File]::Create($path)
+                        try { $src.CopyTo($dst, 4MB) } finally { $dst.Dispose() }
+                    } finally { $src.Dispose() }
+                } catch {
+                    $why = $_.Exception
+                    while ($why.InnerException) { $why = $why.InnerException }
+                    $hint = switch ($why.HResult -band 0xFFFF) {
+                        32 { ' Die Datei ist gerade in Benutzung. Läuft Map44 noch?' }
+                        5 { ' Der Zugriff wurde verweigert. Läuft Map44 noch, oder blockiert ein Virenschutz den Ordner?' }
+                        112 { ' Auf dem Laufwerk ist kein Platz mehr frei.' }
+                        default { '' }
+                    }
+                    throw "Entpacken von $($e.FullName) nach $path fehlgeschlagen: $($why.Message)$hint"
+                }
+                if ((Get-Item -LiteralPath $path).Length -ne $e.Length) { throw "Entpacken von $($e.FullName) unvollständig." }
+            }
+        } finally { $z.Dispose() }
     }
 
     # Kartendaten alter Datenversionen (ohne Manifest): alle Teile laden, data\ komplett ersetzen
@@ -204,6 +247,29 @@
     }
     # Spielpaket: GitHub nimmt je Datei höchstens 2 GB. Größere Pakete liegen in Teilen vor (<name>.zip.001, .002 ...),
     # die einzeln geladen und geprüft und dann zu einer Zip-Datei zusammengesetzt werden. Ergebnis: $Dl\<name>.zip
+    # Liegt die zusammengesetzte Zip-Datei schon vollständig da (etwa nach einem Abbruch beim Entpacken)? Prüft jeden Teil
+    function Joined($out, $parts, $sumFile) {
+        if (-not (Test-Path $out)) { return $false }
+        if ((Get-Item $out).Length -ne ($parts | Measure-Object -Property size -Sum).Sum) { return $false }
+        Say 'Prüfe das bereits geladene Spiel ...'
+        $buf = New-Object byte[] 4MB
+        $fs = [IO.File]::OpenRead($out)
+        try {
+            foreach ($p in $parts) {
+                $sha = [Security.Cryptography.SHA256]::Create()
+                $rest = [int64]$p.size
+                while ($rest -gt 0) {
+                    $n = $fs.Read($buf, 0, [int][math]::Min([int64]$buf.Length, $rest))
+                    if ($n -le 0) { return $false }
+                    [void]$sha.TransformBlock($buf, 0, $n, $null, 0)
+                    $rest -= $n
+                }
+                [void]$sha.TransformFinalBlock($buf, 0, 0)
+                if (([BitConverter]::ToString($sha.Hash) -replace '-', '').ToLower() -ne (SumOf $sumFile $p.name)) { return $false }
+            }
+        } finally { $fs.Dispose() }
+        return $true
+    }
     function FetchGame($zip, $assets, $sumFile) {
         $out = Join-Path $Dl $zip
         $one = $assets | Where-Object { $_.name -eq $zip } | Select-Object -First 1
@@ -213,15 +279,18 @@
         if (-not $parts.Count) { throw "$zip nicht im neuesten Release gefunden." }
         $want = @(Get-Content $sumFile | Where-Object { ($_ -split '\s+')[1] -match $pattern }).Count
         if ($parts.Count -ne $want) { throw "$zip ist im Release unvollständig ($($parts.Count) von $want Teilen) - bitte später erneut versuchen." }
+        if (Joined $out $parts $sumFile) { Say 'Das Spiel ist bereits vollständig geladen.'; return }
         $i = 0
         foreach ($p in $parts) {
             $i++
             Say "Spiel Teil $i/$($parts.Count)"
             Fetch $p.browser_download_url (Join-Path $Dl $p.name) (SumOf $sumFile $p.name)
         }
-        $dst = [IO.File]::Create($out)
+        # an den ersten Teil anhängen statt alles umzukopieren, das spart fast 2 GB Platz
+        Move-Item -Force (Join-Path $Dl $parts[0].name) $out
+        $dst = [IO.File]::Open($out, [IO.FileMode]::Append)
         try {
-            foreach ($p in $parts) {
+            foreach ($p in @($parts | Select-Object -Skip 1)) {
                 $src = [IO.File]::OpenRead((Join-Path $Dl $p.name))
                 try { $src.CopyTo($dst, 4MB) } finally { $src.Dispose() }
                 Remove-Item -Force (Join-Path $Dl $p.name)
@@ -230,6 +299,7 @@
     }
     # <<< Kartendaten
 
+    try {
     Say 'Suche die neueste Version ...'
     $game = Assets "$Api/latest"
     $sums = $game | Where-Object { $_.name -eq 'SHA256SUMS' } | Select-Object -First 1
@@ -240,6 +310,8 @@
     Say 'Lade das Spiel (rund 2,5 GB) ...'
     $gzip = Join-Path $Dl 'map44-windows-x86_64.zip'
     FetchGame 'map44-windows-x86_64.zip' $game $sumFile
+    WaitGame
+    Say 'Entpacke das Spiel ...'
     Expand $gzip $Dest
     if (-not $env:MAP44_KEEP_ZIPS) { Remove-Item -Force $gzip }
 
@@ -263,4 +335,15 @@
     }
     Say 'Fertig! Start über das Startmenü oder die Desktop-Verknüpfung "Map44 Dresden".'
     Say 'Hinweis: Beim ersten Start kann Windows SmartScreen warnen (Spiel ist nicht signiert) -> "Weitere Informationen" -> "Trotzdem ausführen".'
+    } catch {
+        # lesbare Meldung statt „RuntimeException“, dazu ein Bericht mit allem, was zur Fehlersuche nötig ist
+        $log = Join-Path $Dest 'installer-fehler.txt'
+        $free = try { [math]::Round((New-Object IO.DriveInfo ([IO.Path]::GetPathRoot($Dest))).AvailableFreeSpace / 1e9, 1) } catch { '?' }
+        $lines = @("Fehler: $($_.Exception.Message)", "Stelle: Zeile $($_.InvocationInfo.ScriptLineNumber): $("$($_.InvocationInfo.Line)".Trim())",
+            "tar: $script:TarOut", "Frei auf dem Laufwerk: $free GB", "PowerShell $($PSVersionTable.PSVersion), $([Environment]::OSVersion.VersionString)")
+        try { Set-Content -Path $log -Value $lines -Encoding UTF8 } catch {}
+        Write-Host "==> Installation abgebrochen: $($_.Exception.Message)" -ForegroundColor Red
+        Write-Host "    Bericht: $log" -ForegroundColor Red
+        Write-Host '    Den Installer einfach noch einmal starten, bereits geladene Teile werden weiterverwendet.' -ForegroundColor Red
+    }
 }

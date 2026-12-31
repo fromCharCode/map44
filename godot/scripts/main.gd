@@ -35,6 +35,8 @@ var route_guide: RouteGuide
 var speed_cams: SpeedCams
 var help_overlay: HelpOverlay
 var _teleporting := false
+var _ziel := Vector3.ZERO                # Zielort während eines Sprungs
+const SPRUNG_NAH := 300.0                # so weit um den Zielort steht alles, bevor sich das Ladebild öffnet (700 m kosteten 48 s)
 var env_mgr: EnvManager
 var traffic: Traffic
 var player: PlayerCar
@@ -435,21 +437,29 @@ func _teleport_to(x: float, z: float, label: String) -> void:
 	add_child(cl)
 	await get_tree().process_frame
 	await get_tree().process_frame
-	world.enabled = false
-	while world.is_busy() or not world._attaching.is_empty():
+	# Hinter dem Ladebild: Altes weg, dann baut der Kachelfaden ungebremst, was in der Nähe fehlt. Vorher entstand nur die Zielkachel, auf dem
+	# Hauptfaden und in kleinen Mengen je Bild, und die alte Gegend blieb stehen: 8 bis 36 s Ladebild, danach bis zu 60 s Nachladen beim Fahren
+	_ziel = Vector3(x, 0.0, z)
+	var takt := Ladetakt.an
+	Ladetakt.an = false
+	player.linear_velocity = Vector3.ZERO
+	player.angular_velocity = Vector3.ZERO
+	player.freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
+	player.freeze = true                           # unter dem Wagen verschwindet gleich der Boden
+	world.focus = _ziel
+	world.raeumen(_ziel)
+	var t0 := Time.get_ticks_msec()
+	while world.fehlen(_ziel, SPRUNG_NAH) > 0 and Time.get_ticks_msec() - t0 < 180000:
 		await get_tree().process_frame
-	var k := Tile.key_at(x, z)
-	if world.available.has(k) and not world.tiles.has(k):
-		await world.load_now(k)
-	world.focus = Vector3(x, 0.0, z)
+	Ladetakt.an = takt
 	var sp := _spawn_point_near(Vector2(x, z), label)
+	player.freeze = false
 	player.linear_velocity = Vector3.ZERO
 	player.angular_velocity = Vector3.ZERO
 	player.global_transform = Transform3D(Basis(Vector3.UP, sp[1]), sp[0])
 	player.reset_physics_interpolation()
 	last_safe = player.global_position
 	cam_rig._started = false
-	world.enabled = true
 	await _nahbau_abwarten()
 	cl.queue_free()
 	_teleporting = false
@@ -873,7 +883,9 @@ func _process(delta: float) -> void:
 	Landmarks.set_night(env_mgr.night_value)
 	AutobahnSchilder.zeigen(AutobahnTempo.shown(env_mgr.hours, env_mgr._wet))        # dieselbe Regel stellt in traffic.gd den Verkehr
 	var focus := Vector3.ZERO
-	if on_foot():
+	if _teleporting:
+		focus = _ziel
+	elif on_foot():
 		focus = walker.global_position
 	elif player:
 		focus = player.global_position
@@ -1417,7 +1429,7 @@ func _taxi_spot(me: Vector3) -> Array:
 
 
 func _check_player_bounds() -> void:
-	if player == null:
+	if player == null or _teleporting:               # während eines Sprungs steht der Wagen absichtlich ohne Boden
 		return
 	var p := player.global_position
 	var has := world.has_ground(p.x, p.z)

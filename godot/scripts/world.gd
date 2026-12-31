@@ -10,6 +10,8 @@ signal tile_removed(tile: Tile)
 
 static var quitting := false
 static var LOAD_R := 1500.0 # Abstand Fokus -> Kachelrand, ab dem geladen wird (Grafik-Labor: --loadr verkleinert)
+## Ab hier wird entladen. Zwei zusätzliche ferne Kacheln kosten rund 0,5 GB Grafikspeicher, aber keine messbare Bildzeit (Löbtau 17,1 gegen
+## 17,2 ms), ein kleinerer Abstand brächte nur häufigeres Nachladen
 const UNLOAD_R := 2700.0
 var ATTACH_PER_FRAME := int(OS.get_environment("DRESDEN_ATTACH_N")) if OS.has_environment("DRESDEN_ATTACH_N") else 120
 
@@ -110,7 +112,7 @@ func _attach(t: Tile) -> void:
 			n_frame += int(ATTACH_COST.get(String(m.name), 1))
 			# Zeit- UND Mengenbudget: die Renderer-Arbeit für neue Instanzen fällt erst im nächsten Bild an
 			# (1000+ Geländestücke in einem Bild = 150–200 ms Ruckler)
-			if Time.get_ticks_usec() - t0 > 2500 or n_frame >= ATTACH_PER_FRAME:
+			if Time.get_ticks_usec() - t0 > _je_bild_us() or n_frame >= _je_bild():
 				var ty := Time.get_ticks_usec()
 				await get_tree().process_frame
 				if trace and Time.get_ticks_usec() - ty > 80000:
@@ -131,7 +133,7 @@ func _attach(t: Tile) -> void:
 			(cn["callable"] as Callable).call(t)
 			if Time.get_ticks_usec() - tc2 > 8000:
 				print("tile_added %s -> %s: %d ms" % [t.key, str(cn["callable"]), (Time.get_ticks_usec() - tc2) / 1000])
-		print("tile_added %s gesamt %d ms" % [t.key, (Time.get_ticks_usec() - te) / 1000])
+		print("tile_added %s gesamt %d ms, eingehängt in %.1f s" % [t.key, (Time.get_ticks_usec() - te) / 1000, (Time.get_ticks_usec() - t_root) / 1e6])
 	else:
 		tile_added.emit(t)
 
@@ -305,6 +307,33 @@ func update_lights(f: Vector3, delta: float) -> void:
 	street_lights.update(tiles, f, night, delta)
 
 
+func _je_bild_us() -> int:
+	return 2500 if Ladetakt.an else 30000          # hinter dem Ladebild darf ein Bild länger dauern
+
+
+func _je_bild() -> int:
+	return ATTACH_PER_FRAME if Ladetakt.an else 3000
+
+
+## Alles entladen, was am neuen Ort p nicht gebraucht wird (Sprung mit F3)
+func raeumen(p: Vector3) -> void:
+	for k: String in tiles.keys():
+		if _dist_to_tile(k, p) > LOAD_R:
+			var t: Tile = tiles[k]
+			tile_removed.emit(t)
+			tiles.erase(k)
+			_unload(t)
+
+
+## Wie viele Kacheln im Umkreis r um p noch fehlen
+func fehlen(p: Vector3, r: float) -> int:
+	var n := 0
+	for k: String in available:
+		if not tiles.has(k) and _dist_to_tile(k, p) < r:
+			n += 1
+	return n
+
+
 func _unload(t: Tile) -> void:
 	## Knoten zeitbudgetiert freigeben (ein großer queue_free würde ruckeln).
 	var t0 := Time.get_ticks_usec()
@@ -314,7 +343,7 @@ func _unload(t: Tile) -> void:
 			m.remove_child(c)
 			c.queue_free()
 			n += 1
-			if Time.get_ticks_usec() - t0 > 2500 or n >= ATTACH_PER_FRAME:
+			if Time.get_ticks_usec() - t0 > _je_bild_us() or n >= _je_bild():
 				await get_tree().process_frame
 				t0 = Time.get_ticks_usec()
 				n = 0

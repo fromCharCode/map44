@@ -114,4 +114,4 @@ func open() -> void:
 func close() -> void:
 	visible = false
 	get_tree().paused = false
-	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED      # nur eingefangen meldet die Maus Bewegungen an cam_rig.gd, „versteckt“ genügt nicht

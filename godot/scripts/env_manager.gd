@@ -360,13 +360,19 @@ func set_render_scale(sc: float) -> void:
 	_apply_viewport()
 
 
-static func auto_scale_for(out_h: float) -> float:
+## So viele Bildzeilen rechnet das Spiel bei „Auto“ je Grafikstufe selbst, den Rest ergänzt die zeitliche Hochskalierung. Bis 0.7.2 rechneten
+## alle Stufen mit 1180, „Niedrig“ sparte deshalb nur ein Drittel gegen „Ultra“
+const ZEILEN := [860.0, 1020.0, 1180.0, 1180.0]
+
+
+static func auto_scale_for(out_h: float, q := 3) -> float:
 	## Automatische 3D-Auflösung: intern etwa 1180 Zeilen, den Rest rechnet die zeitliche Hochskalierung dazu (4K 55 %,
 	## MacBook mit 1964 Zeilen 60 %, 1440p 82 %, bis 1200 Zeilen nativ). Die früheren festen Stufen gaben 1964 Zeilen
 	## 85 %: doppelt so viele Bildpunkte wie bei 1080p und damit etwa die halbe Bildrate.
-	if out_h <= 1200.0:
+	var z: float = ZEILEN[clampi(q, 0, 3)]
+	if out_h <= z * 1.017:                      # bis 1200 Zeilen nativ auf „Hoch“ und „Ultra“
 		return 1.0
-	return clampf(1180.0 / out_h, 0.5, 1.0)
+	return clampf(z / out_h, 0.5, 1.0)
 
 
 func effective_scale() -> float:
@@ -374,7 +380,7 @@ func effective_scale() -> float:
 		return render_scale
 	var vp := get_viewport()
 	var h := vp.get_visible_rect().size.y if vp else 1080.0
-	return maxf(auto_scale_for(h) * float(SPAREN[sparen]), 0.5)
+	return maxf(auto_scale_for(h, quality) * float(SPAREN[sparen]), 0.5)
 
 
 var _size_hooked := false
@@ -394,9 +400,15 @@ func _apply_viewport() -> void:
 	vp.scaling_3d_scale = sc
 	# FSR2 schärft nach, in der Vorgabe (0,2) so stark, dass Pflaster, Laub und Gleise beim Fahren glitzern. Gemessen in der
 	# Wilsdruffer Straße: Änderung je Bild 9,0 mit Vorgabe, 7,0 ohne Nachschärfung, 6,3 mit MetalFX auf dem Mac
-	vp.fsr_sharpness = 2.0
-	vp.msaa_3d = Viewport.MSAA_2X if quality == 1 and not fsr else Viewport.MSAA_DISABLED
-	vp.use_taa = quality >= 2 and not fsr
+	# SMAA zeichnet etwas weich, die halbe Schärfung gleicht das aus
+	vp.fsr_sharpness = 1.0
+	# Zeitliche Glättung auf jeder Stufe: „Niedrig“ hatte bei voller Auflösung gar keine, „Mittel“ nur MSAA, das Laub, Zäune und Leitungen
+	# nicht erfasst, mehr kostet und beim Umschalten alle Shader neu übersetzen ließ
+	vp.msaa_3d = Viewport.MSAA_DISABLED
+	vp.use_taa = not fsr
+	# Dazu SMAA auf dem fertigen Bild: FSR2 und TAA ließen an Karosserie, Dachkanten und frisch aufgedeckten Stellen feine Treppen stehen.
+	# Mehrkosten in der Wilsdruffer Straße unter 1 ms
+	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_SMAA
 	# GI (SDFGI/Voxel) in halber Auflösung, sobald intern mehr als ~1300 Zeilen gerechnet werden
 	RenderingServer.gi_set_use_half_resolution(vp.get_visible_rect().size.y * sc > 1300.0)
 

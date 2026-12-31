@@ -150,5 +150,42 @@ try { FetchGame 'map44-test.zip' @(GameAssets 'g2' | Where-Object { $_.name -not
 if ($err -notlike '*unvollständig*') { Fail "fehlender Teil nicht gemeldet: $err" }
 Ok 'fehlender Teil: Abbruch mit Meldung'
 
+# Entpacken und Zusammensetzen des Spielpakets
+$g = Join-Path $T 'spiel'; $win = Join-Path $T 'win'
+New-Item -ItemType Directory -Force -Path $g, (Join-Path $win 'System32'), (Join-Path $g 'ziel') | Out-Null
+$bytes = New-Object byte[] 300000; (New-Object Random 1).NextBytes($bytes)
+[IO.File]::WriteAllBytes((Join-Path $g 'map44.pck'), $bytes); Set-Content (Join-Path $g 'map44.exe') 'neu'
+Compress-Archive -Path (Join-Path $g 'map44.pck'), (Join-Path $g 'map44.exe') -DestinationPath (Join-Path $g 'ganz.zip')
+$zb = [IO.File]::ReadAllBytes((Join-Path $g 'ganz.zip')); $cut = 200000
+[IO.File]::WriteAllBytes((Join-Path $Dl 'spiel.zip.001'), $zb[0..($cut - 1)]); [IO.File]::WriteAllBytes((Join-Path $Dl 'spiel.zip.002'), $zb[$cut..($zb.Length - 1)])
+$sf = Join-Path $g 'SUMS'
+$as = @('001', '002' | ForEach-Object { $n = "spiel.zip.$_"; $f = Join-Path $Dl $n; Add-Content $sf "$(Sha $f)  $n"
+        [pscustomobject]@{ name = $n; size = (Get-Item $f).Length; browser_download_url = "unerreichbar/$n" } })
+FetchGame 'spiel.zip' $as $sf
+$gz = Join-Path $Dl 'spiel.zip'
+if ((Sha $gz) -ne (Sha (Join-Path $g 'ganz.zip')) -or (Test-Path (Join-Path $Dl 'spiel.zip.001')) -or (Test-Path (Join-Path $Dl 'spiel.zip.002'))) { Fail 'Teile zusammensetzen' }
+Ok 'Teile zusammensetzen'
+FetchGame 'spiel.zip' $as $sf      # die Teile sind weg, ein erneutes Laden würde hier scheitern
+Ok 'zweiter Versuch lädt nicht neu'
+$b = [IO.File]::ReadAllBytes($gz); $b[250000] = $b[250000] -bxor 1; [IO.File]::WriteAllBytes((Join-Path $g 'kaputt.zip'), $b)
+if (Joined (Join-Path $g 'kaputt.zip') $as $sf) { Fail 'beschädigte Datei als vollständig erkannt' }
+Ok 'beschädigte Datei erkannt'
+$ziel = Join-Path $g 'ziel'; $root0 = $env:SystemRoot
+$fake = Join-Path $win 'System32/tar.exe'
+Set-Content $fake "#!/bin/sh`necho 'map44.exe: Permission denied' >&2`nexit 1"; if (-not $IsWindows) { chmod +x $fake }
+$env:SystemRoot = $win
+Expand $gz $ziel
+if ((Sha (Join-Path $ziel 'map44.pck')) -ne (Sha (Join-Path $g 'map44.pck'))) { Fail 'Ersatzweg ohne tar' }
+if ($script:TarOut -notlike '*Permission denied*') { Fail "Meldung von tar verloren: $script:TarOut" }
+if ($ErrorActionPreference -ne 'Stop') { Fail 'ErrorActionPreference verstellt' }
+Ok 'tar scheitert, .NET entpackt'
+if (-not $IsWindows) {
+    chmod 400 (Join-Path $ziel 'map44.exe')
+    $msg = ''; try { Expand $gz $ziel } catch { $msg = "$_" }
+    if ($msg -notlike '*map44.exe*fehlgeschlagen*') { Fail "gesperrte Datei: $msg" }
+    Ok "gesperrte Datei wird genannt"
+}
+$env:SystemRoot = $root0
+
 Remove-Item -Recurse -Force $T
 Write-Host 'Alle ps1-Tests bestanden.'

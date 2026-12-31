@@ -11,6 +11,9 @@ var t := 0.0
 var main: Node
 var good := 0
 var bad := 0
+var _orte := {}
+var _weit := {}
+var _meist := 0
 
 
 func _initialize() -> void:
@@ -45,10 +48,11 @@ func _stop_at(p: Vector3) -> void:
 
 
 func _process(delta: float) -> bool:
-	t += delta
 	main = current_scene
 	if main == null:
 		return false
+	if step == 0 or main.world.all_loaded():        # ohne Fenster läuft die Spielzeit dem Laden davon, dann bliebe der Ort leer
+		t += delta
 	if Time.get_ticks_msec() > WALL_MAX:
 		check("Zeitgrenze in Schritt %d" % step, false)
 		return _end()
@@ -123,12 +127,24 @@ func _process(delta: float) -> bool:
 			GameSettings._loaded = false
 			GameSettings.load_settings()
 			check("Einstellungen gespeichert und geladen", absf(GameSettings.vehicle_volume - 0.35) < 0.001)
-			check("Verkehr fährt weiter", main.traffic.cars.size() > 0, "%d Wagen in der Nähe" % main.traffic.cars.size())
+			_next()
+		6:
+			# 60 s beobachten, denn einzelne Wagen warten auch einmal eine ganze Rotphase
+			for c: Node3D in main.traffic.cars:
+				var id := c.get_instance_id()
+				if not _orte.has(id):
+					_orte[id] = c.global_position
+				elif (c.global_position - (_orte[id] as Vector3)).length() > 5.0:
+					_weit[id] = true
+			_meist = maxi(_meist, main.traffic.cars.size())
+			if t < 60.0:
+				return false
+			check("Verkehr fährt weiter", _weit.size() > 1, "%d Wagen gesehen, höchstens %d zugleich, %d gefahren" % [_orte.size(), _meist, _weit.size()])
 			return _end()
 	return false
 
 
 func _end() -> bool:
-	print("SPIELTEST ERGEBNIS: %s, %d ok, %d Fehler" % ["bestanden" if bad == 0 and step == 5 else "durchgefallen", good, bad])
+	print("SPIELTEST ERGEBNIS: %s, %d ok, %d Fehler" % ["bestanden" if bad == 0 and step == 6 else "durchgefallen", good, bad])
 	quit()
 	return true

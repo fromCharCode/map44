@@ -149,9 +149,13 @@ func update(ct: float, sun: Vector3, e0: float, moon: Vector3, turbidity: float,
 			_cycle = clampf(ct - _started, 0.2, 20.0)
 			_begin(ct, now, ct + _cycle * 2.0)
 	var k := 1.0 if _solo else smoothstep(0.0, 1.0, float(_next) / float((_size / TILE.x) * (_size / TILE.y)))
-	var da: Vector2 = WIND * (ct - float(_time[_a]))
+	# Gilt nur der neuere Stand, lesen die Shader ihn auch als älteren. In einer frisch angelegten Karte ist die Ebene _a noch leer, ihr
+	# zufälliger Inhalt kann NaN sein und bleibt es auch mit Gewicht 0. Über das Himmelslicht wurde dadurch nach F2 die ganze Stadt schwarz,
+	# bis der nächste Stand fertig war (2 bis 6 s)
+	var alt := _b if _solo else _a
+	var da: Vector2 = WIND * (ct - float(_time[alt]))
 	var db: Vector2 = WIND * (ct - float(_time[_b]))
-	RenderingServer.global_shader_parameter_set("cloud_state", Vector4(_a, _b, k, 1.0))
+	RenderingServer.global_shader_parameter_set("cloud_state", Vector4(alt, _b, k, 1.0))
 	RenderingServer.global_shader_parameter_set("cloud_drift", Vector4(da.x, da.y, db.x, db.y))
 	return jump
 

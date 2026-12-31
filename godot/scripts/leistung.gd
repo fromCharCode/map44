@@ -45,6 +45,11 @@ func _ready() -> void:
 	RenderingServer.frame_pre_draw.connect(_nach_logik)
 	RenderingServer.frame_post_draw.connect(_nach_bild)
 	_kopf()
+	var messlauf: Node = load("res://scripts/messlauf.gd").new()
+	messlauf.name = "Messlauf"
+	messlauf.main = main
+	messlauf.schreiben = func(z: String) -> void: _f.store_line(z); _f.flush()
+	add_child(messlauf)
 
 
 func _nach_physik() -> void:
