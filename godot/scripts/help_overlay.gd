@@ -33,6 +33,11 @@ const SECTIONS := [
 		["Gehen / rennen", "W A S D,  + Umschalt", "linker Stick, + A oder RB"],
 		["Springen", "Leertaste", "X"],
 		["Figur wechseln", "F", "Steuerkreuz ↑"],
+		["Bahn, Bus, Bergbahn, Bank: ein- und aussteigen", "Eingabe", "Y"],
+		["Mitfahren: Platz wechseln", "W A S D", "linker Stick"],
+		["Mitfahren: innen, außen, nach vorn", "C", "X"],
+		["An Bord: Maschinentelegraf, Ruder", "W S,  A D", "linker Stick"],
+		["An Bord: Dampfpfeife, Ansicht, Zeitraffer", "Leertaste, C, T", "L3, X, Steuerkreuz →"],
 	]],
 	["Welt und Anzeige", [
 		["Uhrzeit vor / zurück", "T / G", "Steuerkreuz → / ← (ohne Tempomat)"],
@@ -118,7 +123,7 @@ func _ready() -> void:
 				l.add_theme_color_override("font_color", Color(0.93, 0.94, 0.95) if k == 0 else Color(0.75, 0.88, 1.0))
 				grid.add_child(l)
 	var foot := Label.new()
-	foot.text = "H oder Esc schließt diese Übersicht"
+	foot.text = "H oder Esc schließt diese Übersicht\nWandbilder der Bahnbögen: Fotos von DynaMoToR und C.Suthorn, CC BY-SA 4.0, bearbeitet. Alle Quellen: THIRD_PARTY.md"
 	foot.add_theme_font_size_override("font_size", 13)
 	foot.add_theme_color_override("font_color", Color(0.6, 0.65, 0.7))
 	vb.add_child(foot)

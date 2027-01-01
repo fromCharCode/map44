@@ -144,7 +144,7 @@ static func _rasen(t: Terrain, umrisse: Array[PackedVector2Array], wege: Array) 
 			for by in range(von.y, bis.y + 1):
 				for bx in range(von.x, bis.x + 1):
 					_block(b, ab + (by * ceili(breit / 4.0) + bx) * 16 + 8, o + Vector2(bx, by) * 4.0 * m, m, ring, kahl)
-	t.material.set_shader_parameter("splat1", ImageTexture.create_from_image(Image.create_from_data(im.get_width(), im.get_height(), true, Image.FORMAT_DXT5, b)))
+	t.material.set_shader_parameter("splat1", Ladetakt.bild(Image.create_from_data(im.get_width(), im.get_height(), true, Image.FORMAT_DXT5, b)))
 
 
 static func _block(b: PackedByteArray, i: int, ecke: Vector2, m: float, ring: PackedVector2Array, kahl: Array[PackedVector2Array]) -> void:

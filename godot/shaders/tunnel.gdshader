@@ -126,7 +126,7 @@ void fragment() {
 		// Nässe ziehen die Reifen noch rund 60 m weit hinein
 		float nass = aussen ? wetness : wetness * (1.0 - smoothstep(4.0, 60.0, tiefe + 12.0 * gross));
 		rauh = mix(0.86, 0.32, nass * 0.8);
-		col *= 1.0 - (aussen ? 0.62 : 0.45) * nass;      // im Freien so dunkel wie die Straße daneben (terrain.gdshader)
+		col *= 1.0 - (aussen ? 0.62 : mix(0.45, 0.62, gebacken ? 0.0 : clamp(COLOR.b * 2.8, 0.0, 1.0))) * nass;      // im Freien so dunkel wie die Straße daneben (terrain.gdshader)
 		glanz = mix(0.4, 0.5, nass);
 	} else if (teil == 2) {
 		vec2 tuv = UV * 0.5;
@@ -195,11 +195,13 @@ void fragment() {
 	AO = offen;
 	AO_LIGHT_AFFECT = 0.0;
 	if (!aussen) {
+		// Am Anfang einer schräg angeschnittenen Röhre fehlen vorn die Leuchten: COLOR.b bis 0,5 nimmt ihr Licht zurück (tunnel_bramsch.gd)
 		float e = gebacken ? COLOR.b * 4.0 : leuchten(s, UV2, n2);
+		float vorne = gebacken ? 1.0 : 1.0 - 2.0 * clamp(COLOR.b, 0.0, 0.5) * mix(1.0, 0.15, night);      // nachts erhellen echte Lichtquellen auch die Straße davor
 		// Streulicht von Wänden und Fahrbahn, Einsichtstrecke am Tag heller
 		e = e * 0.75 + (n2.y < -0.5 ? 0.24 : (n2.y > 0.5 ? 0.26 : 0.16));           // Decke und Boden bekommen viel Rückwurf
 		float einsicht = 1.0 + 2.6 * exp(-tiefe / 38.0) * (1.0 - night);
-		vec3 licht = lampe * e * kraft * einsicht * mix(1.0, 0.55, night);
+		vec3 licht = lampe * e * kraft * einsicht * mix(1.0, 0.55, night) * vorne;
 		EMISSION = col * (1.0 - metall * 0.5) * licht;
 		RADIANCE = vec4(lampe * kraft * 0.045 * einsicht, 1.0 - offen);
 		IRRADIANCE = vec4(vec3(0.0), 1.0 - offen);

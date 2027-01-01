@@ -4,6 +4,10 @@ shader_type spatial;
 render_mode blend_mix, depth_draw_never, cull_disabled, shadows_disabled, specular_disabled;
 uniform float width = 0.0045;          // Breite in Metern
 uniform float strength = 0.55;         // Deckkraft bei voller Breite
+uniform int zonen = 0;                 // überdachte Kästen in der Nähe (env_manager.gd: _trocken), je drei Zeilen Welt -> Einheitswürfel
+uniform vec4 zone_x[4];
+uniform vec4 zone_y[4];
+uniform vec4 zone_z[4];
 varying float v_alpha;
 
 void vertex() {
@@ -15,6 +19,13 @@ void vertex() {
 	float w = max(width, px * 1.15);
 	float rnd = fract(sin(float(INSTANCE_ID) * 12.9898) * 43758.5453);
 	v_alpha = strength * width / w * (0.55 + 0.45 * rnd) * smoothstep(1.2, 3.5, dist) * (1.0 - smoothstep(15.0, 20.0, dist));
+	for (int i = 0; i < zonen; i++) {
+		vec4 p = vec4(wpos, 1.0);
+		vec3 q = abs(vec3(dot(zone_x[i], p), dot(zone_y[i], p), dot(zone_z[i], p)));
+		if (max(q.x, max(q.y, q.z)) < 0.5) {
+			w = 0.0;                          // unter einem Dach: kein Tropfen
+		}
+	}
 	// zylindrisches Billboard um die Hochachse
 	vec3 to_cam = normalize(vec3(cam.x - wpos.x, 0.0001, cam.z - wpos.z));
 	vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), to_cam));

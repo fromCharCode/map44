@@ -170,10 +170,10 @@
    5.34
   ],
   "tris": {
-   "links_nah": 6452,
+   "links_nah": 8688,
    "links_mittel": 932,
    "links_fern": 164,
-   "rechts_nah": 6416,
+   "rechts_nah": 8652,
    "rechts_mittel": 932,
    "rechts_fern": 164
   },
@@ -201,7 +201,7 @@
   "source": "tools/blender/loschwitz/sb_wagen.py",
   "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
   "notes": "Wagen der Schwebebahn mit Gehänge und Laufwerk. Das Wappen ist nur vereinfacht angedeutet.",
-  "size_bytes": 808232
+  "size_bytes": 977084
  },
  {
   "file": "ss_strecke.glb",
@@ -390,10 +390,10 @@
    5.45
   ],
   "tris": {
-   "links_nah": 8132,
+   "links_nah": 10548,
    "links_mittel": 1862,
    "links_fern": 242,
-   "rechts_nah": 8204,
+   "rechts_nah": 10620,
    "rechts_mittel": 1862,
    "rechts_fern": 242
   },
@@ -422,7 +422,7 @@
   "source": "tools/blender/loschwitz/ss_wagen.py",
   "origin": "Maße aus DOM1, DGM1 und LoD2 (GeoSN, dl-de/by-2-0) und OpenStreetMap (ODbL), Einzelheiten nach Fotos geschätzt. Keine fremden Texturen oder Modellteile.",
   "notes": "Wagen der Standseilbahn. Das Wappen ist nur vereinfacht angedeutet.",
-  "size_bytes": 1006220
+  "size_bytes": 1198648
  },
  {
   "file": "pl_marie.glb",

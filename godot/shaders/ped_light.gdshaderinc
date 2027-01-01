@@ -3,6 +3,16 @@
 varying float flesh;
 varying float gloss;
 
+// 1 = sitzender Fahrgast in Bahn, Bus oder Bergbahn (scripts/fahrgast.gd): Dach und Wände halten den Himmel ab, dafür leuchten die
+// Deckenlampen. Echte Lichter je Wagen wären zu teuer, der Fahrgastraum rechnet sie auf dieselbe Weise (tram_inner.gdshader)
+uniform float innen = 0.0;
+global uniform float night;
+
+// Licht der Deckenlampen auf einer Fläche, n und up im Blickraum
+vec3 lampen(vec3 c, vec3 n, vec3 up, float frei) {
+	return c * vec3(1.0, 0.95, 0.86) * (innen * mix(0.15, 0.46, smoothstep(0.25, 0.8, night)) * (0.30 + 0.70 * (dot(n, up) * 0.5 + 0.5)) * (0.35 + 0.65 * frei));
+}
+
 // Haut lässt Licht rötlich über die Schattengrenze laufen, Stofffasern streuen etwas zurück. Dazu kommt das Licht, das
 // der besonnte Boden von unten zurückwirft: Ohne diesen Anteil standen Kinn, Nase und Ärmelunterseiten schwarz da.
 void light() {

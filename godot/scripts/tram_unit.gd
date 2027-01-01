@@ -16,6 +16,7 @@ var dead := false
 var dwell := 0.0
 var next_dwell_at := 0.0
 var doors: TramDoors
+var mitfahrt := false          # der Spieler fährt mit (mitfahrt.gd)
 var _at_stop := false          # hält an einer echten Haltestelle, nur dort gehen die Türen auf
 var _last_dir := Vector2(0, -1)
 var sec_half: Array[float] = []   # halbe Wagenkastenlänge je Abschnitt

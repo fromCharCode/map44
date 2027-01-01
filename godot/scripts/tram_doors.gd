@@ -31,6 +31,7 @@ var _held := 0.0                # so lange wartet die abfahrbereite Bahn schon a
 var _dist := 0.0
 var _secs: Array = []           # je Abschnitt {body, leaves, lamp, inlet, inner, shade, doors: [{z, half, k, wait, used, nodes, offs, light}]}
 var _unit: Node3D
+var drinnen := false            # der Spieler fährt mit: Fahrgastraum und einzelne Flügel bleiben sichtbar (mitfahrt.gd)
 var _night := 0.0
 
 
@@ -100,7 +101,7 @@ static func _dress(mi: MeshInstance3D, inner: Array) -> void:
 		match String(m.resource_name):
 			"TramInlet": mi.set_surface_override_material(i, window(inner, true))
 			"TramInner": mi.set_surface_override_material(i, _inner_mat(inner))
-			"TramPane": mi.set_surface_override_material(i, CarModel.plain_glass())
+			"TramPane": mi.set_surface_override_material(i, _pane_mat())
 			"DoorLamp": mi.set_surface_override_material(i, _lamp_mat())
 
 
@@ -119,6 +120,8 @@ static func window(inner: Array, open_air: bool) -> ShaderMaterial:
 			m.set_shader_parameter("floor_y", inner[1])
 			m.set_shader_parameter("ceil_y", inner[2])
 			m.set_shader_parameter("pane", Vector2(inner[3], inner[4]))
+		# Sitzreihen hinter den Scheiben im Mittelton des Bezugs (fahrgaeste.gd, bezug)
+		m.set_shader_parameter("seat_col", Color(0.36, 0.28, 0.17) if inner.size() > 0 and float(inner[0]) > 1.15 else Color(0.55, 0.45, 0.20))
 		m.set_shader_parameter("open_air", 1.0 if open_air else 0.0)
 		CarModel._ai_light[key] = m
 	return CarModel._ai_light[key]
@@ -133,8 +136,22 @@ static func _inner_mat(inner: Array) -> ShaderMaterial:
 			m.set_shader_parameter("half_width", inner[0])
 			m.set_shader_parameter("floor_y", inner[1])
 			m.set_shader_parameter("strip", Vector2(0.56, float(inner[2]) - 0.02))
+		Fahrgaeste.bezug(m, "loewe" if inner.size() > 0 and float(inner[0]) > 1.15 else "punkte")          # der breite Wagen ist der NGT DX DD
 		CarModel._ai_light[key] = m
 	return CarModel._ai_light[key]
+
+
+## Scheibe von innen: Vor ihr liegt der dunklere Wagen und nicht der Himmel. Das Autoglas (car_glass.gdshader) spiegelte dem Fahrgast
+## die Wolken vor die Häuserzeile
+static func _pane_mat() -> StandardMaterial3D:
+	if not CarModel._ai_light.has("tram_pane"):
+		var m := StandardMaterial3D.new()
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.albedo_color = Color(0.02, 0.03, 0.028, 0.16)
+		m.roughness = 0.06
+		m.metallic_specular = 0.12
+		CarModel._ai_light["tram_pane"] = m
+	return CarModel._ai_light["tram_pane"]
 
 
 static func _lamp_mat() -> ShaderMaterial:
@@ -209,9 +226,10 @@ func step(delta: float, left: float) -> void:
 func _release() -> void:
 	# Fahrgäste drücken die Taster nacheinander, an manchen Türen will niemand ein- oder aussteigen
 	var any := false
+	var wartend := _wartender()
 	for s: Dictionary in _secs:
 		for d: Dictionary in s.doors:
-			d.used = randf() > 0.14
+			d.used = drinnen or wartend or randf() > 0.14
 			d.wait = RELEASE_WAIT + randf() * randf() * 2.0
 			any = any or d.used
 	if not any:
@@ -220,7 +238,42 @@ func _release() -> void:
 				s.doors[0].used = true
 				break
 	_look_around()
+	if _dist < NEAR and _unit is TramUnit:
+		Mitfahrt.bahn_besetzen(_unit as TramUnit)          # gleich ist der Fahrgastraum zu sehen
 	_set_state(RELEASED, 1.0)
+
+
+## Steht der Spieler am Bahnsteig, gehen alle Türen auf: Er drückt den Taster an der Tür, vor der er steht
+func _wartender() -> bool:
+	var tr: Variant = _unit.get("system").get("traffic") if _unit != null and _unit.get("system") != null else null
+	var w: Variant = (tr as Object).get("walker") if tr != null else null
+	return w is Node3D and (w as Node3D).global_position.distance_to((_secs[0].body as Node3D).global_position) < 70.0
+
+
+## Türen eines Wagenabschnitts: [{z, half, k = Öffnung 0..1, …}]
+func tueren(body: Node3D) -> Array:
+	for s: Dictionary in _secs:
+		if s.body == body:
+			return s.doors
+	return []
+
+
+## Fahrgasträume mit ihren Sitzen: [[Abschnitt, Netz des Innenraums, seats aus dem Modell], …]
+func raeume() -> Array:
+	var r: Array = []
+	for s: Dictionary in _secs:
+		if s.inner == null:
+			continue
+		var sec := (s.inner as Node).get_parent()
+		var ex: Dictionary = sec.get_meta("extras", {})
+		r.append([s.body, s.inner, ex.get("seats", []), float((ex.get("inner", [1.0, 0.35]) as Array)[1])])
+	return r
+
+
+func fahrgast(an: bool) -> void:
+	drinnen = an
+	_look_around()
+	_show()
 
 
 func _set_state(to: int, sig: float) -> void:
@@ -269,12 +322,12 @@ func _show() -> void:
 	for s: Dictionary in _secs:
 		for d: Dictionary in s.doors:
 			any = any or d.k > 0.0
-	var inside := any and _dist < NEAR
+	var inside := drinnen or (any and _dist < NEAR)
 	for s: Dictionary in _secs:
 		var moved := false
 		for d: Dictionary in s.doors:
 			moved = moved or d.k > 0.0
-		moved = moved and _dist < FAR
+		moved = drinnen or (moved and _dist < FAR)
 		if s.inner != null:
 			(s.inner as Node3D).visible = inside
 		if s.leaves != null:

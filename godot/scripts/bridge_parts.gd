@@ -463,8 +463,8 @@ static func railings(parent: Node3D, rails: Array, faces: PackedVector3Array) ->
 			var near: bool = part in ["bar", "ring", "alb_field", "alb_post", "mar_bar"]
 			for cell in inst[part]:
 				var mm := MultiMesh.new()
-				RenderUtil.fill_multimesh(mm, inst[part][cell])
 				mm.mesh = _part_mesh(part)
+				RenderUtil.fill_multimesh(mm, inst[part][cell])
 				var mi := MultiMeshInstance3D.new()
 				mi.multimesh = mm
 				mi.material_override = m
@@ -540,8 +540,8 @@ static func wonder_fill(parent: Node3D) -> void:
 	var hull := _hulls(inst, fill)
 	for cell in inst["flat"]:
 		var mm := MultiMesh.new()
-		RenderUtil.fill_multimesh(mm, inst["flat"][cell])
 		mm.mesh = _part_mesh("flat")
+		RenderUtil.fill_multimesh(mm, inst["flat"][cell])
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
 		mi.material_override = m
@@ -956,8 +956,8 @@ static func _alb_balconies(parent: Node3D, posts: Array, faces: PackedVector3Arr
 				for x: float in [-0.22, 0.22]:
 					xf.append(Transform3D(Basis(ft, up, ft.cross(up)).scaled_local(Vector3.ONE * 0.64), m + ft * x - fo * 0.13 + up * BridgeMasonry.ALB_DIP))
 		var inst := MultiMesh.new()
-		RenderUtil.fill_multimesh(inst, xf)
 		inst.mesh = _part_mesh("alb_post")
+		RenderUtil.fill_multimesh(inst, xf)
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = inst
 		mi.material_override = steel(ALB_PAINT)

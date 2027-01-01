@@ -11,6 +11,8 @@ extends Node3D
 const CELL := 16.0
 const RADIUS := 112.0
 const BUILD_PER_FRAME := 6
+## Mikrosekunden je Bild für neue Grasfelder und ebenso viele für Unterholz. Nach einem Ortswechsel hielten beide das Bild sonst 10 bis 63 ms an
+const JE_BILD := 1500
 const FIELD := 8.0
 const GRUPPE := 40.0              # Raster der Gebüschgruppen auf den Elbwiesen
 const CARDS_PER_FIELD := 5200
@@ -36,6 +38,10 @@ var _meshes: Array[ArrayMesh] = []
 var _fields := {}                 # Vector2i -> [MeshInstance3D oder null, hohe Wiese?]
 var _pool: Array[MeshInstance3D] = []
 var _last := Vector2(1e9, 0)
+var _feld_i := 0                  # Stand des laufenden Durchgangs in _feld_folge
+var _feld_folge: Array[Vector2i] = []     # Felder um die Kamera, die nächsten zuerst
+var _feld_auge := Vector2.ZERO    # Kamera zu Beginn des Durchgangs
+var _feld_radius := 0.0
 var _quality := -1
 
 
@@ -131,14 +137,17 @@ func _process(delta: float) -> void:
 		_timer = 0.2
 		_update_set()
 		if Vector2(eye.x, eye.z).distance_to(_last) > 1.5:
-			_last = Vector2(eye.x, eye.z)
-			_update_fields(eye)
+			if _feld_i >= _feld_folge.size():          # sonst läuft noch ein Durchgang, der nächste beginnt danach
+				_last = Vector2(eye.x, eye.z)
+				_update_fields(eye)
+	_felder_weiter()
 	var n := 0
-	while n < BUILD_PER_FRAME and not _queue.is_empty():
+	var t0 := Time.get_ticks_usec()
+	while n < BUILD_PER_FRAME and not _queue.is_empty() and (n == 0 or not Ladetakt.an or Time.get_ticks_usec() - t0 < JE_BILD):
 		var k: Vector2i = _queue.pop_front()
 		if not _cells.has(k):
 			_build_cell(k)
-		n += 1
+			n += 1
 
 
 # --- Gras ---------------------------------------------------------------------------------------------------------
@@ -205,7 +214,16 @@ static func _hoefe() -> Array:
 
 
 static func add_gardens(m: ShaderMaterial, t: Terrain, data: Dictionary) -> void:
-	## Kleingärten: Rasen kurz, auf Beeten, Wegen und unter Lauben gar kein Gras (1 m je Bildpunkt, nur Kacheln mit Gärten)
+	if not t.has_meta("garten"):
+		gaerten_malen(t, data)
+	if t.has_meta("garten"):
+		m.set_shader_parameter("garden_tex", t.get_meta("garten"))
+		m.set_shader_parameter("has_garden", true)
+
+
+static func gaerten_malen(t: Terrain, data: Dictionary) -> void:
+	## Kleingärten: Rasen kurz, auf Beeten, Wegen und unter Lauben gar kein Gras (1 m je Bildpunkt, nur Kacheln mit Gärten).
+	## Im Spiel schon im Kachelfaden (tile.gd): Auf dem Hauptfaden hielt das Malen das Bild 25 bis 65 ms an
 	if (data.get("huts", []) as Array).is_empty() and (data.get("beds", []) as Array).is_empty():
 		return
 	var n := int(t.world_size)
@@ -225,8 +243,7 @@ static func add_gardens(m: ShaderMaterial, t: Terrain, data: Dictionary) -> void
 			var a := Vector2(ln[i][0], ln[i][1])
 			var b := Vector2(ln[i + 1][0], ln[i + 1][1])
 			_strip(img, (a + b) * 0.5 - o, (b - a).angle(), a.distance_to(b) * 0.5, 1.2)
-	m.set_shader_parameter("garden_tex", ImageTexture.create_from_image(img))
-	m.set_shader_parameter("has_garden", true)
+	t.set_meta("garten", Ladetakt.bild(img))
 
 
 static func _strip(img: Image, c: Vector2, rot: float, hu: float, hv: float) -> void:
@@ -336,44 +353,63 @@ func _update_fields(eye: Vector3) -> void:
 	for k in _fields.keys():
 		if e.distance_to(Vector2((k.x + 0.5) * FIELD, (k.y + 0.5) * FIELD)) > far + FIELD * 2.0:
 			_drop_field(k)
-	var r := ceili(far / FIELD)
-	var cx := floori(e.x / FIELD)
-	var cz := floori(e.y / FIELD)
-	for ix in range(cx - r, cx + r + 1):
-		for iz in range(cz - r, cz + r + 1):
-			var c := Vector2((ix + 0.5) * FIELD, (iz + 0.5) * FIELD)
-			var d := maxf(e.distance_to(c) - FIELD * 0.71, 0.0)
-			if d > far:
-				continue
-			var k := Vector2i(ix, iz)
-			if not _fields.has(k):
-				_fields[k] = _classify(c)
-			var f: Array = _fields[k]
-			if f[1] == 0:
-				continue
-			# Dichte am nächstgelegenen Punkt des Felds, gleiche Formel wie im Shader
-			d = maxf(d - 1.5, 0.0)
-			var tall: bool = f[1] >= 2
-			var rg := (24.0 if tall else 9.0) * k_reach
-			var show := 0.48 / (1.0 + pow(d / rg, 3.0)) if tall else 0.0
-			if f[1] != 2:
-				# kurzer Rasen, auch der gemähte Streifen neben hoher Wiese: Er braucht mehr Karten als sie, vor den Füßen doppelt so viele
-				var nah := 1.0 - smoothstep(3.0, 8.0, d) if q >= 2 else 0.0
-				show = maxf(show, (1.0 + nah) / (1.0 + pow(d / (9.0 * k_reach), 3.0)))
-			var mi: MeshInstance3D = f[0]
-			if d > rg * 3.2:
-				if mi != null:
-					mi.visible = false
-				continue
-			var lod := 0
-			while lod < DENSITY.size() - 1 and float(DENSITY[lod + 1]) >= show:
-				lod += 1
-			if mi == null:
-				mi = _field_node(k, f[2])
-				f[0] = mi
-			mi.visible = true
-			if mi.mesh != _meshes[lod]:
-				mi.mesh = _meshes[lod]
+	if far != _feld_radius:
+		_feld_radius = far
+		_feld_folge.clear()
+		var r := ceili(far / FIELD)
+		for ix in range(-r, r + 1):
+			for iz in range(-r, r + 1):
+				_feld_folge.append(Vector2i(ix, iz))
+		_feld_folge.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return a.length_squared() < b.length_squared())
+	_feld_auge = e
+	_feld_i = 0
+
+
+## Grasfelder wählen und einstufen, höchstens JE_BILD lang, der Rest folgt im nächsten Bild
+func _felder_weiter() -> void:
+	var t0 := Time.get_ticks_usec()
+	var q := _quality
+	var k_reach := 1.0 if q >= 2 else 0.72
+	var far := _feld_radius
+	var e := _feld_auge
+	var mitte := Vector2i(floori(e.x / FIELD), floori(e.y / FIELD))
+	while _feld_i < _feld_folge.size():
+		if Ladetakt.an and Time.get_ticks_usec() - t0 > JE_BILD:
+			return
+		var k := mitte + _feld_folge[_feld_i]
+		_feld_i += 1
+		var c := Vector2((k.x + 0.5) * FIELD, (k.y + 0.5) * FIELD)
+		var d := maxf(e.distance_to(c) - FIELD * 0.71, 0.0)
+		if d > far:
+			continue
+		if not _fields.has(k):
+			_fields[k] = _classify(c)
+		var f: Array = _fields[k]
+		if f[1] == 0:
+			continue
+		# Dichte am nächstgelegenen Punkt des Felds, gleiche Formel wie im Shader
+		d = maxf(d - 1.5, 0.0)
+		var tall: bool = f[1] >= 2
+		var rg := (24.0 if tall else 9.0) * k_reach
+		var show := 0.48 / (1.0 + pow(d / rg, 3.0)) if tall else 0.0
+		if f[1] != 2:
+			# kurzer Rasen, auch der gemähte Streifen neben hoher Wiese: Er braucht mehr Karten als sie, vor den Füßen doppelt so viele
+			var nah := 1.0 - smoothstep(3.0, 8.0, d) if q >= 2 else 0.0
+			show = maxf(show, (1.0 + nah) / (1.0 + pow(d / (9.0 * k_reach), 3.0)))
+		var mi: MeshInstance3D = f[0]
+		if d > rg * 3.2:
+			if mi != null:
+				mi.visible = false
+			continue
+		var lod := 0
+		while lod < DENSITY.size() - 1 and float(DENSITY[lod + 1]) >= show:
+			lod += 1
+		if mi == null:
+			mi = _field_node(k, f[2])
+			f[0] = mi
+		mi.visible = true
+		if mi.mesh != _meshes[lod]:
+			mi.mesh = _meshes[lod]
 
 
 func _classify(c: Vector2) -> Array:

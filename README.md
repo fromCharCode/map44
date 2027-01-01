@@ -88,10 +88,14 @@ dem Release, in dem das Paket liegt. Sie kommen in denselben Ordner (es entsteht
 | Taxi herbeirufen (zu Fuß) | P | B |
 | Gehen / rennen / springen | W, A, S, D / Umschalt / Leertaste | linker Stick / A oder RB / X |
 | Figur wechseln (zu Fuß) | F | Steuerkreuz hoch |
+| In Bahn, Bus, Bergbahn oder Dampfer ein- und aussteigen | Eingabe | Y |
+| Mitfahren: Platz wechseln / Ansicht wechseln | W, A, S, D / C | linker Stick / X |
+| Dampfer steuern: Maschinentelegraf / Ruder / Dampfpfeife | W, S / A, D / Leertaste | |
 | Tageszeit vor / zurück | T / G | Steuerkreuz rechts / links |
 | Reparieren, Wetter | F5, F6 | |
 | Straße wählen (Teleport) | F3 | |
 | Grafikqualität, Schaden an/aus | F2, F4 | |
+| Leistung an dieser Stelle messen | F8 | |
 | Pause / Menü | Esc | Start |
 
 ## Was drin ist
@@ -105,7 +109,13 @@ dem Release, in dem das Paket liegt. Sie kommen in denselben Ordner (es entsteht
   Hoffnungskirche, Annenfriedhof, Weißeritz mit ihren Brücken und das Heizkraftwerk Nossener Brücke
 - Blasewitz mit 418 einzeln nachgebauten Häusern: Schillerplatz, Loschwitzer Straße mit der Villa Ilgen, die Villen am
   Elbufer, Tolkewitzer, Draeseke- und Maystraße, dazu Vorgärten, Zäune und Pforten
-- Die Schiffe der Weißen Flotte mit ihren Anlegestellen
+- Postplatz mit Käseglocke und Postmeilensäule, World Trade Center, Freiberger Straße, Haus der Presse, Messegelände,
+  Huschhalle, Dynamo-Stadion, Elbepark und Simmel-Center, dazu die Bahnbögengalerie mit den echten Wandbildern
+- Zum Betreten: Hauptbahnhof, Bahnhof Neustadt, Eisenbahnmuseum mit Drehscheibe und Führerständen, Straßenbahnmuseum
+  Trachenberge, Eishalle und Ballsporthalle
+- Trachenberge, Maxim-Gorki-, Hans-Sachs-, Wald- und Rückertstraße mit ihren Kleingärten, dazu die Wertstoffhöfe
+- Mitfahren in Straßenbahn, Bus, Standseilbahn und Schwebebahn
+- Die Schiffe der Weißen Flotte mit ihren Anlegestellen, zum Mitfahren und selbst Steuern
 - Tageslicht mit gerechneten Wolken, Regen, nassen Straßen und beleuchteten Nächten
 - Straßen in echter Breite (aus dem öffentlichen Straßenraum abgeleitet), Gehwege bis zur Hauskante, Granit-Bordsteine,
   Markierungen, Ampeln, Verkehrszeichen; Gehwegbeläge je Viertel; über 120 000 echte Bäume aus dem Dresdner
@@ -173,6 +183,8 @@ Die Geodaten stammen aus offenen Quellen und dürfen mit Namensnennung weitergeg
 - Kulturdenkmale (Baujahr, Fassadenmerkmale, Standorte von Denkmälern und Brunnen): Denkmallisten der deutschsprachigen Wikipedia, CC BY-SA 4.0
 - Wandfarben vieler Gebäude: aus Straßenfotos von Mapillary abgeleitet (Bilder der Mapillary-Mitwirkenden, CC BY-SA 4.0) und
   an der Reihe „Stadtbildfotografie Dresden“ auf Wikimedia Commons abgelesen (Albrecht Voß, CC BY-SA 4.0)
+- Wandbilder der Bahnbögengalerie Könneritzstraße und am Bahnhof Mitte: Fotos von DynaMoToR und C.Suthorn / cc-by-sa-4.0 / commons.wikimedia.org,
+  entzerrt, zugeschnitten, Masten entfernt, Helligkeit angeglichen, die bearbeiteten Bilder ebenfalls unter CC BY-SA 4.0 (jedes Foto einzeln in THIRD_PARTY.md)
 - Texturen: ambientCG (CC0), Klänge: freesound.org (CC0), Schriften: Noto (SIL OFL 1.1)
 
 Alle 3D-Modelle (Fahrzeuge, Straßenbahnen, Haltestellen, Möbel, Bäume, Wahrzeichen) sind eigens für dieses Projekt

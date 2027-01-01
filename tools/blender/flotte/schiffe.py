@@ -113,7 +113,7 @@ def grosse_anbauten(s, name, schild, figur, tb, tst, dv, dm, dh, dz, sv, sm, sh,
     if lod < 3: q.kopie(T.kiste(lod, 2.25, .95, .72), (kv + 4.2, 4.85, zk + .02)); q.kopie(T.rettungsbrett(lod), (kv + 7.0, 4.35, zk + .02)); q.kopie(T.poller(lod), (kv + 3.3, K - .4, zk + .01)); q.kopie(T.poller(lod), (w['kasten'][w['kasten_ende'] - 1][0] - .8, K - .4, zk + .01))
     k.beidseits(q)
     if lod < 2:                                                   # Ausschank auf dem Oberdeck
-        t = 42.3 + dm; k.kasten((t, 0, 4.7 + dz), (1.9, 2.3, 2.0), CREME, .02, var=1.0); k.kasten((t, 0, 4.72 + dz), (2.1, 2.5, .05), MAHAGONI)
+        k.kopie(T.ausschank(lod), (42.3 + dm, 0, w['oberdeck']['z'] + .01))
     s.fest_meta = dict(name=w['name'], laenge=L, breite=2 * K, rumpfbreite=w['B'], tiefgang=.8, rad=[w['radachse'][0], w['Bh'] + .17, w['radachse'][1]], radius=w['radius'], **me)
     return s
 

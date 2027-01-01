@@ -278,3 +278,65 @@ def schaufelrad(lod=0, r=1.6, breite=2.4, z=9, naben=2, exz=.22):
             y = breite + .02; h = p - g * .26; n.balken(p + [0, y, 0], h + [0, y, 0], .03, .07, RADROT, hoch=(0, 1, 0)); n.balken(h + [0, y + .03, 0], A([exz, y + .03, .05]), .025, .055, RADROT, hoch=(0, 1, 0))
     if lod == 0: n.dreh([(0, -.05), (.24, -.05), (.24, .05), (0, .05)], (exz, breite + .05, .05), STAHL, 16, (0, 1, 0))
     return n
+
+
+def ausschank(lod=0):
+    """Ausschank auf dem Oberdeck der Dresden und Leipzig, nach einem Foto der Dresden (Wikimedia Commons, „Dresden (ship, 1926) (17).jpg“): helle Theke ringsum mit Edelstahlplatte,
+    dahinter Edelstahlschrank, Kühlschrank mit Glastür, Geschirrschrank, Zapfsäule und Kasse, am Zugang ein blauer Vorhang.
+    Mitte am Boden, +x = achtern. Werbung ist weggelassen; am Schiff wirkt er auf dem Foto gut doppelt so lang, hier lassen die Bänke nur 1,9 m"""
+    n = Netz(lod); L, B, H = .95, 1.15, 1.02; fein = lod == 0
+    def feld(c, g, mat, tiefe=.012):                              # aufgesetzter Rahmen aus vier Leisten um eine Füllung
+        x, y, z = c; a, b, h = g; s = .045
+        if a < b: n.kasten((x, y - b / 2 + s / 2, z), (tiefe, s, h), mat, .003); n.kasten((x, y + b / 2 - s / 2, z), (tiefe, s, h), mat, .003); n.kasten((x, y, z - h / 2 + s / 2), (tiefe, b, s), mat, .003); n.kasten((x, y, z + h / 2 - s / 2), (tiefe, b, s), mat, .003)
+        else: n.kasten((x - a / 2 + s / 2, y, z), (s, tiefe, h), mat, .003); n.kasten((x + a / 2 - s / 2, y, z), (s, tiefe, h), mat, .003); n.kasten((x, y, z - h / 2 + s / 2), (a, tiefe, s), mat, .003); n.kasten((x, y, z + h / 2 - s / 2), (a, tiefe, s), mat, .003)
+    # Theke: Steuerbord und achtern geschlossen, vorn an Backbord der Zugang
+    for y in (-1, 1): n.kasten((0, y * (B - .24), H / 2), (2 * L, .48, H - .04), WEISS, .008, var=.3)
+    n.kasten((L - .03, 0, H / 2), (.06, 2 * B - .9, H - .04), WEISS, .006, var=.3); n.kasten((-L + .03, .32, H / 2), (.06, .75, H - .04), WEISS, .006, var=.3)
+    for y in (-1, 1): n.kasten((0, y * (B - .22), H), (2 * L + .08, .58, .035), STAHL, .006); n.kasten((0, y * (B + .065), H - .002), (2 * L + .1, .03, .05), MAHAGONI, .008)
+    n.kasten((L - .08, 0, H), (.26, 2 * B - .9, .035), STAHL, .006); n.kasten((L + .045, 0, H - .002), (.03, 2 * B + .1, .05), MAHAGONI, .008)
+    for y in (-1, 1): n.kasten((0, y * (B + .004), .07), (2 * L, .02, .12), DUNKEL, .003)
+    n.kasten((L + .004, 0, .07), (.02, 2 * B, .12), DUNKEL, .003)
+    if lod < 2:
+        for y in (-1, 1):
+            for x in (-.62, 0, .62): feld((x, y * (B + .004), .56), (.56, .01, .76), WEISS)
+        for y in (-.76, 0, .76): feld((L + .004, y, .56), (.01, .70, .76), WEISS)
+    # Edelstahlschrank achtern, 0,7 m tief, Türen zur Seite, hinten die Preistafel
+    x0 = L - .42; n.kasten((x0, 0, 1.00), (.66, 1.22, 1.98), STAHL, .012, var=.6); n.kasten((x0, 0, 2.0), (.72, 1.28, .05), WEISS, .01)
+    # Kühlschrank mit Glastür und Geschirrschrank vorn
+    xk = -L + .40; n.kasten((xk, .32, .98), (.60, .58, 1.92), WEISS, .012, var=.5); n.kasten((xk, -.30, 1.02), (.56, .56, 1.84), CREME, .012, var=.4); n.kasten((xk, .02, 1.965), (.66, 1.30, .05), WEISS, .01)
+    if lod > 1: return n
+    for y in (-1, 1):                                             # Fugen und Griffe des Edelstahlschranks
+        n.kasten((x0, y * .612, 1.52), (.60, .012, .82), STAHL, .004, var=.9); n.kasten((x0, y * .612, .70), (.60, .012, .76), STAHL, .004, var=.9); n.kasten((x0 - .25, y * .632, 1.25), (.02, .03, .16), SCHWARZ, .004)
+    xr = x0 + .332; n.kasten((xr + .008, 0, 1.52), (.02, .86, .62), SCHWARZ, .003); feld((xr + .018, 0, 1.52), (.02, .94, .70), MAHAGONI, .03)
+    if fein:
+        from schrift import Schrift
+        f = Schrift('/System/Library/Fonts/Supplemental/Bradley Hand Bold.ttf')
+        for j, (wort, h) in enumerate((('Kaffee', .062), ('Kuchen', .062), ('Eierschecke', .062), ('Limonade', .062), ('Bier und Wein', .062), ('Eis', .062))):      # ohne Preise, die wären erfunden
+            Z, br = f.zug(wort, h)
+            for P, F in Z: P = A(P, float); n.dazu(np.stack([np.full(len(P), xr + .0195), P[:, 0] - .36 + br / 2, P[:, 1] + 1.755 - .092 * j], 1), F, TUCH, N=np.tile((1., 0, 0), (len(P), 1)), UV=P)
+    # Glastür: nach vorn und zur Seite sichtbar, dahinter Flaschenreihen
+    for x, y, g in ((xk - .303, .32, (.012, .48, 1.42)), (xk, .613, (.48, .012, 1.42))):
+        n.kasten((x, y, 1.12), g, DUNKEL, .003); feld((x - (.006 if g[0] < .1 else 0), y + (.006 if g[1] < .1 else 0), 1.12), (g[0] if g[0] < .1 else .54, g[1] if g[1] < .1 else .54, 1.50), STAHL, .02)
+        n.kasten((x, y, 1.89), (.016 if g[0] < .1 else .52, .016 if g[1] < .1 else .52, .10), WAPPENROT, .003)
+    if fein:
+        for h in (.52, .82, 1.12, 1.42):
+            n.kasten((xk, .618, h - .012), (.44, .006, .012), STAHL, 0); n.kasten((xk - .308, .32, h - .012), (.006, .44, .012), STAHL, 0)
+            for j in range(6):
+                f = (KISTE, LINIE, WAPPENROT, LINIE, MAHAGONI, KISTE)[(j + int(h * 10)) % 6]; d = -.19 + .076 * j
+                n.rohr([(xk + d, .614, h), (xk + d, .614, h + .15), (xk + d, .614, h + .22)], [.026, .026, .010], f, 6); n.rohr([(xk - .304, .32 + d, h), (xk - .304, .32 + d, h + .15), (xk - .304, .32 + d, h + .22)], [.026, .026, .010], f, 6)
+    # Geschirrschrank: oben Glas, darunter Lüftungsgitter und Schubladen
+    for x, y, a, b in ((xk - .283, -.30, .012, .46), (xk, -.583, .46, .012)):
+        n.kasten((x, y, 1.52), (a, b, .62), DUNKEL, .003); feld((x, y, 1.52), (a if a < .1 else .52, b if b < .1 else .52, .70), WEISS, .022); n.kasten((x, y, 1.02), (a, b, .18), STAHL, .003)
+        for h in (.30, .56, .80): n.kasten((x, y, h), (a * 1.6 if a < .1 else .48, b * 1.6 if b < .1 else .48, .21), WEISS, .006, var=.7); n.kasten((x - (.014 if a < .1 else 0), y - (.014 if b < .1 else 0), h), (.02 if a < .1 else .12, .02 if b < .1 else .12, .018), SCHWARZ, .003)
+    # Vorhang am Zugang, Falten aus einer gewellten Fläche
+    m = 25 if fein else 9; y = np.linspace(-.64, -1.10, m); w = .022 * np.sin(np.linspace(0, 7 * np.pi, m)); q = Netz(lod); q.gitter(np.stack([np.c_[-L - .01 + w, y, np.full(m, z)] for z in (1.04, 1.94)]), BLAU, winkel=70, zweiseitig=True); n.kopie(q)
+    n.rohr([(-L - .01, -.60, 1.95), (-L - .01, -1.14, 1.95)], .012, STAHL, 6); n.rohr([(-L - .01, -1.13, H), (-L - .01, -1.13, 1.95)], .014, STAHL, 6)
+    # Zapfsäule, Kasse, Gläser
+    n.rohr([(-.02, .93, H), (-.02, .93, H + .36)], .032, STAHL, 10); n.rohr([(-.20, .93, H + .36), (.16, .93, H + .36)], .034, STAHL, 10)
+    for x in (-.15, -.02, .11): n.rohr([(x, .93, H + .36), (x, 1.03, H + .35), (x, 1.05, H + .28)], .010, STAHL, 6); n.rohr([(x, .95, H + .38), (x, .93, H + .50)], [.010, .016], SCHWARZ, 6)
+    n.kasten((-.02, .98, H + .022), (.42, .24, .012), SCHWARZ, .003)
+    n.kasten((.02, -.90, H + .07), (.34, .32, .10), SCHWARZ, .012); n.kasten((.06, -.88, H + .25), (.03, .30, .22), SCHWARZ, .008); n.kasten((.042, -.88, H + .25), (.004, .26, .18), SCHATTEN, 0)
+    if fein:
+        for j in range(7): n.rohr([(.34 + .075 * (j % 4), .88 + .08 * (j // 4), H + .018), (.34 + .075 * (j % 4), .88 + .08 * (j // 4), H + .15)], [.026, .032], TUCH, 8)
+    n.kopie(kugelleuchte(lod, .06), (-.02, 0, 1.96))
+    return n

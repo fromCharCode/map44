@@ -947,7 +947,7 @@ func _enter_tree() -> void:
 	boden_formen()
 	var reg := []
 	for g in GELAENDE["gaenge"]:
-		reg.append([Vector2(g["a"][0], g["a"][1]), Vector2(g["b"][0], g["b"][1]), float(g["breite"]) * 0.5, float(g["a"][2]), float(g["b"][2])])
+		reg.append([Vector2(g["a"][0], g["a"][1]), Vector2(g["b"][0], g["b"][1]), float(g["breite"]) * 0.5, float(g["a"][2]), float(g["b"][2]), float(g["decke"])])
 	if not reg.is_empty():
 		Tunnels._registry[get_instance_id()] = reg
 		Tunnels._rebuild_grid()

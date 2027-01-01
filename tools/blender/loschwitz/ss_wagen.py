@@ -25,8 +25,8 @@ def q(x, h, u):
     return (x, h + NEIG * u, u)
 
 
-def feld(n, eben, nach, a, b, fenster, stufe):
-    """Wandstück von a bis b mit seinen Farbstreifen und höchstens einem Fenster (u0, u1)"""
+def feld(n, eben, nach, a, b, fenster, stufe, ganz=False):
+    """Wandstück von a bis b mit seinen Farbstreifen und höchstens einem Fenster (u0, u1). ganz: auch Brüstung und Sturz innen verkleiden"""
     r = lambda mat, x0, x1, h0, h1, t=0.0: fl(n, mat, [eben(x0, h0, t), eben(x1, h0, t), eben(x1, h1, t), eben(x0, h1, t)], nach)          # noqa: E731
     r("Schwarz", a, b, H0, H1)
     r("WagenGelb", a, b, H1, H2)
@@ -41,10 +41,13 @@ def feld(n, eben, nach, a, b, fenster, stufe):
     r("WagenWeiss", a, b, FO, H4 - 0.21)
     r("WagenWeiss", a, x0, FU, FO)
     r("WagenWeiss", x1, b, FU, FO)
+    if stufe == 0:          # von innen helles Holz. Längs der Seiten verkleidet innen() Brüstung und Sturz, hier fehlen nur die Fensterpfosten
+        for p0, p1, h0, h1 in [(a, x0, FU - 0.06, FO + 0.06), (x1, b, FU - 0.06, FO + 0.06), (x0, x1, FO, FO + 0.06), (x0, x1, FU - 0.06, FU)] + ([(a, b, H1, FU), (a, b, FO, H4)] if ganz else []):
+            fl(n, "HolzHell", [eben(p0, h0, 0.05), eben(p1, h0, 0.05), eben(p1, h1, 0.05), eben(p0, h1, 0.05)], [-c for c in nach])
     if stufe == 2:
         r("GlasFern", x0, x1, FU, FO)
     else:
-        scheibe(n, 0, nach, x0, x1, FU, FO, stufe, eben, "WagenWeiss")
+        scheibe(n, 0, nach, x0, x1, FU, FO, stufe, eben, "WagenWeiss", "HolzHell")
 
 
 def seite(n, s, stufe):
@@ -85,7 +88,7 @@ def stirn(n, e, z, stufe):
         d = float(np.hypot(xb - xa, tb - ta))
         nach = (-(tb - ta) / d, 0, e * (xb - xa) / d)
         eben = lambda f, h, t=0, xa=xa, ta=ta, tb=tb, xb=xb, nach=nach, d=d: (xa + (xb - xa) * f / d - nach[0] * t, h + NEIG * u, u + e * (ta + (tb - ta) * f / d) - nach[2] * t)          # noqa: E731
-        feld(n, eben, nach, 0, d, (0.05, d - 0.05), stufe)
+        feld(n, eben, nach, 0, d, (0.05, d - 0.05), stufe, True)
         fl(n, "Schwarz", [eben(0, 0.16), eben(d, 0.16), eben(d, H0), eben(0, H0)], nach)          # Schürze
     if stufe == 2:
         return

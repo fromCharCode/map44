@@ -773,7 +773,7 @@ static func build_tile(trees: Array, terrain: Terrain) -> Dictionary:
 			cd.append(Color(float(sp[i]), 0.0, 0.0, 0.0))
 			mm_ref[i] = mm
 			mm_idx[i] = k
-		RenderUtil.fill_multimesh(mm, bx, Transform3D.IDENTITY, [], cd)
+		RenderUtil.fill_multimesh(mm, bx, Transform3D.IDENTITY, [], cd, true)          # umgefahrene Bäume: TreeLOD.remove_tree
 		var inst := MultiMeshInstance3D.new()
 		inst.multimesh = mm
 		inst.visibility_range_end = FAR_END + FAR_CELL

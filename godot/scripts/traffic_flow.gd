@@ -2416,7 +2416,7 @@ func _move(dt: float) -> void:
 func check_red(i: int, was: float) -> void:
 	var l := lane[i]
 	var at := net.l_stop[l]
-	if net.l_ph[l] < 0 or was > at or s[i] <= at or mode[i] == GHOST or ext[i] == 2:
+	if net.l_ph[l] < 0 or net.l_ctl[l] == null or was > at or s[i] <= at or mode[i] == GHOST or ext[i] == 2:
 		return
 	if SignalCtl.state(net.l_ctl[l], net.l_ph[l], sig_t) == SignalCtl.RED:
 		if v[i] < 1.5 and why[i] == 2 and cmd[i] < 0.0:

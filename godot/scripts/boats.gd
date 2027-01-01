@@ -11,6 +11,7 @@ const RINNE := "res://assets/models/schiffe/fahrrinne.json"
 const SHOW_R := 3000.0           # bis hier wird ein Schiff geladen und gezeigt
 const LIGHT_R := 140.0           # bis hier brennen je Schiff bis zu drei Salonleuchten als echte Lichter, darüber genügen die Leuchtflächen
 const STROM := 0.9               # Fließgeschwindigkeit der Elbe (m/s), für Räder und Kielwasser
+const EINSTIEG := 1800.0         # so lange vor der ersten Fahrt sind Licht und Fahrgäste an Bord (s)
 const AUF := 1
 const AB := -1
 
@@ -238,7 +239,17 @@ func _manoever(bilder: Array) -> Dictionary:
 
 func lage(b: Dictionary, t: float) -> Dictionary:
 	## Lage zur Tagessekunde t: s, n, w (Winkel zur Achse), vs, vn, vw, fest (liegt am Anleger)
-	for z: Dictionary in b["zuege"]:
+	var o := _aus(b["zuege"], t)
+	return _daheim(b) if o.is_empty() else o
+
+
+static func _daheim(b: Dictionary) -> Dictionary:
+	var m: Dictionary = b["heim"]
+	return {"s": m["s"], "n": m["n"], "w": 0.0, "vs": 0.0, "vn": 0.0, "vw": 0.0, "fest": true, "dienst": false, "halt": m["halt"]}
+
+
+func _aus(zuege: Array, t: float) -> Dictionary:
+	for z: Dictionary in zuege:
 		if t < float(z["a"]) or t >= float(z["b"]):
 			continue
 		if z.has("lage"):
@@ -262,8 +273,7 @@ func lage(b: Dictionary, t: float) -> Dictionary:
 		var s := float(z["s"]) + float(z["v"]) * (t - float(z["a"]))
 		var e := _kursbild(t, s, z["dir"], z["v"], 1)
 		return {"s": s, "n": e[2], "w": e[3], "vs": e[4], "vn": e[5], "vw": 0.0, "fest": false, "dienst": true}
-	var m: Dictionary = b["heim"]
-	return {"s": m["s"], "n": m["n"], "w": 0.0, "vs": 0.0, "vn": 0.0, "vw": 0.0, "fest": true, "dienst": false, "halt": m["halt"]}
+	return {}
 
 
 static func _hermite(a: float, da: float, b: float, db: float, u: float) -> Vector2:
@@ -287,6 +297,205 @@ func klapp(b: Dictionary, s: float) -> float:
 	return k
 
 
+# --- Schiff mit Spieler an Bord (dampfer.gd) und der Weg zurück in den Fahrplan --------------------------
+
+var hindernis := {}              # Schiff des Spielers, solange er es steuert: {b, p, v (Weltebene), bug, lang, breit}
+
+
+func tageszeit() -> float:
+	return fposmod(Timetable.hours * 3600.0 + Timetable.clock_offset, 86400.0)
+
+
+## Lage samt Wartezeit und Rückweg. Ohne beides genau die Lage nach Fahrplan
+func stand(b: Dictionary, t: float) -> Dictionary:
+	if b.has("rueck"):
+		var r: Dictionary = b["rueck"]
+		if t >= float(r["von"]) - 1.0:
+			var l := _aus(r["zuege"], t)
+			if not l.is_empty():
+				l["dienst"] = true
+				l["gaeste"] = r["gaeste"]
+				return l
+			var plan := lage(b, t)
+			if not plan["fest"] or String(plan["halt"]) != String(b["heim"]["halt"]):
+				return _daheim(b)                    # die laufende Fahrt fällt aus, bis das Schiff laut Plan wieder hier liegt
+		b.erase("rueck")
+	var o := lage(b, t - float(b.get("verzug", 0.0)))
+	if o["fest"] and not o["dienst"] and naechste_abfahrt(b, t) - t < EINSTIEG:
+		o["dienst"] = true
+	return o
+
+
+## Nächster Halt nach der Tagessekunde t: {halt, an, ende = das Schiff verlässt danach die Karte}. halt = Heimatbrücke am Fahrtende
+func naechster_halt(b: Dictionary, t: float) -> Dictionary:
+	var z: Array = b["rueck"]["zuege"] if b.has("rueck") else b["zuege"]
+	var i := 0
+	while i < z.size() and t >= float(z[i]["b"]):
+		i += 1
+	while i < z.size():
+		if z[i].has("lage") and float(z[i]["a"]) > t:
+			return {"halt": String((z[i]["lage"] as Dictionary).get("halt", "")), "an": z[i]["a"], "ende": bool((z[i]["lage"] as Dictionary).get("offen", false))}
+		if i + 1 >= z.size() or float(z[i + 1]["a"]) - float(z[i]["b"]) > 1.0:
+			return {"halt": String((b["heim"] as Dictionary)["halt"]), "an": z[i]["b"], "ende": false}
+		i += 1
+	return {}
+
+
+## Nächste Abfahrt eines liegenden Schiffs, INF = heute keine mehr
+func naechste_abfahrt(b: Dictionary, t: float) -> float:
+	for z: Dictionary in b["zuege"]:
+		if z.has("lage") and t >= float(z["a"]) and t < float(z["b"]):
+			return z["b"]
+		if float(z["a"]) > t:
+			return z["a"]
+	return INF
+
+
+## Lage des Pontons: Ursprung auf dem Wasserspiegel, x längs, z zum Land
+func ponton(halt: String) -> Transform3D:
+	var l: Dictionary = _liege[halt]
+	var tr := Vector2(l["ponton"][2], l["ponton"][3])
+	return Transform3D(Landings._basis(Vector2(-tr.y, tr.x) * float(l["ufer"])), Vector3(l["ponton"][0], water_y(l["ponton"][0], l["ponton"][1]), l["ponton"][1]))
+
+
+## Flusskoordinaten eines Punkts der Weltebene, ausgehend von einem nahen s
+func fluss(p: Vector2, s: float) -> Vector2:
+	for i in 4:
+		s += (p - _mitte(s)).dot(_richtung(s))
+	var t := _richtung(s)
+	return Vector2(s, (p - _mitte(s)).dot(Vector2(-t.y, t.x)))
+
+
+## Wer dem Schiff des Spielers zu nahe käme, wartet und holt die Zeit danach wieder auf. Alle anderen bleiben im Plan
+func _ausweichen(b: Dictionary, l: Dictionary, t: float, delta: float) -> void:
+	if b.has("eigen") or b.has("rueck") or b["node"] == null:
+		return
+	var v := float(b.get("verzug", 0.0))
+	var takt := float(b.get("takt", 1.0))
+	if l["fest"]:
+		# am Anleger verstreicht die Wartezeit von selbst, solange der Plan dort noch dieselbe Lage kennt
+		if v > 0.0:
+			var n := maxf(v - delta * 30.0, 0.0)
+			var m := lage(b, t - n)
+			v = n if m["fest"] and m["halt"] == l["halt"] else v
+		takt = 1.0
+	if not hindernis.is_empty():
+		var frei := 1.0
+		for tau: float in [0.0, 9.0, 18.0, 28.0, 40.0]:
+			var q := lage(b, t - v + tau)
+			if q["fest"] and l["fest"]:
+				continue
+			if _beruehrt(b, q, tau):
+				frei = 0.0 if tau < 30.0 else 0.4
+				break
+		takt = move_toward(takt, frei if frei < 1.0 else 1.0 + clampf(v * 0.04, 0.0, 0.25), delta * 0.07)
+	else:
+		takt = move_toward(takt, 1.0 + clampf(v * 0.04, 0.0, 0.25), delta * 0.07)
+	v = maxf(v + (1.0 - takt) * delta, 0.0)
+	if v <= 0.01 and absf(takt - 1.0) < 0.02:
+		b.erase("verzug")
+		b.erase("takt")
+		return
+	b["verzug"] = v
+	b["takt"] = takt
+	if not l["fest"]:
+		for k: String in ["vs", "vn", "vw"]:
+			l[k] = float(l[k]) * takt
+
+
+func _beruehrt(b: Dictionary, q: Dictionary, tau: float) -> bool:
+	var h := hindernis
+	var a: Vector2 = h["p"] + (h["v"] as Vector2) * minf(tau, 20.0)
+	var p := punkt(q["s"], q["n"])
+	var d: Dictionary = b["d"]
+	var weit := (float(d["laenge"]) + float(h["lang"])) * 0.5 + 14.0
+	if a.distance_squared_to(p) > weit * weit:
+		return false
+	var ac := _richtung(q["s"])
+	var bug := ac * cos(q["w"]) + Vector2(-ac.y, ac.x) * sin(q["w"])
+	var e := bug * (float(d["laenge"]) * 0.5 - 3.0)
+	var f := (h["bug"] as Vector2) * (float(h["lang"]) * 0.5 - 3.0)
+	var g := Geometry2D.get_closest_points_between_segments(p - e, p + e, a - f, a + f)
+	return g[0].distance_to(g[1]) < (float(d["breite"]) + float(h["breit"])) * 0.5 + 4.0
+
+
+## Bewegung durch gegebene Punkte [s, n, Winkel, Fahrt längs]: Dauer je Stück aus Weg, Querweg und Drehung, stetig in Ort und Fahrt
+func durch_punkte(l: Dictionary, t: float, punkte: Array) -> Dictionary:
+	var k: Array = [[t, float(l["s"]), float(l["n"]), float(l["w"]), float(l["vs"]), float(l["vn"]), float(l["vw"])]]
+	for p: Array in punkte:
+		var a: Array = k[k.size() - 1]
+		var v := maxf((absf(float(a[4])) + absf(float(p[3]))) * 0.5, 0.55)
+		var dt := maxf(maxf(absf(float(p[0]) - float(a[1])) / v, absf(float(p[1]) - float(a[2])) / 0.75), maxf(absf(float(p[2]) - float(a[3])) / 0.014, 9.0))
+		k.append([float(a[0]) + dt, p[0], p[1], p[2], p[3], 0.0, 0.0])
+	for i in range(1, k.size() - 1):
+		var h := float(k[i + 1][0]) - float(k[i - 1][0])
+		for j: int in [2, 3]:                       # Querfahrt und Drehung laufen durch, wenn es auf beiden Seiten in dieselbe Richtung geht
+			var x := float(k[i][j]) - float(k[i - 1][j])
+			var y := float(k[i + 1][j]) - float(k[i][j])
+			k[i][j + 3] = (x + y) / h * 0.8 if x * y > 0.0 else 0.0
+	return _manoever(k)
+
+
+## Vom Ort l aus nach Hause: einschwenken oder wenden, auf der Kurslinie fahren, anlegen. Danach gilt wieder der Fahrplan
+func rueckweg(b: Dictionary, l: Dictionary, t: float) -> void:
+	var heim: Dictionary = b["heim"]
+	var z: Array = []
+	var s := float(l["s"])
+	var hs := float(heim["s"])
+	var hn := float(heim["n"])
+	var m := float(heim["wende"])
+	var dir := AUF if hs > s else AB
+	var w := wrapf(float(l["w"]), -PI, PI)
+	var o := l.duplicate()
+	o["w"] = w
+	var seite := 1 if w <= 0.0 else -1                 # Drehsinn: stromab heißt je nach Seite -PI oder PI
+	var ziel := _winkel(dir, seite)
+	var bruecke := NAN                                 # die erste Brücke auf dem Weg
+	for br: Dictionary in bruecken:
+		var bs := float(br["s"])
+		if (bs - s) * dir > -45.0 and (hs - bs) * dir > -20.0 and (is_nan(bruecke) or absf(bs - s) < absf(bruecke - s)):
+			bruecke = bs
+	var pk: Array = []
+	var fern := absf(hs - s) > 430.0
+	if (fern or not is_nan(bruecke)) and absf(ziel - w) > 1.1:
+		var sd := s
+		for br: Dictionary in bruecken:
+			if absf(float(br["s"]) - sd) < 95.0:
+				sd = float(br["s"]) + (95.0 if s > float(br["s"]) else -95.0)
+		var nd := (_reihe(_kurs[AUF], sd) + _reihe(_kurs[AB], sd)) * 0.5
+		pk.append([sd, nd, lerpf(w, ziel, 0.45), dir * 0.15])
+		pk.append([sd + dir * 28.0, nd, lerpf(w, ziel, 0.95), dir * 1.0])
+		s = sd + dir * 28.0
+	if fern:
+		var s1 := s + dir * 130.0
+		var e := _kursbild(0.0, s1, dir, 2.6, seite)
+		pk.append([s1, e[2], e[3], dir * 2.6])
+		var a := durch_punkte(o, t, pk)
+		z.append(a)
+		var ende: bool = dir != AUF
+		var t1 := float(a["b"]) + maxf(absf(hs - s1) - (250.0 if ende else 150.0), 20.0) / 2.6 + (320.0 if ende else 135.0)
+		var h := heim.duplicate()
+		var zug := {"zuege": [], "key": b["key"], "d": b["d"], "heim": h}
+		_strecke(zug, {"s": s1, "dir": dir, "offen": true}, h, a["b"], t1)
+		z.append_array(zug["zuege"])
+	else:
+		if not is_nan(bruecke):
+			for x: float in [-30.0, 30.0]:
+				var e := _kursbild(0.0, bruecke + dir * x, dir, 1.5, seite)
+				pk.append([bruecke + dir * x, e[2], e[3], dir * 1.5])
+			w = ziel
+		if absf(w) > 0.5:
+			pk.append([hs - dir * 45.0, m, w * 0.85, dir * 0.6])
+			pk.append([hs - dir * 6.0, m, w * 0.08, dir * 0.1])
+		pk.append([hs - 2.0, lerpf(hn, m, 0.42), 0.0, 0.06])
+		pk.append([hs, hn, 0.0, 0.0])
+		z.append(durch_punkte(o, t, pk))
+	# alle Drehwinkel des Rückwegs an den Drehsinn des ersten Stücks anschließen
+	b.erase("verzug")
+	b.erase("takt")
+	b["rueck"] = {"zuege": z, "von": t, "gaeste": l.get("gaeste", l["dienst"])}
+
+
 # --- Darstellung -----------------------------------------------------------------------------------------
 
 func _process(delta: float) -> void:
@@ -302,7 +511,10 @@ func _process(delta: float) -> void:
 	for b: Dictionary in boats:
 		if b["node"] == null and not alle:
 			continue
-		var l := lage(b, t)
+		var l: Dictionary = (b["eigen"] as Callable).call(t, delta) if b.has("eigen") else stand(b, t)
+		if b.has("takt") or not hindernis.is_empty():
+			_ausweichen(b, l, t, delta)
+		b["jetzt"] = l
 		var p := punkt(l["s"], l["n"])
 		var weit := Vector2(p.x - focus.x, p.y - focus.z).length()
 		var da := float(l["s"]) > karte.x and float(l["s"]) < karte.y
@@ -315,6 +527,8 @@ func _process(delta: float) -> void:
 			(b["node"] as Node).queue_free()
 			b["node"] = null
 			b["res"] = ""
+			for k: String in ["rueck", "verzug", "takt"]:      # außer Sicht gilt wieder allein der Fahrplan
+				b.erase(k)
 			continue
 		_stellen(b, l, p, weit, t, delta)
 
@@ -399,6 +613,7 @@ func _ausstatten(b: Dictionary) -> void:
 		c.position.y = q[3]
 		k.add_child(c)
 	n.add_child(k)
+	b["koerper"] = k
 	_fahrgaeste(b)
 
 
@@ -472,6 +687,9 @@ func _fahrgaeste(b: Dictionary) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(String(b["key"]))
 	var wer := {}
+	var belegt := {}
+	b["belegt"] = belegt                          # diese Plätze sind für den Spieler nicht frei
+	b["steher"] = []                              # Orte der stehenden Gäste, um sie geht der Spieler herum
 	var setzen := func(haltung: String, p: Array, hoch: float) -> void:
 		if not wer.has(haltung):
 			wer[haltung] = []
@@ -484,26 +702,33 @@ func _fahrgaeste(b: Dictionary) -> void:
 		var voll := rng.randf() < 0.42
 		for j in range(i, mini(i + 4, plaetze.size())):
 			if voll and rng.randf() < 0.8:
+				belegt[j] = true
 				setzen.call("kind0" if rng.randf() < 0.1 else "sitzt%d" % rng.randi_range(0, 3), plaetze[j], 0.45)
 		i += 4
 	for p: Array in d.get("steher", []):
 		if rng.randf() < 0.24:
 			setzen.call(["lehnt0", "lehnt1", "steht0", "steht1"][rng.randi_range(0, 3)], p, 0.0)
+			(b["steher"] as Array).append(SteamerModel.ort(d, p))
 	if d.has("fuehrer"):
 		setzen.call("fuehrer", d["fuehrer"], 0.0)
 	var w := Node3D.new()
 	w.name = "Fahrgäste"
+	var gruppen: Array = []                       # wer wo sitzt: An Bord treten nahe beim Spieler bessere Figuren an diese Stellen (dampfer_gaeste.gd)
+	b["gast_gruppen"] = gruppen
 	for h: String in wer:
 		var netze: Array = _gast_netze.get(h, [])
 		var cd: Array = []
 		for _x in (wer[h] as Array).size():
 			cd.append(Color(rng.randf() * rng.randf(), rng.randf(), rng.randf(), rng.randf()))
+		var mms: Array = []
+		gruppen.append({"haltung": h, "lage": wer[h], "farben": cd, "netze": mms})
 		for st in netze.size():
 			var mm := MultiMesh.new()
+			mms.append(mm)
 			mm.transform_format = MultiMesh.TRANSFORM_3D
 			mm.use_custom_data = true
-			RenderUtil.fill_multimesh(mm, wer[h], Transform3D.IDENTITY, [], cd)
 			mm.mesh = netze[st]
+			RenderUtil.fill_multimesh(mm, wer[h], Transform3D.IDENTITY, [], cd)
 			var mi := MultiMeshInstance3D.new()
 			mi.multimesh = mm
 			mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
@@ -511,6 +736,8 @@ func _fahrgaeste(b: Dictionary) -> void:
 			mi.visibility_range_begin = GAST_STUFEN[st]
 			mi.visibility_range_end = GAST_STUFEN[st + 1]
 			mi.custom_aabb = SteamerModel.huelle(netze, wer[h])
+			if h == "fuehrer":
+				mi.add_to_group("schiffsfuehrer")
 			w.add_child(mi)
 			if st == 1:
 				# Schatten der Fahrgäste nur in der Nähe, geworfen von der einfacheren Figur
@@ -529,16 +756,16 @@ func _stellen(b: Dictionary, l: Dictionary, p: Vector2, weit: float, t: float, d
 	var ac := _richtung(l["s"])
 	var bug := ac * cos(l["w"]) + Vector2(-ac.y, ac.x) * sin(l["w"])
 	var u: float = float(l["vs"]) * cos(l["w"]) + float(l["vn"]) * sin(l["w"])       # Fahrt voraus über Grund
-	var durch: float = u + STROM * cos(l["w"])                                        # Fahrt durchs Wasser
+	var durch: float = l.get("wasser", u + STROM * cos(l["w"]))                       # Fahrt durchs Wasser
 	var ph := float(b["heim"]["s"]) * 0.37
 	var rau := 0.35 if l["fest"] else 1.0
-	var roll := sin(t * 0.62 + ph) * 0.0055 * rau + float(l["vw"]) * u * 0.9
+	var roll := sin(t * 0.62 + ph) * 0.0055 * rau + clampf(float(l["vw"]) * u * 0.9, -0.03, 0.03)
 	var pitch := sin(t * 0.47 + ph * 1.7) * 0.0016 * rau
 	var hub := sin(t * 0.81 + ph * 0.6) * 0.018 * rau
 	n.global_transform = Transform3D(Basis(Vector3.UP, atan2(-bug.x, -bug.y)) * Basis(Vector3.FORWARD, roll) * Basis(Vector3.RIGHT, pitch), Vector3(p.x, water_y(p.x, p.y) - 0.03 + hub + float(d.get("hub", 0.0)), p.y))
 	# Schaufelräder drehen etwas schneller als die Fahrt durchs Wasser (Schlupf), beim Manövrieren auch rückwärts
 	if d["rad"] != null:
-		var om := 0.0 if l["fest"] else clampf(durch * 1.25 / (float(d["radius"]) * 0.82), -2.2, 3.6)
+		var om := 0.0 if l["fest"] else clampf(float(l.get("rad", durch * 1.25)) / (float(d["radius"]) * 0.82), -4.2 if l.has("rad") else -2.2, 5.5 if l.has("rad") else 3.6)
 		b["wheel"] = fposmod(float(b["wheel"]) + om * delta, TAU)
 		for r: String in ["Rad_S", "Rad_B"]:
 			(n.get_node(r) as Node3D).rotation.x = -float(b["wheel"])
@@ -561,16 +788,18 @@ func _stellen(b: Dictionary, l: Dictionary, p: Vector2, weit: float, t: float, d
 		var achtern := Vector3(-bug.x, -plane[0] * bug.x - plane[1] * bug.y, -bug.y).normalized()
 		w.global_transform = Transform3D(Basis(hoch.cross(achtern), hoch, achtern), Vector3(p.x, water_y(p.x, p.y), p.y) - achtern * float(d["laenge"]) * 0.5)
 		w.set_instance_shader_parameter("fahrt", Vector2(durch, b["weg"]))
+		if l.has("bogen"):
+			w.set_instance_shader_parameter("bogen", l["bogen"])
 	var rauch: GPUParticles3D = b["rauch"]
 	if rauch:
 		rauch.emitting = l["dienst"] and weit < 1200.0
-		rauch.amount_ratio = 0.45 if l["fest"] else clampf(0.55 + absf(durch) * 0.14, 0.0, 1.0)
+		rauch.amount_ratio = 0.45 if l["fest"] else clampf(0.55 + absf(float(l.get("rad", durch))) * 0.14, 0.0, 1.0)
 		(rauch.process_material as ParticleProcessMaterial).gravity = Vector3(0.9, 0.35, 0.25)
 	for g: GPUParticles3D in b["gischt"]:
 		g.emitting = not l["fest"] and weit < 260.0
-		g.amount_ratio = clampf(absf(durch) / 2.4, 0.2, 1.0)
+		g.amount_ratio = clampf(absf(float(l.get("rad", durch))) / 2.4, 0.2 if not l.has("rad") else 0.02, 1.0)
 	# Nach Betriebsschluss bleibt an Bord nur die Notbeleuchtung an
-	(b["gaeste"] as Node3D).visible = l["dienst"]
+	(b["gaeste"] as Node3D).visible = l.get("gaeste", l["dienst"])
 	var nacht := smoothstep(0.2, 0.7, float(env.night_value)) if env else 0.0
 	# Am Liegeplatz sind die Salons auf den Nachtfotos dunkel, es brennt nur Arbeitslicht. Zu sehen sind die Schiffe an den Strahlern
 	# über Radkasten und Eingangsbogen (ship.gdshader, strahler)

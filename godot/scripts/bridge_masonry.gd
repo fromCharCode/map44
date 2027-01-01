@@ -149,8 +149,8 @@ static func floodlights(parent: Node3D, data: Dictionary) -> void:
 	_lathe(lens, Vector3.ZERO, PackedVector2Array([Vector2(0.102, 0.12), Vector2(0.06, 0.128), Vector2(0.0, 0.13)]), 14)
 	for part: Array in [[body, BridgeParts.steel(Color(0.12, 0.125, 0.13)), 300.0], [lens, load("res://assets/materials/bridge_lamp_clear.tres"), 1400.0]]:
 		var mm := MultiMesh.new()
-		RenderUtil.fill_multimesh(mm, xfs)
 		mm.mesh = (part[0] as BridgePen).mesh()
+		RenderUtil.fill_multimesh(mm, xfs)
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
 		mi.material_override = part[1]
@@ -2780,8 +2780,8 @@ static func _candelabra(parent: Node3D, stands: Array) -> void:
 	for part: Array in [[meshes[0], BridgeParts.steel(BridgeMasts.AUG_PAINT), 700.0], [meshes[1], BridgeParts.steel(BridgeMasts.AUG_IRON), 420.0],
 			[meshes[2], load("res://assets/materials/bridge_lamp_opal.tres"), 1600.0]]:
 		var mm := MultiMesh.new()
-		RenderUtil.fill_multimesh(mm, stands)
 		mm.mesh = part[0]
+		RenderUtil.fill_multimesh(mm, stands)
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
 		mi.material_override = part[1]

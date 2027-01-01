@@ -57,6 +57,7 @@ var _sun_dir := Vector3.UP
 var _moon_dir := Vector3.DOWN
 var clouds := CloudMap.new()   # Wolken, über viele Bilder verteilt gerechnet
 var rain: GPUParticles3D
+const TROCKEN_MAX := 4              # wie in rain_drop.gdshader
 # Unter Metal kommt in SDFGI kein Sonnenlicht an (Godot 4.7.1, gemessen: Untersicht 0,1 % der besonnten Wand, mit Vulkan 42 %, im Foto
 # 38 %). Schattenseiten und Decken waren dadurch fast schwarz. Dort ersetzen es das Himmelslicht, ein Licht vom Boden und die Abdeckung
 var boden: DirectionalLight3D  # Sonnenlicht, das der Boden zurückwirft: von unten, ohne Schatten
@@ -594,6 +595,35 @@ func _make_rain() -> void:
 	add_child(rain)
 
 
+## Überdachte Bereiche: Jeder Node3D der Gruppe „trocken“ steht für einen Kasten von 1 m Kantenlänge um seinen Ursprung, seine Skalierung gibt
+## die Größe vor (vom Boden bis unter das Dach). Darin fällt kein Regen. Die vier nächsten Kästen gehen an rain_drop.gdshader.
+func _trocken(ort: Vector3) -> void:
+	var nah: Array = []
+	for n in get_tree().get_nodes_in_group("trocken"):
+		var k := n as Node3D
+		if k == null or not k.is_visible_in_tree():
+			continue
+		var lage := k.global_transform
+		var weit := lage.origin.distance_to(ort) - lage.basis.get_scale().length() * 0.5
+		if weit < 30.0:                                  # Tropfen sind bis 20 m zu sehen
+			nah.append([weit, lage.affine_inverse()])
+	nah.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	var m := (rain.draw_pass_1 as QuadMesh).material as ShaderMaterial
+	var zahl := mini(nah.size(), TROCKEN_MAX)
+	m.set_shader_parameter("zonen", zahl)
+	if zahl == 0:
+		return
+	var zeilen: Array[PackedVector4Array] = [PackedVector4Array(), PackedVector4Array(), PackedVector4Array()]
+	for z in 3:
+		zeilen[z].resize(TROCKEN_MAX)
+		for i in zahl:
+			var um: Transform3D = nah[i][1]
+			zeilen[z][i] = Vector4(um.basis.x[z], um.basis.y[z], um.basis.z[z], um.origin[z])
+	m.set_shader_parameter("zone_x", zeilen[0])
+	m.set_shader_parameter("zone_y", zeilen[1])
+	m.set_shader_parameter("zone_z", zeilen[2])
+
+
 ## Das indirekte Licht (SDFGI) baut altes Licht nur langsam ab. Nach einem Zeitsprung vom Tag in die Nacht blieb die Stadt sonst
 ## sekundenlang taghell unter schwarzem Himmel. Steht die Uhr wieder, wird der Speicher einmal geleert.
 func _refresh_gi(delta: float) -> void:
@@ -623,6 +653,7 @@ func _process(delta: float) -> void:
 		var cam := get_viewport().get_camera_3d()
 		if cam:
 			rain.global_position = cam.global_position + Vector3(0, 12, 0) - cam.global_transform.basis.z * 10.0
+			_trocken(cam.global_position)
 	if time_scale != 0.0:
 		# Die Uhr läuft stetig (Fahrplan, Anzeigen); Sonne und Himmel werden nur alle 20 Spielsekunden nachgeführt –
 		# jede Änderung lässt den Himmel neu berechnen, bei Echtzeit sieht man den Unterschied nicht

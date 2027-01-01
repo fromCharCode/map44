@@ -174,8 +174,8 @@ static func build(parent: Node3D, t: Terrain) -> void:
 		post.radial_segments = 8
 		post.rings = 1
 		var mm := MultiMesh.new()
-		RenderUtil.fill_multimesh(mm, posts)
 		mm.mesh = post
+		RenderUtil.fill_multimesh(mm, posts)
 		var pi := MultiMeshInstance3D.new()
 		pi.multimesh = mm
 		pi.material_override = BridgeParts.steel(Color("#25382c"))

@@ -83,8 +83,8 @@ static func build(parent: Node3D, terrain: Terrain, waters: Array, arches: Dicti
 			if xs.is_empty():
 				continue
 			var mm := MultiMesh.new()
-			RenderUtil.fill_multimesh(mm, xs)
 			mm.mesh = _rock(k)
+			RenderUtil.fill_multimesh(mm, xs)
 			var mi := MultiMeshInstance3D.new()
 			mi.multimesh = mm
 			mi.material_override = mat
@@ -98,8 +98,8 @@ static func build(parent: Node3D, terrain: Terrain, waters: Array, arches: Dicti
 			if xs.is_empty():
 				continue
 			var mm := MultiMesh.new()
-			RenderUtil.fill_multimesh(mm, xs)
 			mm.mesh = block(k)
+			RenderUtil.fill_multimesh(mm, xs)
 			var mi := MultiMeshInstance3D.new()
 			mi.multimesh = mm
 			mi.material_override = mat

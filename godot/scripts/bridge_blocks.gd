@@ -85,7 +85,7 @@ func _row(kind: String, mesh: ArrayMesh, xfs: Array) -> void:
 		loc.append(l)
 	var mm := MultiMesh.new()
 	mm.mesh = mesh
-	RenderUtil.fill_multimesh(mm, loc)
+	RenderUtil.fill_multimesh(mm, loc, Transform3D.IDENTITY, [], [], true)         # umfahrbar: Breakables
 	var mi := MultiMeshInstance3D.new()
 	mi.multimesh = mm
 	mi.position = c

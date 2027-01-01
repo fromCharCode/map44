@@ -31,9 +31,12 @@ var _zeiger: Array = []
 var _lichter: Array[OmniLight3D] = []
 var _fern: Array[MeshInstance3D] = []          # Lichtpunkte der Wagen für Betrachter am Elbufer
 var _welt: World
+var _gaeste: Array[Node3D] = []          # Fahrgäste, nur während der Betriebszeit
+var _ruf := -1.0             # Fahrgast eingestiegen: Sekunden bis zur Abfahrt, < 0 = kein Ruf
 
 
 func einrichten(datei: String) -> void:
+	add_to_group("bergbahn")
 	_plan = JSON.parse_string(FileAccess.get_file_as_string(datei))
 	t0 = _plan["t0"]
 	for p: Array in _plan["achse"]:
@@ -57,6 +60,8 @@ func einrichten(datei: String) -> void:
 		add_child(w)
 		_wagen.append(w)
 	root.free()
+	for i in 2:
+		_gaeste.append(Mitfahrt.wagen_besetzen(_wagen[i], String(wg["datei"]), i))
 	for l: Array in _plan.get("lichter", []):
 		var ort := Vector3(l[0], l[1], l[2])
 		_licht(self, ort, l[3], l[4])
@@ -108,6 +113,8 @@ func licht(an: bool, nacht: float) -> void:
 		l.light_energy = float(l.get_meta("kraft")) * nacht
 	for f in _fern:
 		f.visible = an
+	for g in _gaeste:
+		g.visible = an
 
 
 func _weg_bei(t: float) -> float:
@@ -171,8 +178,52 @@ func _abfahrt(jetzt: float) -> Vector2:
 	return Vector2(nr, seit)
 
 
+# --- Mitfahren (mitfahrt.gd) ------------------------------------------------------------------------------------------
+
+func faehrt() -> bool:
+	return _fahrt >= 0.0
+
+
+## Weganteil der laufenden Fahrt 0..1 und Restzeit in Sekunden
+func fortschritt() -> Vector2:
+	return Vector2(_anteil(_fahrt), float(_plan["fahrzeit"]) - _fahrt) if _fahrt >= 0.0 else Vector2(1.0, 0.0)
+
+
+func wagen(i: int) -> Node3D:
+	return _wagen[i]
+
+
+## Steht dieser Wagen oben oder fährt er gerade hinauf?
+func oben(i: int) -> bool:
+	return i == _oben
+
+
+func in_betrieb() -> bool:
+	var jetzt := fposmod(Timetable.now(), 86400.0) / 3600.0
+	return jetzt >= float(_plan["betrieb"][0]) and jetzt <= float(_plan["betrieb"][1])
+
+
+func betrieb() -> Vector2:
+	return Vector2(_plan["betrieb"][0], _plan["betrieb"][1])
+
+
+## Sitzt ein Fahrgast im Wagen, wartet die Bahn nicht den ganzen Takt ab, sondern fährt nach wenigen Sekunden
+func rufen(sekunden: float) -> void:
+	if _fahrt < 0.0:
+		_ruf = sekunden
+
+
+func ruf() -> float:
+	return _ruf
+
+
 func _process(delta: float) -> void:
 	var jetzt := fposmod(Timetable.now(), 86400.0)
+	if _ruf >= 0.0:
+		_ruf -= delta
+		if _ruf < 0.0 and _fahrt < 0.0:
+			_oben = 1 - _oben
+			_fahrt = 0.0
 	var minute := int(jetzt / 60.0)
 	if _fahrt >= 0.0:
 		_fahrt += delta

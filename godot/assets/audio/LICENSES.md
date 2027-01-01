@@ -69,3 +69,8 @@ tools/damage/sounds.py aus Rauschen und gedämpften Schwingern gerechnet, ohne f
 | Footsteps Dirt Gravel | PotatokingXII | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/PotatokingXII/sounds/352870/ | foot/kies_1.wav<br>foot/kies_2.wav<br>foot/kies_3.wav<br>foot/kies_4.wav<br>foot/kies_5.wav |
 | Car Door (Open and Close).mp3 | Yin_Yang_Jake007 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/Yin_Yang_Jake007/sounds/416963/ | car/door_open.wav |
 | Car Door Close 2 | AardsReal | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | https://freesound.org/people/AardsReal/sounds/842580/ | car/door_close.wav |
+
+## Ordner schiff/
+
+Pfeife, Telegrafenglocke, Schaufelrad, Maschine, Diesel, Bugwasser und Anstoß der Weißen Flotte sind vollständig berechnet
+(`tools/flotte/klang.py`). Sie enthalten keine Aufnahmen und keine fremden Rechte.

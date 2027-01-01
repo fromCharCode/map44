@@ -299,7 +299,7 @@ void fragment() {
 		float k2 = textureGrad(noise_tex, UV.yx * 5.3 + ab.yx + 0.4, gx.yx * 1.3, gy.yx * 1.3).r;
 		col *= 1.0 + granit * da * (0.42 * smoothstep(0.56, 0.74, k1) - 0.38 * smoothstep(0.55, 0.72, k2));
 	}
-	float nass = wetness * (1.0 - innen);
+	float nass = wetness * (1.0 - min(innen / 0.6, 1.0))         /* der Saal unter der Kuppel zählt nur zu 0,6, bleibt aber trocken */;
 	ALBEDO = clamp(col, 0.0, 0.9) * mix(1.0, 0.72, nass * (1.0 - metall));
 	ROUGHNESS = clamp(r * mix(1.0, 0.55, nass), 0.1, 1.0);
 	METALLIC = metall;

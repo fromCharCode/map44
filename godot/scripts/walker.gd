@@ -201,6 +201,25 @@ func stop() -> void:
 	set_process(false)
 
 
+## Als Fahrgast (mitfahrt.gd): Der Körper ruht und stößt nirgends an, sein Ort wandert mit dem Fahrzeug, damit Welt, Verkehr und Karte
+## um ihn herum weiter geladen werden. Der Verkehr darf ihn nicht für einen Fußgänger auf der Fahrbahn halten.
+func aufsteigen() -> void:
+	velocity = Vector3.ZERO
+	speed = 0.0
+	on_road = false
+	_down = 0.0
+	visible = false
+	collision_layer = 0
+	set_physics_process(false)
+	set_process(false)
+
+
+func absteigen(pos: Vector3, yaw: float) -> void:
+	collision_layer = LAYER
+	set_ghost(false)
+	start(pos, yaw)
+
+
 func eye() -> Vector3:
 	return get_global_transform_interpolated().origin + Vector3(0, 1.63 + _vis_y * 0.7 - _sink, 0)
 
@@ -347,6 +366,15 @@ func _hit(v: Vector3, n: Vector3) -> void:
 		(main.audio as CarAudio)._shot("bump", 0.7)
 
 
+## Liegt p auf einer Fahrbahn, mindestens rand Meter vom Bord entfernt?
+func fahrbahn(p: Vector3, rand := 0.1) -> bool:
+	var hit: Dictionary = world.nearest(p.x, p.z, 14.0)
+	if hit.is_empty():
+		return false
+	var r: Dictionary = hit["road"]
+	return String(r["cls"]) in ROADS and absf(float(hit["py"]) - p.y) < 2.5 and float(hit["d"]) < float(r["width"]) * 0.5 - rand
+
+
 func _ground(dt: float) -> void:
 	## Untergrund, Fahrbahn, Wasser und Notrettung, fünfmal je Sekunde
 	_road_t -= dt
@@ -354,12 +382,7 @@ func _ground(dt: float) -> void:
 		return
 	_road_t = 0.2
 	var p := global_position
-	on_road = false
-	var hit: Dictionary = world.nearest(p.x, p.z, 14.0)
-	if not hit.is_empty():
-		var r: Dictionary = hit["road"]
-		if String(r["cls"]) in ROADS and absf(float(hit["py"]) - p.y) < 2.5 and float(hit["d"]) < float(r["width"]) * 0.5 - 0.1:
-			on_road = true
+	on_road = fahrbahn(p)
 	var s: Vector3 = world.surface_at(p.x, p.z)
 	_matter = "stein" if s.y < 0.02 else ("gras" if s.y >= 0.05 else "kies")
 	if not world.has_ground(p.x, p.z):

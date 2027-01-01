@@ -578,8 +578,8 @@ static func _gleite(node: Node3D, t: Terrain, lines: Array) -> void:
 		if steine[k].is_empty():
 			continue
 		var mm := MultiMesh.new()
-		RenderUtil.fill_multimesh(mm, steine[k])
 		mm.mesh = RiverBank.block(k)
+		RenderUtil.fill_multimesh(mm, steine[k])
 		var mi := MultiMeshInstance3D.new()
 		mi.name = "Gleite"
 		mi.multimesh = mm
@@ -644,8 +644,8 @@ static func _ufergras(node: Node3D, gras: Dictionary) -> void:
 	for c: Vector2i in gras:
 		var mm := MultiMesh.new()
 		mm.use_custom_data = true
-		RenderUtil.fill_multimesh(mm, gras[c][0], Transform3D.IDENTITY, [], gras[c][1])
 		mm.mesh = netz
+		RenderUtil.fill_multimesh(mm, gras[c][0], Transform3D.IDENTITY, [], gras[c][1])
 		var mi := MultiMeshInstance3D.new()
 		mi.name = "Ufergras"
 		mi.multimesh = mm
@@ -1104,8 +1104,8 @@ static func _reihe(node: Node3D, xfs: Array[Transform3D], mesh: Mesh, mat: Mater
 		felder[c].append(x)
 	for c: Vector2i in felder:
 		var mm := MultiMesh.new()
-		RenderUtil.fill_multimesh(mm, felder[c])
 		mm.mesh = mesh
+		RenderUtil.fill_multimesh(mm, felder[c])
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
 		mi.material_override = mat
@@ -1241,8 +1241,8 @@ static func _quaderfuss(node: Node3D, lines: Array) -> void:
 	for c: Vector2i in felder:
 		var mm := MultiMesh.new()
 		mm.use_colors = true
-		RenderUtil.fill_multimesh(mm, felder[c][0], Transform3D.IDENTITY, felder[c][1])
 		mm.mesh = BoxMesh.new()
+		RenderUtil.fill_multimesh(mm, felder[c][0], Transform3D.IDENTITY, felder[c][1])
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
 		mi.material_override = mat

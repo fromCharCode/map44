@@ -33,6 +33,7 @@ class Raum:
         self.x0 = x0 + (self.dim["cab"] if head_f else 0.10)
         self.x1 = x1 - (self.dim["cab"] if head_r else 0.10)
         self.head_f, self.head_r = head_f, head_r
+        self.places = []                # Sitzplätze für mitfahrende Gäste: x, Boden, z, Blick (+1 nach vorn)
         self.doors = [(D.clear(G, d), d) for d in D.doubles(G, x0, x1)]
         up = self.dim["raised"]
         self.high = [b for k, b in enumerate(G.S["bogies"]) if up is None or k in up]
@@ -256,6 +257,7 @@ class Raum:
 
     def seat(self, x, yc, z, face, wide=0.43):
         """Schalensitz mit Polster: Längsschnitt SEAT (Polsterseite, Schalenseite) über die Breite gezogen. face = +1 blickt nach vorn."""
+        self.places += [round(x, 3), round(z, 3), round(-yc, 3), face]          # Godot-Achsen: x rechts, y oben, z nach hinten
         h = wide / 2
         rows = []
         for (ya, za), (yb, zb) in self.SEAT:
@@ -377,4 +379,5 @@ def build(G, i, x0, x1, head_f, head_r, gap, parent):
     mb.v += pane.v
     mb.f += [tuple(k + off for k in f) for f in pane.f]
     mb.m += pane.m
+    parent["seats"] = r.places
     return mb.build("Interior_%d" % i, parent, smooth_angle=32.0)

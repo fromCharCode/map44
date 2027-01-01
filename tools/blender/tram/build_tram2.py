@@ -15,6 +15,7 @@ Fahrgasttüren (tram_doors.py) und Fahrgastraum (tram_inner.py), je Modul i:
   DoorShade_i    Schattenfläche in den geschlossenen Türen (die Außenhaut hat dort Löcher)
   Interior_i     Boden, Wände, Decke, Sitze, Stangen
 Section_i trägt als extras inner = [halbe Breite, Boden, Decke, Fenster unten, Fenster oben] und doors = [z, halbe Breite, …].
+Dazu seats = [x, Boden, z, Blick, …] für Mitfahrer (mitfahrt.gd); nur die einzelnen Flügel Door_* haben Fenster nach innen.
 tram_doors.gd schaltet und bewegt diese Teile.
 
 Materialien: TramPaint, TramBlack (glänzend), TramBand (Fensterband), TramBumper, TramWindow (nachts innen hell),

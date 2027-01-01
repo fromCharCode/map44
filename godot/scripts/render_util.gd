@@ -52,8 +52,12 @@ static func mesh_half(mesh: Mesh) -> float:
 ## Aufrufe aus dem Kachel-Thread landen in Godots Befehlswarteschlange und werden im Haupt-Thread abgearbeitet:
 ## 50 000–100 000 Einzelaufrufe je Kachel ergaben Ruckler von 100–200 ms.
 ## xfs: Array[Transform3D]; part_xf wird rechts angehängt (Teil-Versatz im Modell); colors/custom optional
-## (nur wenn mm.use_colors / mm.use_custom_data vor dem Aufruf gesetzt sind).
-static func fill_multimesh(mm: MultiMesh, xfs: Array, part_xf: Transform3D = Transform3D.IDENTITY, colors: Array = [], custom: Array = []) -> void:
+## (nur wenn mm.use_colors / mm.use_custom_data vor dem Aufruf gesetzt sind). einzeln: Plätze werden im Spiel einzeln geändert.
+static func fill_multimesh(mm: MultiMesh, xfs: Array, part_xf: Transform3D = Transform3D.IDENTITY, colors: Array = [], custom: Array = [], einzeln := false) -> void:
+	## mm.mesh muss vorher gesetzt sein. Kommt das Netz erst nach dem Puffer, liest Godot ihn für die Hülle von der Grafikkarte zurück
+	## (MeshStorage::_multimesh_set_mesh), und der Hauptfaden wartet, bis sie mit allem fertig ist
+	if mm.mesh == null and OS.has_feature("editor"):
+		push_warning("fill_multimesh: Netz vor dem Füllen setzen")
 	var n := xfs.size()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.instance_count = n
@@ -65,6 +69,10 @@ static func fill_multimesh(mm: MultiMesh, xfs: Array, part_xf: Transform3D = Tra
 		Ladetakt.viele(mm)
 	else:
 		_pause()
+	if einzeln:
+		# Wird später ein einzelner Platz geändert, braucht Godot eine Kopie im Hauptspeicher. Entsteht sie erst dann, liest es den Puffer von der
+		# Grafikkarte zurück und wartet auf sie (MeshStorage::_multimesh_make_local). Ein Platz vor dem Puffer gesetzt legt sie gleich an
+		mm.set_instance_transform(0, xfs[0])
 	mm.buffer = puffer(xfs, part_xf, mm.use_colors, colors, mm.use_custom_data, custom)
 
 

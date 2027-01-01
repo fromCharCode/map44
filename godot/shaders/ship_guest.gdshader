@@ -6,6 +6,9 @@ render_mode diffuse_burley, specular_schlick_ggx;
 
 global uniform float wetness;
 global uniform float night;
+// 1 = Fahrgast in Bahn, Bus oder Bergbahn (scripts/mitfahrt.gd): Dach und Wände halten den Himmel ab, dafür leuchten die Deckenlampen.
+// Echte Lichter je Wagen wären zu teuer, der Fahrgastraum rechnet sie auf dieselbe Weise (tram_inner.gdshader)
+uniform float innen = 0.0;
 
 varying flat vec4 los;
 varying flat int teil;
@@ -24,12 +27,14 @@ float hash31(vec3 p) {
 }
 
 varying vec3 op;
+varying float oben;
 
 void vertex() {
 	los = INSTANCE_CUSTOM;
 	teil = int(COLOR.r * 8.0 + 0.5);
 	ao = COLOR.g;
 	op = VERTEX;
+	oben = NORMAL.y * 0.5 + 0.5;
 }
 
 void fragment() {
@@ -56,9 +61,10 @@ void fragment() {
 		vec3 q = floor(op * vec3(16.0, 9.0, 16.0));
 		c *= mix(0.90, 1.06, hash31(q + floor(los.z * 50.0)));
 	}
-	ALBEDO = c * mix(1.0, 0.7, wetness * 0.6);
-	ROUGHNESS = mix(r, 0.4, wetness * 0.5);
+	ALBEDO = c * mix(1.0, 0.7, wetness * 0.6 * (1.0 - innen));
+	ROUGHNESS = mix(r, 0.4, wetness * 0.5 * (1.0 - innen));
+	EMISSION = c * vec3(1.0, 0.95, 0.86) * (innen * mix(0.16, 0.46, smoothstep(0.25, 0.8, night)) * (0.35 + 0.65 * oben) * (0.4 + 0.6 * ao));
 	SPECULAR = 0.3;
-	AO = ao;
-	AO_LIGHT_AFFECT = 0.35;
+	AO = ao * mix(1.0, 0.45, innen);
+	AO_LIGHT_AFFECT = 0.35 * (1.0 - innen);
 }

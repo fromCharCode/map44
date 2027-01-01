@@ -228,8 +228,8 @@ func _boden(b: Array) -> void:
 		bew.fill_rect(q, Color(0, 0, 0))
 	m.generate_mipmaps()
 	g.generate_mipmaps()
-	terrain.material.set_shader_parameter("splat0", ImageTexture.create_from_image(m))
-	terrain.material.set_shader_parameter("surf_tex", ImageTexture.create_from_image(g))
+	terrain.material.set_shader_parameter("splat0", Ladetakt.bild(m))
+	terrain.material.set_shader_parameter("surf_tex", Ladetakt.bild(g))
 
 
 func _hoehen(h: Array) -> void:
@@ -251,7 +251,7 @@ func _hoehen(h: Array) -> void:
 			k += 2
 			g[o + j] = basis + v * 0.002
 	terrain.heights = g
-	terrain.material.set_shader_parameter("heightmap", ImageTexture.create_from_image(Image.create_from_data(2000, 2000, false, Image.FORMAT_RF, g.to_byte_array())))
+	terrain.material.set_shader_parameter("heightmap", Ladetakt.bild(Image.create_from_data(2000, 2000, false, Image.FORMAT_RF, g.to_byte_array())))
 	# Kollisionsraster an den Ecken der Zellen, 3 cm tiefer: Auf der Fahrbahn trägt die Decke selbst (_decke_stueck). Im Tunnelband liegt es
 	# weit unter dem sichtbaren Gelände. Diese Punkte bleiben, sonst stünde am Portal eine unsichtbare Wand
 	for n in terrain.get_children():

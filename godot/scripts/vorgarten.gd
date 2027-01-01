@@ -95,7 +95,7 @@ static func einbauen(tile: Tile) -> void:
 	if tile.key in Blasewitz.KACHELN:
 		_modelltueren(tueren)
 		g.kartentore = load("res://scripts/blasewitz_raum.gd").tueren_frei(tile, tueren)
-	g.build(JSON.parse_string(FileAccess.get_file_as_string(pfad)), tueren, tile.city["buildings"], tile.terrain.height_at, tile.terrain)
+	g.build(Trachenberge.zuege(JSON.parse_string(FileAccess.get_file_as_string(pfad))), tueren, tile.city["buildings"], tile.terrain.height_at, tile.terrain)
 	tueren.clear()                                       # die Türliste braucht danach niemand mehr
 	if Time.get_ticks_msec() - t0 > 150: print("Kachel %s: vorgarten %d ms" % [tile.key, Time.get_ticks_msec() - t0])
 

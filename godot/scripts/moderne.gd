@@ -313,14 +313,18 @@ const Mhm := preload("res://scripts/moderne_mhm.gd")
 const Schwimm := preload("res://scripts/moderne_schwimm.gd")
 const Palast := preload("res://scripts/moderne_palast.gd")
 const Gruen := preload("res://scripts/moderne_gruen.gd")
-static var bauten: Array = BAUTEN + Altmarkt.BAUTEN + Marien.BAUTEN + Ost.BAUTEN + Landtag.BAUTEN + Kino.BAUTEN + Mhm.BAUTEN + Schwimm.BAUTEN + Palast.BAUTEN
-static var flaechen: Dictionary = FLAECHEN.merged(Altmarkt.FLAECHEN).merged(Marien.FLAECHEN).merged(Ost.FLAECHEN).merged(Landtag.FLAECHEN).merged(Kino.FLAECHEN).merged(Mhm.FLAECHEN).merged(Schwimm.FLAECHEN)
-static var einfach: Dictionary = EINFACH.merged(Altmarkt.EINFACH).merged(Marien.EINFACH).merged(Ost.EINFACH).merged(Landtag.EINFACH).merged(Kino.EINFACH).merged(Mhm.EINFACH).merged(Schwimm.EINFACH).merged(Palast.EINFACH)
+const Bahn := preload("res://scripts/bahnhof.gd")             # Züge, Anzeigen und Reisende im Hauptbahnhof
+const Neustadt := preload("res://scripts/bahnhof_neustadt.gd")
+const Museum := preload("res://scripts/eisenbahnmuseum.gd")
+const Strab := preload("res://scripts/strassenbahnmuseum.gd")
+static var bauten: Array = BAUTEN + Altmarkt.BAUTEN + Marien.BAUTEN + Ost.BAUTEN + Landtag.BAUTEN + Kino.BAUTEN + Mhm.BAUTEN + Schwimm.BAUTEN + Palast.BAUTEN + Neustadt.BAUTEN + Museum.BAUTEN + Strab.BAUTEN
+static var flaechen: Dictionary = FLAECHEN.merged(Altmarkt.FLAECHEN).merged(Marien.FLAECHEN).merged(Ost.FLAECHEN).merged(Landtag.FLAECHEN).merged(Kino.FLAECHEN).merged(Mhm.FLAECHEN).merged(Schwimm.FLAECHEN).merged(Neustadt.FLAECHEN)
+static var einfach: Dictionary = EINFACH.merged(Altmarkt.EINFACH).merged(Marien.EINFACH).merged(Ost.EINFACH).merged(Landtag.EINFACH).merged(Kino.EINFACH).merged(Mhm.EINFACH).merged(Schwimm.EINFACH).merged(Palast.EINFACH).merged(Neustadt.EINFACH).merged(Museum.EINFACH).merged(Strab.S_EINFACH)
 static var innen_: Dictionary = INNEN.merged(Altmarkt.INNEN).merged(Marien.INNEN).merged(Ost.INNEN).merged(Landtag.INNEN).merged(Kino.INNEN).merged(Mhm.INNEN).merged(Schwimm.INNEN)
-static var halle: Dictionary = HALLE.merged(Altmarkt.HALLE).merged(Marien.HALLE).merged(Ost.HALLE).merged(Landtag.HALLE).merged(Kino.HALLE).merged(Mhm.HALLE).merged(Schwimm.HALLE).merged(Palast.HALLE)
-static var leuchten: Dictionary = LEUCHTEN.merged(Altmarkt.LEUCHTEN).merged(Marien.LEUCHTEN).merged(Ost.LEUCHTEN).merged(Landtag.LEUCHTEN).merged(Kino.LEUCHTEN).merged(Mhm.LEUCHTEN).merged(Schwimm.LEUCHTEN)
+static var halle: Dictionary = HALLE.merged(Altmarkt.HALLE).merged(Marien.HALLE).merged(Ost.HALLE).merged(Landtag.HALLE).merged(Kino.HALLE).merged(Mhm.HALLE).merged(Schwimm.HALLE).merged(Palast.HALLE).merged(Bahn.HALLE).merged(Neustadt.N_HALLE).merged(Museum.M_HALLE).merged(Strab.S_HALLE).merged(Strab.S_HALLE2)
+static var leuchten: Dictionary = LEUCHTEN.merged(Altmarkt.LEUCHTEN).merged(Marien.LEUCHTEN).merged(Ost.LEUCHTEN).merged(Landtag.LEUCHTEN).merged(Kino.LEUCHTEN).merged(Mhm.LEUCHTEN).merged(Schwimm.LEUCHTEN).merged(Bahn.LEUCHTEN).merged(Neustadt.N_LEUCHTEN).merged(Museum.M_LEUCHTEN).merged(Strab.S_LEUCHTEN)
 static var klar: Dictionary = KLAR.merged(Altmarkt.KLAR).merged(Marien.KLAR).merged(Ost.KLAR).merged(Landtag.KLAR).merged(Kino.KLAR).merged(Mhm.KLAR).merged(Schwimm.KLAR)
-static var durchsichtig: Array = DURCHSICHTIG + Altmarkt.DURCHSICHTIG + Marien.DURCHSICHTIG + Ost.DURCHSICHTIG + Landtag.DURCHSICHTIG + Kino.DURCHSICHTIG + Mhm.DURCHSICHTIG + Schwimm.DURCHSICHTIG + Palast.DURCHSICHTIG
+static var durchsichtig: Array = DURCHSICHTIG + Altmarkt.DURCHSICHTIG + Marien.DURCHSICHTIG + Ost.DURCHSICHTIG + Landtag.DURCHSICHTIG + Kino.DURCHSICHTIG + Mhm.DURCHSICHTIG + Schwimm.DURCHSICHTIG + Palast.DURCHSICHTIG + Neustadt.DURCHSICHTIG + Museum.DURCHSICHTIG + Strab.DURCHSICHTIG
 static var _fernglas := {}                             # Fassadenscheiben der Fernstufen, ihr Raumlicht folgt der Uhrzeit
 
 static var _stand := -1.0
@@ -371,6 +375,22 @@ static func einbauen(tile: Tile, noise: Texture2D) -> void:
 		if tile.terrain._s0 != null:
 			Schwimm.maske(tile.terrain._s0, mitte - Vector2.ONE * Tile.SIZE * 0.5, tile.terrain._s0.get_width() / Tile.SIZE)
 		GroundCover.add_shrubs(me, "strauch_b", Schwimm.pflanzen(), 45.0)
+	if weg.has(Neustadt.GID) and feld.has_point(Neustadt.ORT):
+		Neustadt.karte(tile.city)
+		me._ebnen(tile.terrain, Neustadt.bereich(), Neustadt.ebnen)
+	if weg.has(Museum.GID) and feld.has_point(Museum.ORT):
+		Museum.karte(tile.city)
+		me._ebnen(tile.terrain, Museum.bereich(), Museum.ebnen)
+	if weg.has(Strab.GID) and feld.has_point(Strab.ORT):
+		Strab.karte(tile.city)
+		me._ebnen(tile.terrain, Strab.bereich(), Strab.ebnen)
+	if feld.has_point(Strab.Halt.PLATZ):
+		Strab.Halt.karte(tile.city)
+	elif feld.has_point(Strab.Halt.PLATZ_SUED):
+		Strab.Halt.karte_sued(tile.city)
+		_materialien(noise)
+		_eigene(noise)
+		Strab.Halt.streifen(me, tile.city, 1)
 	if feld.has_point(Palast.MITTE) and _da(Palast.BAUTEN[0]):
 		Palast.karte(tile.city)
 		me._ebnen(tile.terrain, Palast.bereich(), Palast.ebnen)
@@ -385,6 +405,18 @@ static func einbauen(tile: Tile, noise: Texture2D) -> void:
 		me._setzen(d)
 		me._nacharbeiten(e)
 		Gruen.setzen(String(e["file"]), me.get_node(NodePath(String(e["name"]))))
+		if e["name"] == "HauptbahnhofDachOst":
+			Bahn.einbauen(me)
+		elif e["name"] == "BahnhofNeustadtHalle":
+			Neustadt.beleben(me)
+		elif e["name"] == "Lok03001":                    # letzter Teil des Museums
+			Museum.beleben(me)
+		elif e["name"] == "Strab_tw_226":                # letzter Wagen des Straßenbahnmuseums
+			Strab.beleben(me)
+		elif e["name"] == "BhHalle":
+			Strab.Hof.einbauen(me)
+		elif e["name"] == "Normaluhr":
+			Strab.Halt.streifen(me, tile.city, 0)
 	if weg.has(VW_GID) and feld.has_point(VW_ECKE) and _da(bauten.filter(func(q) -> bool: return q["name"] == "ManufakturTurm")[0]):
 		me._manufaktur_wagen()
 
@@ -520,6 +552,8 @@ static func _ebnen_bahnhof(h: PackedFloat32Array, w: int, d: int, ox: float, oz:
 					h[i] = minf(h[i], hoehe_gleis(q.x, true) + 0.1)
 				continue
 			var y := lerpf(BODEN, 1.65, smoothstep(56.0, 66.0, q.x))
+			if q.x > 92.0 and q.x < 123.2 and q.y > -13.0 and q.y < 5.8:
+				y = 1.35                    # die Rampe im Mittelschiff sinkt zum Portal auf 1,50, sonst läge dort das Gelände auf dem Plattenboden
 			if q.y < -66.3:
 				y = lerpf(y, _raender["nord"][int(q.x + 155.0)], (-66.3 - q.y) / 8.7)
 			elif q.y > 66.6:
@@ -916,6 +950,7 @@ static func _eigene(noise: Texture2D) -> void:
 			for k: String in werte:
 				m.set_shader_parameter(k, werte[k])
 			_mats[nm] = m
+		Museum.aussen(_mats, halle)
 		Kino.werkstoffe(_mats, noise)
 		Mhm.werkstoffe(_mats, noise)
 		Palast.werkstoffe(_mats, noise)
@@ -999,8 +1034,9 @@ func _hallenlicht(flut: float) -> void:
 	_licht = stand
 	for nm: String in _mats:
 		if halle.has(nm) or nm.begins_with("MGlasHalle@"):
-			(_mats[nm] as ShaderMaterial).set_shader_parameter("tageslicht", decke)
-			(_mats[nm] as ShaderMaterial).set_shader_parameter("lampen", lampen)
+			var teil: Array = Neustadt.LICHT.get(nm, Museum.LICHT if Museum.M_HALLE.has(nm.trim_suffix("A")) else Strab.licht(nm) if Strab.S_HALLE.has(nm) or Strab.S_HALLE2.has(nm) else [Neustadt.HALLENTAG if Neustadt.N_HALLE.has(nm) else 1.0])
+			(_mats[nm] as ShaderMaterial).set_shader_parameter("tageslicht", decke * float(teil[0]))
+			(_mats[nm] as ShaderMaterial).set_shader_parameter("lampen", lampen if teil.size() < 3 else lerpf(teil[1], teil[2], flut))
 		elif HAUT.has(nm):
 			var m := _mats[nm] as ShaderMaterial
 			m.set_shader_parameter("sonne", ri)

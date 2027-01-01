@@ -180,6 +180,25 @@ func _index_signals(first_edge: int, ids: Array) -> void:
 					_sig_cells[ck].append(item)
 
 
+## 100-m-Felder, durch die eine Kante läuft, jedes einmal
+static func _felder(pts: Array) -> Dictionary:
+	var aus := {}
+	for i in pts.size() - 1:
+		var qa := Vector2(pts[i][0], pts[i][1])
+		var qb := Vector2(pts[i + 1][0], pts[i + 1][1])
+		var teile := maxi(1, ceili(qa.distance_to(qb) / 50.0))
+		for k in teile + 1:
+			var q := qa.lerp(qb, float(k) / teile)
+			aus[Vector2i(floori(q.x / 100.0), floori(q.y / 100.0))] = true
+	return aus
+
+
+## Im Kachelfaden vorab (tile.gd): Auf dem Hauptfaden hielt das Anhängen eines Kartenteils das Bild bis 25 ms an
+static func vorrechnen(graph: Dictionary) -> void:
+	for e: Dictionary in graph.get("edges", []):
+		e["felder"] = _felder(e["pts"])
+
+
 func add_graph(graph: Dictionary, key: String = "") -> void:
 	if key != "":
 		if _graph_keys.has(key):
@@ -235,17 +254,11 @@ func add_graph(graph: Dictionary, key: String = "") -> void:
 		if not edge_cells.has(ck):
 			edge_cells[ck] = []
 		edge_cells[ck].append(ei)
-		for i in pts.size() - 1:
-			var qa := Vector2(pts[i][0], pts[i][1])
-			var qb := Vector2(pts[i + 1][0], pts[i + 1][1])
-			var teile := maxi(1, ceili(qa.distance_to(qb) / 50.0))
-			for k in teile + 1:
-				var q := qa.lerp(qb, float(k) / teile)
-				var cq := Vector2i(floori(q.x / 100.0), floori(q.y / 100.0))
-				if not edge_near_cells.has(cq):
-					edge_near_cells[cq] = []
-				if (edge_near_cells[cq] as Array).is_empty() or edge_near_cells[cq][-1] != ei:
-					edge_near_cells[cq].append(ei)
+		for cq: Vector2i in (ge["felder"] if ge.has("felder") else _felder(pts)):
+			if not edge_near_cells.has(cq):
+				edge_near_cells[cq] = []
+			edge_near_cells[cq].append(ei)
+		ge.erase("felder")
 	flow.grow(nodes, edges, base)
 	_index_signals(base, remap.values())
 
@@ -379,6 +392,11 @@ func _wait_flow() -> void:
 		_task = -1
 
 
+## Läuft die Hintergrundrechnung noch? Dann müsste add_graph auf sie warten (main.gd hängt neue Kacheln dann etwas später an)
+func rechnet() -> bool:
+	return _task >= 0 and not WorkerThreadPool.is_task_completed(_task)
+
+
 func _exit_tree() -> void:
 	_wait_flow()
 
@@ -508,6 +526,8 @@ func _retire(ppos: Vector3, cpos: Vector3) -> void:
 		var c: AICar = cars[i]
 		var cp := c.world_pos()
 		var sc := c as ServiceCar
+		if c is BusCar and (c as BusCar).mitfahrt:
+			continue                                 # der Spieler sitzt darin, mitfahrt.gd lässt ihn erst aussteigen
 		if c.dead and sc != null and sc.mission and not sc.on_scene and c.death in ["routenende", "festgefahren", "patt"]:
 			# Einsatzfahrzeug kommt nicht weiter (Sackgasse, Stau): bleibt mit Blaulicht stehen, statt zu verschwinden
 			c.dead = false
@@ -597,7 +617,8 @@ func _promote_near(cpos: Vector3, ppos: Vector3) -> void:
 	best.sort_custom(func(a, b): return a[0] < b[0])
 	var n := MAKE_PER_FRAME
 	if _bestand_t < 1.0 or cpos.distance_to(_bestand_ort) > 60.0:
-		n = 12                                          # Neustart oder Kamerasprung: alles auf einmal
+		# Neustart oder Kamerasprung: hinter dem Ladebild alles auf einmal (65 ms). Ist das Bild schon zu sehen, stehen bis dahin die fernen Abbilder da
+		n = 3 if Ladetakt.an else 12
 	elif float(best[0][0]) > 60.0:
 		n = 1                                           # weit genug weg, ein Modell kostet 3 bis 6 ms
 	_bestand_ort = cpos

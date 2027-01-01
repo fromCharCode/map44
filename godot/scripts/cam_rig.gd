@@ -79,7 +79,60 @@ func board(w: Walker) -> void:
 			target.cockpit.set_active(false)
 
 
+## --- Als Fahrgast (mitfahrt.gd) ---
+## Blick vom Platz im Fahrzeug, von außen im Kreis darum herum oder vorn hinaus. Solange jemand mitfährt, läuft die Kamera nach allen
+## Fahrzeugen: Bergbahnwagen und Schiffe setzen ihren Ort je Bild, sonst hinge der Blick ein Bild hinterher und der Innenraum zitterte.
+var fahrt: Mitfahrt
+var _ride_d := 12.0
+
+
+func ride(m: Mitfahrt) -> void:
+	_glide = 1.0
+	_glide_from = cam.global_transform
+	_glide_fov = cam.fov
+	fahrt = m
+	process_priority = 10 if m else 0
+	_ride_d = 3.0
+	if m == null and walker:
+		walk_yaw = walker.facing()
+		walk_pitch = -0.08
+
+
+func _ride_cam(delta: float) -> void:
+	var lx := Input.get_axis("look_left", "look_right")
+	var ly := Input.get_axis("look_down", "look_up")
+	fahrt.umsehen(-lx * absf(lx) * 3.0 * delta, ly * absf(ly) * 2.0 * delta)
+	var back := PI if Input.is_action_pressed("look_back") else 0.0
+	if fahrt.sicht == Mitfahrt.AUSSEN:
+		var m := fahrt.mitte()
+		var x: Transform3D = m[0]
+		var f := -x.basis.z
+		var rot := Basis(Vector3.UP, atan2(-f.x, -f.z) + fahrt.gier_aussen + back) * Basis(Vector3.RIGHT, fahrt.nick_aussen)
+		if _ball == null:
+			_ball = SphereShape3D.new()
+			_ball.radius = 0.18
+		var q := PhysicsShapeQueryParameters3D.new()
+		q.shape = _ball
+		q.collision_mask = 1
+		q.transform = Transform3D(Basis(), x.origin)
+		q.motion = rot.z * float(m[1])
+		var free := float(m[1]) * get_world_3d().direct_space_state.cast_motion(q)[0]
+		_ride_d = minf(free, lerpf(_ride_d, free, 1.0 - exp(-5.0 * delta)))
+		cam.global_transform = Transform3D(rot, x.origin + rot.z * maxf(_ride_d, 0.5))
+	else:
+		var a := fahrt.auge(back)
+		cam.global_transform = Transform3D(a.basis * Basis(Vector3.UP, back) * Basis(Vector3.RIGHT, fahrt.nick), a.origin)
+	# Karte und Richtungspfeil fragen nach dem Blick der Figur
+	var v := -cam.global_basis.z
+	walk_yaw = atan2(-v.x, -v.z)
+	walker.cam_yaw = walk_yaw
+	cam.near = 0.05
+	cam.fov = 60.0 if fahrt.sicht == Mitfahrt.AUSSEN else 66.0
+
+
 func mode_name() -> String:
+	if fahrt:
+		return Mitfahrt.SICHTEN[fahrt.sicht]
 	return WALK_NAMES[walk_mode] if walker else MODE_NAMES[mode]
 
 
@@ -142,7 +195,10 @@ func _process(delta: float) -> void:
 	if target == null:
 		return
 	if walker:
-		_walk_cam(delta)
+		if fahrt:
+			_ride_cam(delta)
+		else:
+			_walk_cam(delta)
 		_glide_step(delta)
 		return
 	var xf := target.get_global_transform_interpolated()
@@ -264,6 +320,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Maus bzw. rechtes Trackpad des Steam Controllers (Desktop-Modus): umsehen
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not get_tree().paused:
 		var rel: Vector2 = (event as InputEventMouseMotion).relative
+		if fahrt:
+			fahrt.umsehen(-rel.x * 0.0032, -rel.y * 0.0026)
+			return
 		if walker:
 			walk_yaw = wrapf(walk_yaw - rel.x * 0.0032, -PI, PI)
 			walk_pitch = clampf(walk_pitch - rel.y * 0.0026, -1.3, 1.2)

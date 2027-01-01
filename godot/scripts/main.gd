@@ -25,6 +25,8 @@ var trams: Trams
 var boats: Boats
 var peds: Peds
 var walker: Walker                  # Spielfigur zu Fuß, active = ausgestiegen
+var mitfahrt: Mitfahrt              # zu Fuß in Bus, Bahn, Bergbahn oder Schiff mitfahren, auf Bänken sitzen
+var dampfer: Dampfer                # an Bord der Weißen Flotte: Deckgang, Mitfahren, Steuern
 var tree_lod: TreeLOD
 var taxi: TaxiGame
 var ground_cover: GroundCover
@@ -354,9 +356,10 @@ func _nahbau_abwarten() -> void:
 		await get_tree().process_frame
 
 
-func _ruhe_abwarten(hoechstens: float) -> void:
-	## Das Ladebild bleibt, bis die Schadensfassung des Taxis einmal gezeichnet ist (car_damage.gd, Warmup) und zehn Bilder in Folge
-	## zügig kamen. Beim ersten Start unter Vulkan übersetzte die Grafikkarte sonst im Spiel weiter: 2 Bilder je Sekunde, zehn Sekunden lang
+func _ruhe_abwarten(hoechstens: float, zuegig := 80, bilder := 10) -> void:
+	## Das Ladebild bleibt, bis die Schadensfassung des Taxis einmal gezeichnet ist (car_damage.gd, Warmup) und mehrere Bilder in Folge
+	## zügig kamen (Grenze in ms). Beim ersten Start unter Vulkan übersetzte die Grafikkarte sonst im Spiel weiter: 2 Bilder je Sekunde,
+	## zehn Sekunden lang. Langsame Rechner erreichen die Grenze nie, dort zählt das schnellste Bild bisher
 	var warm: CarDamage.Warmup
 	if player:
 		for k in player.get_children():
@@ -364,11 +367,14 @@ func _ruhe_abwarten(hoechstens: float) -> void:
 				warm = k
 	var t1 := Time.get_ticks_msec()
 	var ruhig := 0
+	var beste := 1000
 	while Time.get_ticks_msec() - t1 < hoechstens * 1000.0:
 		var t2 := Time.get_ticks_msec()
 		await get_tree().process_frame
-		ruhig = ruhig + 1 if Time.get_ticks_msec() - t2 < 80 else 0
-		if ruhig >= 10 and (warm == null or warm.step >= 4):
+		var d := Time.get_ticks_msec() - t2
+		beste = mini(beste, d)
+		ruhig = ruhig + 1 if d < maxi(zuegig, beste * 3 / 2) else 0
+		if ruhig >= bilder and (warm == null or warm.step >= 4):
 			break
 
 
@@ -416,6 +422,15 @@ func _find_street(q: String) -> Array:
 	return best
 
 
+func _durchreichen() -> void:
+	## Hinter dem Ladebild: Der Kachelfaden wartet bei Abfragen an den Renderer, bis der Hauptfaden dessen Aufträge abarbeitet. Einmal je Bild
+	## kostete das gut die Hälfte der Ladezeit, darum zwischen zwei Bildern des Ladebilds laufend
+	var t := Time.get_ticks_msec()
+	while world.is_busy() and world._thread.is_alive() and Time.get_ticks_msec() - t < 50:
+		RenderingServer.force_sync()
+		OS.delay_usec(150)
+
+
 func _teleport_to(x: float, z: float, label: String) -> void:
 	if _teleporting or player == null:
 		return
@@ -449,8 +464,12 @@ func _teleport_to(x: float, z: float, label: String) -> void:
 	world.focus = _ziel
 	world.raeumen(_ziel)
 	var t0 := Time.get_ticks_msec()
+	var nah := world.fehlen(_ziel, SPRUNG_NAH)
+	var rest := world.is_busy()
 	while world.fehlen(_ziel, SPRUNG_NAH) > 0 and Time.get_ticks_msec() - t0 < 180000:
 		await get_tree().process_frame
+		_durchreichen()
+	var t1 := Time.get_ticks_msec()
 	Ladetakt.an = takt
 	var sp := _spawn_point_near(Vector2(x, z), label)
 	player.freeze = false
@@ -461,8 +480,11 @@ func _teleport_to(x: float, z: float, label: String) -> void:
 	last_safe = player.global_position
 	cam_rig._started = false
 	await _nahbau_abwarten()
+	var t2 := Time.get_ticks_msec()
+	await _ruhe_abwarten(4.0, 28, 15)         # in einer neuen Gegend übersetzt die Grafikkarte noch Shader: bis 240 ms je Bild, das bleibt verdeckt
 	cl.queue_free()
 	_teleporting = false
+	print("Sprung %s: %d Kacheln%s %d ms, Feinteile %d ms, ruhiges Bild %d ms" % [label, nah, " nach einer angefangenen" if rest else "", t1 - t0, t2 - t1, Time.get_ticks_msec() - t2])
 	if hud:
 		hud.message("Hier: " + label, 3.0)
 
@@ -557,6 +579,11 @@ func _on_tile_added(tile: Tile) -> void:
 	if tr: print("tile_added %s: tram %.1f ms" % [tile.key, (Time.get_ticks_usec() - t0) / 1000.0])
 	if spread:
 		await get_tree().process_frame
+		# Rechnet der Verkehr gerade, hielte das Abwarten das Bild bis 64 ms an: lieber ein paar Bilder später anhängen
+		for i in 60:
+			if not is_instance_valid(traffic) or not traffic.rechnet():
+				break
+			await get_tree().process_frame
 		if not is_instance_valid(tile) or not world.tiles.has(tile.key):
 			return
 	t0 = Time.get_ticks_usec()
@@ -616,6 +643,10 @@ func _setup_game() -> void:
 	walker.name = "Walker"
 	add_child(walker)
 	walker.setup(self, world)
+	mitfahrt = Mitfahrt.new()
+	mitfahrt.name = "Mitfahrt"
+	add_child(mitfahrt)
+	mitfahrt.setup(self, walker)
 
 	traffic = Traffic.new()
 	traffic.name = "Traffic"
@@ -686,6 +717,16 @@ func _setup_game() -> void:
 	hud.world = world
 	hud.cam_rig = cam_rig
 	hud.walker = walker
+	dampfer = Dampfer.new()
+	dampfer.name = "Dampfer"
+	boats.add_child(dampfer)            # rechnet damit nach den Schiffen und vor Figur und Kamera
+	dampfer.setup(self, boats)
+	if args.has("dampfertest"):
+		var pt := DampferTest.new()
+		pt.name = "DampferTest"
+		add_child(pt)
+		pt.start(self, args)
+		AudioServer.set_bus_mute(0, true)
 	if not args.has("notaxi") and not args.has("routelist") and not args.has("routetest") and not args.has("trafficbench"):
 		taxi = TaxiGame.new()
 		taxi.name = "TaxiGame"
@@ -998,8 +1039,8 @@ func _process(delta: float) -> void:
 		hud.minimap.big = not hud.minimap.big
 	var cruising: bool = player != null and player.cruise_on      # Steuerkreuz ←/→ stellt dann den Tempomat
 	if Input.is_action_pressed("time_forward") and not cruising:
-		env_mgr.set_time(env_mgr.hours + delta * 1.2)
-	if Input.is_action_pressed("time_back") and not cruising:
+		env_mgr.set_time(env_mgr.hours + dampfer.zeitschritt(delta))
+	if Input.is_action_pressed("time_back") and not cruising and not dampfer.aktiv():
 		env_mgr.set_time(env_mgr.hours - delta * 1.2)
 	if Input.is_action_just_pressed("quality"):
 		_cycle_quality()
@@ -1162,6 +1203,9 @@ func on_foot() -> bool:
 func _foot_input(delta: float) -> void:
 	var foot := on_foot()
 	hud.can_enter = foot and _car_gap() < ENTER_R
+	if dampfer.eingabe(delta) or Erlebnisse.eingabe(self, delta, hud.can_enter):
+		_y_hold = -1.0
+		return
 	if Input.is_action_just_pressed("camera") and not Input.is_action_pressed("look_back"):
 		_y_hold = 0.0
 	if _y_hold >= 0.0:
@@ -1240,6 +1284,8 @@ func _leave_car() -> void:
 
 func _board(quiet := false) -> void:
 	## Einsteigen
+	Erlebnisse.abbrechen(self)                  # Straßenwahl während einer Mitfahrt
+	dampfer.abbrechen()                         # Straßenwahl, während die Figur an Bord ist
 	walker.stop()
 	traffic.walker = null
 	if taxi:
@@ -1306,6 +1352,57 @@ func _park_car() -> void:
 			player.freeze = true
 	elif player.freeze and world.all_loaded():
 		player.freeze = false
+	else:
+		_taxi_beiseite()
+
+
+var _rand_t := 0.0                  # nächste Prüfung, ob das leere Taxi im Weg steht
+var _rand_ort := Vector3.INF        # hier ist schon geprüft
+
+
+## Wer an der Haltestelle aussteigt und auf die Bahn wartet, darf sie nicht mit dem eigenen Taxi aussperren: Vor dem Wagen des Spielers
+## halten die Bahnen an, dahinter staut sich alles. Steht er auf dem Gleis oder mitten auf der Fahrbahn, rückt er an den Straßenrand,
+## sobald niemand hinsieht. Am Bord geparkt bleibt er, wo er ist.
+func _taxi_beiseite() -> void:
+	_rand_t -= get_process_delta_time()
+	if _rand_t > 0.0:
+		return
+	_rand_t = 1.0
+	var p := player.global_position
+	var d := p.distance_to(walker.global_position)
+	if player.linear_velocity.length() > 0.3:
+		return
+	var wartet := false                      # jemand kommt seit 12 s nicht vorbei: dann auch vor den Augen des Spielers
+	for c: AICar in traffic.cars:
+		if c.blocker == player and c.blocked_t > 12.0:
+			wartet = true
+	if not wartet and (d < 6.0 or p.distance_to(_rand_ort) < 0.5 or (d < 90.0 and cam_rig.cam.is_position_in_frustum(p + Vector3(0, 0.7, 0)))):
+		return
+	_rand_ort = p
+	var v := -player.global_transform.basis.z * 2.1
+	if not walker.fahrbahn(p, 1.4) and not _am_gleis(p, v, trams.gleise_nahe(p, 6.0)):
+		return
+	var at := _taxi_beside(p, true)
+	if at.is_empty():
+		return
+	player.global_transform = Transform3D(Basis(Vector3.UP, at[1]), at[0])
+	player.linear_velocity = Vector3.ZERO
+	player.angular_velocity = Vector3.ZERO
+	player.reset_physics_interpolation()
+	last_safe = player.global_position
+	_rand_ort = last_safe
+	if wartet:
+		hud.message("Dein Taxi stand im Weg und wartet jetzt am Straßenrand", 4.0)
+
+
+## Ragt ein Wagen an p (v = Mitte bis Bug) in das Lichtraumprofil einer Bahn?
+func _am_gleis(p: Vector3, v: Vector3, gleise: Array) -> bool:
+	for g: Array in gleise:
+		for k: float in [-1.0, 0.0, 1.0]:
+			var q := Vector2(p.x + v.x * k, p.z + v.z * k)
+			if Geometry2D.get_closest_point_to_segment(q, g[0], g[1]).distance_to(q) < 2.6:
+				return true
+	return false
 
 
 func _call_taxi() -> void:
@@ -1313,7 +1410,7 @@ func _call_taxi() -> void:
 	var at := _taxi_spot(walker.global_position)
 	if at.is_empty() or Vector2(at[0].x - walker.global_position.x, at[0].z - walker.global_position.z).length() > 28.0:
 		# Fußgängerzone, Park, Feldweg: Die nächste Straße ist weit, also hält es auf freier Fläche gleich nebenan
-		var near := _taxi_beside()
+		var near := _taxi_beside(walker.global_position)
 		if not near.is_empty():
 			at = near
 	if at.is_empty():
@@ -1330,9 +1427,9 @@ func _call_taxi() -> void:
 	hud.message("Dein Taxi steht bereit, %d m entfernt" % int(_car_gap() + 1.0), 3.0)
 
 
-func _taxi_beside() -> Array:
-	## Freie, ebene Stelle im Umkreis der Figur, möglichst im Blick
-	var me := walker.global_position
+func _taxi_beside(me: Vector3, am_rand := false) -> Array:
+	## Freie, ebene Stelle im Umkreis von me, möglichst im Blick. am_rand: neben Fahrbahn und Gleis
+	var gleise: Array = trams.gleise_nahe(me, 24.0) if am_rand else []
 	var space := get_world_3d().direct_space_state
 	var box := BoxShape3D.new()
 	box.size = Vector3(2.4, 1.2, 5.6)
@@ -1345,6 +1442,8 @@ func _taxi_beside() -> Array:
 			var yaw := a + PI * 0.5
 			var f := Vector3(-sin(yaw), 0, -cos(yaw)) * 2.1
 			var s := Vector3(f.z, 0, -f.x).normalized() * 0.85
+			if am_rand and (_am_gleis(p, f, gleise) or [f + s, f - s, -f + s, -f - s].any(func(o: Vector3) -> bool: return walker.fahrbahn(p + o))):
+				continue
 			var ys: Array[float] = []
 			for o: Vector3 in [f + s, f - s, -f + s, -f - s, Vector3.ZERO]:
 				var ray := PhysicsRayQueryParameters3D.create(p + o + Vector3(0, 1.6, 0), p + o - Vector3(0, 2.0, 0), 1)

@@ -172,6 +172,22 @@ func add_rails(t: Terrain, rails: Array, container: Node3D, poles: Array = [], s
 	_build_wires_and_poles(t, first, container, poles)
 
 
+## Gleisstücke im Umkreis r um p als [Anfang, Ende]. Läuft über alle geladenen Gleise, also nichts für jedes Bild
+func gleise_nahe(p: Vector3, r: float) -> Array:
+	var q := Vector2(p.x, p.z)
+	var res: Array = []
+	for w: Dictionary in ways:
+		var pts: Array = w["pts"]
+		if absf((pts[0] as Vector3).y - p.y) > 12.0 or Vector2(pts[0].x - p.x, pts[0].z - p.z).length() > float(w["len"]) + r:
+			continue
+		for i in pts.size() - 1:
+			var a := Vector2(pts[i].x, pts[i].z)
+			var b := Vector2(pts[i + 1].x, pts[i + 1].z)
+			if Geometry2D.get_closest_point_to_segment(q, a, b).distance_to(q) < r:
+				res.append([a, b])
+	return res
+
+
 # --- Fahrtrichtung je Gleis (Rechtsverkehr) ------------------------------------------------------------
 # OSM erfasst jedes Gleis als eigenen Weg ohne Fahrtrichtung. Bei zweigleisigen Strecken liegt das Gegengleis
 # links der Fahrtrichtung -> pref = +1 (entlang der Punkte) oder -1; eingleisig/unklar = 0 (beide Richtungen).
@@ -569,7 +585,10 @@ func _spawn() -> void:
 func _process(_delta: float) -> void:
 	for i in range(trams.size() - 1, -1, -1):
 		var t: TramUnit = trams[i]
-		if t.dead or (t.bodies.size() > 0 and (t.bodies[0] as Node3D).global_position.distance_to(focus) > 1500.0):
+		if t.mitfahrt:
+			continue                            # der Spieler sitzt darin, mitfahrt.gd lässt ihn erst aussteigen
+		# Nach dem Gleis, nicht nach dem Wagenkasten: Der steht bis zum ersten Physikschritt im Nullpunkt, neue Bahnen verschwanden dann sofort wieder
+		if t.dead or way_point(t.way, t.s).distance_to(focus) > 1500.0:
 			t.queue_free()
 			trams.remove_at(i)
 	if not enabled or ways.is_empty() or target_count <= 0:

@@ -776,7 +776,7 @@ static func _hoehe(s: float, q: float, y: float) -> float:
 
 func _ready() -> void:
 	if _rasen != null and _tile != null and _tile.terrain != null:
-		_tile.terrain.material.set_shader_parameter("splat1", ImageTexture.create_from_image(_rasen))
+		_tile.terrain.material.set_shader_parameter("splat1", Ladetakt.bild(_rasen))
 		_rasen = null
 		_bewuchs(_tile.terrain)
 		_boden = _tile.terrain

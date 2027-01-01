@@ -85,6 +85,7 @@ func _state() -> Array:
 	var foot := walker != null and walker.active
 	if foot:
 		st.append_array([(car.global_position - walker.global_position).snappedf(0.5), snappedf(cam_rig.walk_yaw, 0.01)])
+		st.append_array([Erlebnisse.anzeige(), Erlebnisse.hinweis()])
 	if taxi and taxi.enabled:
 		st.append_array([taxi.money, taxi.rated, taxi.shift_money, taxi.state, taxi.trips, taxi.status_line(), taxi.fare, int(taxi.fare_km * 10.0), taxi.offers.size(), taxi.fueling, taxi.on_foot])
 		var tg := taxi.target()
@@ -106,7 +107,10 @@ func _draw() -> void:
 	# in der Cockpit-Ansicht zeigt das Kombiinstrument Tempo, Gang und Tempomat – der Rundtacho wäre doppelt
 	var foot := walker != null and walker.active
 	if foot:
-		_draw_foot(vp)
+		# An Bord der Weißen Flotte zeichnet dampfer.gd seine eigene Anzeige
+		var dampfer: Variant = cam_rig.get_parent().get("dampfer") if cam_rig else null
+		if not (dampfer is Node and (dampfer as Node).call("aktiv")):
+			_draw_foot(vp)
 	elif not (cam_rig != null and cam_rig.mode == 2):
 		draw_circle(c, r + 8.0, Color(0, 0, 0, 0.45))
 		draw_arc(c, r, a0, a1, 48, Color(1, 1, 1, 0.18), 6.0, true)
@@ -163,6 +167,12 @@ func _draw() -> void:
 
 func _draw_foot(vp: Vector2) -> void:
 	## Zu Fuß: Hinweis auf Tür oder Ruf, dazu Richtung und Entfernung des Taxis
+	if Erlebnisse.laeuft() != &"":
+		_draw_erlebnis(vp, Erlebnisse.anzeige())
+		return
+	var h := Erlebnisse.hinweis()
+	if not h.is_empty():
+		_tastenhinweis(String(h["text"]), Vector2(vp.x * 0.5, vp.y - 118.0), bool(h["taste"]))
 	var to := car.global_position - walker.global_position
 	var dist := Vector2(to.x, to.z).length()
 	var c := Vector2(vp.x - 130.0, vp.y - 96.0)
@@ -176,6 +186,51 @@ func _draw_foot(vp: Vector2) -> void:
 		draw_colored_polygon(PackedVector2Array([o + d * 17.0, o - d * 10.0 + n * 9.0, o - d * 4.0, o - d * 10.0 - n * 9.0]), Color(1.0, 0.85, 0.2))
 	_text(("Taxi  %d m" % int(dist)) if dist < 1000.0 else ("Taxi  %.1f km" % (dist / 1000.0)), c + Vector2(12.0, 0.0), 22, Color(1, 1, 1, 0.92), true)
 	_text("Eingabe: einsteigen" if can_enter else "P: Taxi rufen", c + Vector2(0, 40.0), 17, Color(0.4, 1.0, 0.55) if can_enter else Color(1, 1, 1, 0.75), true)
+
+
+func _tastenhinweis(text: String, mitte: Vector2, taste: bool) -> void:
+	## Hinweis unten in der Bildmitte, davor die Taste als Kästchen
+	var tw := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x
+	var kw := 82.0 if taste else 0.0
+	var x := mitte.x - (tw + kw) * 0.5
+	draw_rect(Rect2(x - 14.0, mitte.y - 25.0, tw + kw + 28.0, 37.0), Color(0, 0, 0, 0.55))
+	if taste:
+		draw_rect(Rect2(x, mitte.y - 18.0, 70.0, 23.0), Color(0.4, 1.0, 0.55, 0.9), false, 1.5)
+		_text("Eingabe", Vector2(x + 35.0, mitte.y - 1.0), 15, Color(0.4, 1.0, 0.55), true)
+	_text(text, Vector2(x + kw, mitte.y), 19, Color(1, 1, 1, 0.95))
+
+
+func _draw_erlebnis(vp: Vector2, a: Dictionary) -> void:
+	## Fahrgast: Linie und Ziel, nächster Halt mit Entfernung, darunter die Taste zum Aussteigen. Schlüssel siehe erlebnisse.gd, "anzeige"
+	if a.is_empty():
+		return
+	var halt := String(a["halt"])
+	var hoch := 124.0 if halt != "" or a["wunsch"] else (88.0 if String(a["linie"]) != "" else 40.0)
+	var o := Vector2(vp.x - 424.0, vp.y - 30.0 - hoch)
+	draw_rect(Rect2(o, Vector2(400.0, hoch)), Color(0, 0, 0, 0.55))
+	if String(a["linie"]) != "":
+		var lw := maxf(_font.get_string_size(String(a["linie"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x + 18.0, 44.0)
+		draw_rect(Rect2(o + Vector2(14.0, 13.0), Vector2(lw, 31.0)), Color(0.96, 0.80, 0.08))
+		draw_string(_font, o + Vector2(14.0 + (lw - _font.get_string_size(String(a["linie"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x) * 0.5, 36.0), String(a["linie"]), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(0.08, 0.08, 0.08))
+		_text(_kuerzen(String(a["ziel"]), 20, 356.0 - lw), o + Vector2(lw + 26.0, 35.0), 20, Color(1, 1, 1, 0.95))
+	if halt != "":
+		var rest := String(a["rest"])
+		var rw := _font.get_string_size(rest, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+		_text(_kuerzen(halt, 19, 360.0 - rw), o + Vector2(14.0, 70.0), 19, Color(1.0, 0.9, 0.55))
+		_text(rest, o + Vector2(386.0 - rw, 70.0), 17, Color(1, 1, 1, 0.8))
+	if a["wunsch"]:
+		draw_rect(Rect2(o + Vector2(14.0, hoch - 42.0), Vector2(372.0, 28.0)), Color(0.80, 0.10, 0.06, 0.85))
+		_text("HALT IN DER STATION" if halt.ends_with("station") else "WAGEN HÄLT", o + Vector2(200.0, hoch - 21.0), 17, Color.WHITE, true)
+	else:
+		_text(String(a["hinweis"]), o + Vector2(14.0, hoch - 20.0 if hoch > 50.0 else 26.0), 16, Color(0.4, 1.0, 0.55) if String(a["hinweis"]).begins_with("Eingabe: au") else Color(1, 1, 1, 0.75))
+
+
+func _kuerzen(s: String, gr: int, breit: float) -> String:
+	if _font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, gr).x > breit:
+		s = s.replace("Straße", "Str.").replace("straße", "str.").replace("Bahnhof", "Bf.").replace("bahnhof", "bf.")
+	while s.length() > 4 and _font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, gr).x > breit:
+		s = s.left(s.length() - 2).strip_edges() + "."
+	return s
 
 
 func _draw_taxi(vp: Vector2) -> void:

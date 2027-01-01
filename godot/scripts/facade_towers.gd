@@ -51,7 +51,7 @@ const LOW := 28.0                        # niedrigere Teile desselben Hauses (So
 
 
 static func of(b: Dictionary) -> Dictionary:
-	return TOWERS.get(str(b.get("gid", "")), {}) if float(b["eave"]) > LOW else {}
+	return TOWERS.get(str(b.get("gid", "")), PostplatzFreiberger.TUERME.get(str(b.get("gid", "")), {})) if float(b["eave"]) > LOW else {}
 
 
 static func mark(b: Dictionary, p: Dictionary, runs: Array) -> void:

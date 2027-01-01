@@ -734,6 +734,8 @@ func _rail(rl: Dictionary) -> void:
 	var tram := String(rl.get("kind", "")) == "tram"
 	if pts.size() < 2:
 		return
+	if tram:
+		pts = _gerundet(pts)
 	# Abtastung alle 1,5 m; Belagsart je Punkt aus der Bodenmaske
 	var P := PackedVector2Array()
 	var T := PackedVector2Array()
@@ -782,14 +784,20 @@ func _rail(rl: Dictionary) -> void:
 	var ix := PackedInt32Array()
 	var sl_key := Vector2i(1 << 30, 0)
 	var sl: Array = []
+	var arten := PackedInt32Array()
 	for i in P.size() - 1:
 		var m := (P[i] + P[i + 1]) * 0.5
 		var c := terrain.mask_at(m.x, m.y)
 		# Gleis deutlich über dem Gelände (Dammstück, Widerlager ohne Brückenkennung): Höhe aus dem Profil
 		var high := deck or (Y[i] + Y[i + 1]) * 0.5 > terrain.road_at(m.x, m.y) + 0.9
-		var mode := 2 if high else (1 if c.r > 0.5 or c.g > 0.5 or c.b > 0.5 else 3)
+		var art := 2 if high else (1 if c.r > 0.5 or c.g > 0.5 or c.b > 0.5 else 3)
 		if tram and (deck or platte[i] != LOSE and platte[i + 1] != LOSE):
-			mode = 1                         # Belag der Brückenplatte, auch wo sie vor dem Widerlager über der Böschung liegt
+			art = 1                          # Belag der Brückenplatte, auch wo sie vor dem Widerlager über der Böschung liegt
+		arten.append(art)
+	if tram:
+		_luecken(arten, P, T, S)
+	for i in P.size() - 1:
+		var mode := arten[i]
 		var key := _cell(P[i].x, P[i].y)
 		if mode != last_mode or key != last_key:
 			bk = _bucket(_rl, key)
@@ -832,6 +840,78 @@ func _rail(rl: Dictionary) -> void:
 					sl.append(Transform3D(turn, Vector3(q.x, lerpf(y0, y1, f), q.y)))
 				next_sl += 0.6
 		q0 = q1
+
+
+const BAUCH := 0.15
+
+
+static func _gerundet(pts: Array) -> Array:
+	## Enge Bögen sind in den Daten Vielecke mit Knicken bis 30 Grad. Dazwischen läuft eine Kurve durch dieselben Punkte, höchstens
+	## BAUCH neben der Sehne. An jedem Punkt zählt die Richtung des längeren Stücks mehr: Eine Gerade bleibt gerade, der Bogen schließt an
+	var n := pts.size()
+	var q := PackedVector2Array()
+	for p: Array in pts:
+		q.append(Vector2(p[0], p[1]))
+	var knick := PackedFloat32Array()
+	var richt := PackedVector2Array()
+	knick.resize(n)
+	richt.resize(n)
+	for i in range(1, n - 1):
+		var a := q[i] - q[i - 1]
+		var b := q[i + 1] - q[i]
+		if a.length() < 0.05 or b.length() < 0.05:
+			continue
+		var w := absf(a.angle_to(b))
+		if w > deg_to_rad(3.0) and w < deg_to_rad(60.0):
+			knick[i] = w
+			richt[i] = (a + b).normalized()
+	var aus: Array = [pts[0]]
+	for i in n - 1:
+		var d := q[i + 1] - q[i]
+		var l := d.length()
+		var teile := clampi(ceili(maxf(knick[i], knick[i + 1]) / deg_to_rad(2.5)), 1, maxi(1, int(l / 0.5)))
+		if teile > 1:
+			# Abweichung quer zur Sehne an beiden Enden, als Steigung der Kurve
+			var quer := d.orthogonal() / l
+			var s0 := richt[i].dot(quer) / richt[i].dot(d / l) if knick[i] > 0.0 else 0.0
+			var s1 := richt[i + 1].dot(quer) / richt[i + 1].dot(d / l) if knick[i + 1] > 0.0 else 0.0
+			var bauch := l * (absf(s0) + absf(s1)) * 4.0 / 27.0
+			var mass := l * minf(1.0, BAUCH / maxf(bauch, 0.001))
+			for k in range(1, teile):
+				var f := float(k) / float(teile)
+				var r := q[i] + d * f + quer * mass * (s0 * f * (1.0 - f) * (1.0 - f) - s1 * f * f * (1.0 - f))
+				aus.append([r.x, r.y, lerpf(float(pts[i][2]), float(pts[i + 1][2]), f)])
+		aus.append(pts[i + 1])
+	return aus
+
+
+const LUECKE := 6.0
+
+
+func _luecken(arten: PackedInt32Array, P: PackedVector2Array, T: PackedVector2Array, S: PackedFloat32Array) -> void:
+	## Kurze Lücken der Bodenmaske im Pflaster: Die Rillenschiene läuft durch, sonst ragte mitten auf der Straße ein Stück
+	## Schottergleis mit Schwellen heraus. Am Ende des Gleises entscheidet der Belag 2 m weiter in seiner Richtung
+	var n := arten.size()
+	var i := 0
+	while i < n:
+		if arten[i] != 3:
+			i += 1
+			continue
+		var j := i
+		while j < n and arten[j] == 3:
+			j += 1
+		if S[j] - S[i] <= LUECKE:
+			var links := arten[i - 1] == 1 if i > 0 else _gepflastert(P[0] - T[0] * 2.0)
+			var rechts := arten[j] == 1 if j < n else _gepflastert(P[n] + T[n] * 2.0)
+			if links and rechts:
+				for k in range(i, j):
+					arten[k] = 1
+		i = j
+
+
+func _gepflastert(p: Vector2) -> bool:
+	var c := terrain.mask_at(p.x, p.y)
+	return c.r > 0.5 or c.g > 0.5 or c.b > 0.5
 
 
 const SCHWEBE := 0.01

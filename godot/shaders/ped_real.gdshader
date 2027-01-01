@@ -18,6 +18,17 @@ instance uniform vec3 c_acc = vec3(0.1, 0.06, 0.04);
 instance uniform vec3 c_top2 = vec3(0.7, 0.7, 0.7);
 instance uniform vec4 c_look = vec4(1.75, 0.5, 1.0, 1.0);
 
+void vertex() {
+	if (innen > 0.0) {
+		int part = int(UV2.x + 0.5);
+		if (part == 5) {
+			VERTEX = vec3(0.0, 0.12, 0.04);                          // Umhängetasche im Sitzen ablegen
+		} else if (part == 2) {
+			VERTEX.y = max(VERTEX.y, -0.006);                        // Jackensaum liegt auf dem Sitz auf
+		}
+	}
+}
+
 void fragment() {
 	int part = int(UV2.x + 0.5);
 	float ao = UV2.y;
@@ -81,7 +92,7 @@ void fragment() {
 		NORMAL = normalize(abs(det) * NORMAL - g * step(1e-14, abs(det)));
 	}
 	if (cloth || part == 1) {
-		float wt = wetness * 0.6;
+		float wt = (1.0 - innen) * wetness * 0.6;
 		c *= 1.0 - 0.45 * wt;
 		rough = mix(rough, 0.55, wt);
 	}
@@ -92,6 +103,7 @@ void fragment() {
 	ALBEDO = min(c * 0.92, vec3(0.62));
 	ROUGHNESS = rough;
 	SPECULAR = spec;
-	AO = mix(0.25, 1.0, ao);
-	AO_LIGHT_AFFECT = 0.20;
+	EMISSION = lampen(ALBEDO, NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, ao);
+	AO = mix(0.25, 1.0, ao) * mix(1.0, 0.45, innen);
+	AO_LIGHT_AFFECT = 0.20 * (1.0 - innen);
 }

@@ -70,9 +70,11 @@ func build(k: String, noise: ImageTexture) -> void:
 	SignalCtl.tune(city.get("graph", {}), city.get("signal_heads", []))   # Verkehr: Grünzeiten nach Belastung, bevor Leuchten und Verkehr sie lesen
 	Landmarks.filter_stadt(city)      # Wahrzeichen: Mauern, Treppen und Becken im Zwinger kommen aus dem Modell
 	Loebtau.daten(self)              # LÖBTAU: Kartendaten des Viertels, verteilt an scripts/loebtau_*.gd
+	preload("res://scripts/gorki.gd").daten(self)              # GORKI: Häuser und Gärten um Maxim-Gorki- und Hans-Sachs-Straße
 	Blasewitz.daten(self)          # BLASEWITZ: verteilt an scripts/blasewitz_*.gd
 	Alleys.lay(city)                                    # Verkehr: Lücken zum Ausweichen in engen Straßen
 	FacadeParts.apply(city, k)               # Aufrufzeile gebaeude: Gebäudeteile jenseits der Kachelgrenze ergänzen
+	Wertstoff.daten(self)            # WERTSTOFFHÖFE: ersetzte Häuser, falsche Bäume, Leuchten, geparkte Autos (wertstoff.gd), nach den ergänzten Gebäudeteilen
 	var meta = JSON.parse_string(FileAccess.get_file_as_string(dir + "terrain.json"))
 	terrain = Terrain.new()
 	terrain.name = "Terrain"
@@ -88,12 +90,20 @@ func build(k: String, noise: ImageTexture) -> void:
 	Nahbau.aufnehmen(self)
 	Neustadt.einbauen(self, noise)      # NEUSTADT: Bauten der Inneren Neustadt, gleicher Weg wie bei der Altstadt (neustadt.gd)
 	Moderne.einbauen(self, noise)       # MODERNE: Kulturpalast und andere Bauten der Moderne, gleicher Ablauf (moderne.gd)
+	Wtc.einbauen(self, noise)           # WTC: World Trade Center und Häuser der Freiberger Straße (wtc.gd)
+	Sporthallen.einbauen(self, noise)   # SPORT: Eishalle im Ostragehege und Ballsporthalle, gleicher Ablauf, innen begehbar (sporthallen.gd)
+	Dynamo.einbauen(self, noise)        # DYNAMO: Rudolf-Harbig-Stadion, ersetzt die einfache Schüssel aus sports.gd (dynamo.gd)
+	Einkauf.einbauen(self, noise)       # EINKAUF: Simmel-Center am Albertplatz und Elbepark, gleicher Ablauf (einkauf.gd)
 	Nahbau.aufnehmen(self)
 	Kirchen.einbauen(self, noise)       # KIRCHEN: Kirchen und Rathäuser der Stadtteile, gleicher Weg wie bei der Altstadt (kirchen.gd)
 	Pillnitz.einbauen(self, noise)      # PILLNITZ: Schloss Pillnitz und Orte am Elbweg, gleicher Weg wie bei der Altstadt (pillnitz.gd)
+	Postplatz.einbauen(self, noise)     # POSTPLATZ: Käseglocke, Postmeilensäule, Haltestellendächer (postplatz.gd)
 	StadtteilBauten.einbauen(self, noise)          # Aufrufzeile stadtteile: Einzelbauten mit eigenem Modell, vor den Gebäuden
+	Presse.einbauen(self, noise)        # HAUS DER PRESSE und Bahnbögengalerie: eigene Modelle, vor den Gebäuden (presse.gd)
+	Messe.einbauen(self, noise)         # MESSE: Hallen und Schlachthofbauten im Ostragehege, vor den Gebäuden (messe.gd)
 	Loebtau.vor(self, noise)            # LÖBTAU: eigene Modelle, vor den Gebäuden
 	Blasewitz.vor(self, noise)          # BLASEWITZ: verteilt an scripts/blasewitz_*.gd
+	Trachenberge.vor(self, noise)       # TRACHENBERGE: Modelle und Fassadenvorgaben (trachenberge.gd)
 	Nahbau.aufnehmen(self)              # Feinteile der Bauwerke gleich wieder freigeben, sie laden erst in Kameranähe
 	buildings = Buildings.new()
 	buildings.name = "Buildings"
@@ -162,6 +172,7 @@ func build(k: String, noise: ImageTexture) -> void:
 	var _t_roads_node := Time.get_ticks_msec()
 	roads_node.build(terrain, city, road_index)
 	Loebtau.boden(self, noise)               # LÖBTAU: was auf Gehweg und Fahrbahn liegt, erst jetzt gibt es Bordsteine und angehobene Gehwege
+	Wertstoff.boden(self, noise)             # WERTSTOFFHÖFE: Mulden, Zäune, Bauten und Leute auf dem fertigen Gelände
 	Blasewitz.boden(self, noise)          # BLASEWITZ: verteilt an scripts/blasewitz_*.gd
 	if Time.get_ticks_msec() - _t_roads_node > 150: print("Kachel %s: roads_node %d ms" % [k, Time.get_ticks_msec() - _t_roads_node])
 
@@ -272,6 +283,9 @@ func build(k: String, noise: ImageTexture) -> void:
 	# Nur der Bau braucht Umrisse und Brückennetze der Karte. Als Dictionary belegen sie das Zehnfache der Datei
 	for schluessel: String in ["buildings", "bridge_meshes", "bridge_arches"]:
 		city.erase(schluessel)
+	Traffic.vorrechnen(city.get("graph", {}))
+	if terrain != null:
+		GroundCover.gaerten_malen(terrain, city.get("allotments", {}))
 	# Kinder vorübergehend lösen: der Manager hängt sie zeitbudgetiert wieder ein
 	for m: Node in _mods:
 		if m.has_method("boden_formen"):
@@ -287,6 +301,48 @@ func build(k: String, noise: ImageTexture) -> void:
 	ok = true
 
 
+const HOEHENFELD := 251             # Punkte je Seite eines Kollisionsfelds: 1,8 ms beim Einhängen, 501 Punkte kosten 6,6 ms
+
+
+static func _hoehenfeld_teilen(m: Node, koerper: StaticBody3D, form: CollisionShape3D) -> void:
+	## Kollisionsfeld des Geländes (501 Punkte je Seite) vierteln. Auch das Höhenfeld baut Jolt erst beim Einhängen auf dem Hauptfaden.
+	## Erst hier, am Ende des Baus: Tunnel, Autobahn und Altstadt ändern die großen Felder vorher noch und rechnen mit ihrer Größe
+	var feld: HeightMapShape3D = form.shape
+	var w := feld.map_width
+	if w != feld.map_depth or w <= HOEHENFELD or (w - 1) % (HOEHENFELD - 1) != 0:
+		return
+	var d := feld.map_data
+	var s := HOEHENFELD - 1
+	var n := (w - 1) / s
+	for j in n:
+		for i in n:
+			var data := PackedFloat32Array()
+			for r in s + 1:
+				var ab := (j * s + r) * w + i * s
+				data.append_array(d.slice(ab, ab + s + 1))
+			var teil := HeightMapShape3D.new()
+			teil.map_width = s + 1
+			teil.map_depth = s + 1
+			teil.map_data = data
+			var cs := CollisionShape3D.new()
+			cs.shape = teil
+			var neu := StaticBody3D.new()
+			neu.name = "%s_%d_%d" % [koerper.name, i, j]
+			neu.position = koerper.position + Vector3((i + 0.5) * s - (w - 1) * 0.5, 0.0, (j + 0.5) * s - (w - 1) * 0.5)
+			neu.collision_layer = koerper.collision_layer
+			neu.collision_mask = koerper.collision_mask
+			neu.physics_material_override = koerper.physics_material_override
+			for g: StringName in koerper.get_groups():
+				neu.add_to_group(g)
+			for meta: StringName in koerper.get_meta_list():
+				neu.set_meta(meta, koerper.get_meta(meta))
+			neu.add_child(cs)
+			m.add_child(neu)
+			Ladetakt.menge(Ladetakt.JE_BILD / 2)       # die Hülle rechnet der Hauptfaden
+	m.remove_child(koerper)
+	koerper.free()
+
+
 const NETZ_FLAECHEN := 2500        # Dreiecke je Kollisionskörper, das Einhängen kostet auf einem M5 Pro 0,5 ms je 1000
 
 
@@ -299,6 +355,9 @@ static func _kollision_teilen(m: Node) -> void:
 		var koerper: StaticBody3D = k
 		for c: Node in koerper.get_children():
 			var form := c as CollisionShape3D
+			if form != null and form.shape is HeightMapShape3D and not form.disabled:
+				_hoehenfeld_teilen(m, koerper, form)
+				break
 			if form == null or not form.shape is ConcavePolygonShape3D or form.disabled:
 				continue
 			var netz: ConcavePolygonShape3D = form.shape

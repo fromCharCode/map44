@@ -62,9 +62,9 @@ func build(meta: Dictionary, noise: ImageTexture, dir: String = "res://data/", c
 	var arrays: Dictionary = _arrays_cache["a"]
 	material = ShaderMaterial.new()
 	material.shader = load("res://shaders/terrain.gdshader")
-	material.set_shader_parameter("splat1", ImageTexture.create_from_image(s1))
-	material.set_shader_parameter("splat2", ImageTexture.create_from_image(s2))
-	ortho_tex = ImageTexture.create_from_image(ortho)
+	material.set_shader_parameter("splat1", Ladetakt.bild(s1))
+	material.set_shader_parameter("splat2", Ladetakt.bild(s2))
+	ortho_tex = Ladetakt.bild(ortho)
 	material.set_shader_parameter("ortho", ortho_tex)
 	material.set_shader_parameter("noise_tex", noise)
 	material.set_shader_parameter("albedo_arr", arrays["albedo"])
@@ -555,10 +555,10 @@ func set_roads(city: Dictionary) -> void:
 		trace("kurze_brücken_öffnen")
 	Altstadt.nachkappen(self)       # nach allem, was heights hier noch ändert, und vor der Höhenkarte
 	var himg := Image.create_from_data(grid_w, grid_w, false, Image.FORMAT_RF, heights.to_byte_array())
-	material.set_shader_parameter("heightmap", ImageTexture.create_from_image(himg))
+	material.set_shader_parameter("heightmap", Ladetakt.bild(himg))
 	trace("höhenkarte")
 	_s0.generate_mipmaps()
-	material.set_shader_parameter("splat0", ImageTexture.create_from_image(_s0))
+	material.set_shader_parameter("splat0", Ladetakt.bild(_s0))
 	trace("maske")
 	Parallel.wait(bild)
 	mask = _s0
@@ -566,9 +566,9 @@ func set_roads(city: Dictionary) -> void:
 	StreamBank.paint(self, city, belag)     # Rasen auf Berme und Böschung der Weißeritz, Kiesbänke. Erst hier: misst an fertigen Höhen und Maske
 	belag.generate_mipmaps()
 	_gang = {}
-	material.set_shader_parameter("surf_tex", ImageTexture.create_from_image(belag))
+	material.set_shader_parameter("surf_tex", Ladetakt.bild(belag))
 	if _fern != null:
-		material.set_shader_parameter("fern_tex", ImageTexture.create_from_image(_fern))
+		material.set_shader_parameter("fern_tex", Ladetakt.bild(_fern))
 		material.set_shader_parameter("has_fern", true)
 		_fern = null
 	trace("belagsbild")
@@ -2472,6 +2472,7 @@ func _build_collision(col: PackedFloat32Array) -> void:
 				cs2.shape = sh
 				bd.add_child(cs2)
 				add_child(bd)
+				Ladetakt.menge(Ladetakt.JE_BILD)       # Jolt rechnet beim Setzen zweimal die Hülle aller Punkte, auf dem Hauptfaden: 16 Felder am Stück 26 ms
 	else:
 		var body := StaticBody3D.new()
 		body.name = "TerrainBody"

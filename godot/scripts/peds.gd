@@ -48,6 +48,9 @@ const MODELS := [
 	["ped_seniorin", "a", 0.950, 1.801],
 	["ped_senior", "a", 1.055, 1.937],
 ]
+## Haltungen, die eine Figur nicht zeigt. Phone: Die Tasche hängt fest an der rechten Hand und stünde waagerecht in der Luft
+## (tools/blender/peds_build.py: acc handtasche, aktentasche). Look: Das Kinn hängt nur halb am Kopf und verzieht sich beim Drehen
+const OHNE := {"ped_frau5": "Phone", "ped_mann2": "Phone", "ped_seniorin": "Phone", "ped_frau1": "Look", "ped_mann1": "Look"}
 const DIR := "res://assets/models/peds/"
 const CELL := 100.0          # Raster der Wege und Aufenthaltsorte
 const ECELL := 20.0          # Raster der Wegenden
@@ -71,7 +74,7 @@ const TURN_R := 0.3          # Radius des Wendebogens (m)
 const BLIND := 120.0         # kürzere Wegreste ohne Anschluss gelten als Sackgasse
 const MEDIAN := 1.6          # so viel Platz muss hinter der Gehwegmitte noch sein, bevor die Gegenfahrbahn beginnt
 const SEEK := 150.0          # so weit geht jemand bis zum nächsten Überweg
-const SLICE_US := 1000       # Rechenzeit je Bild für neue Kacheln, beim Laden und nach Sprüngen SLICE_WARM
+const SLICE_US := 1000       # Rechenzeit je Bild für neue Kacheln, hinter dem Ladebild SLICE_WARM, nach Sprüngen SLICE_HERE
 const SLICE_WARM := 8000
 const SLICE_HERE := 4000     # während der Fahrt, solange die Wege unter dem Spieler noch fehlen
 var skipped_steep := 0       # Diagnose: wegen Böschung/Mauer ausgelassene Gehwege
@@ -331,7 +334,7 @@ func setup(w: World) -> void:
 			continue
 		var inst := ps.instantiate()
 		var ap := inst.find_child("AnimationPlayer", true, false) as AnimationPlayer
-		var m := {"scene": ps, "kind": String(def[1]), "walk": float(def[2]), "run": float(def[3]), "walk_T": 1.06, "run_T": 0.7}
+		var m := {"scene": ps, "kind": String(def[1]), "walk": float(def[2]), "run": float(def[3]), "walk_T": 1.06, "run_T": 0.7, "ohne": String(OHNE.get(def[0], ""))}
 		# Schrittlängen stehen als glTF-"extras" an der Armatur (peds_build.py); die Tabelle oben ist nur Rückfall
 		var armn := inst.find_child("Armature", true, false)
 		if armn and armn.has_meta("extras"):
@@ -1396,7 +1399,7 @@ func _process(delta: float) -> void:
 	_here = Tile.key_at(focus.x, focus.z)
 	if not _loading.is_empty():
 		var calm: bool = _warm <= 0.0 and (_main == null or _main.get("ready_to_play") != false)
-		_slice_end = Time.get_ticks_usec() + (SLICE_WARM if not calm else (SLICE_HERE if _loading.has(_here) else SLICE_US))
+		_slice_end = Time.get_ticks_usec() + ((SLICE_HERE if Ladetakt.an else SLICE_WARM) if not calm else (SLICE_HERE if _loading.has(_here) else SLICE_US))
 		_slice.emit()
 		_slice_end = 0
 	if not enabled:
@@ -2724,7 +2727,7 @@ func _apply(p: Ped, dt: float) -> void:
 		p.node.transform = Transform3D(Basis(Vector3.UP, p.yaw).scaled(Vector3(p.hs, p.hs, p.hs)), Vector3(p.pos.x, y, p.pos.y))
 	if p.anim == null:
 		return
-	var nm := p.stand_anim
+	var nm := _haltung(p)
 	var sp := 1.0
 	if p.v > 0.12:
 		if p.v > 2.3:
@@ -2889,13 +2892,17 @@ func _dress(p: Ped) -> void:
 			q.set_instance_shader_parameter(k, look[k])
 
 
+func _haltung(p: Ped) -> String:
+	return "Idle" if p.stand_anim == String(models[p.mi]["ohne"]) else p.stand_anim
+
+
 func _place(p: Ped) -> void:
 	p.node.transform = Transform3D(Basis(Vector3.UP, p.yaw).scaled(Vector3(p.hs, p.hs, p.hs)),
 			Vector3(p.pos.x, world.height_at(p.pos.x, p.pos.y), p.pos.y))
 	p.cur = ""
 	p.cur_sp = -1.0
 	if p.anim:
-		var nm := "Walk" if p.state == WALK else p.stand_anim
+		var nm := "Walk" if p.state == WALK else _haltung(p)
 		if p.anim.has_animation(nm):
 			p.anim.play(nm)
 			p.anim.seek(rng.randf() * p.anim.get_animation(nm).length, true)

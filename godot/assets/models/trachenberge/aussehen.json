@@ -1,0 +1,2106 @@
+{
+ "DESNATP18a0001P9": {
+  "style": 3,
+  "era": 12,
+  "wall": "b4b2ba"
+ },
+ "DESNATP1e80002wm": {
+  "style": 3,
+  "era": 12,
+  "wall": "efeeeb"
+ },
+ "DESNATPU1000B5Jp": {
+  "style": 6,
+  "era": 4,
+  "wall": "bb9164",
+  "trim": "c0ab84",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "eg": {
+   "wall": "b99a70",
+   "layer": 2
+  },
+  "mansarde": [
+   1.9,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000BAS1": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "e9e4d8",
+  "trim": "cdbd9a",
+  "verdachung": 1,
+  "mansarde": [
+   2.76,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000BG7u": {
+  "style": 0,
+  "era": 5,
+  "wall": "e2c1b2"
+ },
+ "DESNATPU1000BGQp": {
+  "style": 0,
+  "era": 7,
+  "wall": "e2dccc",
+  "roof": "#8a3e30"
+ },
+ "DESNATPU1000BKeq": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "983c31",
+  "trim": "dacfb4",
+  "verdachung": 0,
+  "zwerch": 1,
+  "eg": {
+   "wall": "dcdbce",
+   "layer": 1
+  },
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000BNAA": {
+  "style": 0,
+  "era": 7,
+  "wall": "e6dcc8",
+  "roof": "#a04c36"
+ },
+ "DESNATPU1000BNbQ": {
+  "style": 0,
+  "era": 7,
+  "wall": "e8e3d6",
+  "roof": "#7a4a3a",
+  "klinker": 1
+ },
+ "DESNATPU1000BQQv": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "e3e4e6",
+  "trim": "cdc0a2",
+  "verdachung": 2,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000BSVi": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "a84a3c",
+  "trim": "dccfb0",
+  "verdachung": 1,
+  "eg": {
+   "wall": "dfd3b2",
+   "layer": 1
+  },
+  "mansarde": [
+   1.73,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000BWiy": {
+  "wall": "d3c2a2",
+  "roof": "#84483a"
+ },
+ "DESNATPU1000Ba8Z": {
+  "wall": "ece9e1",
+  "trim": "d8cdb8"
+ },
+ "DESNATPU1000Bguw": {
+  "wall": "d3c2a2",
+  "roof": "#84483a"
+ },
+ "DESNATPU1000BhPa": {
+  "wall": "efdfb0",
+  "roof": "#a2664a",
+  "laeden": 1
+ },
+ "DESNATPU1000Bi8u": {
+  "style": 0,
+  "era": 7,
+  "wall": "e2dccc",
+  "roof": "#763a30"
+ },
+ "DESNATPU1000BsCD": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "e4e6dc",
+  "trim": "c6b996",
+  "verdachung": 0,
+  "mansarde": [
+   2.07,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000Bssi": {
+  "style": 0,
+  "era": 4,
+  "wall": "cfab8a",
+  "achsen": [
+   [
+    97,
+    7
+   ]
+  ],
+  "balkon": [
+   [
+    97,
+    3,
+    1,
+    2,
+    1
+   ]
+  ],
+  "trim": "d3c094",
+  "roof": "#a4543a",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 1,
+  "eg": {
+   "wall": "d6c6a0",
+   "layer": 2
+  }
+ },
+ "DESNATPU1000Bu6x": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "a85242",
+  "trim": "d3c6a4",
+  "zwerch": 1,
+  "verdachung": 0,
+  "mansarde": [
+   2.17,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000Bxzs": {
+  "style": 6,
+  "era": 4,
+  "wall": "9d7d56",
+  "trim": "bdac8a",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "eg": {
+   "wall": "b0a07e",
+   "layer": 2
+  },
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000Bz7a": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "b18d58",
+  "trim": "c0aa80",
+  "verdachung": 0,
+  "eg": {
+   "wall": "dcd6c8",
+   "layer": 1
+  },
+  "mansarde": [
+   1.77,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000BzLL": {
+  "style": 0,
+  "era": 7,
+  "wall": "e2dccc",
+  "roof": "#8a3e30"
+ },
+ "DESNATPU1000C4lO": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "e6dfd2",
+  "trim": "cdbb96",
+  "verdachung": 3,
+  "mansarde": [
+   2.41,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000CAEw": {
+  "wall": "cdb7b1"
+ },
+ "DESNATPU1000CB9h": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "d9b990",
+  "trim": "c9b28a",
+  "verdachung": 1,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000CFZn": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "a85242",
+  "trim": "d3c6a4",
+  "zwerch": 1,
+  "verdachung": 0,
+  "mansarde": [
+   1.98,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000CFh5": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "dfe0c9",
+  "trim": "cdbf9f",
+  "verdachung": 1,
+  "mansarde": [
+   2.8,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000CI8E": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "ead9cf",
+  "trim": "d6c3b0",
+  "zwerch": 1,
+  "verdachung": 2,
+  "mansarde": [
+   2.08,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000CKpG": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "e9dcc4",
+  "trim": "cdbb94",
+  "verdachung": 1,
+  "mansarde": [
+   2.8,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000CLiU": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "ece9e0",
+  "trim": "d3cbb8",
+  "verdachung": 2,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000CQV0": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "983c31",
+  "trim": "dacfb4",
+  "verdachung": 0,
+  "eg": {
+   "wall": "dcdbce",
+   "layer": 1
+  },
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000CX3S": {
+  "style": 0,
+  "era": 7,
+  "wall": "e8e3d6",
+  "roof": "#7a4a3a",
+  "klinker": 1
+ },
+ "DESNATPU1000CbPN": {
+  "style": 0,
+  "era": 4,
+  "wall": "c9d1b6",
+  "trim": "c9bd98",
+  "roof": "#8a4030",
+  "st": 4,
+  "verdachung": 2
+ },
+ "DESNATPU1000CeAY": {
+  "style": 0,
+  "era": 5,
+  "wall": "e6d1a0",
+  "trim": "d6c6a0",
+  "st": 4,
+  "verdachung": 0
+ },
+ "DESNATPU1000Cg0D": {
+  "style": 0,
+  "era": 5,
+  "wall": "b4573e",
+  "trim": "dbcbb0",
+  "roof": "#46484c",
+  "st": 3,
+  "zwerch": 1,
+  "gauben": 1
+ },
+ "DESNATPU1000CgY4": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "cf977c",
+  "trim": "cdb592",
+  "verdachung": 2,
+  "mansarde": [
+   2.73,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000ChtS": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "ead9cf",
+  "trim": "d6c3b0",
+  "zwerch": 1,
+  "verdachung": 2,
+  "mansarde": [
+   1.91,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000Cio3": {
+  "style": 0,
+  "era": 7,
+  "wall": "e6dcc8",
+  "roof": "#a04c36"
+ },
+ "DESNATPU1000CnSg": {
+  "style": 0,
+  "era": 4,
+  "gauben": 0,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "d3ad8d",
+  "trim": "c9b28a",
+  "verdachung": 1
+ },
+ "DESNATPU1000CoxH": {
+  "wall": "cdb7b1"
+ },
+ "DESNATPU1000Cpgo": {
+  "style": 0,
+  "era": 4,
+  "wall": "eeece6",
+  "trim": "d9cfb8",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 0
+ },
+ "DESNATPU1000CtWQ": {
+  "style": 0,
+  "era": 5,
+  "wall": "c9d3c8",
+  "verdachung": 0
+ },
+ "DESNATPU1000Ctqy": {
+  "style": 0,
+  "era": 7,
+  "wall": "e3e0d5"
+ },
+ "DESNATPU1000CuoR": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "b18d58",
+  "trim": "c0aa80",
+  "verdachung": 0,
+  "zwerch": 1,
+  "eg": {
+   "wall": "b7a37e",
+   "layer": 2
+  },
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000Cvnh": {
+  "style": 0,
+  "era": 5,
+  "wall": "dcdcd5",
+  "trim": "bdb5a2",
+  "roof": "#6b4a42",
+  "fachwerk": 1,
+  "zwerch": 1
+ },
+ "DESNATPU1000Cw01": {
+  "style": 0,
+  "era": 4,
+  "wall": "e2dcb6",
+  "trim": "dccfab",
+  "roof": "#8a4030",
+  "st": 4,
+  "turm": 1,
+  "verdachung": 2
+ },
+ "DESNATPU1000Cw4c": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "cf9f44",
+  "trim": "cdb98f",
+  "zwerch": 1,
+  "turm": 1
+ },
+ "DESNATPU1000D2c0": {
+  "style": 6,
+  "era": 4,
+  "wall": "a9563c",
+  "trim": "bfae88",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 1,
+  "turm": 1,
+  "eg": {
+   "wall": "b5a47f",
+   "layer": 2
+  },
+  "mansarde": [
+   2.8,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000D3wa": {
+  "style": 6,
+  "era": 4,
+  "wall": "a5522f",
+  "trim": "d9c9a6",
+  "roof": "#7e3f31",
+  "st": 4,
+  "gauben": 0,
+  "eg": {
+   "wall": "e6dfcf",
+   "layer": 1
+  }
+ },
+ "DESNATPU1000D5Ga": {
+  "style": 0,
+  "era": 4,
+  "wall": "f1efea",
+  "trim": "d8caa9",
+  "roof": "#a85a33",
+  "st": 3,
+  "gauben": 0,
+  "verdachung": 0
+ },
+ "DESNATPU1000D5Gt": {
+  "style": 6,
+  "era": 4,
+  "wall": "b0533e",
+  "trim": "d3c5a2",
+  "roof": "#46484c",
+  "st": 4,
+  "verdachung": 1,
+  "eg": {
+   "wall": "d9cdb2",
+   "layer": 2
+  }
+ },
+ "DESNATPU1000D9O7": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "cfa167",
+  "trim": "cdb58c",
+  "verdachung": 0,
+  "eg": {
+   "wall": "e2d3aa",
+   "layer": 1
+  },
+  "mansarde": [
+   1.86,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000DCpM": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "e9e4d8",
+  "trim": "cdbd9a",
+  "verdachung": 1,
+  "mansarde": [
+   2.72,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000DGNg": {
+  "wall": "e6e6e4",
+  "roof": "#6b574c"
+ },
+ "DESNATPU1000DGvw": {
+  "style": 0,
+  "era": 7,
+  "wall": "e8e3d6",
+  "roof": "#7a4a3a",
+  "klinker": 1
+ },
+ "DESNATPU1000DHst": {
+  "style": 0,
+  "era": 4,
+  "wall": "cda6a2",
+  "trim": "c69c98",
+  "roof": "#8a4334",
+  "st": 4,
+  "gauben": 0,
+  "verdachung": 0,
+  "mansarde": [
+   3.0,
+   1.45,
+   1
+  ]
+ },
+ "DESNATPU1000DIdn": {
+  "style": 0,
+  "era": 7,
+  "wall": "e8e3d6",
+  "roof": "#7a4a3a",
+  "klinker": 1
+ },
+ "DESNATPU1000DVWz": {
+  "style": 0,
+  "era": 5,
+  "wall": "ddcda2",
+  "trim": "cdbb92",
+  "roof": "#a4543a",
+  "st": 4,
+  "verdachung": 0
+ },
+ "DESNATPU1000DYJj": {
+  "style": 6,
+  "era": 4,
+  "wall": "b96a5a",
+  "trim": "c6b28b",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 1,
+  "eg": {
+   "wall": "c4b592",
+   "layer": 2
+  },
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000Dbfz": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "e9e6da",
+  "trim": "cdbd9a",
+  "verdachung": 1,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000Dg2b": {
+  "style": 0,
+  "era": 7,
+  "wall": "e8e3d6",
+  "roof": "#7a4a3a",
+  "klinker": 1
+ },
+ "DESNATPU1000DgSm": {
+  "wall": "d6b777",
+  "roof": "#96482f"
+ },
+ "DESNATPU1000DnJx": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#6d3c32",
+  "st": 3,
+  "wall": "d9dcb0",
+  "trim": "cdbf9f",
+  "verdachung": 2,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000Dtrc": {
+  "style": 6,
+  "era": 4,
+  "wall": "b77b5e",
+  "trim": "cdbd98",
+  "roof": "#46484c",
+  "st": 4,
+  "verdachung": 0,
+  "eg": {
+   "wall": "cdbd98",
+   "layer": 2
+  }
+ },
+ "DESNATPU1000DzX2": {
+  "style": 0,
+  "era": 4,
+  "wall": "e6d3a4",
+  "trim": "d8c9a4",
+  "roof": "#7e3f31",
+  "st": 3,
+  "gauben": 0
+ },
+ "DESNATPU1000E3vl": {
+  "style": 0,
+  "era": 4,
+  "wall": "dcc598",
+  "trim": "d6c4a0",
+  "roof": "#46484c",
+  "st": 2,
+  "gauben": 0
+ },
+ "DESNATPU1000E534": {
+  "wall": "c39474"
+ },
+ "DESNATPU1000E7B8": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "cf9f44",
+  "trim": "cdb98f",
+  "zwerch": 1
+ },
+ "DESNATPU1000EKaU": {
+  "style": 6,
+  "era": 4,
+  "wall": "cfae66",
+  "trim": "d3c8ab",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 3,
+  "eg": {
+   "wall": "d6ccb0",
+   "layer": 2
+  },
+  "mansarde": [
+   2.17,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000EMgW": {
+  "style": 0,
+  "era": 5,
+  "wall": "e3d6b6",
+  "roof": "#8a4536",
+  "verdachung": 0
+ },
+ "DESNATPU1000ESSd": {
+  "style": 6,
+  "era": 4,
+  "wall": "cda27c",
+  "trim": "c6ab84",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 0,
+  "verdachung": 3,
+  "eg": {
+   "wall": "d8ae9b",
+   "layer": 1
+  }
+ },
+ "DESNATPU1000EaYU": {
+  "style": 0,
+  "era": 5,
+  "wall": "dccbc2",
+  "trim": "cdbda8",
+  "roof": "#8a4634",
+  "st": 4,
+  "gauben": 1,
+  "verdachung": 0
+ },
+ "DESNATPU1000Eebr": {
+  "style": 0,
+  "era": 4,
+  "wall": "e0c09c",
+  "trim": "d2bd97",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "mansarde": [
+   1.9,
+   1.05,
+   1
+  ]
+ },
+ "DESNATPU1000Ef51": {
+  "style": 6,
+  "era": 4,
+  "wall": "b67668",
+  "trim": "c6b591",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 0,
+  "eg": {
+   "wall": "c4b592",
+   "layer": 2
+  },
+  "mansarde": [
+   2.35,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000Eqxf": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "e9dcc4",
+  "trim": "cdbb94",
+  "verdachung": 1,
+  "mansarde": [
+   1.87,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000EuI5": {
+  "style": 6,
+  "era": 4,
+  "wall": "d2b190",
+  "trim": "dccdb0",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 0,
+  "verdachung": 2,
+  "eg": {
+   "wall": "e6dfcd",
+   "layer": 1
+  }
+ },
+ "DESNATPU1000Ezpp": {
+  "style": 0,
+  "era": 5,
+  "wall": "d2b98d",
+  "trim": "a87b6c",
+  "roof": "#8f4433",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 0,
+  "mansarde": [
+   2.81,
+   1.59,
+   1
+  ]
+ },
+ "DESNATPU1000F0St": {
+  "style": 0,
+  "era": 5,
+  "wall": "e6dabb",
+  "roof": "#964c38",
+  "verdachung": 0
+ },
+ "DESNATPU1000F3DY": {
+  "wall": "c9b083",
+  "roof": "#6a3a2e"
+ },
+ "DESNATPU1000F9Kz": {
+  "style": 0,
+  "era": 4,
+  "wall": "c9d1b6",
+  "trim": "c9bd98",
+  "roof": "#8a4030",
+  "st": 4,
+  "turm": 1,
+  "verdachung": 2
+ },
+ "DESNATPU1000FDsB": {
+  "style": 0,
+  "era": 4,
+  "wall": "d3c096",
+  "trim": "b3a27c",
+  "roof": "#46484c",
+  "st": 2,
+  "turm": 1,
+  "verdachung": 2
+ },
+ "DESNATPU1000FDw0": {
+  "wall": "cdb7b1"
+ },
+ "DESNATPU1000FGG0": {
+  "style": 0,
+  "era": 4,
+  "wall": "e8e6e2",
+  "trim": "dedad2",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "eg": {
+   "wall": "6d6b68",
+   "layer": 1
+  },
+  "mansarde": [
+   1.71,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000FIN0": {
+  "style": 0,
+  "era": 4,
+  "wall": "e5dbc6",
+  "trim": "d5c7aa",
+  "roof": "#46484c",
+  "st": 2,
+  "gauben": 0
+ },
+ "DESNATPU1000FJi3": {
+  "style": 0,
+  "era": 4,
+  "wall": "e3cf9b",
+  "trim": "cdbb8c",
+  "roof": "#a3543a",
+  "st": 4,
+  "turm": 1,
+  "verdachung": 0
+ },
+ "DESNATPU1000FLOS": {
+  "style": 0,
+  "era": 5,
+  "wall": "e9dcc0",
+  "trim": "d3c29e",
+  "roof": "#46484c",
+  "turm": 1,
+  "zwerch": 1,
+  "verdachung": 0,
+  "mansarde": [
+   2.11,
+   0.87,
+   1
+  ],
+  "gauben": 1
+ },
+ "DESNATPU1000FWjP": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "e4e6dc",
+  "trim": "c6b996",
+  "verdachung": 0,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000FXAb": {
+  "style": 0,
+  "era": 7,
+  "wall": "e8e3d6",
+  "roof": "#7a4a3a",
+  "klinker": 1
+ },
+ "DESNATPU1000FacA": {
+  "style": 0,
+  "era": 7,
+  "wall": "e0ae74",
+  "trim": "e8dcc4",
+  "roof": "#a04e30",
+  "gauben": 0
+ },
+ "DESNATPU1000Fasl": {
+  "style": 0,
+  "era": 4,
+  "wall": "dfcf9f",
+  "trim": "cdbf98",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "mansarde": [
+   2.02,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000FboF": {
+  "style": 0,
+  "era": 5,
+  "wall": "e6dabb",
+  "roof": "#964c38",
+  "verdachung": 0
+ },
+ "DESNATPU1000FdCV": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "decfb0",
+  "trim": "c6b48b",
+  "verdachung": 1,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000FeNM": {
+  "style": 0,
+  "era": 7,
+  "wall": "e2dccc",
+  "roof": "#8a3e30"
+ },
+ "DESNATPU1000Fgdl": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "decfb0",
+  "trim": "c6b48b",
+  "verdachung": 1,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000FhaC": {
+  "style": 6,
+  "era": 4,
+  "wall": "a54b40",
+  "trim": "cbbd9c",
+  "st": 4,
+  "verdachung": 0,
+  "eg": {
+   "wall": "cfc3a6",
+   "layer": 2
+  }
+ },
+ "DESNATPU1000Fiu0": {
+  "style": 6,
+  "era": 4,
+  "wall": "c2a27a",
+  "trim": "cdbb95",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000Fk59": {
+  "style": 0,
+  "era": 5,
+  "wall": "e8e4da"
+ },
+ "DESNATPU1000Fkxc": {
+  "style": 0,
+  "era": 5,
+  "wall": "e1d8b8",
+  "trim": "d9caa4",
+  "roof": "#94503a",
+  "zwerch": 1
+ },
+ "DESNATPU1000FlxK": {
+  "style": 0,
+  "era": 7,
+  "wall": "e9d6ae",
+  "trim": "ead9b6",
+  "roof": "#8a4a35",
+  "st": 3,
+  "laeden": 1,
+  "gauben": 0
+ },
+ "DESNATPU1000Fmet": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "e0aaa4",
+  "trim": "cdb89a",
+  "verdachung": 1,
+  "mansarde": [
+   2.25,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000FsbU": {
+  "style": 0,
+  "era": 7,
+  "wall": "e8e3d6",
+  "roof": "#7a4a3a",
+  "klinker": 1
+ },
+ "DESNATPU1000G1RI": {
+  "style": 6,
+  "era": 4,
+  "wall": "c9a878",
+  "trim": "d3c19c",
+  "roof": "#96492f",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "eg": {
+   "wall": "c4b390",
+   "layer": 2
+  },
+  "mansarde": [
+   1.96,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000G2O6": {
+  "wall": "cdb7b1"
+ },
+ "DESNATPU1000G2S2": {
+  "style": 6,
+  "era": 4,
+  "wall": "cfa697",
+  "trim": "c8b896",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 1,
+  "eg": {
+   "wall": "c4b592",
+   "layer": 2
+  },
+  "mansarde": [
+   1.75,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000G2Xp": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "e2dcd2",
+  "trim": "cdbf9f",
+  "verdachung": 2,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000GA7v": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "cfa167",
+  "trim": "cdb58c",
+  "verdachung": 0,
+  "eg": {
+   "wall": "e2d3aa",
+   "layer": 1
+  },
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000GEQM": {
+  "style": 6,
+  "era": 4,
+  "wall": "cfa35c",
+  "trim": "c6b288",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "eg": {
+   "wall": "c4b592",
+   "layer": 2
+  },
+  "mansarde": [
+   2.45,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000GEuw": {
+  "style": 6,
+  "era": 4,
+  "wall": "bf774d",
+  "trim": "c9b78e",
+  "roof": "#46484c",
+  "st": 4,
+  "verdachung": 2,
+  "eg": {
+   "wall": "c9b78e",
+   "layer": 2
+  }
+ },
+ "DESNATPU1000GFVF": {
+  "style": 6,
+  "era": 4,
+  "wall": "c9843f",
+  "trim": "cdb98f",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "turm": 1,
+  "eg": {
+   "wall": "dccf9f",
+   "layer": 1
+  },
+  "mansarde": [
+   2.26,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000GFWH": {
+  "style": 6,
+  "era": 4,
+  "wall": "d2a86a",
+  "trim": "c8b58c",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000GGbu": {
+  "style": 0,
+  "era": 7,
+  "wall": "e8e3d6",
+  "roof": "#7a4a3a",
+  "klinker": 1
+ },
+ "DESNATPU1000GKZ6": {
+  "style": 0,
+  "era": 5,
+  "wall": "e3d298"
+ },
+ "DESNATPU1000GLec": {
+  "style": 0,
+  "era": 5,
+  "wall": "eeeae2",
+  "trim": "c9b9a0",
+  "roof": "#b2532f",
+  "zwerch": 1,
+  "erker": 1,
+  "fachwerk": 1
+ },
+ "DESNATPU1000GOyj": {
+  "style": 0,
+  "era": 5,
+  "wall": "d99c5c",
+  "trim": "e0cda6",
+  "roof": "#6a4238",
+  "fachwerk": 1,
+  "zwerch": 1,
+  "mansarde": [
+   2.45,
+   2.07,
+   1
+  ],
+  "gauben": 1
+ },
+ "DESNATPU1000GQLD": {
+  "style": 0,
+  "era": 5,
+  "wall": "ece2c2",
+  "trim": "e2d3ae",
+  "roof": "#96482f",
+  "gauben": 0
+ },
+ "DESNATPU1000GS0b": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "d8c490",
+  "trim": "cdbb94",
+  "verdachung": 1,
+  "mansarde": [
+   2.8,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000GSAR": {
+  "style": 0,
+  "era": 4,
+  "wall": "bccab2",
+  "trim": "d2c59b",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "zwerch": 1,
+  "mansarde": [
+   2.8,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000GTbc": {
+  "style": 0,
+  "era": 7,
+  "wall": "e6dcc8",
+  "roof": "#a04c36"
+ },
+ "DESNATPU1000GWcC": {
+  "style": 6,
+  "era": 4,
+  "wall": "c79b69",
+  "trim": "c6b288",
+  "roof": "#46484c",
+  "st": 4,
+  "verdachung": 2,
+  "eg": {
+   "wall": "c6b288",
+   "layer": 2
+  }
+ },
+ "DESNATPU1000Gd5j": {
+  "style": 0,
+  "era": 4,
+  "wall": "efede8",
+  "trim": "d3c5a6",
+  "roof": "#7e3f31",
+  "st": 3,
+  "gauben": 0,
+  "verdachung": 0
+ },
+ "DESNATPU1000GdyH": {
+  "style": 0,
+  "era": 7,
+  "wall": "e3e0d5"
+ },
+ "DESNATPU1000GrIL": {
+  "style": 6,
+  "era": 4,
+  "wall": "c9ac92",
+  "trim": "c2b18c",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "eg": {
+   "wall": "c4b592",
+   "layer": 2
+  },
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000GugG": {
+  "style": 0,
+  "era": 7,
+  "wall": "e8e3d6",
+  "roof": "#7a4a3a",
+  "klinker": 1
+ },
+ "DESNATPU1000GxbW": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "ece6d4",
+  "trim": "d2c39f",
+  "verdachung": 1,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000H7q3": {
+  "style": 0,
+  "era": 7,
+  "wall": "e8e3d6",
+  "roof": "#7a4a3a",
+  "klinker": 1
+ },
+ "DESNATPU1000HNtl": {
+  "style": 0,
+  "era": 4,
+  "wall": "8f7b64",
+  "trim": "8c7c67",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 3,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000HNub": {
+  "style": 6,
+  "era": 4,
+  "wall": "c98b44",
+  "trim": "d9ccaa",
+  "roof": "#46484c",
+  "st": 4,
+  "verdachung": 0
+ },
+ "DESNATPU1000HPM1": {
+  "style": 0,
+  "era": 5,
+  "wall": "e6ddc6",
+  "trim": "bdb08f",
+  "roof": "#46484c",
+  "st": 4,
+  "turm": 1,
+  "zwerch": 1,
+  "verdachung": 0
+ },
+ "DESNATPU1000HPj3": {
+  "style": 0,
+  "era": 7,
+  "wall": "e8e3d6",
+  "roof": "#7a4a3a",
+  "klinker": 1
+ },
+ "DESNATPU1000HSMA": {
+  "wall": "c39474"
+ },
+ "DESNATPU1000HTw4": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "a14c3f",
+  "trim": "d3c5a4",
+  "verdachung": 0,
+  "zwerch": 1,
+  "eg": {
+   "wall": "dfd8c6",
+   "layer": 1
+  },
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000HYPO": {
+  "wall": "cdb7b1"
+ },
+ "DESNATPU1000HZhF": {
+  "style": 6,
+  "era": 4,
+  "gauben": 0,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "c7a06e",
+  "trim": "c6b48b",
+  "turm": 1,
+  "verdachung": 2
+ },
+ "DESNATPU1000HdjM": {
+  "style": 0,
+  "era": 5,
+  "wall": "e9e2d0",
+  "verdachung": 0
+ },
+ "DESNATPU1000HeDX": {
+  "style": 6,
+  "era": 4,
+  "wall": "bd7562",
+  "trim": "c6b896",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 1,
+  "mansarde": [
+   2.23,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000HkOD": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "a14c3f",
+  "trim": "d3c5a4",
+  "verdachung": 0,
+  "zwerch": 1,
+  "eg": {
+   "wall": "dfd8c6",
+   "layer": 1
+  },
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000HtOl": {
+  "wall": "cdb7b1"
+ },
+ "DESNATPU1000HupU": {
+  "style": 0,
+  "era": 7,
+  "wall": "e2dccc",
+  "roof": "#763a30"
+ },
+ "DESNATPU1000HyiQ": {
+  "wall": "dab45e",
+  "roof": "#7a4636"
+ },
+ "DESNATPU1000Hym1": {
+  "style": 6,
+  "era": 4,
+  "wall": "bb6c58",
+  "trim": "d6c8a6",
+  "roof": "#46484c",
+  "st": 4,
+  "verdachung": 2,
+  "eg": {
+   "wall": "e0d4b8",
+   "layer": 2
+  }
+ },
+ "DESNATPU1000I0BG": {
+  "style": 0,
+  "era": 4,
+  "wall": "e8d6a9",
+  "trim": "cdbd97",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 1,
+  "mansarde": [
+   2.04,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000I1d3": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "cba872",
+  "trim": "cdba92",
+  "turm": 1,
+  "verdachung": 2,
+  "mansarde": [
+   1.81,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000I1l9": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "bd7e62",
+  "trim": "cdba92",
+  "turm": 1,
+  "verdachung": 2,
+  "mansarde": [
+   2.3,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000I26F": {
+  "style": 0,
+  "era": 4,
+  "wall": "e2cfae",
+  "trim": "d6c5a2",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "mansarde": [
+   2.04,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000I2VT": {
+  "style": 6,
+  "era": 4,
+  "wall": "cfab82",
+  "trim": "cdbd98",
+  "roof": "#46484c",
+  "st": 4,
+  "verdachung": 0,
+  "eg": {
+   "wall": "d2c6a8",
+   "layer": 2
+  }
+ },
+ "DESNATPU1000I2oH": {
+  "style": 6,
+  "era": 4,
+  "wall": "c4984f",
+  "trim": "cdb88e",
+  "roof": "#46484c",
+  "st": 3,
+  "turm": 1,
+  "zwerch": 1,
+  "gauben": 0
+ },
+ "DESNATPU1000I3Gl": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "ece9e0",
+  "trim": "d3cbb8",
+  "verdachung": 2,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000I5bM": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "e3c693",
+  "trim": "cdb58c",
+  "zwerch": 1,
+  "verdachung": 2,
+  "mansarde": [
+   2.47,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000ILE7": {
+  "wall": "e9dcb0",
+  "roof": "#6b4a3c"
+ },
+ "DESNATPU1000ILOm": {
+  "style": 0,
+  "era": 4,
+  "wall": "e8dfcd",
+  "trim": "cdbd9a",
+  "st": 2,
+  "verdachung": 2
+ },
+ "DESNATPU1000INAm": {
+  "style": 0,
+  "era": 5,
+  "wall": "ccd4c0",
+  "trim": "cdc6a8",
+  "roof": "#7d6b54",
+  "st": 4,
+  "verdachung": 0
+ },
+ "DESNATPU1000INua": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "e3e4e6",
+  "trim": "cdc0a2",
+  "verdachung": 2,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000IOPs": {
+  "style": 0,
+  "era": 5,
+  "wall": "e6dcc2",
+  "trim": "d3c6a8",
+  "roof": "#a04c36",
+  "st": 4,
+  "zwerch": 1,
+  "verdachung": 0
+ },
+ "DESNATPU1000ISJb": {
+  "style": 0,
+  "era": 7,
+  "wall": "e8e3d6",
+  "roof": "#7a4a3a",
+  "klinker": 1
+ },
+ "DESNATPU1000ISYg": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "d6ab88",
+  "trim": "cdb892",
+  "verdachung": 0,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000ISgM": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "dfbb8f",
+  "trim": "cdb58c",
+  "verdachung": 1,
+  "mansarde": [
+   2.8,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000IYlq": {
+  "style": 0,
+  "era": 4,
+  "wall": "ddd3bd",
+  "trim": "b8a788",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000IbVl": {
+  "style": 0,
+  "era": 5,
+  "wall": "d6c6ad",
+  "trim": "b9ad97",
+  "roof": "#73403a",
+  "fachwerk": 1,
+  "zwerch": 1
+ },
+ "DESNATPU1000Ihqz": {
+  "style": 0,
+  "era": 7,
+  "wall": "e8e3d6",
+  "roof": "#7a4a3a",
+  "klinker": 1
+ },
+ "DESNATPU1000Iiqb": {
+  "style": 6,
+  "era": 4,
+  "wall": "c9976c",
+  "trim": "c6b48d",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "zwerch": 1,
+  "eg": {
+   "wall": "c4b592",
+   "layer": 2
+  },
+  "mansarde": [
+   2.47,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000IkMG": {
+  "style": 6,
+  "era": 4,
+  "wall": "c99c78",
+  "trim": "c6b48e",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 1,
+  "turm": 1,
+  "eg": {
+   "wall": "c4b592",
+   "layer": 2
+  },
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000IoQH": {
+  "style": 0,
+  "era": 5,
+  "wall": "e6d4b0",
+  "roof": "#a3543c",
+  "zwerch": 1,
+  "verdachung": 0
+ },
+ "DESNATPU1000IpsJ": {
+  "wall": "f0efec",
+  "roof": "#a2573a",
+  "gauben": 0
+ },
+ "DESNATPU1000IqGR": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "e0d0bb",
+  "trim": "c6b496",
+  "turm": 1,
+  "verdachung": 2,
+  "mansarde": [
+   2.8,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000Iuez": {
+  "wall": "ead78e",
+  "roof": "#5f4a42",
+  "laeden": 1
+ },
+ "DESNATPU1000IvZ2": {
+  "style": 0,
+  "era": 7,
+  "wall": "e3e0d5"
+ },
+ "DESNATPU1000IwoF": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "a84a3c",
+  "trim": "dccfb0",
+  "verdachung": 1,
+  "eg": {
+   "wall": "dfd3b2",
+   "layer": 1
+  },
+  "mansarde": [
+   1.79,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000Iy6M": {
+  "style": 6,
+  "era": 4,
+  "wall": "c39a58",
+  "trim": "c2b08a",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "eg": {
+   "wall": "c4b592",
+   "layer": 2
+  },
+  "mansarde": [
+   1.97,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000Iyd2": {
+  "style": 0,
+  "era": 4,
+  "wall": "d8b6a8",
+  "trim": "cdbb9c",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000J4Cd": {
+  "style": 0,
+  "era": 5,
+  "wall": "dcd9ac",
+  "trim": "cfc8a2",
+  "st": 4,
+  "verdachung": 0
+ },
+ "DESNATPU1000J60L": {
+  "style": 0,
+  "era": 5,
+  "wall": "8aa69d",
+  "trim": "b3b19c",
+  "roof": "#46484c",
+  "fachwerk": 1,
+  "zwerch": 1
+ },
+ "DESNATPU1000J7Ol": {
+  "style": 0,
+  "era": 5,
+  "wall": "d8c09a",
+  "trim": "cdb68f",
+  "roof": "#7d3c33",
+  "fachwerk": 1,
+  "zwerch": 1
+ },
+ "DESNATPU1000J7wC": {
+  "style": 0,
+  "era": 7,
+  "wall": "e8e3d6",
+  "roof": "#7a4a3a",
+  "klinker": 1
+ },
+ "DESNATPU1000J8B5": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "cdb488",
+  "trim": "b39c74",
+  "turm": 1,
+  "verdachung": 0,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000JAbf": {
+  "style": 0,
+  "era": 5,
+  "wall": "c9d3c8",
+  "verdachung": 0
+ },
+ "DESNATPU1000JBBx": {
+  "style": 0,
+  "era": 5,
+  "wall": "e8e3d8"
+ },
+ "DESNATPU1000JDul": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "cf977c",
+  "trim": "cdb592",
+  "verdachung": 2,
+  "mansarde": [
+   2.8,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000JJz4": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "bd7e62",
+  "trim": "cdba92",
+  "turm": 1,
+  "verdachung": 2,
+  "mansarde": [
+   1.7,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000JKWv": {
+  "mansarde": [
+   1.66,
+   1.19,
+   1
+  ],
+  "gauben": 1
+ },
+ "DESNATPU1000JMnF": {
+  "style": 0,
+  "era": 4,
+  "wall": "d9ba8e",
+  "trim": "c9b388",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "verdachung": 2,
+  "mansarde": [
+   2.8,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000JTYH": {
+  "style": 6,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "cf9f48",
+  "trim": "cdb98f",
+  "turm": 1,
+  "verdachung": 2
+ },
+ "DESNATPU1000JV6Y": {
+  "style": 0,
+  "era": 4,
+  "gauben": 1,
+  "roof": "#46484c",
+  "st": 3,
+  "wall": "dfbe70",
+  "trim": "cdb58c",
+  "verdachung": 1,
+  "mansarde": [
+   2.8,
+   0.9,
+   1
+  ]
+ },
+ "DESNATPU1000JebU": {
+  "style": 6,
+  "era": 4,
+  "wall": "a0523a",
+  "trim": "cdb68c",
+  "roof": "#46484c",
+  "st": 3,
+  "gauben": 1,
+  "mansarde": [
+   2.2,
+   0.9,
+   1
+  ]
+ }
+}

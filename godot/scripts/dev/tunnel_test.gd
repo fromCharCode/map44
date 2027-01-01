@@ -116,6 +116,10 @@ func _physics_process(delta: float) -> void:
 				q = [3282.0, -1696.0, 4.6]
 			if _art.begins_with("oben"):
 				q = OBEN[_tile][0 if _art == "oben0" else -1] + [0.0]
+			if _art in ["wege", "luecken", "begehung"]:                # oben hinter der Wand, Leute erscheinen nur bis 125 m um den Spieler
+				var g := Tunnels.Bramsch.Grube.new(_tile)
+				var o := g.pg[g.pg.size() / 2] + g.aus[g.pg.size() / 2] * 8.0
+				q = [o.x, o.y, 0.0]
 			if _art == "verkehr" and OBEN.has(_tile):          # über dem Tunnel abstellen, unten soll niemand im Weg stehen
 				q = [3259.0, -1978.0, 0.0]
 			player.global_position = Vector3(float(q[0]), maxf(main.world.height_at(float(q[0]), float(q[1])), float(q[2])) + 1.5, float(q[1]))
@@ -137,6 +141,17 @@ func _physics_process(delta: float) -> void:
 			return
 		if _art == "verkehr":
 			_verkehr(tl, delta)
+			return
+		if _art == "wege":
+			_wege(delta)
+			return
+		if _art == "luecken":
+			_luecken(tl)
+			_naechste()
+			return
+		if _art == "begehung":
+			if _begehung():
+				_naechste()
 			return
 		if _art == "frei":
 			_frei(tl)
@@ -345,6 +360,73 @@ func _verkehr(ketten: Array, delta: float) -> void:
 		_naechste()
 
 
+## Laufen Fußgänger in der Wand oder auf den Rampen (Tunnel Bramschstraße)? Zuerst alle Wege und Übergänge des Netzes, dann anderthalb Minuten die Leute
+func _wege(delta: float) -> void:
+	var g := Tunnels.Bramsch.Grube.new(_tile)
+	var ps: Peds = main.peds
+	if not ps._loading.is_empty():
+		return
+	ps.target_count = 4000                                     # in ruhigen Gegenden sind sonst nur zwei Leute unterwegs
+	if _t == 0.0:
+		var mitte := Vector2.ZERO
+		for q in g.pg:
+			mitte += q / g.pg.size()
+		var nah := 0
+		var strecken := []                                    # [was, Anfang, Ende]
+		for c: Vector2i in ps.cells:
+			for path: Dictionary in ps.cells[c]:
+				var q: Array = path["pts"]
+				var weit := INF
+				for i in q.size() - 1:
+					weit = minf(weit, Geometry2D.get_closest_point_to_segment(mitte, q[i], q[i + 1]).distance_to(mitte))
+				if weit > 110.0 or path["dead"]:
+					continue
+				nah += 1
+				ps._ensure(path)
+				var was := "%s %s Seite %d%s, %.0f m, schlecht %d" % ["Platz" if path.has("plaza") else str(path["rid"]), path["r"].get("name", ""), path["side"], "", path["len"], path["bad"]]
+				for i in q.size() - 1:
+					strecken.append(["Weg " + was, q[i], q[i + 1]])
+				for e in 2:
+					var von: Vector2 = q[0] if e == 0 else q[-1]
+					for n: Array in (path["nx"][e] if path["nx"][e] != null else []):
+						ps._sample(n[0], n[1])
+						strecken.append(["Übergang " + was, von, Vector2(ps._sp)])
+		var funde := {}
+		for st: Array in strecken:
+			var n := maxi(ceili((st[1] as Vector2).distance_to(st[2]) / 0.5), 1)
+			for i in n + 1:
+				var q := (st[1] as Vector2).lerp(st[2], float(i) / n)
+				var w := g.wand(q).x
+				if w > -0.9:
+					if not funde.has(st[0]):
+						funde[st[0]] = [0, q, q, w]
+					var f: Array = funde[st[0]]
+					f[0] += 1
+					f[2] = q
+					f[3] = maxf(f[3], w)
+		print("TUNNELTEST Wege %s: %d Wege in der Nähe, %d davon oder ihre Übergänge in Wand oder Grube" % [_tile, nah, funde.size()])
+		for was: String in funde:
+			var f: Array = funde[was]
+			print("TUNNELTEST   %s: %.0f m, von %s bis %s, höchstens %.1f m vor der Wand" % [was, f[0] * 0.5, (f[1] as Vector2).snappedf(0.1), (f[2] as Vector2).snappedf(0.1), f[3]])
+	var vorher := _t
+	_t += delta
+	if int(_t) != int(vorher):
+		for p in ps.peds:
+			if not is_instance_valid(p.node):
+				continue
+			var w := g.wand(p.pos).x
+			if g.pg[0].distance_to(p.pos) < 200.0:
+				_ai_max += 1
+			if w > -0.5:
+				_resets += 1
+				if _resets <= 40:
+					print("TUNNELTEST   %3.0f s Person %s Höhe %.1f, %.1f m vor der Wand, Weg %s %s, Zustand %d" % [_t, p.pos.snappedf(0.1), p.node.global_position.y, w, "Platz" if p.path.has("plaza") else str(p.path.get("rid", 0)), p.path.get("r", {}).get("name", ""), p.state])
+	if _t > 90.0:
+		print("TUNNELTEST Personen %s: %d Beobachtungen in der Nähe, %d davon in Wand oder Grube" % [_tile, _ai_max, _resets])
+		_ai_max = 0
+		_naechste()
+
+
 ## Lichtraum aller Ketten mit waagerechten Strahlen abfahren, dazu 8 m vor und hinter jedem Portal: Was steht in der Fahrbahn?
 func _frei(ketten: Array) -> void:
 	var raum := (main as Node3D).get_world_3d().direct_space_state
@@ -361,6 +443,7 @@ func _frei(ketten: Array) -> void:
 			for k in 4:
 				q.append((q[-1] as Vector3) + d)
 		var treffer := {}
+		var einzeln := []
 		var strahlen := 0
 		for i in q.size() - 1:
 			var a: Vector3 = q[i]
@@ -377,11 +460,15 @@ func _frei(ketten: Array) -> void:
 							if not treffer.has(wer):
 								treffer[wer] = [0, (t["position"] as Vector3).snappedf(0.01), {}, {}]
 							treffer[wer][0] += 1
+							if einzeln.size() < 60:
+								einzeln.append("%s quer %.0f hoch %.2f Ort %s Normale %s" % [wer.get_slice("@", 2), lat, h, (t["position"] as Vector3).snappedf(0.01), (t["normal"] as Vector3).snappedf(0.1)])
 							treffer[wer][2][h] = true
 							treffer[wer][3][lat] = true
 		print("TUNNELTEST Frei %s #%d %s: %d Strahlen, %d Körper im Lichtraum" % [_tile, nr, ketten[nr].get("name", ""), strahlen, treffer.size()])
 		for wer: String in treffer:
 			print("TUNNELTEST   %s: %d Treffer, zuerst %s, Höhen %s, quer %s" % [wer, treffer[wer][0], treffer[wer][1], treffer[wer][2].keys(), treffer[wer][3].keys()])
+		for z: String in einzeln:
+			print("TUNNELTEST     ", z)
 
 
 func _boden(ketten: Array) -> void:
@@ -435,3 +522,260 @@ func _boden(ketten: Array) -> void:
 		print("  Absätze quer (m: Zahl) ", absatz)
 		if leer > 0:
 			print("  Lücken quer (m: Zahl) %s, längs (Stützpunkt: Zahl) %s" % [quer, laengs])
+
+
+# ---------------------------------------------------------------------------------------------------------------- Lücken und Begehung
+
+## Trägt der Boden überall? Strahlen von oben im 0,25-m-Raster um die Grube und über den Röhren, dazu von der Decke auf die Fahrbahn.
+## Jede Lücke erscheint mit Ort und Abstand zur Wandkante (in der Grube positiv)
+func _luecken(ketten: Array) -> void:
+	var g := Tunnels.Bramsch.Grube.new(_tile)
+	var box := Rect2(g.pg[0], Vector2.ZERO)
+	for q in g.pg:
+		box = box.expand(q)
+	box = box.grow(14.0)
+	var funde := []
+	var zahl := 0
+	for iz in int(box.size.y * 4.0) + 1:
+		for ix in int(box.size.x * 4.0) + 1:
+			var q := (box.position + Vector2(ix, iz) * 0.25).snappedf(0.25) + Vector2(0.01, 0.013)
+			if Tile.key_at(q.x, q.y) != _tile:
+				continue
+			zahl += 1
+			var w := _wand(g, q)
+			_lot(funde, q, _soll(g, q, w), w, "oben")
+	_liste_luecken("Grube", zahl, funde)
+	for nr in ketten.size():
+		if not String(ketten[nr].get("name", "")).begins_with("Tunnel Bramsch"):
+			continue
+		var p: Array = ketten[nr]["pts"]
+		funde = []
+		zahl = 0
+		for i in p.size() - 1:
+			var a := Vector2(p[i][0], p[i][1])
+			var v := Vector2(p[i + 1][0], p[i + 1][1]) - a
+			var r := v.normalized().rotated(PI * 0.5)
+			var n := maxi(ceili(v.length() / 0.25), 1)
+			for h in n:
+				var y := lerpf(p[i][2], p[i + 1][2], float(h) / n)
+				for s in range(-32, 33):
+					var q := a + v * (float(h) / n) + r * (s * 0.25)
+					if Tile.key_at(q.x, q.y) != _tile:
+						continue
+					var w := _wand(g, q)
+					var oben: float = main.world.height_at(q.x, q.y)
+					if oben - y > 4.3 and w.x < -13.0:
+						zahl += 1
+						_lot(funde, q, oben, w, "oben")
+					if absf(s) <= 15 and w.x < 0.0:                      # Fahrbahn und Kappen unter der Decke
+						zahl += 1
+						var t := _strahl(Vector3(q.x, y + 1.5, q.y), 40.0)
+						if t.is_empty() or (t["position"] as Vector3).y < y - 0.35:
+							funde.append(["unten", q, w, y, INF if t.is_empty() else (t["position"] as Vector3).y])
+		_liste_luecken("Röhre #%d" % nr, zahl, funde)
+
+
+## Abstand zur Wand. Vor den auslaufenden Enden ist die Grube offen, dort entscheidet die Seite der Wand statt des Umrisses
+static func _wand(g: Tunnels.Bramsch.Grube, q: Vector2) -> Vector2:
+	var w := g.wand(q)
+	if w.x < 0.0 and (w.y < 14.0 or w.y > g.laenge() - 14.0) and (q - g.punkt(w.y)).dot(g.normale(w.y)) < 0.0:
+		w.x = -w.x
+	return w
+
+
+func _strahl(von: Vector3, tief: float) -> Dictionary:
+	return (main as Node3D).get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(von, von - Vector3(0, tief, 0), 1))
+
+
+## Sichtbare Höhe. Dicht vor der Wand mittelt das Raster mit dem Boden dahinter, dort gilt die Fahrbahn 1,7 m weiter innen
+func _soll(g: Tunnels.Bramsch.Grube, q: Vector2, w: Vector2) -> float:
+	if w.x >= 0.0 and w.x < 1.7:
+		q -= g.normale(w.y) * (1.7 - w.x)
+	return main.world.height_at(q.x, q.y)
+
+
+func _lot(funde: Array, q: Vector2, soll: float, w: Vector2, was: String) -> void:
+	var t := _strahl(Vector3(q.x, maxf(soll, 12.0) + 9.0, q.y), 60.0)
+	# hinter der Wand und auf der Krone muss etwas tragen, in der Grube die Fahrbahn
+	if t.is_empty() or (t["position"] as Vector3).y < soll - 0.35:
+		funde.append([was, q, w, soll, INF if t.is_empty() else (t["position"] as Vector3).y])
+
+
+func _liste_luecken(was: String, zahl: int, funde: Array) -> void:
+	var leer := 0
+	var nach_w := {}
+	for f: Array in funde:
+		leer += 1 if f[4] == INF else 0
+		var s := snappedf((f[2] as Vector2).x, 0.5)
+		nach_w[s] = int(nach_w.get(s, 0)) + 1
+	print("TUNNELTEST Lücken %s %s: %d Punkte, %d ohne Boden (davon %d ohne jeden Treffer), Abstand zur Wand (m: Zahl) %s" % [_tile, was, zahl, funde.size(), leer, nach_w])
+	# benachbarte Funde zusammenfassen, sonst läuft die Liste voll
+	var gruppen := []
+	for f: Array in funde:
+		var neu := true
+		for gr: Array in gruppen:
+			if (gr[0][1] as Vector2).distance_to(f[1]) < 2.0 and gr[0][0] == f[0]:
+				gr.append(f)
+				neu = false
+				break
+		if neu:
+			gruppen.append([f])
+	for gr: Array in gruppen.slice(0, 60):
+		var f: Array = gr[0]
+		print("TUNNELTEST   %s %s, %.2f m zur Wand bei Strecke %.1f, Soll %.2f, Treffer %s, %d Punkte" % [f[0], (f[1] as Vector2).snappedf(0.01), (f[2] as Vector2).x, (f[2] as Vector2).y, f[3], "keiner" if f[4] == INF else "%.2f" % f[4], gr.size()])
+
+
+## Die Spielfigur mit ihrer echten Bewegung, aber ohne zu warten: 30 Schritte je Physikbild. Sie läuft hinter der Brüstung um die Grube,
+## springt alle Meter gegen die Wand, läuft unten an ihr entlang und quer über den bepflanzten Block. true = fertig
+var _figur: Walker
+var _plan: Array = []                # [Art, Start, Ziel, Springen]
+var _pn := -1
+var _pt := 0.0
+var _steht_z := 0.0
+var _mängel := {}
+var _gezählt := {}
+
+
+func _begehung() -> bool:
+	var g := Tunnels.Bramsch.Grube.new(_tile)
+	if _plan.is_empty():
+		_figur = main.walker
+		_mängel = {}
+		_gezählt = {}
+		_pn = -1
+		var n := g.aus.size()
+		var kette := func(w: float) -> PackedVector2Array:
+			var l := PackedVector2Array()
+			for i in g.pg.size():
+				l.append(g.pg[i] + (g.aus[maxi(i - 1, 0)] + g.aus[mini(i, n - 1)]).normalized() * w)
+			return l
+		for w: float in [0.95, 1.8]:                                   # oben entlang, hin und zurück
+			var l: PackedVector2Array = kette.call(w)
+			for i in l.size() - 1:
+				_plan.append(["oben entlang", l[i], l[i + 1], false])
+			for i in range(l.size() - 1, 0, -1):
+				_plan.append(["oben zurück", l[i], l[i - 1], false])
+		var s := 0.5
+		while s < g.laenge():
+			var q := g.punkt(s)
+			var no := g.normale(s)
+			_plan.append(["gegen die Brüstung", q + no * 1.3, q - no * 3.0, false])
+			_plan.append(["Sprung gegen die Brüstung", q + no * 2.2, q - no * 3.0, true])
+			_plan.append(["unten gegen die Wand", q - no * 1.6, q + no * 3.0, true])
+			s += 1.0
+		for w: float in [-0.45, -0.75, -1.2]:                          # unten an der Wand entlang
+			var l: PackedVector2Array = kette.call(w)
+			for i in l.size() - 1:
+				_plan.append(["unten entlang", l[i], l[i + 1], false])
+		if _tile == "408_5654":
+			var b := PackedVector2Array(Tunnels.Bramsch.BLOCK)
+			for k in 9:
+				_plan.append(["über den Block", Vector2(-2818.0, 262.0 + k * 1.7), Vector2(-2833.5, 264.5 + k * 1.5), false])
+				_plan.append(["über den Block springend", Vector2(-2820.0, 262.0 + k * 1.7), Vector2(-2840.0, 264.5 + k * 1.5), true])
+			if b.is_empty():
+				return true
+		# Startpunkte, die schon in einer anderen Wand oder einem Baum liegen, sagen nichts
+		_plan = _plan.filter(func(pl: Array) -> bool:
+			if _tile == "408_5656" and String(pl[0]).begins_with("unten"):      # die Trennwand zwischen den Fahrbahnen darf aufhalten
+				var m := Tunnels.Bramsch.MITTE
+				for i in m.size() - 1:
+					var c := Geometry2D.get_closest_points_between_segments(pl[1], pl[2], m[i], m[i + 1])
+					if c[0].distance_to(c[1]) < 1.1:
+						return false
+			var wa := absf(_wand(g, pl[1]).x)
+			return wa > 0.72 or String(pl[0]).contains("entlang"))
+	for schritt in 40:
+		if _pn < 0 or _fertig(g):
+			_pn += 1
+			if _pn >= _plan.size():
+				_figur.stop()
+				print("TUNNELTEST Begehung %s: %s" % [_tile, _gezählt])
+				for m: String in _mängel:
+					print("TUNNELTEST   Mangel %s: %d mal, %s" % [m, (_mängel[m] as Array).size(), (_mängel[m] as Array).slice(0, 14)])
+				if _mängel.is_empty():
+					print("TUNNELTEST   keine Mängel")
+				_plan = []
+				return true
+			var a: Vector2 = _plan[_pn][1]
+			var unten := String(_plan[_pn][0]).begins_with("unten")
+			var y: float = main.world.height_at(a.x, a.y)
+			var t := _strahl(Vector3(a.x, y + 1.6, a.y), 30.0)
+			if not t.is_empty() and unten:
+				y = (t["position"] as Vector3).y
+			_figur.start(Vector3(a.x, y + 0.05, a.y), 0.0)
+			_figur.set_physics_process(false)
+			_figur.override_input = true
+			_figur.test_run = true
+			_pt = 0.0
+			_steht_z = 0.0
+		var z: Vector2 = _plan[_pn][2]
+		_figur.test_dir = (z - Vector2(_figur.global_position.x, _figur.global_position.z)).normalized()
+		if _plan[_pn][3] and _figur.is_on_floor() and _pt > 0.1:
+			_figur.velocity.y = Walker.V_JUMP
+		_figur._physics_process(get_physics_process_delta_time())
+		_pt += get_physics_process_delta_time()
+		if _figur.speed < 0.3:
+			_steht_z += get_physics_process_delta_time()
+	return false
+
+
+func _fertig(g: Tunnels.Bramsch.Grube) -> bool:
+	var art: String = _plan[_pn][0]
+	var q := Vector2(_figur.global_position.x, _figur.global_position.z)
+	var z: Vector2 = _plan[_pn][2]
+	var weg := (_plan[_pn][1] as Vector2).distance_to(z)
+	var lauf := art.contains("entlang") or art.contains("zurück") or art == "über den Block"
+	var da := q.distance_to(z) < 0.4
+	if not da and _pt < (weg / Walker.V_RUN + 2.0 if lauf else 2.2):
+		return false
+	_gezählt[art] = int(_gezählt.get(art, 0)) + 1
+	var wo := _wand(g, q)
+	var w := wo
+	var y := _figur.global_position.y
+	var soll := _soll(g, q, wo)
+	if wo.y < 7.0 or wo.y > g.laenge() - 7.0:
+		art += " (Wandende)"                                       # dort läuft die Brüstung auf 0,7 m aus, man darf hinauf
+	var ort := "%s w %.2f y %.2f Soll %.2f" % [q.snappedf(0.1), w.x, y, soll]
+	for i in _figur.get_slide_collision_count():
+		var c := _figur.get_slide_collision(i)
+		if c.get_normal().y < 0.7 and c.get_collider() != null:
+			ort += " | %s bei %s Normale %s" % [String((c.get_collider() as Node).get_path()).get_slice("/World/", 1).right(46), c.get_position().snappedf(0.01), c.get_normal().snappedf(0.01)]
+			break
+	var melde := func(was: String) -> void:
+		if not _mängel.has(art + ": " + was):
+			_mängel[art + ": " + was] = []
+		(_mängel[art + ": " + was] as Array).append(ort)
+	var unten := art.begins_with("unten")
+	var tor := (q - g.pg[0]).dot(g.tor)
+	if unten:
+		if y < soll - 1.5 and w.x > 0.0:
+			melde.call("unter die Fahrbahn gefallen")
+		elif w.x < 0.1 and w.x > -0.5 and _klemmt():
+			melde.call("steckt in der Wand")
+		elif lauf and not da and w.x > 0.0:
+			melde.call("hängt")
+	elif w.x > -0.1 and tor < -0.5:
+		melde.call("in die Grube gefallen")
+	elif w.x > -0.5 and tor < -0.5 and y < soll + 0.6 and _klemmt():
+		melde.call("steckt in der Wand")
+	elif y < soll - 1.0:
+		melde.call("durchgefallen")
+	elif y > soll + 0.9 and tor < -0.5:
+		melde.call("steht auf der Krone")
+	elif lauf and not da:
+		melde.call("hängt")
+	return true
+
+
+## Kommt die Figur aus eigener Kraft wieder weg? Eine Sekunde in acht Richtungen
+func _klemmt() -> bool:
+	var a := _figur.global_position
+	for k in 8:
+		_figur.start(a, 0.0)
+		_figur.set_physics_process(false)
+		_figur.test_dir = Vector2.from_angle(TAU * k / 8.0)
+		for i in 60:
+			_figur._physics_process(get_physics_process_delta_time())
+		if Vector2(_figur.global_position.x - a.x, _figur.global_position.z - a.z).length() > 1.2:
+			return false
+	return true

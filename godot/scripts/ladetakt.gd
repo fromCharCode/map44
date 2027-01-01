@@ -13,6 +13,7 @@ const JE_BILD := 900                # Menge je Bild, grob in Mikrosekunden des H
 const NETZ := 60                    # Grundkosten je Netz oder MultiMesh, dazu 1 je PUNKTE Eckpunkte
 const PUNKTE := 60
 const EXEMPLARE := 40
+const BYTES := 4096                 # Textur: 1 je so viele Bytes, ab 4 MB wartet der Faden also immer
 const WARTEN := 50                  # ms
 
 static var an := false              # setzt main.gd, sobald gespielt wird
@@ -26,6 +27,30 @@ static func netz(arr: Array) -> void:
 		return
 	var v: Variant = arr[Mesh.ARRAY_VERTEX]
 	menge(NETZ + (v.size() / PUNKTE if v != null else 0))
+
+
+static func bild(img: Image) -> ImageTexture:
+	## Große Textur anlegen und danach das nächste Bild abwarten. Höhenkarte, Bodenmaske und Belagsbilder einer Kachel kamen sonst mit bis zu 50 MB
+	## in einem Bild an, das stand dann 55 bis 88 ms (gemessen unter Vulkan, einzeln 13 bis 29 ms)
+	var t := ImageTexture.create_from_image(img)
+	menge(img.get_data_size() / BYTES)
+	return t
+
+
+static func szenen(pfade: Array) -> Dictionary:
+	## Mehrere Modelle zugleich laden: Pfad -> PackedScene, fehlende stehen nicht drin. Nacheinander kostet das ein Vielfaches. Ohne Grafik (--headless,
+	## Prüfläufe) doch nacheinander, der Ersatz-Renderer stürzt beim gleichzeitigen Anlegen der Netze vereinzelt ab (wie blasewitz_villen.gd)
+	var einzeln := DisplayServer.get_name() == "headless"
+	var da: Array = []
+	for p: String in pfade:
+		if ResourceLoader.exists(p) and not p in da and (einzeln or ResourceLoader.load_threaded_request(p, "PackedScene") == OK):
+			da.append(p)
+	var erg := {}
+	for p: String in da:
+		var s := (load(p) if einzeln else ResourceLoader.load_threaded_get(p)) as PackedScene
+		if s != null:
+			erg[p] = s
+	return erg
 
 
 static func viele(mm: MultiMesh) -> void:
@@ -108,7 +133,7 @@ static func flaechen(m: Mesh) -> PackedVector3Array:
 			_stand = v.get_meta("stand")
 	var k := schluessel(m)
 	var datei := _datei(m)
-	if OS.has_feature("editor") and _stand.has(datei) and _stand[datei] != "":
+	if OS.has_feature("editor") and _stand.has(datei) and _stand[datei] != "" and FileAccess.file_exists(datei):      # im Paket fehlt die Modelldatei
 		# Entwicklerstand: Ein neueres Modell macht den Vorrat ungültig
 		if FileAccess.get_md5(datei) != _stand[datei]:
 			push_warning("Kollisionsvorrat veraltet, scripts/dev/kollision_vorrat.gd ausführen: " + datei)

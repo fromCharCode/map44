@@ -82,11 +82,13 @@ static func _strassenraum(schritt: String, werte: Array) -> void:
 static func vor(tile: Tile, noise: Texture2D) -> void:
 	# Ein Teil der überholten Häuser stammt aus den Nachträgen von FacadeParts und steht erst jetzt in der Liste
 	_weg(tile.city, _lesen(tile.key))
-	for e: Dictionary in modelle(tile.key):
+	var liste := modelle(tile.key)
+	var szenen := Ladetakt.szenen(liste.map(func(e: Dictionary) -> String: return DIR + e["datei"] + ".glb"))
+	for e: Dictionary in liste:
 		if World.quitting:
 			return
 		var pfad: String = DIR + e["datei"] + ".glb"
-		var szene := (load(pfad) as PackedScene) if ResourceLoader.exists(pfad) else null
+		var szene: PackedScene = szenen.get(pfad)
 		if szene == null:
 			push_warning("Löbtau Nord: %s fehlt, das Haus der Karte bleibt stehen" % e["datei"])
 			continue

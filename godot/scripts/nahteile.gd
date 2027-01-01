@@ -41,7 +41,7 @@ class Teil:
 		for q in [0, 1, 2, 4, 5, 6, 8, 9, 10]:
 			puffer[j + q] *= 0.0001
 		if mm != null:
-			mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), Vector3(puffer[j + 3], puffer[j + 7], puffer[j + 11])))
+			mm.buffer = puffer                 # ganz neu schicken: einen einzelnen Platz zu setzen liest den Puffer erst von der Grafikkarte zurück
 
 
 class Feld:

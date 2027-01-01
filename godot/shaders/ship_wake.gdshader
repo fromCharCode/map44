@@ -9,11 +9,19 @@ uniform sampler2D ripple_tex : filter_linear_mipmap_anisotropic, repeat_enable;
 global uniform float night;
 instance uniform vec4 rumpf = vec4(68.7, 3.45, 33.1, 3.6);   // Länge, halbe Rumpfbreite, Radachse ab Bug, Radmitte quer
 instance uniform vec2 fahrt = vec2(3.0, 0.0);                 // Fahrt durchs Wasser (m/s), zurückgelegter Weg (m)
+instance uniform float bogen = 0.0;                           // Krümmung der Bahn (1/m), Steuerbord positiv; nur beim selbst gesteuerten Schiff
 
 varying vec2 p;
 
 void vertex() {
 	p = VERTEX.xz;
+	// In der Kurve liegt das Kielwasser auf dem Kreisbogen, den das Schiff gefahren ist
+	float a = max(p.y - rumpf.x * 0.5, 0.0);
+	if (abs(bogen) > 0.0002 && a > 0.0) {
+		float g = min(a, 2.4 / abs(bogen)) * bogen;
+		VERTEX.x = (1.0 - cos(g)) / bogen + p.x * cos(g);
+		VERTEX.z = rumpf.x * 0.5 + sin(g) / bogen - p.x * sin(g);
+	}
 }
 
 float bahn(float quer, float breite) {

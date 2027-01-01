@@ -1,8 +1,10 @@
 class_name Timetable
-## Echter Soll-Fahrplan (godot/data/timetable.json aus tools/gtfs_timetable.py; Quelle gtfs.de / DELFI e.V.).
+## Echter Soll-Fahrplan (godot/assets/fahrplan/timetable.json aus tools/gtfs_timetable.py; Quelle gtfs.de / DELFI e.V.).
 ## Ordnet den OSM-Linienwegen (tram_routes/bus_routes: {ref, to, pts, cum}) die Fahrplan-Fahrwege zu und liefert
 ## für eine Uhrzeit, wo auf dem Linienweg gerade Fahrzeuge unterwegs sind. Damit erscheinen Bahnen und Busse im
 ## echten Takt statt zufällig.
+
+const PLAN := "res://assets/fahrplan/timetable.json"
 
 static var loaded := false
 static var stops: Array = []          # [name, x, z]
@@ -16,7 +18,9 @@ static func load_data() -> void:
 	if loaded:
 		return
 	loaded = true
-	var p := DataPaths.file("timetable.json")
+	var p := PLAN                                        # im Spielpaket; die Datei in den Kartendaten ist älter
+	if not FileAccess.file_exists(p):
+		p = DataPaths.file("timetable.json")
 	if not FileAccess.file_exists(p):
 		return
 	var j = JSON.parse_string(FileAccess.get_file_as_string(p))
@@ -58,6 +62,7 @@ static func attach(route: Dictionary) -> void:
 	var pts: PackedVector2Array = route["pts"]
 	var cum: PackedFloat32Array = route["cum"]
 	var idx := 0
+	var lage := {}                       # Halt -> Stelle am Linienweg; die Fahrwege einer Linie teilen sich die meisten Halte
 	for l in by_ref.get(String(route.get("ref", "")), []):
 		idx += 1
 		var st: Array = l["stops"]
@@ -67,8 +72,11 @@ static func attach(route: Dictionary) -> void:
 		var miss := 0
 		var last_s := -1.0
 		for i in st.size():
-			var sp: Array = stops[int(st[i])]
-			var pr := _project(pts, cum, Vector2(float(sp[1]), float(sp[2])))
+			var nr := int(st[i])
+			if not lage.has(nr):
+				var sp: Array = stops[nr]
+				lage[nr] = _project(pts, cum, Vector2(float(sp[1]), float(sp[2])))
+			var pr: Vector2 = lage[nr]
 			if pr.y > 90.0 or pr.x <= last_s + 5.0:
 				miss += 1
 				continue

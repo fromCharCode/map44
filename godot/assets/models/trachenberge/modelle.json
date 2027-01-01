@@ -1,0 +1,71 @@
+{
+ "410_5658": [
+  {
+   "datei": "haus_Rehefelder23",
+   "ort": [
+    -688.4,
+    -1.19,
+    -3189.4
+   ],
+   "weg": [
+    "DESNATPU1000DtPd"
+   ]
+  },
+  {
+   "datei": "haus_Rehefelder30",
+   "ort": [
+    -657.3,
+    -1.17,
+    -3189.3
+   ],
+   "weg": [
+    "DESNATPU1000BBTi"
+   ]
+  },
+  {
+   "datei": "haus_StJosef",
+   "ort": [
+    -631.5,
+    -2.3,
+    -3731.7
+   ],
+   "weg": []
+  }
+ ],
+ "410_5660": [
+  {
+   "datei": "haus_Betriebshof",
+   "ort": [
+    72.7,
+    -1.47,
+    -4081.4
+   ],
+   "weg": [
+    "DESNATPU1000BYGk"
+   ]
+  },
+  {
+   "datei": "haus_Doebelner76",
+   "ort": [
+    11.3,
+    1.58,
+    -4798.4
+   ],
+   "weg": [
+    "DESNATPU1000Eay1"
+   ]
+  },
+  {
+   "datei": "haus_Hubertusstrasse34",
+   "ort": [
+    -338.9,
+    -1.77,
+    -4447.9
+   ],
+   "weg": [
+    "DESNATPU1000Gvwv",
+    "DESNATPU1000I2oH"
+   ]
+  }
+ ]
+}

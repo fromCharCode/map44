@@ -134,6 +134,9 @@ Gleiche Pfostenabstände sind eine Annahme des Ausgleichs. Sie passt auf allen d
 - Pirna: Auf einer undatierten älteren Aufnahme sind die Scheuerleisten am Radkasten aus Holz, auf den übrigen grün. Umgesetzt ist grün.
 - Abweisbalken vor den Rädern: Form und Farbe nach Fotos [F], Abstand zum Rumpf und Streben angenommen [A].
 - Fahrgäste an Deck sind frei verteilt, ihre Zahl folgt keiner Quelle.
+- Ausschank auf dem Oberdeck der Dresden: Theke mit Edelstahlplatte, Edelstahlschrank, Kühlschrank mit Glastür, Geschirrschrank, blauer Vorhang und Zapfsäule sind auf einem Foto zu sehen ([Dresden (ship, 1926) (17).jpg](https://commons.wikimedia.org/wiki/File:Dresden_(ship,_1926)_(17).jpg)). Die Werbung darauf ist weggelassen. Länge (1,9 m), Rückseite mit Preistafel und die Übertragung auf die Leipzig sind angenommen, am Schiff wirkt er gut doppelt so lang.
+
+Umrisse für die Berührung beim Selbststeuern: `tools/flotte/umriss.py` misst sie aus den fertigen Modellen und schreibt `umriss.json`. Nach Änderungen an Rumpf, Radkasten oder Beibooten neu aufrufen, nach Änderungen an begehbaren Decks ebenso `tools/flotte/decks.py`. Prüfung ohne Stadt: `godot/scripts/dev/dampfer_sim.gd`.
 
 ## Anlegestellen im Kartengebiet
 

@@ -13,7 +13,7 @@ static var LOAD_R := 1500.0 # Abstand Fokus -> Kachelrand, ab dem geladen wird (
 ## Ab hier wird entladen. Zwei zusätzliche ferne Kacheln kosten rund 0,5 GB Grafikspeicher, aber keine messbare Bildzeit (Löbtau 17,1 gegen
 ## 17,2 ms), ein kleinerer Abstand brächte nur häufigeres Nachladen
 const UNLOAD_R := 2700.0
-var ATTACH_PER_FRAME := int(OS.get_environment("DRESDEN_ATTACH_N")) if OS.has_environment("DRESDEN_ATTACH_N") else 120
+var ATTACH_PER_FRAME := int(OS.get_environment("DRESDEN_ATTACH_N")) if OS.has_environment("DRESDEN_ATTACH_N") else 60
 
 var noise: ImageTexture
 var tiles := {}             # key -> Tile
@@ -180,7 +180,7 @@ func _process(delta: float) -> void:
 	_timer -= delta
 	if _timer > 0.0 or not enabled:
 		return
-	_timer = 0.5
+	_timer = 0.5 if Ladetakt.an else 0.0
 	# Entladen
 	for k in tiles.keys():
 		if _dist_to_tile(k, focus) > UNLOAD_R:
@@ -204,7 +204,8 @@ func _process(delta: float) -> void:
 			_pending = best
 			mark("bau start " + best)
 			_thread = Thread.new()
-			_thread.start(_job.bind(best), Thread.PRIORITY_LOW)
+			# Im Spiel hat das Bild Vorrang, hinter dem Ladebild das Laden
+			_thread.start(_job.bind(best), Thread.PRIORITY_LOW if Ladetakt.an else Thread.PRIORITY_NORMAL)
 
 
 func _job(key: String) -> void:

@@ -222,8 +222,8 @@ static func flush(pens: Dictionary, parent: Node3D, mat: Material, vis: float, s
 		for tm: Mesh in p.stamps:
 			var xfs: Array = p.stamps[tm]
 			var mm := MultiMesh.new()
-			RenderUtil.fill_multimesh(mm, xfs)
 			mm.mesh = tm
+			RenderUtil.fill_multimesh(mm, xfs)
 			var gi := MultiMeshInstance3D.new()
 			gi.multimesh = mm
 			gi.material_override = mat

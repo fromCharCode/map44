@@ -362,10 +362,11 @@ void fragment() {
 	m1.rg = max(m1.rg, smoothstep(vec2(0.03), vec2(0.12), s1.rg) * am_weg);
 	m1.r = max(m1.r, clamp((lawn - 0.5) / max(fwidth(lawn) * 1.5, 0.05) + 0.5, 0.0, 1.0));
 	m1.g = max(m1.g, clamp((bed - 0.5 + fr) / max(fwidth(bed) * 1.5, 0.05) + 0.5, 0.0, 1.0));
-	// Klasse der Grundfläche (tools/grundflaechen.py): 1 Rasen, 2 Pflaster, 3 Asphalt, 4 Splitt, 5 Waldboden. Sie ersetzt dort die
+	// Klasse der Grundfläche (tools/grundflaechen.py): 1 Rasen, 2 Pflaster, 3 Asphalt, 4 Splitt, 5 Waldboden, 7 dunkler Hofasphalt. Sie ersetzt dort die
 	// Wiesenmaske, die in Gärten und Höfen aus einzelnen Punkten besteht. Ohne Klasse entscheiden Maske und Luftbild
 	float splitt = 0.0;
 	float platz = 0.0;
+	float hof = 0.0;                                        // Hofasphalt (tools/wertstoff/belag.py), im Ton der Fahrbahn
 	float kl = 0.0;                                         // 1 = eingeteilt
 	// Zur Ferne lösen die gemittelten Anteile die Kennzahlen ab. Weich über 240 m, damit kein Ring entsteht
 	float weit = strip ? 0.0 : smoothstep(450.0, 690.0, dist);
@@ -386,6 +387,7 @@ void fragment() {
 			float rasen = clamp((w.x - 0.5 + fr) / breit.x + 0.5, 0.0, 1.0);
 			platz = clamp((w.y - 0.5) / breit.y + 0.5, 0.0, 1.0);
 			splitt = w.z;
+			hof = clamp((dot(w4, 1.0 - min(abs(g4 - 7.0), vec4(1.0))) / wd - 0.5) / breit.y + 0.5, 0.0, 1.0);
 			kl = clamp((wd - 0.5) * 8.0 + 0.5, 0.0, 1.0) * (has_fern ? 1.0 : 1.0 - weit);      // ohne Fernkarte läuft die Klasse aus
 			platz *= kl;
 			m1.r = mix(m1.r, rasen, kl);
@@ -466,7 +468,14 @@ void fragment() {
 			G.a *= mix(vec3(0.86), vec3(0.74, 0.69, 0.65) * mix(0.8, 1.15, n4), near_rail);
 			L = over(L, G, min(yard * 0.8, 1.0));
 		}
-		L.a *= vec3(1.12, 1.08, 1.0) * mix(0.85, 1.25, n90);
+		vec3 ton = vec3(1.12, 1.08, 1.0) * mix(0.85, 1.25, n90);
+		if (hof > 0.01) {
+			// dieselben Bauabschnitte wie auf der Fahrbahn, sonst läge die Zufahrt als Band im Hof
+			float alt = clamp((n90 - 0.52) * 14.0 + (n4 - 0.5) * 2.0 + 0.5, 0.0, 1.0);
+			if (alt < 0.98) { L = over(L, lay_r(0, wuv, dx, dy, k), hof * (1.0 - alt)); }
+			ton = mix(ton, vec3(mix(0.80, 0.93, smoothstep(0.25, 0.75, n21)) * mix(0.98, 1.02, n4)), hof);
+		}
+		L.a *= ton;
 		if (platz > 0.01) {
 			Layer G = path_layer(pc == 13 ? 13 : 5, wuv, dx, dy, k, f4, f21, pom, vdir, pom_f);
 			L = over(L, G, platz);
@@ -860,7 +869,7 @@ void fragment() {
 	// Wasserfilm dunkelt poröse Beläge ab und glättet sie. Pfützen stehen dort, wo das Gelände tiefer liegt als seine
 	// Umgebung, in den Spurrinnen und in der Rinne. Bis zu einer Nässe von 0,4 ist der Belag nur feucht, dann füllen sich
 	// die tiefsten Stellen zuerst; beim Abtrocknen ziehen sich die Pfützen wieder dorthin zurück.
-	float hard = clamp(e_road + e_walk + e_cob + m0.a * (paved_track ? 1.0 : 0.0) + (is_gutter || is_curb ? 1.0 : 0.0) + e_park + e_base * platz, 0.0, 1.0);
+	float hard = clamp(e_road + e_walk + e_cob + m0.a * (paved_track ? 1.0 : 0.0) + (is_gutter || is_curb ? 1.0 : 0.0) + e_park + e_base * max(platz, hof), 0.0, 1.0);
 	if (pc == 1 || pc == 2 || pc == 3 || pc == 8) { hard = max(e_road, 0.55 * (hard + (pc == 8 ? e_base : 0.0))); }
 	float pud = 0.0;
 	float film = 0.0;

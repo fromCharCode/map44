@@ -8,7 +8,7 @@ const DWELL_MAX := 15.0
 
 var line := -1                 # Index in traffic.bus_routes
 var line_s := 0.0              # Bogenlänge der Busmitte auf der Linie
-var route_line_s := 0.0        # Bogenlänge am Routenende (cur_node)
+var weg: Linienweg             # geplanter Weg, endet an cur_node
 var stops: Array = []
 var next_stop := 0
 var at_stop := false
@@ -21,13 +21,32 @@ var rear_len := 5.6            # Gelenk -> Hinterachse des Nachläufers
 var joint_z := 2.4             # Gelenk hinter dem Ursprung (lokales +Z)
 var bellows: Node3D
 var labels: Array = []
+var mitfahrt := false          # der Spieler fährt mit (mitfahrt.gd)
+var _tueren: Array = []
+
+
+## Türen: [[Elternknoten, Mitte der Türschwelle dort], …], alle rechts
+func tueren() -> Array:
+	if _tueren.is_empty():
+		var je := {}
+		for d in doors:
+			var nr := String((d[0] as Node).name).get_slice("_", 1)
+			if not je.has(nr):
+				je[nr] = []
+			(je[nr] as Array).append(d)
+		for nr: String in je:
+			var m := Vector3.ZERO
+			for d in je[nr]:
+				m += (d[1] as Transform3D).origin / float((je[nr] as Array).size())
+			_tueren.append([(je[nr][0][0] as Node).get_parent(), m])
+	return _tueren
 
 
 func setup_bus(t: Traffic, model: String, ri: int, s_line: float, ei: int, dir: int, s_edge: float) -> void:
 	is_bus = true
 	line = ri
 	line_s = s_line
-	route_line_s = s_line
+	weg = Linienweg.new(ri, s_line)
 	var r: Dictionary = t.bus_routes[ri]
 	stops = r["stops"]
 	next_stop = 0
@@ -36,12 +55,17 @@ func setup_bus(t: Traffic, model: String, ri: int, s_line: float, ei: int, dir: 
 	setup(t, model, Color(0.79, 0.575, 0.07), ei, dir, s_edge)
 	_find_parts()
 	_make_labels(String(r["ref"]), String(r["to"]))
+	Mitfahrt.bus_besetzen(self)
 
 
 var _man := {}
 var rear_shape: CollisionShape3D
 var _rear_shape_xf := Transform3D.IDENTITY
 var hold_t := 0.0
+var _am_rand := -1             # Kante, nach der es gerade nicht weitergeht
+var _seit := 0                 # seit wann (ms)
+var _naechster_blick := 0
+var _neben_t := 0.0            # so lange liegt der Linienweg schon nicht mehr unter dem Bus
 
 
 func _configure() -> void:
@@ -175,40 +199,152 @@ func _make_labels(ref: String, to: String) -> void:
 func _choose_next() -> Array:
 	if line < 0:
 		return super._choose_next()
-	var opts: Array = traffic.out_edges.get(cur_node, [])
-	var nd: Dictionary = traffic.nodes[cur_node]
-	var np := Vector2(float(nd["pos"][0]), float(nd["pos"][2]))
-	var best: Array = []
-	# Führt nur eine Straße weiter, gibt es nichts zu wählen. Dann darf der Linienweg weiter weg liegen, etwa auf der
-	# abgesperrten Fahrbahn der Nossener Brücke, deren Verkehr auf der anderen Seite fährt.
-	var ways := 0
-	for o in opts:
-		if int(o[0]) != cur_edge:
-			ways += 1
-	var best_d := 14.0 if ways != 1 else 40.0
-	for o in opts:
-		var ei: int = o[0]
-		if ei == cur_edge and opts.size() > 1:
-			continue
-		var e: Dictionary = traffic.edges[ei]
-		var pts := traffic.edge_points(ei, int(o[1]))
-		var q := _along(pts, minf(14.0, float(e["len"])))
-		var pr := traffic.route_project(line, q, route_line_s - 5.0, route_line_s + 60.0)
-		if float(pr[1]) < best_d:
-			best_d = float(pr[1])
-			best = o
-	if best.is_empty():
+	# Am Rand des geladenen Netzes endet die Straße nur vorläufig: Die Kachel dahinter kommt noch, solange bleibt der geplante Weg kurz
+	var jetzt := Time.get_ticks_msec()
+	if jetzt < _naechster_blick:
+		return []
+	var last := cur_edge * 2 + (0 if cur_dir == 1 else 1)
+	var de := weg.naechste(traffic, last)
+	if de < 0 and _am_rand != last:
+		_am_rand = last
+		_seit = jetzt
+	if de < 0 and jetzt - _seit < 20000:
+		_naechster_blick = jetzt + 2000
+		return []
+	if de < 0:
 		line = -1                 # Linie verloren: als normales Fahrzeug weiter
 		return super._choose_next()
-	return best
+	return [de >> 1, 1 if de & 1 == 0 else -1]
 
 
 func _on_edge_added(de: int) -> void:
-	if line < 0:
-		return
-	var np: Array = traffic.nodes[traffic.flow.net.dir_node(de)]["pos"]
-	var pr := traffic.route_project(line, Vector2(float(np[0]), float(np[2])), route_line_s - 5.0, route_line_s + float(traffic.edges[de >> 1]["len"]) + 40.0)
-	route_line_s = float(pr[0])
+	if line >= 0:
+		weg.dazu(traffic, de)
+
+
+## Weg eines Busses entlang seiner Linie über die Straßenkanten. Der Linienweg stammt aus der Karte und führt manchmal dorthin, wo
+## hier keine Spur liegt: über eine Busschleuse, falsch herum durch eine Einbahnstraße oder von einem Streifen, der nicht abbiegen darf.
+## Dann fährt er außen herum und kehrt an der nächsten möglichen Stelle auf den Linienweg zurück.
+class Linienweg extends RefCounted:
+	const UMWEG := 900.0          # weiter fährt er nicht außen herum
+	var ri := 0
+	var s := 0.0                   # Bogenlänge am Ende der letzten geplanten Kante
+	var umweg: Array = []          # gerichtete Kanten, die noch zu fahren sind, bis er wieder auf der Linie ist
+	var _zurueck := false          # die nächste Kante endet wieder auf dem Linienweg
+
+	func _init(linie: int, ort: float) -> void:
+		ri = linie
+		s = ort
+
+	## Gerichtete Kante nach last oder −1
+	func naechste(t: Traffic, last: int) -> int:
+		var net := t.flow.net
+		var n := net.dir_node(last)
+		net.ensure_node(n)
+		if not umweg.is_empty():
+			var u: int = umweg.pop_front()
+			if net.linked(last, u):
+				_zurueck = umweg.is_empty()
+				return u
+			umweg.clear()
+		var opts: Array = t.out_edges.get(n, [])
+		# Führt nur eine Straße weiter, gibt es nichts zu wählen. Dann darf der Linienweg weiter weg liegen, etwa auf der
+		# abgesperrten Fahrbahn der Nossener Brücke, deren Verkehr auf der anderen Seite fährt.
+		var ways := 0
+		for o: Array in opts:
+			if int(o[0]) != last >> 1:
+				ways += 1
+		var best := -1
+		var best_d := 14.0 if ways != 1 else 40.0
+		for o: Array in opts:
+			var ei: int = o[0]
+			if ei == last >> 1 and opts.size() > 1:
+				continue
+			var q := _bei(t.edge_points(ei, int(o[1])), minf(14.0, float(t.edges[ei]["len"])))
+			var pr := t.route_project(ri, q, s - 5.0, s + 60.0)
+			if float(pr[1]) < best_d:
+				best_d = float(pr[1])
+				best = ei * 2 + (0 if int(o[1]) == 1 else 1)
+		if best >= 0 and net.linked(last, best):
+			return best
+		umweg = _suchen(t, last)
+		if umweg.is_empty():
+			return best
+		var erste: int = umweg.pop_front()
+		_zurueck = umweg.is_empty()
+		return erste
+
+	## Kante de ist geplant: wo auf der Linie endet sie?
+	func dazu(t: Traffic, de: int) -> void:
+		if not umweg.is_empty():
+			return
+		var np: Array = t.nodes[t.flow.net.dir_node(de)]["pos"]
+		var weit := UMWEG if _zurueck else float(t.edges[de >> 1]["len"]) + 40.0
+		_zurueck = false
+		s = float(t.route_project(ri, Vector2(float(np[0]), float(np[2])), s - 5.0, s + weit)[0])
+
+	## Kürzeste Folge von Kanten, deren letzte wieder dem Linienweg folgt. Nur alle paar hundert Meter einmal nötig, deshalb wird der
+	## Linienweg vorher auf das Stück vor dem Bus gekürzt
+	func _suchen(t: Traffic, last: int) -> Array:
+		var net := t.flow.net
+		var pts: PackedVector2Array = t.bus_routes[ri]["pts"]
+		var cum: PackedFloat32Array = t.bus_routes[ri]["cum"]
+		var lp := PackedVector2Array()
+		var lc := PackedFloat32Array()
+		for i in cum.size():
+			if cum[mini(i + 1, cum.size() - 1)] >= s - 5.0 and cum[maxi(i - 1, 0)] <= s + UMWEG:
+				lp.append(pts[i])
+				lc.append(cum[i])
+		var offen: Array = [[0.0, last, []]]          # [Länge, letzte Kante, Kanten bis dorthin]
+		var gesehen := {last: true}
+		for _runde in 60:
+			if offen.is_empty():
+				break
+			var k := 0
+			for i in offen.size():
+				if float(offen[i][0]) < float(offen[k][0]):
+					k = i
+			var p: Array = offen.pop_at(k)
+			var a: int = p[1]
+			if not (p[2] as Array).is_empty() and _folgt(t.edge_points(a >> 1, 1 if a & 1 == 0 else -1), float(t.edges[a >> 1]["len"]), lp, lc):
+				return p[2]
+			if float(p[0]) > UMWEG:
+				continue
+			net.ensure_node(net.dir_node(a))
+			for b: int in net.turn_to[a]:
+				if not gesehen.has(b):
+					gesehen[b] = true
+					offen.append([float(p[0]) + float(t.edges[b >> 1]["len"]), b, (p[2] as Array) + [b]])
+		return []
+
+	## Läuft die Kante in Fahrtrichtung auf dem Linienweg?
+	func _folgt(kante: Array, lang: float, lp: PackedVector2Array, lc: PackedFloat32Array) -> bool:
+		var vorher := -INF
+		for anteil: float in [0.15, 0.5, 0.9]:
+			var q := _bei(kante, lang * anteil)
+			var best_d := 12.0
+			var best_s := -INF
+			for i in lp.size() - 1:
+				var g := Geometry2D.get_closest_point_to_segment(q, lp[i], lp[i + 1])
+				var d := g.distance_to(q)
+				if d < best_d:
+					best_d = d
+					best_s = lc[i] + g.distance_to(lp[i])
+			if best_s < s - 5.0 or best_s < vorher + 0.15 * lang:
+				return false
+			vorher = best_s
+		return true
+
+	static func _bei(pts: Array, weit: float) -> Vector2:
+		var acc := 0.0
+		for i in pts.size() - 1:
+			var p := Vector2(pts[i].x, pts[i].z)
+			var q := Vector2(pts[i + 1].x, pts[i + 1].z)
+			var l := p.distance_to(q)
+			if acc + l >= weit and l > 0.001:
+				return p.lerp(q, (weit - acc) / l)
+			acc += l
+		return Vector2(pts[-1].x, pts[-1].z)
 
 
 ## Nach einem Unfall länger liegengeblieben: Dann gehört er nicht mehr zum Verkehrsfluss, sondern ist ein Hindernis, an dem
@@ -223,10 +359,28 @@ func _special_limit(delta: float) -> float:
 		hold_t -= delta
 		return 0.0
 	if line < 0:
-		return INF
+		if not mitfahrt:
+			return INF
+		# Vom Linienweg abgekommen, während der Spieler mitfährt: anhalten und die Türen öffnen, statt ihn irgendwohin zu bringen
+		at_stop = speed < 0.35
+		dwell_t = 5.0
+		return 0.0
 	var pr := traffic.route_project(line, Vector2(pos.x, pos.z), line_s - 6.0, line_s + 30.0)
 	if float(pr[1]) < 12.0:
 		line_s = float(pr[0])
+		_neben_t = 0.0
+	else:
+		# auf einem Umweg: jede Sekunde nachsehen, ob er den Linienweg weiter vorn wieder erreicht hat. Die Halte dazwischen entfallen
+		_neben_t += delta
+		if _neben_t > 1.0:
+			_neben_t = 0.0
+			var hin := Vector2(pos.x, pos.z) + Vector2(-sin(heading), -cos(heading)) * 8.0
+			var wieder := traffic.route_project(line, Vector2(pos.x, pos.z), line_s, line_s + Linienweg.UMWEG)
+			var davor := traffic.route_project(line, hin, float(wieder[0]), float(wieder[0]) + 20.0)
+			if float(wieder[1]) < 8.0 and float(davor[1]) < 8.0 and float(davor[0]) > float(wieder[0]) + 5.0:
+				line_s = float(wieder[0])
+				while next_stop < stops.size() and float(stops[next_stop][0]) < line_s:
+					next_stop += 1
 	var cap := INF
 	if at_stop:
 		dwell_t -= delta

@@ -90,6 +90,16 @@ static func _material(key: String, art: String) -> ShaderMaterial:
 	return m
 
 
+## Überdachte Abschnitte der Decks (höchstens vier): z von, z bis, Höhe über dem Boden, halbe Breite
+static func ueberdacht(key: String, daecher: Array) -> void:
+	var m := _material(key, "koerper")
+	m.set_shader_parameter("daecher", mini(daecher.size(), 4))
+	var v := PackedVector4Array()
+	for i in 4:
+		v.append(daecher[i] if i < daecher.size() else Vector4.ZERO)
+	m.set_shader_parameter("dach", v)
+
+
 ## Innenlicht eines Schiffs (1 = in Betrieb, kleiner = aufgelegt) und Leuchten auf den Decks
 static func salonlicht(key: String, wert: float, deck := 0.0) -> void:
 	for art: String in ["koerper", "glas"]:

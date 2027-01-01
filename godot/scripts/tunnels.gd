@@ -12,6 +12,7 @@ extends Node3D
 const WERKSTOFF_VORRAT := preload("res://scripts/werkstoff_vorrat.gd")
 const Netz := preload("res://scripts/tunnel_netz.gd")
 const Vorplatz := preload("res://scripts/tunnel_vorplatz.gd")   # Fahrbahn vor den Portalen am Waldschlößchen
+const Bramsch := preload("res://scripts/tunnel_bramsch.gd")     # offene Tröge an beiden Enden des Tunnels Bramschstraße
 const CLEAR := 4.5               # Halle am Brückenkopf Waldschlößchen, wie die Röhren dahinter
 const ROOF := 0.6
 const DUENN := 0.05              # Liegt der Boden mindestens so weit über der Innenseite, schließt er die Röhre selbst ab, ohne Deckenplatte
@@ -34,7 +35,7 @@ const BAU := {
 	"stadt": {"form": 0, "h": 4.8, "reihen": 1, "abstand": 7.0, "kraft": 1.4, "licht": Color(1.0, 0.98, 0.945), "anstrich": Color(0.48, 0.48, 0.465), "hoehe": 2.6, "rampe": "beton", "not": 0.0, "tuer": 0.0, "luefter": 0.0, "signal": false},
 }
 
-static var _registry := {}          # instance_id -> Array [[Vector2 a, Vector2 b, float hw, float ya, float yb]]
+static var _registry := {}          # instance_id -> Array [[Vector2 a, Vector2 b, float hw, float ya, float yb, float Höhe der Decke]]
 static var _grid := {}              # Vector2i (32-m-Zelle) -> Array derselben Einträge (für inside() je Bild)
 static var _mats := {}
 static var _sperre := Mutex.new()
@@ -86,6 +87,28 @@ class Kette:
 	var hc := 0.0
 	var von := 0                      # Stützpunkte, zwischen denen die Röhre gebaut wird
 	var bis := 0
+	## Anfang und Ende an einer gebogenen Wand: Strecke, ab der die Decke steht, 25 Werte von ql bis qr. Leer = gerades Portal
+	var schnitt := [PackedFloat32Array(), PackedFloat32Array()]
+	var rand := PackedFloat32Array([0.0, 0.0])        # Strecke der Portale aus der Karte, bis dorthin reicht die Fahrbahn der Straßendaten
+
+	func beginn(ende: int, q: float) -> float:
+		var tab: PackedFloat32Array = schnitt[ende]
+		var f := clampf((q - ql) / (qr - ql), 0.0, 1.0) * (tab.size() - 1)
+		var i := mini(int(f), tab.size() - 2)
+		return lerpf(tab[i], tab[i + 1], f - i)
+
+	## Strecken a bis b auf den Teil gekürzt, der an der Querlage q unter der Decke liegt. strasse: samt der Fahrbahn davor
+	func innen(a: float, b: float, q: float, strasse := false) -> Vector2:
+		if not (schnitt[0] as PackedFloat32Array).is_empty():
+			a = maxf(a, minf(beginn(0, q), rand[0]) if strasse else beginn(0, q))
+		if not (schnitt[1] as PackedFloat32Array).is_empty():
+			b = minf(b, maxf(beginn(1, q), rand[1]) if strasse else beginn(1, q))
+		return Vector2(a, b)
+
+	## Hat ein Einbau von der Länge l an der Strecke x und der Querlage q Decke über sich?
+	func ueberdeckt(x: float, q: float, l: float) -> bool:
+		var g := innen(x - l, x + l, q)
+		return g.y - g.x > l * 1.99
 
 	## seitliche Lage der Markierung: am Portal wie auf der Decke davor, nach 50 m wie in der Röhre
 	func dq(x: float) -> float:
@@ -251,6 +274,8 @@ static func _mat(key: String, k: Kette = null) -> Material:
 				sm.set_shader_parameter("hoehe", float(b["hoehe"]))
 				if k.autobahn:
 					sm.set_shader_parameter("vorn", Vector3(0.112, 0.110, 0.106))      # heller Belag der Autobahndecken davor
+				elif k.stil == "bram":
+					sm.set_shader_parameter("vorn", Vector3(0.090, 0.0885, 0.0805))      # hier stoßen beide Beläge in der Sonne aneinander
 			m = sm
 	_sperre.lock()
 	if not _mats.has(name):
@@ -427,6 +452,8 @@ func build(t: Terrain, data: Array, ctr: Vector2) -> void:
 	for tn: Dictionary in _nachbarn("%d_%d" % [roundi((ctr.x + 410000.0) / 1000.0), roundi((5655200.0 - ctr.y) / 1000.0)]):
 		_fremd.append(_kette(tn, -1))
 	_waldschloesschen()
+	var kachel := "%d_%d" % [roundi((ctr.x + 410000.0) / 1000.0), roundi((5655200.0 - ctr.y) / 1000.0)]
+	Bramsch.vorbereiten(self, kachel)
 	for k: Kette in _ketten:
 		_roehre(k)
 		for ende in 2:
@@ -435,6 +462,7 @@ func build(t: Terrain, data: Array, ctr: Vector2) -> void:
 					_portal_gewoelbe(k, ende)
 				else:
 					_portal_kasten(k, ende)
+	Bramsch.bauen(self, kachel)
 	for l: Array in ([] if OS.has_environment("DRESDEN_NOTUNLIGHT") else _lights):
 		var ol := OmniLight3D.new()
 		ol.position = l[0]
@@ -561,7 +589,7 @@ func _querschnitt(k: Kette) -> Array:
 	return res
 
 
-func _farbe(nq: float, nh: float, tief: float, e := 0.0) -> Color:
+static func _farbe(nq: float, nh: float, tief: float, e := 0.0) -> Color:
 	return Color(nq * 0.5 + 0.5, nh * 0.5 + 0.5, e, clampf(tief / 64.0, 0.0, 1.0))
 
 
@@ -611,6 +639,9 @@ func _roehre(k: Kette) -> void:
 		_einbauten(k, k.s[anfang], k.s[i], teile)
 		_ablegen(teile, k, 1100.0)
 	for a in k.p.size() - 1:
+		# vor einer gebogenen Wand liegt die verlängerte Achse im Freien
+		if not (k.schnitt[0] as PackedFloat32Array).is_empty() and k.s[a] < k.beginn(0, 0.0) or not (k.schnitt[1] as PackedFloat32Array).is_empty() and k.s[a + 1] > k.beginn(1, 0.0):
+			continue
 		if _drin((k.p[a] + k.p[a + 1]) * 0.5):
 			_cor.append([Vector2(k.p[a].x, k.p[a].z), Vector2(k.p[a + 1].x, k.p[a + 1].z), maxf(k.w * 0.5, maxf(-k.ql, k.qr)) + WALL + 0.5, k.p[a].y, k.p[a + 1].y, k.h])
 
@@ -739,7 +770,9 @@ func _ab(x: float, abstand: float) -> float:
 func _linie(k: Kette, teile: Dictionary, q: float, breit: float, a: float, b: float, name := "einbau", farbe := Color(0.62, 0.62, 0.60, 0.1)) -> void:
 	## Markierung längs der Achse, alle höchstens 4 m gestützt
 	var nz: Netz = teile[name]
-	var x := a
+	var g := k.innen(a, b, q, true)
+	b = g.y
+	var x := g.x
 	while x < b - 0.05:
 		var y := minf(x + 4.0, b)
 		var o0 := k.bei(x)
@@ -799,9 +832,11 @@ func _einbauten(k: Kette, a: float, b: float, teile: Dictionary) -> void:
 		for q: float in ([k.mitte() - rq, k.mitte() + rq] if rq > 0.0 else [k.mitte()]):
 			var hoch := k.decke(q) - 0.10
 			var ort: Vector3 = o[0] + re * q + Vector3(0, hoch, 0)
+			if not k.ueberdeckt(x, q, 0.9):
+				continue
 			nz.quader(ort, re, Vector3.UP, la, Vector3(0.30, 0.13, 1.35), Color(0.42, 0.43, 0.43, 0.6), [x, q, hoch, o[2], re])
 			ze.zeichen(ort + Vector3(0, -0.075, 0), Vector3.DOWN, re, 0.22, 1.22, Netz.LEUCHTE, 5.0, ton)
-			if float(o[2]) < 45.0:                             # Einsichtstrecke: dazwischen eine zweite Leuchte
+			if float(o[2]) < 45.0 and k.ueberdeckt(x + ab * 0.5, q, 0.9):      # Einsichtstrecke: dazwischen eine zweite Leuchte
 				var o2 := k.bei(x + ab * 0.5)
 				var ort2: Vector3 = o2[0] + o2[1] * q + Vector3(0, hoch, 0)
 				nz.quader(ort2, re, Vector3.UP, la, Vector3(0.36, 0.14, 1.35), Color(0.42, 0.43, 0.43, 0.6), [x, q, hoch, o[2], re])
@@ -820,6 +855,8 @@ func _einbauten(k: Kette, a: float, b: float, teile: Dictionary) -> void:
 		var la := Vector3.UP.cross(re)
 		for sd: float in [-1.0, 1.0]:
 			var q := (k.cl if sd < 0.0 else k.cr) + sd * 0.09
+			if not k.ueberdeckt(x, q, 0.4):
+				continue
 			var ort: Vector3 = o[0] + re * q + Vector3(0, BORD + 0.03, 0)
 			nz.quader(ort, re, Vector3.UP, la, Vector3(0.12, 0.06, 0.16), Color(0.30, 0.30, 0.30, 0.5), [x, q, 0.18, o[2], re])
 			for blick: float in [-1.0, 1.0]:
@@ -1178,6 +1215,8 @@ func build_troughs(data: Array) -> void:
 		var kopf := Vector2(float(pts[0][0]) - 3274.0, float(pts[0][1]) + 1781.0).length() < 20.0
 		if art == "" or kopf:                             # Autobahn: Böschung statt Wand. Brückenkopf Waldschlößchen: baut _waldschloesschen
 			continue
+		if naechste != null and naechste.stil == "bram" and naechste.has_meta("halle0" if naechste.p0 else "halle1"):
+			continue                                      # Wände, Boden und Ausschnitt der ganzen Grube baut tunnel_bramsch.gd
 		var e := float(tr["w"]) * 0.5 + 0.35
 		var p := PackedVector3Array()
 		var r := PackedVector3Array()
@@ -2177,10 +2216,11 @@ func mask_image() -> Image:
 	for k: Kette in _ketten + _fremd:
 		var n := k.p.size()
 		var schritt := 3 if k.rad > 0.0 and n > 100 else 1
-		var i := 0
+		var i := k.von if not (k.schnitt[0] as PackedFloat32Array).is_empty() else 0
+		n = k.bis + 1 if not (k.schnitt[1] as PackedFloat32Array).is_empty() else n
 		while i < n - 1:
 			var j := mini(i + schritt, n - 1)
-			_streifen(k.p[i], k.p[j], k.r[i], k.ql - 0.30, k.qr + 0.30, i == 0 and k.p0, j == n - 1 and k.p1, k, Vector3.ZERO, Vector3.ZERO)
+			_streifen(k.p[i], k.p[j], k.r[i], k.ql - 0.30, k.qr + 0.30, i == 0 and k.p0, j == k.p.size() - 1 and k.p1, k, Vector3.ZERO, Vector3.ZERO)
 			i = j
 	for tr: Array in _troege:
 		var p: PackedVector3Array = tr[0]
@@ -2276,7 +2316,8 @@ func _streifen(a3: Vector3, b3: Vector3, r3: Vector3, ql: float, qr: float, ende
 
 ## vorrang: ersetzt den Ausschnitt einer Röhre, wo das Gelände ohnehin über ihr liegt. Sonst gewann über der Röhre deren kleinere Höhe,
 ## und das Gelände stach fleckenweise durch das Beet
-func _vieleck(pg: PackedVector2Array, y: Callable, hoch: float, vorrang := false) -> void:
+## hoch: Zahl oder Callable je Ort
+func _vieleck(pg: PackedVector2Array, y: Callable, hoch: Variant, vorrang := false) -> void:
 	var box := Rect2(pg[0], Vector2.ZERO)
 	for q in pg:
 		box = box.expand(q)
@@ -2294,4 +2335,4 @@ func _vieleck(pg: PackedVector2Array, y: Callable, hoch: float, vorrang := false
 				var ix := (py * 1000 + px) * 4
 				if vorrang and _bild[ix + 1] > -1.0 and _bild[ix + 3] < 5.0 and terrain.height_at(q.x, q.y) > _bild[ix] + _bild[ix + 2] + _bild[ix + 3] + 0.3:
 					_bild[ix + 1] = -1.0
-				_setze(ix, d, y.call(q), hoch)
+				_setze(ix, d, y.call(q), hoch.call(q) if hoch is Callable else hoch)

@@ -97,7 +97,7 @@ class Schrift:
                 for j in range(len(poly)):
                     q = poly[j]; e = q - p; ok = True
                     for u, w in list(zip(poly, np.roll(poly, -1, 0))) + list(zip(l, np.roll(l, -1, 0))):
-                        d1 = np.cross(e, u - p); d2 = np.cross(e, w - p); f = w - u; d3 = np.cross(f, p - u); d4 = np.cross(f, q - u)
+                        kr = lambda a, b: a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]; d1 = kr(e, u - p); d2 = kr(e, w - p); f = w - u; d3 = kr(f, p - u); d4 = kr(f, q - u)      # np.cross kennt ab numpy 2 nur noch drei Maße
                         if d1 * d2 < -1e-12 and d3 * d4 < -1e-12: ok = False; break
                     if ok and (best is None or e @ e < best[0]): best = (e @ e, j)
                 j = best[1]; poly = np.concatenate([poly[:j + 1], l[i:], l[:i + 1], poly[j:]])

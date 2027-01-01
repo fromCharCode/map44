@@ -359,8 +359,8 @@ static func _row(parent: Node3D, pairs: Array, parts: Array, head: Vector3) -> v
 static func _instances(parent: Node3D, xfs: Array, parts: Array) -> void:
 	for part: Array in parts:
 		var mm := MultiMesh.new()
-		RenderUtil.fill_multimesh(mm, xfs)
 		mm.mesh = part[0]
+		RenderUtil.fill_multimesh(mm, xfs)
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
 		mi.material_override = part[1]
@@ -376,8 +376,8 @@ static func pools(parent: Node3D, xfs: Array) -> void:
 	pm.shader = load("res://shaders/light_pool.gdshader")
 	quad.material = pm
 	var lm := MultiMesh.new()
-	RenderUtil.fill_multimesh(lm, xfs)
 	lm.mesh = quad
+	RenderUtil.fill_multimesh(lm, xfs)
 	var li := MultiMeshInstance3D.new()
 	li.multimesh = lm
 	li.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

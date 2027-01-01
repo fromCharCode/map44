@@ -151,7 +151,7 @@ func _cars(parked: Array, walls: Dictionary, trees: Dictionary) -> void:
 			file = "kompakt_modern.glb"
 		var pos := Vector3(pk[0], 0, pk[1])
 		var size: Vector3 = SIZES.get(file, Vector3(1.8, 1.4, 4.4))
-		var fit := _fit_ground(pos, float(pk[2]), size)
+		var fit: Array = _fit_ground(pos, float(pk[2]), size) if pk.size() < 5 else [Transform3D(Basis(Vector3.UP, float(pk[2])), Vector3(pos.x, pk[4], pos.z)), true]      # fünfte Angabe: Höhe eines Parkdecks
 		if not fit[1] or _in_wall(walls, pos, float(pk[2]), size) or _in_tree(trees, pos, float(pk[2]), size):
 			continue                               # Böschung, Straßenende, Mauer, Zaun oder Baum: hier könnte kein Auto stehen
 		var cell := _cell(pos.x, pos.z)
@@ -175,7 +175,7 @@ func _cars(parked: Array, walls: Dictionary, trees: Dictionary) -> void:
 			pc.append(sp[4])
 			ps.append(_custom(sp))
 		var mm := CarStages.new_multimesh(CarStages.hull_mesh())
-		RenderUtil.fill_multimesh(mm, px, Transform3D.IDENTITY, pc, ps)
+		RenderUtil.fill_multimesh(mm, px, Transform3D.IDENTITY, pc, ps, true)          # ein- und ausparkende Wagen: _show_far
 		var inst := MultiMeshInstance3D.new()
 		inst.multimesh = mm
 		inst.material_override = CarStages.material("hull")

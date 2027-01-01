@@ -790,8 +790,8 @@ static func _gelaender(t: Terrain, k: Dictionary) -> void:
 		for c in range(0, xs.size(), 14):
 			for i in netze.size():
 				var mm := MultiMesh.new()
-				RenderUtil.fill_multimesh(mm, xs.slice(c, c + 14))
 				mm.mesh = netze[i]
+				RenderUtil.fill_multimesh(mm, xs.slice(c, c + 14))
 				var mi := MultiMeshInstance3D.new()
 				mi.multimesh = mm
 				mi.gi_mode = GeometryInstance3D.GI_MODE_DISABLED

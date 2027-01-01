@@ -293,8 +293,8 @@ static func _rocks(parent: Node3D) -> void:
 			(xs[rnd.randi() % 4] as Array).append(Transform3D(bs, pt(u, v, y)))
 	for k in 4:
 		var mm := MultiMesh.new()
-		RenderUtil.fill_multimesh(mm, xs[k])
 		mm.mesh = RiverBank.block(k)
+		RenderUtil.fill_multimesh(mm, xs[k])
 		var mi := MultiMeshInstance3D.new()
 		mi.multimesh = mm
 		mi.material_override = RiverBank.stream_material()

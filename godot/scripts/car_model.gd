@@ -87,6 +87,7 @@ static func bus_interior(src: Material) -> Material:
 			m.set_shader_parameter("tex", m0.albedo_texture)
 		m.set_shader_parameter("rough", m0.roughness)
 		m.set_shader_parameter("metal", m0.metallic)
+		m.set_shader_parameter("art", float({"Interior": 1, "InteriorSeat": 2}.get(String(src.resource_name), 0)))
 		_ai_light[key] = m
 	return _ai_light[key]
 

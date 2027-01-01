@@ -24,6 +24,8 @@ uniform float rot_hoehe = 0.0;      // rostroter Unterwasseranstrich, schaut bei
 uniform float salonlicht = 1.0;     // 0 = aufgelegt, 1 = im Betrieb
 uniform float decklicht = 0.0;      // Leuchten unter Decks- und Zeltdächern, nur im Dienst
 uniform vec4 strahler[3];           // Anstrahlung von Radkasten und Eingangsbogen: Ort (x als Betrag, für beide Seiten), w = Stärke
+uniform int daecher = 0;             // überdachte Abschnitte der Decks (scripts/dampfer.gd: _trocken_an), dort bleibt der Boden bei Regen trocken
+uniform vec4 dach[4];               // z von, z bis, Höhe über dem Boden, halbe Breite
 uniform float alter = 0.5;          // Verschmutzung
 uniform bool anleger = false;       // Bauteile am Ufer: Zufallszahl wählt dort die Lackfarbe (tools/blender/flotte/anleger.py)
 
@@ -361,6 +363,12 @@ void fragment() {
 	}
 	float frei = smoothstep(0.25, 0.75, ao);
 	float w = wetness * mix(0.45, 1.0, oben) * mix(0.25, 1.0, frei) * (1.0 - innen);
+	for (int i = 0; i < daecher; i++) {
+		// Am Rand treibt der Wind den Regen ein Stück hinein. Über Kopfhöhe endet der Abschnitt, denn das Dach selbst wird nass
+		float unter = smoothstep(-0.1, 0.7, min(op.z - dach[i].x, dach[i].y - op.z)) * smoothstep(0.1, 0.6, dach[i].w - abs(op.x))
+			* (1.0 - step(0.95, abs(op.y - dach[i].z)));
+		w *= 1.0 - 0.95 * unter;
+	}
 	float pfuetze = m == 3 || m == 4 || m == 8 ? smoothstep(0.52, 0.64, fbm(uv * 0.8 + 21.0)) * w * oben : 0.0;
 	bool poroes = m == 4 || m == 7 || m == 9 || m == 3;
 	col *= mix(1.0, poroes ? 0.62 : 0.88, w);

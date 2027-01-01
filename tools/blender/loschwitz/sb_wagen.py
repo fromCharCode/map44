@@ -47,8 +47,11 @@ def kasten(n, mat, x0, x1, y0, y1, u0, u1, ohne=()):
     n.quader(mat, P((x0 + x1) / 2, (y0 + y1) / 2, (u0 + u1) / 2), (abs(x1 - x0), abs(y1 - y0), abs(u1 - u0)), ohne=ohne)
 
 
-def scheibe(n, x, nach, u0, u1, y0, y1, stufe, eben, mat="Creme"):
-    """Fenster in einer Wandebene. eben(a, y, t) gibt den Punkt mit Wandlage a und Tiefe t nach innen"""
+TIEF = 0.045                               # Innenverkleidung hinter der Außenhaut
+
+
+def scheibe(n, x, nach, u0, u1, y0, y1, stufe, eben, mat="Creme", innen="Holz"):
+    """Fenster in einer Wandebene. eben(a, y, t) gibt den Punkt mit Wandlage a und Tiefe t nach innen, innen: Werkstoff der Verkleidung"""
     r = 0.075
     if stufe == 2:
         return
@@ -64,7 +67,13 @@ def scheibe(n, x, nach, u0, u1, y0, y1, stufe, eben, mat="Creme"):
         a = A[k * 4:k * 4 + 4]
         for i in range(3):
             fl(n, mat, [eben(*ecke[k], 0), eben(*a[i], 0), eben(*a[i + 1], 0)], nach)
+            if stufe == 0:
+                fl(n, innen, [eben(*ecke[k], TIEF), eben(*a[i], TIEF), eben(*a[i + 1], TIEF)], [-c for c in nach])
     m = len(A)
+    if stufe == 0:          # Gummirahmen von innen, für mitfahrende Gäste
+        for i in range(m):
+            j = (i + 1) % m
+            fl(n, "Gummi", [eben(*A[i], TIEF + 0.004), eben(*A[j], TIEF + 0.004), eben(*B[j], TIEF + 0.004), eben(*B[i], TIEF + 0.004)], [-c for c in nach])
     for i in range(m):
         j = (i + 1) % m
         fl(n, "Gummi", [eben(*A[i], -0.006), eben(*A[j], -0.006), eben(*B[j], -0.006), eben(*B[i], -0.006)], nach)
@@ -103,10 +112,15 @@ def seite(n, s, aussen, stufe):
         for a, b in fen + [(w, w)]:
             a, b = u0 + a, u0 + b
             fl(n, "Creme", [eben(k, boden(k)), eben(a, boden(a)), eben(a, dach(a)), eben(k, dach(k))], nach)
+            if stufe == 0:          # Fensterpfosten von innen, darüber und darunter verkleidet innen()
+                fl(n, "Holz", [eben(k, unten - 0.05, TIEF), eben(a, unten - 0.05, TIEF), eben(a, oben + 0.05, TIEF), eben(k, oben + 0.05, TIEF)], (-s, 0, 0))
             if b > a:
                 fl(n, "Creme", [eben(a, boden(a)), eben(b, boden(b)), eben(b, unten), eben(a, unten)], nach)
                 fl(n, "Creme", [eben(a, oben), eben(b, oben), eben(b, dach(b)), eben(a, dach(a))], nach)
                 scheibe(n, x, nach, a, b, unten, oben, stufe, eben)
+                if stufe == 0:
+                    for y0, y1 in ((unten - 0.05, unten), (oben, oben + 0.05)):
+                        fl(n, "Holz", [eben(a, y0, TIEF), eben(b, y0, TIEF), eben(b, y1, TIEF), eben(a, y1, TIEF)], (-s, 0, 0))
             k = b
         if not aussen and stufe == 0:
             a, b = u0 + tuer[0], u0 + tuer[1]
@@ -146,6 +160,10 @@ def stirn(n, e, stufe):
             k = 0
             for a, b in [(p * d, q * d) for p, q in fen] + [(d, d)]:
                 fl(n, "Creme", [ein(k, yb), ein(a, yb), ein(a, yo), ein(k, yo)], nach)
+                if stufe == 0:
+                    for x0, x1, y0, y1 in ((k, a, yb, yo), (a, b, yb, fu), (a, b, fo, yo)):
+                        if x1 > x0:
+                            fl(n, "Holz", [ein(x0, y0, TIEF), ein(x1, y0, TIEF), ein(x1, y1, TIEF), ein(x0, y1, TIEF)], [-c for c in nach])
                 if b > a:
                     fl(n, "Creme", [ein(a, yb), ein(b, yb), ein(b, fu), ein(a, fu)], nach)
                     fl(n, "Creme", [ein(a, fo), ein(b, fo), ein(b, yo), ein(a, yo)], nach)

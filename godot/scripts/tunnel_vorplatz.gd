@@ -37,6 +37,8 @@ static func vor(city: Dictionary, key: String) -> void:
 			e["ab"] = Tunnels.mittig(maxi(int(e.get("lanes", 1)), 1), float(e["width"]))
 	if key == "414_5658":
 		_auseinander(city)
+	if not OS.has_environment("DRESDEN_NOTUNNELS"):
+		Tunnels.Bramsch.vor(city, key)
 	if key != KACHEL or OS.has_environment("DRESDEN_NOTUNNELS"):
 		return
 	for r: Dictionary in city["roads"]:
@@ -88,6 +90,7 @@ static func _achse(r: Dictionary, feld: String) -> void:
 static func mauern(t: Terrain, city: Dictionary) -> void:
 	if OS.has_environment("DRESDEN_NOTUNNELS"):
 		return
+	Tunnels.Bramsch.wege(city, "%d_%d" % [roundi((t.center.x + 410000.0) / 1000.0), roundi((5655200.0 - t.center.y) / 1000.0)])
 	# Stützmauern zwischen den Rampen an der Stauffenbergallee: Tunnels._trennwand baut sie als auslaufenden Keil
 	var bleibt := []
 	for b: Dictionary in city["barriers"]:
@@ -221,7 +224,10 @@ static func _x_bei(linie: Array, z: float) -> float:
 static func boden(t: Terrain, key: String) -> void:
 	## Höhen und Kollision, aufgerufen aus Tile.build unmittelbar vor den Straßen. Der Boden unter dem Deckende ist in den Karten-
 	## daten um 12 cm abgesenkt, deshalb lag vor der Fahrbahnplatte eine Stufe
-	if key != KACHEL or t.grid_w != 2000 or OS.has_environment("DRESDEN_NOTUNNELS"):
+	if OS.has_environment("DRESDEN_NOTUNNELS"):
+		return
+	Tunnels.Bramsch.boden(t, key)
+	if key != KACHEL or t.grid_w != 2000:
 		return
 	var o := t.center - Vector2(1000.0, 1000.0)
 	for art in 2:

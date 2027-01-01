@@ -1,0 +1,628 @@
+[
+ {
+  "file": "galerie_sued.webp",
+  "license": "CC BY-SA 4.0",
+  "authors": [
+   "C.Suthorn",
+   "DynaMoToR"
+  ],
+  "source": "Wikimedia Commons, je Foto in LICENSES.md",
+  "script": "tools/blender/presse/fotos.py",
+  "fields": {
+   "1": [
+    0,
+    0,
+    1365,
+    512
+   ],
+   "2": [
+    1365,
+    0,
+    1365,
+    512
+   ],
+   "3": [
+    2730,
+    0,
+    1365,
+    512
+   ],
+   "4": [
+    0,
+    512,
+    1365,
+    512
+   ],
+   "5": [
+    1365,
+    512,
+    1365,
+    512
+   ],
+   "6": [
+    2730,
+    512,
+    1365,
+    512
+   ],
+   "7": [
+    0,
+    1024,
+    1365,
+    512
+   ],
+   "8": [
+    1365,
+    1024,
+    1365,
+    512
+   ],
+   "9": [
+    2730,
+    1024,
+    1365,
+    512
+   ],
+   "10": [
+    0,
+    1536,
+    1365,
+    512
+   ],
+   "11": [
+    1365,
+    1536,
+    1365,
+    512
+   ],
+   "12": [
+    2730,
+    1536,
+    1365,
+    512
+   ],
+   "13": [
+    0,
+    2048,
+    1365,
+    512
+   ],
+   "14": [
+    1365,
+    2048,
+    1365,
+    512
+   ],
+   "15": [
+    2730,
+    2048,
+    1365,
+    512
+   ],
+   "16": [
+    0,
+    2560,
+    1365,
+    512
+   ],
+   "17": [
+    1365,
+    2560,
+    1365,
+    512
+   ],
+   "18": [
+    2730,
+    2560,
+    1365,
+    512
+   ],
+   "19": [
+    0,
+    3072,
+    1365,
+    512
+   ],
+   "20": [
+    1365,
+    3072,
+    1365,
+    512
+   ],
+   "21": [
+    2730,
+    3072,
+    1365,
+    512
+   ],
+   "22": [
+    0,
+    3584,
+    1365,
+    512
+   ],
+   "23": [
+    1365,
+    3584,
+    1365,
+    512
+   ]
+  },
+  "sources": {
+   "Bahnbögengalerie 01 02.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_01_02.jpg",
+    "sha1": "67252b6d83d11232003edffccc3ee61acf7c31ee"
+   },
+   "Bahnbögengalerie 03.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_03.jpg",
+    "sha1": "69fac7c3993782615f065fc37ad9eb651f52d6a0"
+   },
+   "Bahnbögengalerie 05 06.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_05_06.jpg",
+    "sha1": "6ce12152107c54fa86aaa4ed2a6afe9da4e303a6"
+   },
+   "Bahnbögengalerie 08.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_08.jpg",
+    "sha1": "b6252d99519faaf6e1166fbb48eb6cbce3e0ef8a"
+   },
+   "Bahnbögengalerie 12 13.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_12_13.jpg",
+    "sha1": "91947449d27d57ac78869efca978117821523d7f"
+   },
+   "Bahnbögengalerie 14.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_14.jpg",
+    "sha1": "cdd9953a97e4ac53e640c39d1d8472a50e9d4907"
+   },
+   "Bahnbögengalerie 15.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_15.jpg",
+    "sha1": "998f76da234abfe6076f9c523af7eec683da31a5"
+   },
+   "Bahnbögengalerie 16 schräg.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_16_schr%C3%A4g.jpg",
+    "sha1": "bca28d7159424fb75e6cda1d0f350faff12d4baf"
+   },
+   "Bahnbögengalerie 18.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_18.jpg",
+    "sha1": "c017d5bee688f63ab349f0d8db5241b9879e51a1"
+   },
+   "Bahnbögengalerie 19 schräg.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_19_schr%C3%A4g.jpg",
+    "sha1": "73dfb829d4893d2e0b8ac726bc474a79844ddc9d"
+   },
+   "Bahnbögengalerie 19.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_19.jpg",
+    "sha1": "3499713494fb0ad75ea75b585459282998a305df"
+   },
+   "Bahnbögengalerie 20 schräg.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_20_schr%C3%A4g.jpg",
+    "sha1": "9ee83542c39ba63b3c788c8d458010dfd167a0a8"
+   },
+   "Bahnbögengalerie 22.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_22.jpg",
+    "sha1": "040ffbacdfa44dcfea55429519b1e7398bb16b15"
+   },
+   "Murals at Dresden Mitte 30.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_30.jpg",
+    "sha1": "9dc22da3e6ddbbfc4b3446f99c5aa521d08a41e6"
+   },
+   "Murals at Dresden Mitte 32.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_32.jpg",
+    "sha1": "33a41b0c76e3fc6adbc17c43459b623994591b1b"
+   },
+   "Murals at Dresden Mitte 33.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_33.jpg",
+    "sha1": "771124a21d3384e50d04595a1fb87bf655c14610"
+   },
+   "Murals at Dresden Mitte 34.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_34.jpg",
+    "sha1": "f029b7eec6d02a5877360d4d4a88b96f23221e68"
+   },
+   "Murals at Dresden Mitte 35.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_35.jpg",
+    "sha1": "fe1a8663d29ea01675f5ac9ebf8bbf8ad2f57b50"
+   },
+   "Murals at Dresden Mitte 36.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_36.jpg",
+    "sha1": "ffbb4db37154a02f134463040eb293f10e90a086"
+   },
+   "Murals at Dresden Mitte 37.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_37.jpg",
+    "sha1": "f953e57bbc5521ccab49676dfa24378d0485b649"
+   },
+   "Murals at Dresden Mitte 38.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_38.jpg",
+    "sha1": "ac2ccb57e3d176506011aa7ebd556f531a1e3e7a"
+   },
+   "Murals at Dresden Mitte 39.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_39.jpg",
+    "sha1": "3a95fba4dfa02d3090a2339d74d6c0d8860ff329"
+   },
+   "Murals at Dresden Mitte 40.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_40.jpg",
+    "sha1": "8cf6cd23ca68b47aab631f62e4f03a3b06f2f997"
+   },
+   "Murals at Dresden Mitte 41.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_41.jpg",
+    "sha1": "0c8c59c14c5d5ea05384faece41dc4583f2ed481"
+   },
+   "Murals at Dresden Mitte 42.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_42.jpg",
+    "sha1": "a7683df66934d02ef7792c466d190f281272f720"
+   },
+   "Murals at Dresden Mitte 43.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_43.jpg",
+    "sha1": "9138407b365c2f95fa1dec6e4f87e21b5f5878ef"
+   },
+   "Murals at Dresden Mitte 44.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_44.jpg",
+    "sha1": "5d092fca890261f046630b97a53aab2441633686"
+   },
+   "Murals at Dresden Mitte 45.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_45.jpg",
+    "sha1": "080f863b0c3fa1cdf2dfc834e318aaea543e32f1"
+   },
+   "Murals at Dresden Mitte 46.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_46.jpg",
+    "sha1": "234ba85b6f2f76f3a44ea38677653911a2dee1f5"
+   },
+   "Murals at Dresden Mitte 47.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_47.jpg",
+    "sha1": "72b99bcefafe19108a03fc7d86a640e65e974fdd"
+   },
+   "Murals at Dresden Mitte 48.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_48.jpg",
+    "sha1": "b9d4f9720996d9bca89d3dfa8c43dd00ffec67f4"
+   },
+   "Murals at Dresden Mitte 52.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_52.jpg",
+    "sha1": "35a1759c1dd1fe9ab89b408a0d861cc8345d89a4"
+   },
+   "Murals at Dresden Mitte 59.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_59.jpg",
+    "sha1": "d63d450dfca117eee95d8ff21a284a0c96896dc4"
+   },
+   "Murals at Dresden Mitte 73.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_73.jpg",
+    "sha1": "a307f69796a46de9e530878db2a1e0f12406915d"
+   },
+   "Murals at Dresden Mitte 89.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_89.jpg",
+    "sha1": "1517d3cb954653f3e8434a54fe42a9f07efd4f1f"
+   }
+  }
+ },
+ {
+  "file": "galerie_nord.webp",
+  "license": "CC BY-SA 4.0",
+  "authors": [
+   "C.Suthorn",
+   "DynaMoToR"
+  ],
+  "source": "Wikimedia Commons, je Foto in LICENSES.md",
+  "script": "tools/blender/presse/fotos.py",
+  "fields": {
+   "24": [
+    0,
+    0,
+    1365,
+    512
+   ],
+   "25": [
+    1365,
+    0,
+    1365,
+    512
+   ],
+   "26": [
+    2730,
+    0,
+    1365,
+    512
+   ],
+   "27": [
+    0,
+    512,
+    1365,
+    512
+   ],
+   "28": [
+    1365,
+    512,
+    1365,
+    512
+   ],
+   "29": [
+    2730,
+    512,
+    1365,
+    512
+   ],
+   "30": [
+    0,
+    1024,
+    1365,
+    512
+   ],
+   "32": [
+    1365,
+    1024,
+    1365,
+    512
+   ],
+   "33": [
+    2730,
+    1024,
+    1365,
+    512
+   ],
+   "34": [
+    0,
+    1536,
+    1365,
+    512
+   ],
+   "35": [
+    1365,
+    1536,
+    1365,
+    512
+   ],
+   "36": [
+    2730,
+    1536,
+    1365,
+    512
+   ],
+   "37": [
+    0,
+    2048,
+    1365,
+    512
+   ],
+   "38": [
+    1365,
+    2048,
+    1365,
+    512
+   ],
+   "39": [
+    2730,
+    2048,
+    1365,
+    512
+   ],
+   "40": [
+    0,
+    2560,
+    1365,
+    512
+   ],
+   "41": [
+    1365,
+    2560,
+    1365,
+    512
+   ],
+   "m0": [
+    0,
+    3072,
+    585,
+    512
+   ],
+   "m1": [
+    585,
+    3072,
+    585,
+    512
+   ],
+   "m2": [
+    1170,
+    3072,
+    585,
+    512
+   ],
+   "m3": [
+    1755,
+    3072,
+    585,
+    512
+   ],
+   "m4": [
+    2340,
+    3072,
+    585,
+    512
+   ],
+   "m5": [
+    2925,
+    3072,
+    585,
+    512
+   ],
+   "m6": [
+    3510,
+    3072,
+    585,
+    512
+   ],
+   "m7": [
+    0,
+    3584,
+    585,
+    512
+   ],
+   "m8": [
+    585,
+    3584,
+    585,
+    512
+   ],
+   "m9": [
+    1170,
+    3584,
+    585,
+    512
+   ],
+   "m10": [
+    1755,
+    3584,
+    585,
+    512
+   ],
+   "m11": [
+    2340,
+    3584,
+    585,
+    512
+   ],
+   "m12": [
+    2925,
+    3584,
+    585,
+    512
+   ]
+  },
+  "sources": {
+   "Bahnbögengalerie 28.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_28.jpg",
+    "sha1": "572164583f7a1d7f862af6855a1eda9728e4d32e"
+   },
+   "Bahnbögengalerie 29 schräg.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_29_schr%C3%A4g.jpg",
+    "sha1": "e91a501e55697bcb216f6f121a071f4c3d756fbb"
+   },
+   "Bahnbögengalerie 32.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_32.jpg",
+    "sha1": "a2118bd29bd1f67f69f9df4c0b4b4d744bd0f973"
+   },
+   "Bahnbögengalerie 33.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_33.jpg",
+    "sha1": "76b5826eed36b2f7eb7bd34d7fc30ad0a1150818"
+   },
+   "Bahnbögengalerie 34 schräg a.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_34_schr%C3%A4g_a.jpg",
+    "sha1": "6611b6e7941eb726016f6b5b1323ad5a220b67f1"
+   },
+   "Bahnbögengalerie 36 schräg a.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_36_schr%C3%A4g_a.jpg",
+    "sha1": "1a6c045aa0a778519b441b51e8ab7fe7de246830"
+   },
+   "Bahnbögengalerie 38.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_38.jpg",
+    "sha1": "ba2311cced9826b453121a74663dc243bc6114d9"
+   },
+   "Bahnbögengalerie 39 schräg.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_39_schr%C3%A4g.jpg",
+    "sha1": "861d55a1d14883f0b5a1bb73c9f88cab806e7e37"
+   },
+   "Bahnbögengalerie 41 schräg.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Bahnb%C3%B6gengalerie_41_schr%C3%A4g.jpg",
+    "sha1": "25e3f5028f7817089da976609b6b41700e690caa"
+   },
+   "Murals at Dresden Mitte 01.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_01.jpg",
+    "sha1": "449c267cd361a6c139018872b133278ca7365329"
+   },
+   "Murals at Dresden Mitte 02.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_02.jpg",
+    "sha1": "80e571f492623c044efba5420d2f1c257dc7d1bf"
+   },
+   "Murals at Dresden Mitte 03.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_03.jpg",
+    "sha1": "8461fea7102439ff24bab5bcc01c847502bfbf09"
+   },
+   "Murals at Dresden Mitte 05.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_05.jpg",
+    "sha1": "a5ca342b7573d7f5cab6d02b54050b7df3df886e"
+   },
+   "Murals at Dresden Mitte 06.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_06.jpg",
+    "sha1": "d57ea867f72f34eeece80c47a508101d99cda9a5"
+   },
+   "Murals at Dresden Mitte 07.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_07.jpg",
+    "sha1": "3de94a190bb3ee7b24cf44c86020dbb1f3765300"
+   },
+   "Murals at Dresden Mitte 08.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_08.jpg",
+    "sha1": "eea06cc16b21293ffe73cb63dd0057bc0a8166b6"
+   },
+   "Murals at Dresden Mitte 10.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_10.jpg",
+    "sha1": "ed655d89c0f0aea7efc14c6fc85529c22eb8c0a9"
+   },
+   "Murals at Dresden Mitte 11.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_11.jpg",
+    "sha1": "7e3457d5607b6ce23de4fc46aff9ec327df17b39"
+   },
+   "Murals at Dresden Mitte 13.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_13.jpg",
+    "sha1": "e24a5fcca3d20df11b3e9f731297fdcab395816c"
+   },
+   "Murals at Dresden Mitte 14.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_14.jpg",
+    "sha1": "5ebb5452baf80e3f2be0c68ad1ed918bdade5e90"
+   },
+   "Murals at Dresden Mitte 15.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_15.jpg",
+    "sha1": "67f9610e974a8683dd0998eec1e1181ef4e9daaf"
+   },
+   "Murals at Dresden Mitte 16.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_16.jpg",
+    "sha1": "65710f9fcce59d2bd4b190d79e152c4696f85875"
+   },
+   "Murals at Dresden Mitte 17.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_17.jpg",
+    "sha1": "f945280589db48415c58bbe8a187295946b75e9a"
+   },
+   "Murals at Dresden Mitte 18.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_18.jpg",
+    "sha1": "6c0feef6bcd23c42902c5819f5041d846c44b300"
+   },
+   "Murals at Dresden Mitte 19.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_19.jpg",
+    "sha1": "f1709a1010f2a3689ef9d00a7001674ada9af5a1"
+   },
+   "Murals at Dresden Mitte 20.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_20.jpg",
+    "sha1": "c576634e34903416d00626ca8dfcf2826616f64a"
+   },
+   "Murals at Dresden Mitte 21.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_21.jpg",
+    "sha1": "cf55f7370ffdc0763e2238600773cdba66996c07"
+   },
+   "Murals at Dresden Mitte 22.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_22.jpg",
+    "sha1": "3823d873c542278fa3286743addaeee0ee7269b9"
+   },
+   "Murals at Dresden Mitte 23.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_23.jpg",
+    "sha1": "b9d7749fb293e3df3c83053b08196ce3a75f1015"
+   },
+   "Murals at Dresden Mitte 24.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_24.jpg",
+    "sha1": "b5d34a3bc035b2ec0e3ee19a66e54f5c0479de07"
+   },
+   "Murals at Dresden Mitte 25.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_25.jpg",
+    "sha1": "2446022d7dbec398d7ce196fab95538e1bcc0bec"
+   },
+   "Murals at Dresden Mitte 26.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_26.jpg",
+    "sha1": "58d467137453be8b3e37f1fba2b61a9dbbe12fcf"
+   },
+   "Murals at Dresden Mitte 27.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_27.jpg",
+    "sha1": "a2dd1379baf955253a89371c8e82353c003a56d8"
+   },
+   "Murals at Dresden Mitte 28.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_28.jpg",
+    "sha1": "4cf14172f7e186024b9d1b0cd15e9559a39f2942"
+   },
+   "Murals at Dresden Mitte 29.jpg": {
+    "page": "https://commons.wikimedia.org/wiki/File:Murals_at_Dresden_Mitte_29.jpg",
+    "sha1": "33cbdfb80a27331c3f54ce0356cc0896e78526f7"
+   }
+  }
+ }
+]

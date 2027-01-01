@@ -26,6 +26,15 @@ void vertex() {
 	rest = vec3(UV2.x, COLOR.g * 2.0 - 1.0, (1.0 - UV2.y) * 2.0);
 	ao = COLOR.r;
 	stub = COLOR.b;
+	if (innen > 0.0) {
+		int part = int(floor(UV.x * 8.0));
+		float z = rest.z / c_look.x;
+		if (part == 5 && (z < 0.66 || (c_look.z < 3.5 && z < 0.90))) {
+			VERTEX = vec3(0.0, 0.12, 0.04);                     // Taschen und Rucksäcke legt man im Sitzen ab, Schals und Mützen bleiben
+		} else if (part == 2) {
+			VERTEX.y = max(VERTEX.y, -0.006);                   // Mantelsaum liegt auf dem Sitz (Nullpunkt der Figur) auf
+		}
+	}
 }
 
 float bell(float x, float c, float w) {
@@ -125,7 +134,7 @@ void fragment() {
 				float wr = cc_noise(vec3(f.x * 26.0, 0.0, f.y * 170.0)) * bell(f.y, 0.162, 0.018) + cc_noise(vec3(f.x * 60.0 - f.y * 60.0, 1.0, f.y * 110.0)) * bell(f.x, 0.058, 0.010) * bell(f.y, 0.115, 0.018);
 				h += wr * 0.0016 * near;
 				c *= 1.0 - 0.16 * wr * front;
-				c = mix(c, c * vec3(0.88, 0.76, 0.66), 0.6 * smoothstep(0.62, 0.72, cc_noise(r * 95.0)));      // Altersflecken
+				c = mix(c, c * vec3(0.88, 0.76, 0.66), 0.30 * smoothstep(0.68, 0.80, cc_noise(r * 150.0)));      // Altersflecken
 			}
 		} else {
 			// Hände, Knie, Ellbogen: rötliche Knöchel
@@ -248,7 +257,7 @@ void fragment() {
 	n = normalize(abs(det) * n - g * step(1e-14, abs(det)));
 	NORMAL = n;
 	if (cloth || part == 1) {
-		float wt = wetness * (0.35 + 0.65 * smoothstep(0.55, 0.85, z));      // nasse Schultern und Haare
+		float wt = (1.0 - innen) * wetness * (0.35 + 0.65 * smoothstep(0.55, 0.85, z));      // nasse Schultern und Haare
 		c *= 1.0 - 0.45 * wt;
 		rough = mix(rough, 0.55, wt);
 	}
@@ -257,6 +266,7 @@ void fragment() {
 	ALBEDO = min(c * sh * 0.92, vec3(0.60));
 	ROUGHNESS = rough;
 	SPECULAR = spec;
-	AO = mix(0.30, 1.0, ao);
-	AO_LIGHT_AFFECT = 0.20;
+	EMISSION = lampen(ALBEDO, n, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, ao);
+	AO = mix(0.30, 1.0, ao) * mix(1.0, 0.45, innen);
+	AO_LIGHT_AFFECT = 0.20 * (1.0 - innen);
 }

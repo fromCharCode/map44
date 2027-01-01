@@ -136,8 +136,9 @@ def knob(G, mb, cu, cv, kind, r=0.033):
     mb.face(v, "lamp", outward=(1, 0, 0))
 
 
-def leaf(G, mb, d, k):
-    """Türflügel; k = +1 vorderer, -1 hinterer. Liegt geschlossen 2 mm hinter dem Rahmen."""
+def leaf(G, mb, d, k, inside=False):
+    """Türflügel; k = +1 vorderer, -1 hinterer. Liegt geschlossen 2 mm hinter dem Rahmen.
+    inside: Rückseite mit Fenstern statt einer schwarzen Fläche, für den Blick eines Fahrgasts nach draußen."""
     _, x0, x1, z0, z1 = d
     look, R = LOOK[G.TYPE], lambda off: G.side_map(1, off)
     cu, w = G.x2y((x0 + x1) / 2, G.xc), x1 - x0
@@ -157,7 +158,12 @@ def leaf(G, mb, d, k):
         strip(mb, pane, front, lip, R(-0.001), "bumper", lambda u, v: (1, 0, 0), closed=True)
         strip(mb, lip, R(-0.001), lip, R(-0.005), "bumper", lambda u, v, c=cv: (0, mid - u, c - v), closed=True)
         G.decal(mb, lip, R(-0.005), "window", out, rings=(1.0,))
-        G.decal(mb, G.rrect(mid, 0.5 * (f0 + f1), b - a, f1 - f0, 0.004, 1), back, "bumper", lambda p: (-1, 0, 0), rings=(1.0,))
+        if inside:
+            strip(mb, rim, back, lip, back, "bumper", lambda u, v: (-1, 0, 0), closed=True)
+            strip(mb, lip, back, lip, R(-0.007), "bumper", lambda u, v, c=cv: (0, mid - u, c - v), closed=True)
+            G.decal(mb, lip, R(-0.007), "pane", lambda p: (-1, 0, 0), rings=(1.0,))
+        else:
+            G.decal(mb, G.rrect(mid, 0.5 * (f0 + f1), b - a, f1 - f0, 0.004, 1), back, "bumper", lambda p: (-1, 0, 0), rings=(1.0,))
     # Schmalseiten und Gummilippe an der Stoßkante
     cuts = [lo] + [f[1] for f in look["fields"] if f[1]] + [hi]
     edge = [(a, z) for z in cuts] + [(b, z) for z in reversed(cuts)]
@@ -183,7 +189,7 @@ def build(G, i, xm0, xm1, det, parent):
         for k, tag in ((1, "R"), (-1, "L")):
             leaf(G, shut, d, k)
             one = G.MB()
-            leaf(G, one, d, k)
+            leaf(G, one, d, k, True)
             ob = one.build("Door_%d_%s" % (d[0], tag), parent, smooth_angle=30.0)
             # Godot-Achsen: x rechts, y oben, z nach hinten
             ob["open_offset"] = [OUT, 0.0, round(-k * SLIDE, 4)]
